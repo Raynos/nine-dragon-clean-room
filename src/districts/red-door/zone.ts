@@ -39,15 +39,15 @@ export const zoneNow = ({ spots } = card): Ground => ({
     ...('heap-top' in spots ? {} : { 'red-door.parcel': (id) => workOf(id, 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' }) }),
     'red-door.kitchen': (id) => ({ id, name: 'What the kitchens need', text: 'Beat the thieves in the lane', of: 3, counts: (f) => f.den === LANE, at: deep(15.3, 1.6) }),
     'red-door.badge': (id) => ({ id, name: 'Send them down again', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: beat }),
-    ...('heap-top' in spots ? {} : { 'red-door.terrace': (id) => workOf(id, 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 3, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] }) }),
+    ...('heap-top' in spots ? {} : { 'red-door.terrace': (id) => workOf(id, 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 2, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] }) }),
   }),
-  camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-17.5, -2), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
+  camps: [{ id: TOWER, name: 'Tower toll', level: 1, respawn: 45, mark: up(-17.5, -2), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
     bands: [
       [own('runner', -15.4, -1.3, LOOKOUT), own('cleaver', -17, -3.3, LOOKOUT), own('docker', -18, -1, LOOKOUT), own('cleaver', -18.6, -2.7, LOOKOUT)],
       [own('docker', -15.4, -1.3, LOOKOUT), own('runner', -16.8, -3.3, LOOKOUT), own('cleaver', -18.2, -1.1, LOOKOUT), own('tollgun', -18.7, -2.7, LOOKOUT)],
       [own('cleaver', -15.4, -1.3, LOOKOUT), own('docker', -17, -3.2, LOOKOUT), own('docker', -18, -1.1, LOOKOUT), own('cleaver', -18.6, -2.7, LOOKOUT)],
     ] },
-  { id: LANE, name: 'Kitchen thieves', level: 3, respawn: 45, mark: deep(15.3, 1.6), box: { min: { x: Math.min(...ex), y: 191, z: Math.min(...ez) }, max: { x: Math.max(...ex), y: 194, z: Math.max(...ez) } },
+  { id: LANE, name: 'Kitchen thieves', level: 2, respawn: 45, mark: deep(15.3, 1.6), box: { min: { x: Math.min(...ex), y: 191, z: Math.min(...ez) }, max: { x: Math.max(...ex), y: 194, z: Math.max(...ez) } },
     bands: [
       [thief('cleaver', 14, 2.5), thief('runner', 15.3, 1.9), thief('cleaver', 16.7, 2.5)],
       [thief('runner', 14, 2.2), thief('docker', 15.4, 2.5), thief('cleaver', 16.7, 2)],

@@ -599,11 +599,14 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   a contract, who is asked, the keepers of the rooms, and the gangs' calls (eight throats, six moments, three calls
   each). Their words are in the code, matched to the body on the screen, with no facts of the story. Never over a line of
   the story, never a district ahead. All voices together stay under 70 MB. Passers-by stay silent.
-- **Gangs are matched to his level everywhere, except in four places** (decided by the lead, 24 December): the Four Towers,
-  Goodnight Bridge, Engine Row and the Golden Carp, with every part of them, keep high levels,
-  so that there are places one comes back to stronger. The map and the banner on arrival say so in red. Whoever only
-  walks through on the street isn't attacked: the gang stands beside the way, or lets him by up to level 17 until he
-  strikes. The tea terraces and the galleries are matched, as their districts say (tests/zone/past-the-strong, titles).
+- **Gangs keep the level of their district, whoever comes** (decided by the owner, 2 January 2027; until then they came
+  down to his level everywhere but in four places). Every gang, rare and door to hold has its own level within the
+  levels the map prints, and a side story's fighters are of the level it opens at. The first streets have gangs of
+  levels 1, 2 and 3. There a beginner still meets fewer men at once and only plain kinds of men, never weaker ones.
+  The map and the banner on arrival say in red when a place is far above him. Where the main quest leads him past a
+  gang that is three levels or more above him, it lets him by until he strikes: the Letter Walk, the east stairs, the
+  swallow walk, Goodnight Bridge and Engine Row (tests/zone/levels-kept, past-the-strong). A head of the city still
+  stands between its own two or three levels, and a mission is fought at the mission's level.
 - **The plain city lost its loose arms, and its bare tables got tops** (the builder's own choice): 11,688 bars that held
   nothing are left out, and about 1,600 tables that were four legs have a board. **Dyed strings hang over Kite Roofs'
   court** (the builder's own choice): 38, with lanterns, and three red ones lead to the gardeners' stair.

@@ -22,6 +22,7 @@ import type { Offer } from '../../../zone/open';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import type { Corner } from '../../../zone/stories/way';
 import { BEFORE, Flat } from './tank/flat';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-man-in-the-tank';
 /** the tank: its middle on the roof, how far out its wall stands and how high, and how deep the water is in it */
@@ -131,7 +132,7 @@ function page(t: Tools): Act {
   const it = things.get(t)!, { o, cast } = t, { game, fight } = o, { hero } = game; let after = -1, told = false; const kind = { ...OWN.baton, name: 'Guard' };
   const band = new Band(t, {
     foes: 'tank-guards', den: ID, groups: [2, 1], near: 9, out: (h) => Math.hypot(h.x - C.x, h.z - C.z) > R + 0.4 || h.y < C.y - 1.5,
-    sends(i, as) { const a = [2.2, -2.2, PI][i], p = on(Math.sin(a) * 1.75, Math.cos(a) * 1.75, 1.7); it.pond.splash(p, 0.16); return fight.spawn('cleaver_boy', fight.fighter.level, p, { own: i === 2 ? { ...OWN.shield, name: 'Guard' } : kind, facing: Math.atan2(hero.pos.x - p.x, hero.pos.z - p.z), ...as, nav: it.nav ?? undefined }); },
+    sends(i, as) { const a = [2.2, -2.2, PI][i], p = on(Math.sin(a) * 1.75, Math.cos(a) * 1.75, 1.7); it.pond.splash(p, 0.16); return fight.spawn('cleaver_boy', shownLevel(t.quest), p, { own: i === 2 ? { ...OWN.shield, name: 'Guard' } : kind, facing: Math.atan2(hero.pos.x - p.x, hero.pos.z - p.z), ...as, nav: it.nav ?? undefined }); },
   });
   let taken = band.fallen.length > 0; if (taken) it.shoe.visible = false;
   const take = { id: `${ID} shoe`, at: SHOE_AT, reach: 1.9, word: 'Take the shoe', press: () => { taken = true; it.shoe.visible = false; it.pond.splash(SHOE_AT, 0.05); t.scene('tank'); } };

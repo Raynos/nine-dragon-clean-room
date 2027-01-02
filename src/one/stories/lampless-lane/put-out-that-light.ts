@@ -13,6 +13,7 @@ import { can, dyed, p, plain, STEEL, WOOD } from '../../../look/things/make';
 import type { Offer } from '../../../zone/open';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const ID = 'put-out-that-light', RAD = Math.PI / 180;
 /** s metres down the lane, q out from its middle */
@@ -182,7 +183,7 @@ export const story: Story = {
     // (its two halves are one step: the first one's end begins the second)
     const half = Object.create(t, { done: { value: () => { it.phase = 1; } } }) as Tools, on = { game: 'put-out-that-light/lamps', at: at(ZERO, 0, 0), turn: AHEAD, wears: (m: { id: string }) => thief(m.id) };
     it.first = await Side.make(half, { ...on, data: NUMBERS, near: 4, struck: (id, side) => catches(t, id, side) });
-    it.second = await Side.make(t, { ...on, part: 1, near: 60, sends: ({ kind, n }, as) => { const w = it.blind[n] ?? { at: at(33.4 + (n % 3) * .9, [.9, -.6, .1][n % 3]!), facing: facing(NORTH) }; return send(o.fight, kind, o.fight.fighter.level, w.at, { ...as, facing: w.facing }); } });
+    it.second = await Side.make(t, { ...on, part: 1, near: 60, sends: ({ kind, n }, as) => { const w = it.blind[n] ?? { at: at(33.4 + (n % 3) * .9, [.9, -.6, .1][n % 3]!), facing: facing(NORTH) }; return send(o.fight, kind, shownLevel(t.quest), w.at, { ...as, facing: w.facing }); } });
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o: { visit: { quests } } } = t, over = step === null && quests.done(ID), late = step === null && quests.late(ID), out = over && quests.chose(ID, 'gas') === 'out', brick = late || over && !out; cast.hide(...Object.keys(ROLES));

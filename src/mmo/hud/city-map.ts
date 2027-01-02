@@ -2,7 +2,6 @@
 // all of them, so that he sees what lies over him and under him. The floor he points at opens; the others are strips on a phone. What stands
 // where is data: src/districts/<id>/chart.json, one for each district (tools/zone/charts.py works the outlines out). Who is open, where he is and
 // where the story goes on is written on the board by src/zone/open/city-chart.ts.
-import { bites, metAt } from '../../zone/reach';
 import type { Vec } from '../../core/hook';
 import type { City, Mark, Mmo } from '../state';
 import type { Paper } from './chart';
@@ -17,7 +16,6 @@ export interface Sheet {
   number: number; name: string; levels: XZ; /** 0 is the highest */ floor: number; /** the places in it that quests and missions name */ places: readonly string[];
   /** the spots of its travel stops that trains go to */ train?: readonly string[]; /** where the post of its stop stands, if not at the usual place: m to his right and behind him, as he comes out (zone/open/stop-post.ts) */ post?: Readonly<Record<string, readonly number[]>>; /** as long as that quest is not done he gets only into a part of it */ part?: { word: string; until: string }; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
   drawn?: readonly Drawn[]; /** the railway: along x, on legs, with a train on it */ rail?: { z: number; up: number; from: number; to: number; legs: readonly number[]; train: XZ };
-  /** its gangs keep these levels, however weak he is who comes (`fixed` in its zone.ts); all others are cut down to his own */ fixed?: true;
   /** its lowest and its highest floor over the start square */ up: XZ; outline: readonly (readonly XZ[])[];
 }
 const files = import.meta.glob<Sheet>('../../districts/*/chart.json', { eager: true, import: 'default' });
@@ -29,18 +27,15 @@ export const districtOf = (place: string): string | null => Object.entries(SHEET
 export const levelsOf = (id: string, done: (quest: string) => boolean): XZ | null => { const s = SHEETS[id]; return s ? (s.later && done(s.later.after) ? s.later.levels : s.levels) : null; };
 /** even its weakest are more than 3 levels above him, by what stands on the map */
 export const farAbove = (levels: readonly number[] | null | undefined, his: number): boolean => !!levels && threat(levels[0]!, his) === 'deadly';
-/** What he is told of such a district. `far`: its gangs keep their levels, so it is red, `above`: they would, but are held to a few above him as long as the story doesn't reach there (zone/reach.ts), red too, as a foe's own level is (target.ts, `threat`), and he may go there all the same.
- *  `bites`: they come down to one above his, `meets`: to his own (zone/reach.ts), so it is no warning. Null: nothing, also where only a way through is open and no gang stands */
-export const foesOf = (id: string, done: (quest: string) => boolean, his: number, /** he stands in it: men are there too, though the map calls it a way through */ inside = false): Foes | null => { const s = SHEETS[id], levels = levelsOf(id, done); return !s || !levels || !(farAbove(levels, his) || (!s.fixed && bites(levels[0], his))) ? null : s.fixed ? (metAt(levels[0], his) < levels[0] ? 'above' : 'far') : s.part && !done(s.part.until) && !inside ? null : bites(levels[0], his) ? 'bites' : 'meets'; };
-/** What he is told of the place he stands in: of a district, of a part of one (`in`), or of a place in a matched district that keeps its own levels (`fixed`).
- *  A part whose own levels are his has nothing to tell: over the stair up the New Tower, levels 3 to 5, stood what is true of its floors 16 to 18 */
-export const foesIn = (a: { id: string; in?: string; fixed?: true; levels?: readonly number[] }, done: (quest: string) => boolean, his: number): Foes | null => (a.fixed ? (!farAbove(a.levels, his) ? null : metAt(a.levels![0]!, his) < a.levels![0]! ? 'above' : 'far') : a.levels && !farAbove(a.levels, his) && !bites(a.levels[0]!, his) ? null : foesOf(a.in ?? a.id, done, his, true));
+/** Does the map warn him of that district? Its gangs keep the levels that stand there, whoever comes, and he may go there all the same. Where only a way through is open no gang stands, and it warns of none */
+export const warnsOf = (id: string, done: (quest: string) => boolean, his: number): boolean => { const part = SHEETS[id]?.part; return farAbove(levelsOf(id, done), his) && (!part || done(part.until)); };
+/** The levels of the place he stands in: a district's, or those of a part of one. And is he warned of them? */
+export const levelsIn = (a: { id: string; levels?: readonly [number, number] }, done: (quest: string) => boolean): readonly [number, number] | undefined => levelsOf(a.id, done) ?? a.levels;
+export const warnsIn = (a: Parameters<typeof levelsIn>[0], done: (quest: string) => boolean, his: number): boolean => farAbove(levelsIn(a, done), his);
 /** The place whose title comes up as he walks in: its name, and whether it warns him. The parts of a district have one name, and 'Red Door' came large four times on the way from its
  *  stage to its stair, each time with other levels */
-export const calledAs = (a: Parameters<typeof foesIn>[0] & { name: string }, done: (quest: string) => boolean, his: number): string => `${a.name}${warns(foesIn(a, done, his)) ? ', above him' : ''}`;
-export type Foes = 'far' | 'above' | 'bites' | 'meets';
-/** is that a warning? */ export const warns = (is: Foes | null | undefined): boolean => is === 'far' || is === 'above';
-export const SAYS: Readonly<Record<Foes, string>> = { far: 'Far above your level', above: 'Above your level', bites: 'Gangs a level above you', meets: 'Gangs matched to your level' };
+export const calledAs = (a: Parameters<typeof levelsIn>[0] & { name: string }, done: (quest: string) => boolean, his: number): string => `${a.name}${warnsIn(a, done, his) ? ', above him' : ''}`;
+export const WARNING = 'Far above your level';
 export const middle = (s: Sheet): { x: number; z: number } => { const ring = s.outline[0] ?? [[0, 0]], xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2 }; };
 /** the floor of the map for whoever stands at that height, over the start square */
 export const floorAt = (up: number): number => (up > 16 ? 0 : up > -14 ? 1 : up > -165 ? 2 : 3);
@@ -160,13 +155,13 @@ export class CityMap {
   /** only a part of it is open: which */
   private part(id: string): string | null { const p = SHEETS[id]!.part; return p && this.city.open.includes(id) && !this.city.done(p.until) ? p.word : null; }
   private levels(id: string): string { const [a, b] = levelsOf(id, this.city.done)!; return `${a}–${b}`; }
-  private foes(id: string): Foes | null { return foesOf(id, this.city.done, this.mmo.level); }
+  private warns(id: string): boolean { return warnsOf(id, this.city.done, this.mmo.level); }
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
     const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal, leads } = this, /* (of a story he hasn't asked the way to nobody knows the spot) */ aim = [leads, goal].find((x) => x?.district === id && x.at) ?? null, far = ({ at }: (typeof stops)[number]): number => (aim?.at ? Math.hypot(at.x - aim.at.x, at.z - aim.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => far(a) - far(b)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id), tales = this.tales.filter((t) => t.district === id).map((t) => t.name);
     const is = JSON.stringify([id, this.mmo.level, free, goal, aim, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale]), tales]); if (is === this.cardIs) return; this.cardIs = is;
-    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
+    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', this.warns(id) ? 'above' : '', `level ${this.levels(id)}`)), ...(this.warns(id) ? [h('p', 'above', WARNING)] : []),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
       ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop')] : []),
       ...tales.map((t) => h('p', 'goal', `Side story: ${t}`)),
@@ -201,7 +196,7 @@ export class CityMap {
     this.names = names({ w, h: high, dpr }, this.parts, floor, { ...this.city, goal: this.goal, bosses: this.bosses, tales: this.tales }, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
     for (const { id, name, x, foot, size, free, dot } of this.names) {
       if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
-      text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), warns(this.foes(id)) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
+      text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), this.warns(id) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
     }
     this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
     for (const t of stops) { const s = SHEETS[t.district]; if (!s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }

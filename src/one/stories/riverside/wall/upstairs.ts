@@ -15,6 +15,7 @@ import { StoryRoom } from '../../../../zone/rooms/story-room';
 import type { Act, Tools } from '../../../../zone/stories/story';
 import type { Standing } from '../../../standing';
 import { aims, stoops } from './who';
+import { shownLevel } from '../../../../zone/quest';
 
 const ID = 'the-wall', PI = Math.PI, OUT = TURN * PI / 180, HER = 'mrs-leung', HIM = 'leung', SELLER = 'old-ming';
 interface Up {
@@ -70,7 +71,7 @@ export function crew(t: Tools): Act {
   const gone = (): void => { for (const f of it.crew) if (f.alive && fight.foes.includes(f)) fight.remove(f); it.crew.length = 0; begun = woken = false; still = -1; };
   const comes = (): void => {
     begun = true; const { min, max } = room.ground, nav = new GridNav(fight.phys, { min, max });
-    it.crew.push(...STAND.map(([x, z, f], i) => fight.spawn('cleaver_boy', fight.fighter.level, room.spot(x, z, 0.05), { own: i ? CREW : FOREMAN, facing: way(f), den: 'clearing-crew', committed: true, nav }))); /* (they have their backs to the stair: whoever has just come up it is not struck while it gets light) */ for (const f of it.crew) f.hold(1e9);
+    it.crew.push(...STAND.map(([x, z, f], i) => fight.spawn('cleaver_boy', shownLevel(t.quest), room.spot(x, z, 0.05), { own: i ? CREW : FOREMAN, facing: way(f), den: 'clearing-crew', committed: true, nav }))); /* (they have their backs to the stair: whoever has just come up it is not struck while it gets light) */ for (const f of it.crew) f.hold(1e9);
   };
   return {
     tick(dt) {

@@ -17,7 +17,7 @@ export const zone: Ground = {
     views: [{ id: 'city', name: 'The whole city from the dam', on: card.spots.city!, from: card.spots.city!.facing - 1.1, to: card.spots.city!.facing + 1.1, shows: 120, down: .12 }, { id: 'sea', name: 'Nothing at all', on: card.spots.sea!, from: card.spots.sea!.facing - 1.1, to: card.spots.sea!.facing + 1.1, shows: 120, down: .06 }],
     hidden: [{ id: 'west-end', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 5 } }, { id: 'behind-the-house', look: 'red-chest', on: card.spots['find 2']!, holds: { pockets: 10 } }, { id: 'east-end', look: 'bundle', on: card.spots['find 3']!, holds: { pockets: 5 } }],
   },
-  camps: [{ id: TOLL, name: 'Spoon toll', level: 3, respawn: 60, mark: at(CAMP, 0), box: { min: { x: Math.min(...ends.map((p) => p.x)), y: Y - 1.5, z: Math.min(...ends.map((p) => p.z)) }, max: { x: Math.max(...ends.map((p) => p.x)), y: Y + 2.5, z: Math.max(...ends.map((p) => p.z)) } }, bands: [
+  camps: [{ id: TOLL, name: 'Spoon toll', level: 2, respawn: 60, mark: at(CAMP, 0), box: { min: { x: Math.min(...ends.map((p) => p.x)), y: Y - 1.5, z: Math.min(...ends.map((p) => p.z)) }, max: { x: Math.max(...ends.map((p) => p.x)), y: Y + 2.5, z: Math.max(...ends.map((p) => p.z)) } }, bands: [
     [man('cleaver', -1.4, -1.2), man('docker', .6, 1.4), man('runner', 2, -.6)],
     [man('docker', -1, 1.2), man('cleaver', 1, -1.6), man('runner', 2.4, 1), man('cleaver', -2.4, -.4)],
   ] }],

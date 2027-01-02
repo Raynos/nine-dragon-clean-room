@@ -12,15 +12,12 @@ import type { Physics } from '../../core/physics';
 import { Rng } from '../../core/rng';
 import { FINDS, type FindsName } from '../../look/catalogue/finds';
 import { LUGGAGE, layLuggage, type LuggageName } from '../../look/catalogue/luggage';
-import { SHEETS } from '../../mmo/hud/city-map';
 import type { Mark } from '../../mmo/state';
-import { CARDS } from '../city/district';
 import { nameOf, type Finds, type Hidden, type View } from '../finds';
 import { each } from '../grounds';
 import { Laid, awayOf } from '../laid';
 import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
-import { metAt } from '../reach';
 
 const BOX = 0.35;
 const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
@@ -95,7 +92,6 @@ export default {
 
     const near = (a: Vec, b: Vec, r: number): boolean => Math.hypot(a.x - b.x, a.z - b.z) <= r;
     const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? posts.map((p) => p.v) : all.map((x) => x.h); return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
-    const district = CARDS.find((c) => c.id === place)?.partOf ?? place, written = district !== place && !!SHEETS[district]?.fixed;
     const dim = (v: View): boolean => !!v.unlit && unbegun(visit.quests, v.unlit), dims = (): number => posts.filter((p) => dim(p.v)).length; let was = 0;
     const wind = (v: View): boolean => place === 'dragon-gate' && v.id === 'opening'
       && holdsWind(game.hero, game.scene);
@@ -106,7 +102,7 @@ export default {
         ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.v.showsFrom ?? p.at, x.at, p.v.shows))).map((x) => ({ id: `${place} find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
       mmo.pin(`explore ${place}`, pins);
-      const area = { id: place, name: o.ground.name, ...(written || (district !== place && !o.ground.fixed && o.ground.camps.length) ? { in: district } : {}), ...(o.ground.fixed && !written && !SHEETS[place] ? { fixed: true as const } : {}), levels: /* (a place for itself says what he meets in it. But in a district that keeps its levels it says its own, in red, as the street before its door does: 'level 4' over a tower for level 20 called a beginner in) */ o.ground.closed && o.ground.fixed && !written ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside ? !o.beside : !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
+      const area = { id: place, name: o.ground.name, levels: o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside ? !o.beside : !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
       lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id) && !dim(posts[i - all.length]!.v))); was = dims();
       o.offers([
         ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),

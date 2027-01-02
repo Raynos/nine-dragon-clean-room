@@ -23,7 +23,7 @@ export default {
       const { work } = job, level = job.in ? levelsOf(districtOf(job.in) ?? job.in, id => o.visit.quests.done(id)) : o.ground.levels;
       const risk = !level || /level/i.test(says) || job.warden ? '' : `District level${level[0] === level[1] ? ' ' + level[0] : 's ' + level[0] + '–' + level[1]}`;
       const time = work?.kind === 'bring' && work.secs ? `Deliver within ${work.secs}s of pickup or fetch it again`
-        : work?.kind === 'run' ? `Finish the run in ${work.secs}s` : work?.kind === 'hold' ? `Hold for ${work.secs}s against level ${Math.min(work.level, o.haul.level)} fighters` : '';
+        : work?.kind === 'run' ? `Finish the run in ${work.secs}s` : work?.kind === 'hold' ? `Hold for ${work.secs}s against level ${work.level} fighters` : '';
       return [job.text, says, time, risk].filter(Boolean);
     };
     const review = (job: Job, says: string, shut: () => void, handoff = false): Page =>

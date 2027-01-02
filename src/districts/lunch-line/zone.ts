@@ -15,7 +15,7 @@ export const zone: Ground = {
     views: [{ id: 'wheel', name: 'The wheel of dishwater', on: S.view!, from: -1.9, to: -.5, shows: 60, down: -.12 }],
     hidden: [{ id: 'behind', look: 'satchel', on: S['find 1']!, holds: { pockets: 5 } }, { id: 'shed', look: 'bundle', on: S['find 2']!, holds: { pockets: 4 } }, { id: 'last', look: 'suitcase', on: S['find 3']!, holds: { pockets: 6 } }],
   },
-  camps: [{ id: THIEVES, name: 'Tin fishers', level: 3, respawn: 60, mark: MIDDLE, box: { min: { x: -118.4, y: Y - 1.5, z: -118.4 }, max: { x: -114.2, y: Y + 2.5, z: -107 } }, bands: [
+  camps: [{ id: THIEVES, name: 'Tin fishers', level: 2, respawn: 60, mark: MIDDLE, box: { min: { x: -118.4, y: Y - 1.5, z: -118.4 }, max: { x: -114.2, y: Y + 2.5, z: -107 } }, bands: [
     [man('cleaver', -117.4, -110.6, 180), man('docker', -115.2, -112.8, 180), man('runner', -117, -114.6, 180)], [man('docker', -117.2, -111, 180), man('cleaver', -115.2, -113.6, 180), man('cleaver', -117.2, -115, 180)],
   ] }],
   jobs: [...each<Job>(card.id, 'contract', { 'lunch-line.thieves': (id) => ({ id, name: 'Short by three tins', text: 'Beat the men who fish the tins', of: 3, counts: (f) => f.den === THIEVES, at: MIDDLE }) }),

@@ -11,7 +11,6 @@ import { zoneNow as redDoor } from '../../src/districts/red-door/zone';
 import { GROUND } from './a-street';
 import { eliteOf, Grounds, QUIET, workOf, type Ground, type Job } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
-import { OVER, STORY } from '../../src/zone/reach';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
 import jobsPart from '../../src/zone/parts/jobs';
@@ -80,14 +79,14 @@ describe('the street once its mission is over', () => {
   });
   it('in a dungeon keeps each gang to its own part, and brings nobody back while he is down there', async () => {
     const box = (z: number) => ({ min: { x: -4, y: 49, z: z - 9 }, max: { x: 4, y: 52, z: z + 9 } }), gang = (id: string, z: number) => ({ id, name: id, level: 3, respawn: 20, mark: { x: 0, y: 50, z }, box: box(z), bands: [[{ ...man(0, z), at: { x: 0, y: 50, z } }]] });
-    const { g, mmo, r, run, falls, notes } = await open(shelf(), { closed: true, fixed: true, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [{ id: 'g.one', name: 'One', text: 'Beat him', of: 1, counts: (f) => f.den === 'g.camp', at: { x: 0, y: 50, z: -3 } }] });
+    const { g, mmo, r, run, falls, notes } = await open(shelf(), { closed: true, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [{ id: 'g.one', name: 'One', text: 'Beat him', of: 1, counts: (f) => f.den === 'g.camp', at: { x: 0, y: 50, z: -3 } }] });
     accept(g, 'g.one'); r.hero.pos.x += 9; run(1); r.hero.pos.x -= 9; run(1); const one = (id: string): Foe => r.fight.dens.of(id)[0]!, first = one('g.camp').awake ? 'g.camp' : 'g.next', other = first === 'g.camp' ? 'g.next' : 'g.camp'; expect([one(first).awake, one(other).awake]).toEqual([true, false]);
     falls(one(first)); run(1); expect(one(other).awake, 'then he is next').toBe(true); falls(one(other)); run(40); expect([...r.fight.dens.of('g.camp'), ...r.fight.dens.of('g.next')]).toEqual([]); expect(notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']); expect(mmo.tasks[0]?.lines[0]).toMatchObject({ text: 'No work just now' });
   });
   it('in a dungeon offers the contracts in the order of the way, whatever he has done elsewhere, also while the first gang only waits for him', async () => {
     const gang = (id: string, z: number) => ({ id, name: id, level: 3, respawn: 1800, mark: { x: 0, y: 50, z }, box: { min: { x: -4, y: 49, z: z - 2 }, max: { x: 4, y: 52, z: z + 2 } }, bands: [[{ ...man(0, z), at: { x: 0, y: 50, z } }]] }), job = (id: string, den: string, z: number): Job => ({ id, name: id, text: 'Beat him', of: 1, counts: (f) => f.den === den, at: { x: 0, y: 50, z } });
     const s = shelf(), before = await open(s); before.visit.file.hero.get(jobsPart).done = 5; before.visit.keep();
-    const down = { closed: true as const, fixed: true as const, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [job('g.one', 'g.camp', -3), job('g.two', 'g.next', 8)] };
+    const down = { closed: true as const, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [job('g.one', 'g.camp', -3), job('g.two', 'g.next', 8)] };
     const waits = await open(s, down); waits.r.fight.dens.rests.add('g.camp'); waits.run(0.5); expect(waits.g.choices()[0]?.job.id).toBe('g.one'); accept(waits.g, 'g.one'); waits.run(0.3); expect(waits.mmo.tasks[0]?.id, 'it only waits').toBe('g.one');
     const beaten = await open(s, down); beaten.visit.city.beat('g.camp'); beaten.run(0.5); expect(beaten.g.choices()[0]?.job.id).toBe('g.two'); accept(beaten.g, 'g.two'); beaten.run(0.3); expect(beaten.mmo.tasks[0]?.id, 'it lies').toBe('g.two');
   });
@@ -97,7 +96,7 @@ describe('the street once its mission is over', () => {
     expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: '2 men, level 3' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
   it('brings a contract far above him without its large sign, with the level in red, and the sign once he is near enough', async () => {
-    const { g, mmo, notes, run, haul, visit } = await open(shelf(), { fixed: true, camps: at({ x: 0, y: 0, z: 0 }).camps.map((c) => ({ ...c, level: haulLevel + 4 })) }), news = (): string[] => notes.flatMap((n) => (n.type === 'task' && n.what === 'new' ? [n.name] : [])); accept(g, 'g.two'); run(0.5);
+    const { g, mmo, notes, run, haul, visit } = await open(shelf(), { camps: at({ x: 0, y: 0, z: 0 }).camps.map((c) => ({ ...c, level: haulLevel + 4 })) }), news = (): string[] => notes.flatMap((n) => (n.type === 'task' && n.what === 'new' ? [n.name] : [])); accept(g, 'g.two'); run(0.5);
     expect(haul.level).toBe(haulLevel); expect(news()).toEqual([]); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ of: 2 }, { text: `2 men, level ${haulLevel + 4}`, above: true }] });
     visit.earner.person.level++; run(0.5); expect(haul.level).toBe(haulLevel + 1); expect(news()).toEqual(['Two']); expect(mmo.tasks[0]!.lines[1]!.above).toBeUndefined(); run(1); expect(news(), 'once').toEqual(['Two']);
   });
@@ -161,7 +160,7 @@ describe('the street once its mission is over', () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds({ ...GROUND, board: BOARD }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); };
     step(); expect([g.idle, mmo.tasks[0].id]).toEqual([true, 'board']); expect(visit.file.hero.get(jobsPart).on).toEqual({});
     accept(g, 'stair-street.toll'); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, 'stair-street.toll']); const s = visit.file.hero.get(jobsPart); s.on = {}; s.done = 1; step(); expect(g.idle).toBe(true); expect(mmo.tasks[0]).toMatchObject({ name: 'Look for work', at: BOARD }); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(true);
-    visit.city.beat('stair-street.patrol'); const all = g.choices(); expect(all.length).toBe(3); expect(all.every((c) => /^\d men, level [23]/.test(c.says)), JSON.stringify(all.map((c) => c.says))).toBe(true); g.take(all[1].job.id); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, all[1].job.id]); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(false);
+    visit.city.beat('stair-street.patrol'); const all = g.choices(); expect(all.length).toBe(3); expect(all.every((c) => /^\d men, level [236]/.test(c.says)), JSON.stringify(all.map((c) => c.says))).toBe(true); g.take(all[1].job.id); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, all[1].job.id]); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(false);
   });
   it('sends no strong man into a plain camp for a newcomer, and at level 4 with one man only', async () => {
     const sees = async (level: number): Promise<number[]> => { const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); visit.file.hero.get(jobsPart).bands = { 'stair-street.landing': 2 }; const r = await ring({ level }); new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()); const men = r.fight.dens.of('stair-street.landing').length ? [] : (r.fight.dens as unknown as { live: Map<string, { den: { foes: DenFoe[] } }> }).live.get('stair-street.landing')!.den.foes; return [men.length, men.filter(eliteOf).length]; };
@@ -196,10 +195,6 @@ describe('the street once its mission is over', () => {
     const at = async (level: number): Promise<number> => { const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()); r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }).wake(); Object.defineProperty(r.fight, 'fighting', { value: true }); const { fighter } = r.fight; fighter.hp = fighter.maxHp * 0.17; r.fight.emit({ type: 'kill', foe: { den: 'stair-street.patrol', rank: 'common', place: -1 } as never, cause: 'blade' as never, credited: true, xp: 0 }); for (let i = 0; i < 180; i++) g.tick(1 / 60); return fighter.hp / fighter.maxHp; };
     expect(await at(1)).toBeCloseTo(0.62, 1); expect(await at(4)).toBeCloseTo(0.17, 2);
   });
-  it('keeps the levels of a place behind a gate as they are written', async () => {
-    const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
-    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }; expect(GROUND.camps.map((c) => dens.live.get(c.id)!.den.level)).toEqual(GROUND.camps.map((c) => c.level));
-  });
   it('lets nobody step out of the air before whoever walks in over the border: they are there once he looks away, and at once on a journey', async () => {
     const come = async (foot: boolean, yaw: number, back = 0) => {
       const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), here = { ...r.hero.pos }; Object.assign(visit.earner.person, { level: 3, told: 3 }); r.look.yaw = yaw; r.hero.pos.z += back;
@@ -219,14 +214,6 @@ describe('the street once its mission is over', () => {
       expect(came, `${early ? 'he walked in upon them' : 'beaten'}: they come all the same`).toBe(1); expect(Math.max(...from), 'and not at their posts').toBeGreaterThan(1.6);
     }
   });
-  it('leaves one plain man of a gang at home for whoever comes so early that it is held down for him, never the strong one', async () => {
-    const men = async (level: number, of: number): Promise<{ n: number; elite: boolean }> => {
-      const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), c = { ...GROUND.camps[0]!, level: of, fewer: true as const }, [a, b] = c.bands[0]!;
-      new Grounds({ ...GROUND, fixed: true, rares: [], camps: [{ ...c, bands: [[a!, b!, { ...a!, own: { ...OWN.baton!, elite: true } }]] }] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
-      const { foes } = (r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }).dens.live.get(c.id)!.den; return { n: foes.length, elite: foes.some((f) => !!f.own?.elite) };
-    };
-    /* (only what lies above the story is held down, however far that leads) */ const above = STORY + OVER; expect(await men(8, above)).toEqual({ n: 2, elite: true }); expect(await men(STORY, above)).toEqual({ n: 3, elite: true });
-  });
   it('lets nobody who fights stand in the way where a mission ends', () => {
     const inside = (b: { min: { z: number }; max: { z: number } }, z: number): boolean => z > b.min.z - 1 && z < b.max.z + 1; for (const [name, { at }] of Object.entries(GROUND.spots!)) {
       expect(GROUND.camps.filter((c) => inside(c.box, at.z)).map((c) => c.id), name).toEqual([]); for (const x of GROUND.rares) for (const s of Object.values(x.spots)) expect(Math.abs(s.z - at.z), `${name} ${x.id}`).toBeGreaterThan(5.5);
@@ -239,7 +226,7 @@ describe('the street once its mission is over', () => {
   } });
   it('lets a new hero meet nobody before his level', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), haul = new Haul(visit, visit.quests.book.get('m1')!); new Grounds(GROUND, r.fight, visit, haul, new Mmo());
-    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver']);
+    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level, 'the gang is as strong as it is written').toBe(3); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver']);
   });
   it('has fifteen metres of free ground where he gets up, and nobody who fights on quiet ground', () => {
     const men = [...GROUND.camps.flatMap((c) => c.bands.flat().map((f) => f.at)), ...GROUND.rares.flatMap((r) => Object.values(r.spots))], d = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); for (const { at: s } of Object.values(GROUND.spots!)) expect(Math.min(...GROUND.quiet!.map((q) => d(q, s)))).toBeLessThan(4);
@@ -248,7 +235,7 @@ describe('the street once its mission is over', () => {
   it('sends a gang two and two to whoever has just begun, the second two soon after, and nobody hard and no rare', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); }, den = (id: string): Den => (r.fight.dens as unknown as { live: Map<string, { den: Den }> }).live.get(id)!.den;
     accept(g, 'stair-street.toll'); step(); const { bands: [first] } = GROUND.camps[0]; expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(0, 2).map((f) => f.at)); expect(den('stair-street.patrol').waits!()).toBe(true); expect(mmo.marks.map((m) => m.id)).not.toContain('stair-street.patrol'); expect(mmo.marks.some((m) => m.kind === 'rare')).toBe(false);
-    const says = (): string => mmo.tasks.find((t) => t.id === 'stair-street.toll')!.lines[1].text; expect(says()).toBe('4 men, level 1');
+    const says = (): string => mmo.tasks.find((t) => t.id === 'stair-street.toll')!.lines[1].text; expect(says()).toBe('4 men, level 3');
     visit.city.beat('stair-street.landing'); step(); expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(2).map((f) => f.at)); expect(visit.city.campBack('stair-street.landing', 40)).toBeLessThanOrEqual(8); expect(says()).toMatch(/^2 more come in 0:0\d$/); expect(r.fight.director.apart!()).toBe(1.5);
     g.end(); expect(r.fight.director.apart).toBe(null); expect(r.fight.dens.quiet).toBe(null); Object.assign(visit.earner.person, { level: 2, told: 2 }); new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo); expect(r.fight.director.apart!()).toBe(0); expect(den('stair-street.patrol').foes.length).toBe(3); expect(den('stair-street.landing').foes.length).toBe(4);
   });

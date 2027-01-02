@@ -21,6 +21,7 @@ import type { Offer } from '../../../zone/open';
 import { stall } from '../../../zone/shops/food';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-other-pot', BOY = 'kitchen-boy', COOK = 'bik-ha', DEPUTY = 'deputy', BROTH = 'bik-has-broth', /** where she has gone, one bowl of it is left: he has had it */ HAD = 'the-other-pot bowl';
 /** the bins beside the gardeners' door, where the boy sits; and where one stands before him */
@@ -114,7 +115,7 @@ function bodyguard(t: Tools): Act {
   const it = things.get(t)!, { room } = it, { fight, game } = t.o, { hero } = game, in_ = goesIn(t), REST = { oven: 5, ladle: 2.4, oil: 2.2 }; let f: Foe | null = null, pours = it.pot === 'sink', wait = pours ? 5 : 1.6, oven = 0, ladle = 0, slips = 0, spilt = false;
   const near = (x: number, z: number, r: number, p: Vec): boolean => { const q = spot(x, z); return Math.hypot(p.x - q.x, p.z - q.z) < r; }, gone = (): void => { if (f?.alive && fight.foes.includes(f)) fight.remove(f); f = null; wait = 1.6; spilt = false; room.moves.oil.visible = false; it.wants = 0; hero.wade = 1; };
   const comes = (): void => {
-    it.nav = new GridNav(fight.phys, { min: spot(ROOM.size[0] / 2, ROOM.size[1] / 2, -.3), max: spot(-ROOM.size[0] / 2, -ROOM.size[1] / 2, 1.8) }); f = fight.spawn('cleaver_boy', fight.fighter.level, spot(-3.05, SWING.z, .05), { own: HARD, facing: way(PI / 2), den: ID, committed: true, nav: it.nav }); f.wake();
+    it.nav = new GridNav(fight.phys, { min: spot(ROOM.size[0] / 2, ROOM.size[1] / 2, -.3), max: spot(-ROOM.size[0] / 2, -ROOM.size[1] / 2, 1.8) }); f = fight.spawn('cleaver_boy', shownLevel(t.quest), spot(-3.05, SWING.z, .05), { own: HARD, facing: way(PI / 2), den: ID, committed: true, nav: it.nav }); f.wake();
     const b = it.body?.takes(f); if (b) game.wears(f, { group: b.body.group, draw: (dt, him) => { b.draw(dt, him, ''); } });
   };
   const kicks: Offer = { id: `${ID} oven`, at: spot(OVEN.x, -1.75), reach: 1.15, always: true, word: 'Open the oven', press: () => { oven = REST.oven; it.heats = 1; game.sound('clang', spot(OVEN.x, -2, .4)); if (f?.alive && near(OVEN.x, -1.55, 1.35, f.pos)) f.reel(1.5, true); } };

@@ -16,7 +16,7 @@ export const zone: Ground = {
     views: [{ id: 'keys', name: 'The keys of the shut stalls', on: card.spots.keys!, from: .3, to: 1.05, shows: 40, down: -.36 }, { id: 'sea', name: 'Where the city ends', on: card.spots.sea!, from: -1, to: 1, shows: 90, down: .15 }, { id: 'roof', name: 'Over the shut stalls', on: card.spots.roof!, from: 2, to: 3.3, shows: 80, down: .3 }],
     hidden: [{ id: 'crates', look: 'bundle', on: card.spots['find 1']!, holds: { pockets: 3 } }, { id: 'bicycle', look: 'satchel', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'roof', look: 'red-chest', on: card.spots['roof-chest']!, holds: { pockets: 6 } }],
   },
-  camps: [{ id: LOCKS, name: 'Padlock men', level: 2, respawn: 60, mark: M, box: { min: { x: WEST, y: M.y - 1.5, z: M.z - 9 }, max: { x: EAST, y: M.y + 2.5, z: M.z + 9 } }, bands: [
+  camps: [{ id: LOCKS, name: 'Padlock men', level: 1, respawn: 60, mark: M, box: { min: { x: WEST, y: M.y - 1.5, z: M.z - 9 }, max: { x: EAST, y: M.y + 2.5, z: M.z + 9 } }, bands: [
     [man('cleaver', -1.4, -.6), man('cleaver', 1.5, .2), man('runner', .1, 1.9)],
     [man('runner', -1.6, .3), man('cleaver', 1.2, -.7), man('cleaver', -.1, 1.7)],
   ] }],

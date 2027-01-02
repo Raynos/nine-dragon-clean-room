@@ -5,7 +5,7 @@ import { FAR, type Mmo, type Road, type Task } from '../state';
 import { asTask, followed } from './quests';
 import { settings } from '../../ui/settings';
 import { chart, sized, type Ground } from './chart';
-import { foesIn, levelsOf, warns } from './city-map';
+import { levelsIn, warnsIn } from './city-map';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { Plan } from './plan';
@@ -16,7 +16,6 @@ const REACH = 26, MORE = 14, SCALE = 5;
 /** whom the goal is about that stands over the whole story: it shows only where she is against him */
 const HER = 'Zhen';
 /** where the gangs come down to him: that, in place of the district's own levels */
-const SHORT: Readonly<Record<'meets' | 'bites', string>> = { meets: 'Gangs at your level', bites: 'Gangs a level above' };
 /** the road goes straight to the thing itself, by no corner and no gate: he flies there, or sees it before him. Nobody walks that */
 const straight = (r: Road): boolean => Math.hypot(r.at.x - r.goal.x, r.at.y - r.goal.y, r.at.z - r.goal.z) < 0.5;
 
@@ -79,7 +78,7 @@ export class Compass {
       if (this.asks-- <= 0) { this.asks = 12; this.paper = sized(this.canvas); }
       chart(this.g, this.paper!, { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
     } else this.asks = 0;
-    const name = mmo.area?.name ?? mmo.zone ?? '', of = mmo.area ? levelsOf(mmo.area.id, (q) => !!mmo.city?.done(q)) ?? mmo.area.levels : null; const meets = mmo.area ? foesIn(mmo.area, (q) => !!mmo.city?.done(q), mmo.level) : null; say(this.place, name); /* (mission 2 leads a beginner through the New Tower: 'Levels 16 to 18' stood there, over men of level 2) */ say(this.levels, meets === 'meets' || meets === 'bites' ? SHORT[meets] : of ? of[0] === of[1] ? `Level ${of[0]}` : `Levels ${of[0]} to ${of[1]}` : ''); this.zone.hidden = !name; this.zone.classList.toggle('above', warns(meets));
+    const name = mmo.area?.name ?? mmo.zone ?? '', done = (q: string): boolean => !!mmo.city?.done(q), of = mmo.area && levelsIn(mmo.area, done); say(this.place, name); say(this.levels, of ? of[0] === of[1] ? `Level ${of[0]}` : `Levels ${of[0]} to ${of[1]}` : ''); this.zone.hidden = !name; this.zone.classList.toggle('above', !!mmo.area && warnsIn(mmo.area, done, mmo.level));
     say(this.far, routeLabel(mmo, p, to, now.cam.aloft).metres);
     say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.share.hidden = !todo || share === null; if (share !== null) { put(this.left, 'transform', `scaleX(${Math.max(0, Math.min(1, share)).toFixed(3)})`); this.share.classList.toggle('ends', share < 0.25); } this.track.classList.toggle('now', !!todo); this.track.classList.toggle('only', only); this.drawFight(now, comes, todo);
     const stated = !!todo || (!this.goal.hidden && !!this.goal.textContent) || !this.fight.hidden;

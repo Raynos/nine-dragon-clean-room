@@ -18,6 +18,7 @@ import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import { chair, stool } from '../../../zone/stories/things';
 import { picture, under } from './papers/cards';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'dead-on-paper', HER = 'cards-woman', SON = 'cards-son', DAD = 'window-father';
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
@@ -192,7 +193,7 @@ function sorting(t: Tools): Act {
 /** the drawer squeaked: four more are on the stairs. He is out of it when they lie there and he has climbed the ladder */
 function fights(t: Tools): Act {
   const it = things.get(t)!, { o } = t, in_ = climbs(t); let band: Band | null = null, nav: GridNav | null = null, over = false; const all = 4, done = (): boolean => (o.visit.won.fallen['records-guards'] ?? []).length >= all, ends = (): void => { if (!over && done()) { over = true; t.done(); } }, out = leaves(t, ends);
-  const begins = (): Band => new Band(t, { foes: 'records-guards', den: ID, groups: [2, 2], turns: true, near: 40, out: () => !it.hall.on, sends: (i, as) => { const { fight } = o; nav ??= new GridNav(fight.phys, { min: hall(-7.9, -23.5, -0.4), max: hall(7.9, 3.3, 1.8) }); if (i % 2 === 0) o.game.sound('door', hall(0, 3)); return send(fight, 'baton', fight.fighter.level, hall(i % 2 ? 0.6 : -0.6, 2.4, 0.03), { facing: PI, ...as, nav: nav as never }); } });
+  const begins = (): Band => new Band(t, { foes: 'records-guards', den: ID, groups: [2, 2], turns: true, near: 40, out: () => !it.hall.on, sends: (i, as) => { const { fight } = o; nav ??= new GridNav(fight.phys, { min: hall(-7.9, -23.5, -0.4), max: hall(7.9, 3.3, 1.8) }); if (i % 2 === 0) o.game.sound('door', hall(0, 3)); return send(fight, 'baton', shownLevel(t.quest), hall(i % 2 ? 0.6 : -0.6, 2.4, 0.03), { facing: PI, ...as, nav: nav as never }); } });
   return {
     tick() { if (it.hall.busy) return; if (!it.hall.on) { band?.end(); band = null; nav = null; ends(); return; } if (!done()) { band ??= begins(); band.tick(); } },
     offers: () => (it.hall.on ? [out] : [in_]), to: () => (!it.hall.on ? RUNGS : done() ? hall(LADDER.x + 0.5, LADDER.z) : band?.to ?? hall(0, 2.6)), count: () => ({ have: (o.visit.won.fallen['records-guards'] ?? []).length, of: all }), end: () => { band?.end(); },

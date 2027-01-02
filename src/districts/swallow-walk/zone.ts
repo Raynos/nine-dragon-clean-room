@@ -15,7 +15,7 @@ export const zone: Ground = {
     views: [{ id: 'gorge', name: 'The gorge from the swallow walk', on: S.gorge!, showsFrom: { x: rim(156.4) + .9, y: Y + .05, z: 156.4 }, from: -2.4, to: -.8, shows: 110, down: .1 }, { id: 'bridge', name: 'From the steps over the truss bridge', on: S.bridge!, from: -2.3, to: -.9, shows: 110, down: .1 }],
     hidden: [{ id: 'cartons', look: 'satchel', on: S['find 1']!, holds: { pockets: 10 } }, { id: 'steps', look: 'bundle', on: S['find 2']!, holds: { pockets: 10 } }, { id: 'gate', look: 'suitcase', on: S['find 3']!, holds: { pockets: 14 } }],
   },
-  camps: [{ id: CUTS, name: 'Thread cutters', level: 10, respawn: 70, mark: M, box: { min: { x: 178.2, y: Y - 1.5, z: 80.6 }, max: { x: 186.2, y: Y + 3, z: 90 } }, bands: [
+  camps: [{ id: CUTS, name: 'Thread cutters', level: 10, /* (missions 3 and 4 lead past them: whoever is three levels below them they let by, until he strikes) */ lets: 7, respawn: 70, mark: M, box: { min: { x: 178.2, y: Y - 1.5, z: 80.6 }, max: { x: 186.2, y: Y + 3, z: 90 } }, bands: [
     [man('slinger', -1.4, -1.4), man('lampbreaker', 1, .6)], [man('lampbreaker', -1.2, .9), man('slinger', 1.4, -1.6), man('dropper', .2, 2.2)], [{ ...man('lampbreaker', .1, .2), own: HEAD }, man('slinger', -1.6, -1.8), man('dropper', 1.6, 1.8)],
   ] }],
   jobs: [

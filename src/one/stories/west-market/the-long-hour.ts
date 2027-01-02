@@ -13,6 +13,7 @@ import { ball, BARE, BRASS, can, DARK, dyed, INOX, p, PAPER, PLANK, plain, turne
 import { Band } from '../../../zone/stories/band';
 import { Inside } from '../../../zone/stories/inside';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-long-hour';
 // ---------------------------------------------------------------- where
@@ -222,7 +223,7 @@ function clear(t: Tools): Act {
   const FROM: readonly (readonly [x: number, z: number, facing: number])[] = [[3.5, 3.3, -PI / 2 - 0.6], [-3.9, -3.6, 0.7], [HX0 + 0.1, 2.75, PI], [HX1 + 0.2, 3.1, PI]];
   const band = (it.band = new Band(t, {
     foes: 'clock-guards', den: ID, groups: [2, 2], turns: true, near: 9, out: () => !it.room.on,
-    sends(i, as): Foe { const [x, z, facing] = FROM[i]; return send(fight, i === 1 ? 'shield' : 'baton', fight.fighter.level, at(x, z, 0.03), { facing, ...as, nav: it.nav ?? undefined }); },
+    sends(i, as): Foe { const [x, z, facing] = FROM[i]; return send(fight, i === 1 ? 'shield' : 'baton', shownLevel(t.quest), at(x, z, 0.03), { facing, ...as, nav: it.nav ?? undefined }); },
   }));
   return {
     tick(dt) {

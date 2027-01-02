@@ -16,6 +16,7 @@ import { FoeBody } from '../../../yard/bodies';
 import { partsOf } from '../../../yard/parts';
 import { Band } from '../../../zone/stories/band';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-windows-still-dark', RAD = PI / 180;
 /** the free piece of railing (the district's mark `rail`): from there `out` is towards the railing and the gorge, `along` to the south */
@@ -65,7 +66,7 @@ function crowd(t: Tools): Band {
   const it = things.get(t)!, { fight, game } = t.o;
   return (it.band ??= new Band(t, {
     foes: 'rail-crowd', den: ID, groups: [3], near: 3.1, out: (h) => Math.hypot(h.x - RAIL.x, h.z - RAIL.z) > 15,
-    sends(i, as) { const p = at(...STANDS[i]), f = fight.spawn('cleaver_boy', fight.fighter.level, p, { own: KIND, facing: Math.atan2(HIS.x - p.x, HIS.z - p.z), ...as }); const b = it.men[i].takes(f); game.wears(f, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); return f; },
+    sends(i, as) { const p = at(...STANDS[i]), f = fight.spawn('cleaver_boy', shownLevel(t.quest), p, { own: KIND, facing: Math.atan2(HIS.x - p.x, HIS.z - p.z), ...as }); const b = it.men[i].takes(f); game.wears(f, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); return f; },
   }));
 }
 const B = new THREE.Euler();

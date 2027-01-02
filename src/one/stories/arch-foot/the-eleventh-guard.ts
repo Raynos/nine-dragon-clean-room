@@ -12,6 +12,7 @@ import type { Offer } from '../../../zone/open';
 import { clothesOf, dye } from '../../../zone/shops/clothes';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const ID = 'the-eleventh-guard', NORTH = Math.PI, SOUTH = 0, WEST = -Math.PI / 2, EAST = Math.PI / 2, at = (x: number, z: number, y: number = YARD): Vec => ({ x, y: y + .02, z });
 /** a point of the round (its own metres) in the city, and back */ const yard = (x: number, z: number, y = 0): Vec => ({ x: ZERO[0] + x, y: YARD + y, z: ZERO[1] + z });
@@ -164,7 +165,7 @@ export const story: Story = {
     const side = await Side.make(t, {
       game: 'cheuks-night-shift', at: yard(0, 0), data: NUMBERS, near: 3.4, wears: () => porter,
       // (over the wall: each comes down off it, and not out of the air)
-      sends({ kind, at: to, n }, as) { const f = send(fight, kind, fight.fighter.level, to, { ...as, facing: SOUTH }); f.dropIn(to, TOP - YARD + n % 2 * .5); if (!n) shows(all.cart, at(-132.4, RIM.north - 1.1, TOP), EAST); return f; },
+      sends({ kind, at: to, n }, as) { const f = send(fight, kind, shownLevel(t.quest), to, { ...as, facing: SOUTH }); f.dropIn(to, TOP - YARD + n % 2 * .5); if (!n) shows(all.cart, at(-132.4, RIM.north - 1.1, TOP), EAST); return f; },
       shows(show) { const box = show.things.find((x) => x.size[0] === .4); all.cat.visible = !!box; if (box) { const w = side.world(box.at); shows(all.cat, { x: w.x, y: YARD + .012, z: w.z }); } },
     }); things.get(t)!.side = side;
   },

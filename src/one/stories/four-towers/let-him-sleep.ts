@@ -21,6 +21,7 @@ import { Inside } from '../../../zone/stories/inside';
 import { Lamp, Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import type { Corner } from '../../../zone/stories/way';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'let-him-sleep', MUI = 'mui', YAT = 'yat', NIN = 'nin', MOTHER = 'yat-mother', FATHER = 'yat-father', WATCH = 'tower-watch', GUARD = 'corridor-guard', PORTER = 'cliff-porter', EAST = PI / 2, WEST = -PI / 2, { at } = F;
 /** the highest cradle, her small window over it, and the kitchen's door on to it */
@@ -153,7 +154,7 @@ function laundry(t: Tools): Act {
   ]), all = upstairs ? wakes() : null;
   const FROM = [[-2.6, -10.2], [2.7, -11], [-3.6, -15.2], [3.6, -15.2]] as const, band = new Band(t, {
     foes: 'laundry-guards', den: ID, groups: [2, 2], near: 30, turns: true, out: (h) => !F.holds(h),
-    sends: (i, as) => { const [x, z] = FROM[i]!; return fight.spawn('cleaver_boy', fight.fighter.level, at(x, z, F.DOWN + .05), { own: { ...OWN[i === 2 ? 'shield' : 'baton']!, name: 'House guard', look: 'green-coats' }, facing: 0, ...as, nav: it.nav ?? undefined }); },
+    sends: (i, as) => { const [x, z] = FROM[i]!; return fight.spawn('cleaver_boy', shownLevel(t.quest), at(x, z, F.DOWN + .05), { own: { ...OWN[i === 2 ? 'shield' : 'baton']!, name: 'House guard', look: 'green-coats' }, facing: 0, ...as, nav: it.nav ?? undefined }); },
   });
   return {
     tick(dt) {

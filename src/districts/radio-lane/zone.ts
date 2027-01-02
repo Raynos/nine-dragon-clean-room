@@ -15,7 +15,7 @@ export const zone: Ground = {
     views: [{ id: 'tower', name: 'The New Tower from its foot', on: card.spots.tower!, from: .3, to: 2.4, shows: 90, down: .05 }, { id: 'sea', name: 'The eastern corner over the sea', on: card.spots.sea!, from: -.9, to: 1.2, shows: 80, down: .15 }],
     hidden: [{ id: 'yard', look: 'kitbag', on: card.spots['find 1']!, holds: { pockets: 4 } }, { id: 'lane', look: 'bundle', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'corner', look: 'valise', on: card.spots['find 3']!, holds: { pockets: 6 } }],
   },
-  camps: [{ id: WIRES, name: 'Wire men', level: 3, respawn: 60, mark: M, box: { min: { x: ROW + .6, y: M.y - 1.5, z: M.z - 9.5 }, max: { x: 42.6, y: M.y + 2.5, z: M.z + 9.5 } }, bands: [
+  camps: [{ id: WIRES, name: 'Wire men', level: 2, respawn: 60, mark: M, box: { min: { x: ROW + .6, y: M.y - 1.5, z: M.z - 9.5 }, max: { x: 42.6, y: M.y + 2.5, z: M.z + 9.5 } }, bands: [
     [man('cleaver', -1.2, -.8), man('cleaver', 1.4, .2), man('runner', .2, 2)],
     [man('docker', .2, .4), man('runner', -1.6, 1.2), man('cleaver', 1.5, -.6)],
   ] }],

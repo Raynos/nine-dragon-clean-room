@@ -14,7 +14,7 @@ const gang = (id: string, name: string, i: number, a0: number, a1: number, c0: n
 const N = LINED + .3, B = DEEP - LINED - .3, E = WIDE - LINED - .3;
 export const WATCH = 'last-roof.watch', SHIFT = 'last-roof.shift', BLADES = 'last-roof.blades';
 export const zone: Ground = {
-  id: card.id, name: 'Under the Last Roof', levels: [20, 20], fixed: true, closed: true, rares: [], spots: S, people, quiet: [S.stove!.at],
+  id: card.id, name: 'Under the Last Roof', levels: [20, 20], closed: true, rares: [], spots: S, people, quiet: [S.stove!.at],
   camps: [
     gang(WATCH, 'Company watch', 0, 8.4, E, 2.6, 15.6, [[man('shield', 0, 14.6, 9.4, -90), man('baton', 0, 16.4, 7.4, -90), man('baton', 0, 16.2, 11.6, -90), man('rifle', 0, 24.6, 11.4, -90)]]),
     gang(SHIFT, 'Night shift', 3, 10.8, E, 2.8, 15.6, [[man('docker', 3, 15.2, 7.4, -90), man('docker', 3, 15.4, 11.4, -90), man('hookman', 3, 21, 6.6, -90), man('slinger', 3, 23, 11.2, -90)]]),

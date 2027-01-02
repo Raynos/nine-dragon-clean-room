@@ -1,5 +1,5 @@
 // The market's three gangs (story-v2/bosses-and-zone.md: Pui's fire watch, and 6, the kinds): a water post, a lock-up and a company gate. Whoever has beaten one has it easier with the watch.
-// They come only after the mission named in states.json, for a new player begins in this market; and at his level, as everywhere. What stands there is in camps-look.ts. City metres.
+// They come only after the mission named in states.json, for a new player begins in this market. What stands there is in camps-look.ts. City metres.
 import type { DenFoe } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import { settledBy } from '../../zone/city/district';

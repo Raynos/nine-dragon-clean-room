@@ -31,13 +31,13 @@ export const finds: Finds = {
 };
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [16, 18], spots: card.spots, people, finds, rares: [], keepers: ['tea'], sorting: [post], quiet: [card.spots.tea!.at, card.spots.letters!.at],
-  camps: [{ id: QUIET, name: 'The quiet men', level: 16, respawn: 110, mark: at(N, -.5, 3, .05), box: ground, roof: ground, bands: [
+  camps: [{ id: QUIET, name: 'The quiet men', level: 16, /* (missions 2 and 3 lead along this walk, and there is no other way: whoever is three levels below them they let by, until he strikes. So do the other two) */ lets: 13, respawn: 110, mark: at(N, -.5, 3, .05), box: ground, roof: ground, bands: [
     [man('dashsword', .8, 2.4, 90), man('knives', -.8, 3.8, 90), man('spear', -1.8, 2.3, 100)],
     [man('baton', .7, 3.7, 90), man('dashsword', -.9, 2.2, 80), man('sergeant', -2, 3.6, 90, Object.assign(sergeant(), { elite: true, hp: 1.8, dmg: 0.8, name: 'The quietest man' }))],
-  ] }, { id: POST, name: 'Parcel thieves', level: 17, respawn: 110, mark: at(YARD, 0, 3, .05), box: yard, roof: yard, bands: [
+  ] }, { id: POST, name: 'Parcel thieves', level: 17, lets: 14, respawn: 110, mark: at(YARD, 0, 3, .05), box: yard, roof: yard, bands: [
     [thief('knives', 1.4, 2.4, 90), thief('knives', .2, 4.2, 100), thief('dashsword', -1.4, 2.6, 90)],
     [thief('knives', 1.2, 4, 90), thief('baton', -.2, 2.3, 90), thief('dashsword', -1.6, 3.9, 80)],
-  ] }, { id: WATCH, name: 'Night watch', level: 18, hard: true, respawn: 90, mark: beat, box: way, roof: way, walks: { by: { x: turns.x - beat.x, y: 0, z: turns.z - beat.z }, pace: 1.15, notices: 6 }, bands: [[guard('baton', 0, -.6), guard('rifle', .6, .7)]] }],
+  ] }, { id: WATCH, name: 'Night watch', level: 18, lets: 15, hard: true, respawn: 90, mark: beat, box: way, roof: way, walks: { by: { x: turns.x - beat.x, y: 0, z: turns.z - beat.z }, pace: 1.15, notices: 6 }, bands: [[guard('baton', 0, -.6), guard('rifle', .6, .7)]] }],
   jobs: [
     { id: 'letter-walk.quiet', name: 'Let them wave', text: 'Beat the men who are paid to keep it quiet', of: 3, counts: (f: Foe): boolean => f.den === QUIET, at: at(N, -.5, 3, .05) },
     workOf('letter-walk.letter', 'You have to write', 'Take her letter to the letter room', { kind: 'bring', take: { at: at(17, -.1, 3.7, .05), word: 'Take her letter' }, give: { at: card.spots.letters!.at, word: 'Hand it in' }, to: 'Hand it in at the letter room' }),

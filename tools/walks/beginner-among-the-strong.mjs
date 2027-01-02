@@ -1,4 +1,4 @@
-// Somebody of level 1 whom an errand leads through the places that keep their high levels, by keys along the arrow: past the Four Towers and over Goodnight Bridge, and up Engine Row from the Hanging
+// Somebody of level 1 whom an errand leads through the places of high levels, by keys along the arrow: past the Four Towers and over Goodnight Bridge, and up Engine Row from the Hanging
 // Village. Nobody there comes for him on the street, and each place says its danger as he arrives. By script are only the quest whose arrow he follows, and where a piece begins (all-districts.mjs).
 //   node tools/walk-there.mjs beginner-among-the-strong main
 import { goes } from './all-districts.mjs';
@@ -17,7 +17,7 @@ const WATCH = () => {
 };
 const piece = (name, from, to, says) => [name, 600, async (w) => {
   await w.put([from.at.x, from.at.y, from.at.z], 0, 3500); await w.p.evaluate(WATCH); await goes(w, to, { whole: true });
-  const { came, told } = await w.p.evaluate(() => ({ came: [...window.__came.values()], told: [...window.__told] })); w.check('none of the strong comes for him (whose level is matched to his may)', !came.length, came.join('; ') || 'nobody'); w.say(`   in red on arrival: ${told.map(([, t]) => t).join(' | ') || 'nothing'}`);
+  const { came, told } = await w.p.evaluate(() => ({ came: [...window.__came.values()], told: [...window.__told] })); w.check('none of the strong comes for him', !came.length, came.join('; ') || 'nobody'); w.say(`   in red on arrival: ${told.map(([, t]) => t).join(' | ') || 'nothing'}`);
   if (says) w.check(`${says} says its danger as he arrives`, told.some(([n]) => n === says), told.map(([n]) => n).join(', ') || 'nothing');
 }];
 export default [['the page', 240, async (w) => { if (await w.open()) await w.wait(2500); }], piece('bridge', KITES, BRIDGE, 'Goodnight Bridge'), piece('over', BRIDGE, VILLAGE), piece('row', VILLAGE, ROW, 'Engine Row')];

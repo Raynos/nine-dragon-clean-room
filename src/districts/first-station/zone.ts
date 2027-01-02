@@ -39,7 +39,7 @@ const HEAD = { ...OWN.docker!, elite: true, name: 'Head hoarder', hp: OWN.docker
 const ASKED = [at(-69.5, -25.8), at(-77.9, -30), at(-77.9, -24.6), at(-59.4, -8.4)];
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [10, 12], rares: [], spots, finds, board: spots.contract!.at,
-  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  // (a camp keeps its level, whoever comes)
   camps: [{ id: STORE, name: 'Rice hoarders', level: 12, respawn: 60, mark: middle, box: { min: { x: x0, y: FLOOR - 1.5, z: z0 }, max: { x: x1, y: FLOOR + 2.5, z: z1 } }, bands: [
     [man('docker', -58.2, -34.6), man('runner', -58.8, -37.4), man('slinger', -58, -41.4)],
     [man('docker', -58.7, -35.2), man('docker', -57.9, -38), man('slinger', -58.3, -41.6)],

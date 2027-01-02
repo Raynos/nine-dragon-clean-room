@@ -21,7 +21,7 @@ const FITTER = { ...OWN.baton!, elite: true, name: 'Company fitter', look: 'fitt
 const at = (x: number, z: number) => ({ x: MID.x + x, y: ROAD + .05, z: MID.z + z }), man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: Math.PI }), from = (f: Foe): boolean => f.den === CAMP;
 const vec = ([x, y, z]: Readonly<V3>) => ({ x, y, z });
 export const zone: Ground = {
-  id: 'engine-row', name: 'Engine Row', levels: [19, 20], fixed: true, keepers: ['tea', 'smith'], finds, rares: [],
+  id: 'engine-row', name: 'Engine Row', levels: [19, 20], keepers: ['tea', 'smith'], finds, rares: [],
   // The street ends in the north, and a beginner who ran from the gate stood there with nowhere to go: they turn back before the travel stop, and before the tea
   quiet: [card.spots.stop!.at, { x: -225.5, y: ROAD, z: -154.2 }],
   // beside the door in the first alley, over the way from the travel stop
@@ -34,10 +34,10 @@ export const zone: Ground = {
   rounds: [{ id: 'engine-row.rail', name: 'The bad rivet', word: 'Tap along the rail', start: { x: -224.9, y: ROAD + .03, z: -108.6 }, facing: Math.PI / 2, from: { x: -223.27, y: ROAD + 1.1, z: -109.3 }, to: { x: -224.06, y: ROAD + 1.1, z: -101.75 }, heads: 12, finds: 3, medals: { bronze: 75, silver: 50, gold: 34 } }],
   // engine five's: the wheel runs down, and with it the gust and the lift
   levers: [{ id: 'five', at: { x: BRAKE.x, y: ROAD, z: BRAKE.z }, on: 'Pull the brake', off: 'Let the brake go', show: 'engine-row.brake' }],
-  camps: [{ id: CAMP, name: 'Company gate', level: 19, respawn: 60, fewer: true, mark: at(0, 0), box: { min: { x: MID.x - 2.9, y: ROAD - 1, z: MID.z - 4.4 }, max: { x: MID.x + 2.7, y: ROAD + 2.5, z: MID.z + 3 } }, bands: [
+  camps: [{ id: CAMP, name: 'Company gate', level: 19, respawn: 60, mark: at(0, 0), box: { min: { x: MID.x - 2.9, y: ROAD - 1, z: MID.z - 4.4 }, max: { x: MID.x + 2.7, y: ROAD + 2.5, z: MID.z + 3 } }, bands: [
     [man('shield', 0, -1.6), man('baton', -1.4, -.4), man('baton', 1.3, -.2)],
     [man('baton', -1.2, -1), man('shield', 1, -1.2), man('rifle', 0, 1.6)],
-  ] }, { id: PRACTICE, name: 'Practice yard', level: 19, respawn: 120, fewer: true, mark: { x: YARD.x, y: ROAD + .05, z: YARD.z }, box: { min: { x: YARD.x - 4.2, y: ROAD - 1, z: YARD.z - 5.6 }, max: { x: YARD.x + 4.3, y: ROAD + 2.5, z: YARD.z + 5.2 } }, /* (the city's felt floors end before the last wheel; and nobody has his post near the middle, where a player waits for the next ones) */ roof: { min: { x: YARD.x - 4.3, y: ROAD - 1, z: YARD.z - 6.6 }, max: { x: YARD.x + 6, y: ROAD + 2.5, z: YARD.z + 7.4 } }, bands: [
+  ] }, { id: PRACTICE, name: 'Practice yard', level: 19, respawn: 120, mark: { x: YARD.x, y: ROAD + .05, z: YARD.z }, box: { min: { x: YARD.x - 4.2, y: ROAD - 1, z: YARD.z - 5.6 }, max: { x: YARD.x + 4.3, y: ROAD + 2.5, z: YARD.z + 5.2 } }, /* (the city's felt floors end before the last wheel; and nobody has his post near the middle, where a player waits for the next ones) */ roof: { min: { x: YARD.x - 4.3, y: ROAD - 1, z: YARD.z - 6.6 }, max: { x: YARD.x + 6, y: ROAD + 2.5, z: YARD.z + 7.4 } }, bands: [
     [pupil('student', -1.5, 3.3, 90), pupil('student', .1, 3.3, -90), pupil('senior', 1.5, -2.9, -40)],
     [pupil('student', -1, -3.2, 90), pupil('student', .6, -3.2, -90), pupil('senior', -.9, 3.2, 160)],
   ] }, { id: PINS, name: 'Company fitter', level: 19, lets: BY, hard: true, respawn: 90, mark: { x: BEAT.x, y: ROAD + .05, z: BEAT.z }, walks: { by: TO, pace: 1.1, notices: 6 }, box: { min: { x: BEAT.x - 2.6, y: ROAD - 1, z: BEAT.z - 2.4 }, max: { x: BEAT.x + 2.2, y: ROAD + 2.5, z: BEAT.z + TO.z + 2 } }, bands: [

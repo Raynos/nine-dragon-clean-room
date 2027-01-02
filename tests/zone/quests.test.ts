@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Book, story, storyFiles } from '../../src/zone/book';
 import { faults } from '../../src/zone/faults';
-import { foeLevel, type Quest } from '../../src/zone/quest';
+import type { Quest } from '../../src/zone/quest';
 import { newStory, readStory } from '../../src/zone/quests';
 import { SHUTTER } from './shutter';
 import { endings, Stage } from './stage';
@@ -107,11 +107,6 @@ it('a step put in, taken out or renamed under a save loses nobody', () => {
   expect(readStory(kept, new Book([])), 'a quest whose file is away').toEqual(kept);
   expect(readStory('nonsense', book)).toEqual(newStory());
   expect(readStory({ on: [1], over: [null, { id: 4 }], past: { a: 3 }, flags: 'x' }, book)).toEqual({ ...newStory(), past: { a: [] } });
-});
-
-it('mission foes rise with the hero and never fall under the mission', () => {
-  expect(foeLevel({ ...SHUTTER, level: 5 }, 3)).toBe(5);
-  expect(foeLevel({ ...SHUTTER, level: 5 }, 9)).toBe(9);
 });
 
 describe('the book refuses a quest with a mistake in it', () => {

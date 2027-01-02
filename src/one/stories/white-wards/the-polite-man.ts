@@ -22,6 +22,7 @@ import { partsOf } from '../../../yard/parts';
 import { Inside } from '../../../zone/stories/inside';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-polite-man', EAST = PI / 2;
 /** the waiting room's middle: with the ward behind the glass it is 18 m wide, and the hollow 32 */
@@ -205,7 +206,7 @@ function up(t: Tools): Act {
 /** He takes his time, and he is as hard as two of them, for he is alone */
 const POLITE: OwnKind = { ...OWN.knives!, name: 'Mr Suen', hp: OWN.knives!.hp * 2.2, speed: OWN.knives!.speed * 0.72 };
 function sends(t: Tools, as: { den: string; committed: true }): Foe {
-  const it = things.get(t)!, { fight, game } = t.o, has = t.cast.has('suen-shirt') ? t.cast.get('suen-shirt') : null, from = has ? { ...has.pos } : at(FIRST.x, FIRST.z), f = fight.spawn('cleaver_boy', fight.fighter.level, { ...from, y: O.y + 0.03 }, { own: POLITE, facing: has?.facing ?? 0, nav: it.nav ?? undefined, ...as });
+  const it = things.get(t)!, { fight, game } = t.o, has = t.cast.has('suen-shirt') ? t.cast.get('suen-shirt') : null, from = has ? { ...has.pos } : at(FIRST.x, FIRST.z), f = fight.spawn('cleaver_boy', shownLevel(t.quest), { ...from, y: O.y + 0.03 }, { own: POLITE, facing: has?.facing ?? 0, nav: it.nav ?? undefined, ...as });
   t.cast.hide('suen-shirt'); it.foe = f; const b = it.body?.takes(f); if (b) game.wears(f, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); return f;
 }
 /** what the rules move: the screen he pushes across, the trolley down the aisle, the chair behind him */

@@ -20,6 +20,7 @@ import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import { partsOf } from '../../../yard/parts';
 import { FoeBody } from '../../../yard/bodies';
 import { stool } from '../../../zone/stories/things';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-goddess-wants-duck', G = 250;
 /** the net: its middle, half its size along x and z, and its height. It hangs from the temple's back to the houses of the south row */
@@ -162,7 +163,7 @@ function fight(t: Tools): Act {
   const kinds: readonly OwnKind[] = [OWN.cleaver, OWN.hookman, OWN.cleaver, OWN.cleaver, OWN.cleaver, { ...OWN.cleaver, mind: cutter(() => it, cut) }, { ...OWN.dashsword, hp: 1.7, mind: wants(() => { game.sound('hit_metal', CHOI); it.pulled = 1; }) }];
   const band = new Band(t, {
     foes: 'good-coat-seven', den: ID, groups: [2, 2, 2, 1], near: 14, turns: true, out: (h) => h.y < C.y - 2,
-    sends(i, as) { const p = i === 6 ? on(-4.2, 0.2, 0.1) : on(i % 2 ? HX - 1.1 : 1.1 - HX, i % 2 ? -HZ + 0.9 : HZ - 0.9, 1.6); const foe = f.spawn('cleaver_boy', f.fighter.level, p, { own: { ...kinds[i], name: i === 6 ? 'Good coat' : 'Good coat’s man' }, facing: i % 2 ? -PI / 2 : PI / 2, ...as, nav: it.nav ?? undefined }), body = it.men[i]?.takes(foe); if (body) game.wears(foe, { group: body.body.group, draw: (dt, him) => body.draw(dt, him, '') }); return foe; },
+    sends(i, as) { const p = i === 6 ? on(-4.2, 0.2, 0.1) : on(i % 2 ? HX - 1.1 : 1.1 - HX, i % 2 ? -HZ + 0.9 : HZ - 0.9, 1.6); const foe = f.spawn('cleaver_boy', shownLevel(t.quest), p, { own: { ...kinds[i], name: i === 6 ? 'Good coat' : 'Good coat’s man' }, facing: i % 2 ? -PI / 2 : PI / 2, ...as, nav: it.nav ?? undefined }), body = it.men[i]?.takes(foe); if (body) game.wears(foe, { group: body.body.group, draw: (dt, him) => body.draw(dt, him, '') }); return foe; },
   });
   t.scene(quiet && !band.fallen.length ? 'good-coat' : 'corner');
   return {

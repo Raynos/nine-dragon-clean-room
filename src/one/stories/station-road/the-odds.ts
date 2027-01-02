@@ -20,6 +20,7 @@ import { BLACK, BRASS, can, dyed, INOX, painted, plain, RED_WOOD, turned, WOOD }
 import { Band } from '../../../zone/stories/band';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import lines from '../../../../story/lines/the-odds.json';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-odds', { floor: F, top: T } = TEA, EAST = PI / 2, WEST = -PI / 2, at = (x: number, z: number, up = 0): Vec => ({ x, y: F + up, z });
 /** what is written there, for whoever can't read it: nobody says it aloud */ const says = (scene: string, i = 0): string => lines.scenes.find((s) => s.id === scene)!.lines[i]!.text!;
@@ -136,7 +137,7 @@ function night(t: Tools): Act {
   const it = things.get(t)!, { o, cast } = t, { fight, game } = o; let clock = 0, called = false, over = 0; it.takes = -1;
   const band = new Band(t, {
     foes: 'cupboard-guards', den: ID, groups: [2, 2, 2], near: 30, turns: true, out: (h) => Math.hypot(h.x - TEA.x, h.z - TEA.z) > 17 || Math.abs(h.y - F) > 6,
-    sends(i, as) { const p = HEAD[i % 2]!; return fight.spawn('cleaver_boy', fight.fighter.level, p, { own: { ...OWN.baton, name: 'Guard', mind: wants(t, i) }, facing: PI, ...as, nav: it.nav ?? undefined }); },
+    sends(i, as) { const p = HEAD[i % 2]!; return fight.spawn('cleaver_boy', shownLevel(t.quest), p, { own: { ...OWN.baton, name: 'Guard', mind: wants(t, i) }, facing: PI, ...as, nav: it.nav ?? undefined }); },
     fell(i) { if (it.takes === i) it.takes = -1; },
   });
   t.scene('night');

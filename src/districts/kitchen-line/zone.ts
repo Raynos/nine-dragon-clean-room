@@ -26,13 +26,13 @@ const who = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const zone: Ground = {
   finds,
   id: 'kitchen-line', name: 'Kitchen Line', levels: [1, 3], rares: [],
-  camps: each<Camp>('kitchen-line', 'camp', { [TAP]: (id) => ({ id, name: 'Locked tap', mark: { x: post.at.x, y: FOOT + 0.05, z: post.at.z }, level: 3, respawn: 60, box: { min: { x: post.at.x - 5.5, y: FOOT - 1.5, z: post.at.z - 5.5 }, max: { x: post.at.x + 5.5, y: FOOT + 2.5, z: post.at.z + 5.5 } }, bands: [
+  camps: each<Camp>('kitchen-line', 'camp', { [TAP]: (id) => ({ id, name: 'Locked tap', mark: { x: post.at.x, y: FOOT + 0.05, z: post.at.z }, level: 1, respawn: 60, box: { min: { x: post.at.x - 5.5, y: FOOT - 1.5, z: post.at.z - 5.5 }, max: { x: post.at.x + 5.5, y: FOOT + 2.5, z: post.at.z + 5.5 } }, bands: [
     [man('cleaver', -1.3, 0.2), man('cleaver', 1.2, -0.6), man('runner', 0.4, 1.6)],
     [man('cleaver', -1.6, -0.4), man('docker', 0.2, -1.2), man('cleaver', 1.7, 0.5), man('runner', -0.2, 1.7)],
-  ] }), [BOWLS]: (id) => ({ id, name: 'Bowl thieves', mark: { x: deck.x, y: FOOT + 0.05, z: deck.z }, level: 3, respawn: 60, box: DECK, /* (the city's own ways end at the cliff, before the deck: they need their own, or they are gone in the first tick) */ roof: DECK, bands: [
+  ] }), [BOWLS]: (id) => ({ id, name: 'Bowl thieves', mark: { x: deck.x, y: FOOT + 0.05, z: deck.z }, level: 2, respawn: 60, box: DECK, /* (the city's own ways end at the cliff, before the deck: they need their own, or they are gone in the first tick) */ roof: DECK, bands: [
     [thief('cleaver', -1.2, -1.4), thief('runner', -0.4, 1.5), thief('docker', 1.7, 0.1)],
     [thief('cleaver', -1.4, 1.2), thief('tollgun', 2.4, -0.2), thief('cleaver', -0.8, -1.7), thief('runner', 0.6, 2.2)],
-  ] }), [SACKS]: (id) => ({ id, name: 'Sack cutters', level: 3, respawn: 60, mark: { x: rice.x, y: FOOT + 0.05, z: rice.z }, box: { min: { x: rice.x - 7, y: FOOT - 1.5, z: rice.z - 6 }, max: { x: rice.x + 7, y: FOOT + 2.5, z: rice.z + 7 } }, bands: [
+  ] }), [SACKS]: (id) => ({ id, name: 'Sack cutters', level: 2, respawn: 60, mark: { x: rice.x, y: FOOT + 0.05, z: rice.z }, box: { min: { x: rice.x - 7, y: FOOT - 1.5, z: rice.z - 6 }, max: { x: rice.x + 7, y: FOOT + 2.5, z: rice.z + 7 } }, bands: [
     [cutter('cleaver', -1.5, 0.6), cutter('docker', 1.5, 0.2), cutter('runner', 0.2, -1.9)],
     [cutter('docker', -0.2, 1), cutter('cleaver', -1.9, -1), cutter('cleaver', 1.8, -0.8)],
   ] }), [PATROL]: (id) => ({ id, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: { x: beat.x, y: FOOT + 0.05, z: beat.z }, walks: { by: TO, pace: 1.2, notices: 5 }, box: { min: { x: -168, y: FOOT - 1.5, z: -36 }, max: { x: -151, y: FOOT + 2.5, z: -17 } }, bands: [

@@ -28,7 +28,7 @@ import { Bag } from './bag';
 import { BigMap } from './bigmap';
 import { blows } from './blows';
 import type { Ground } from './chart';
-import { calledAs, foesIn, levelsOf, SAYS, warns } from './city-map';
+import { calledAs, levelsIn, WARNING, warnsIn } from './city-map';
 import { Compass } from './compass';
 import { h, Meter, put, say } from './dom';
 import { Over } from './over';
@@ -136,7 +136,7 @@ export class Hud {
       this.lays(dt); return;
     }
     if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (this.mmo.trip) { this.mmo.trip = false; if (this.mmo.city) this.map.trip(); } if (bags) { this.map.shut(); this.bag.turn(true); }
-    const { area } = this.mmo; if (this.entering.tells(area && calledAs(area, (q) => !!this.mmo.city?.done(q), this.mmo.level), g.hero.pos, dt) && area) { /* (what he found where he comes from is no news here) */ const old = (n: Note): boolean => (n.type === 'zone' || n.type === 'found') && this.clock - (this.since.get(n) ?? 0) > 0.5; this.toasts = this.toasts.filter((n) => !old(n)); if (/ (zone|found)$/.test(this.toast.className) || (/ task$/.test(this.toast.className) && this.toastLeft < 2)) this.toastLeft = Math.min(this.toastLeft, 0); if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) { const name: Note = { type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), /* (in the middle of a mission only its name: it leads him there, and "Gangs a level above you" is no news then) */ ...(this.mmo.leads ? {} : { ...((levels) => (levels ? { levels } : {}))(levelsOf(area.id, (q) => !!this.mmo.city?.done(q)) ?? area.levels), foes: foesIn(area, (q) => !!this.mmo.city?.done(q), this.mmo.level) }) }; this.news.names(name, area.id); this.toasts.push(name); } }
+    const { area } = this.mmo; if (this.entering.tells(area && calledAs(area, (q) => !!this.mmo.city?.done(q), this.mmo.level), g.hero.pos, dt) && area) { /* (what he found where he comes from is no news here) */ const old = (n: Note): boolean => (n.type === 'zone' || n.type === 'found') && this.clock - (this.since.get(n) ?? 0) > 0.5; this.toasts = this.toasts.filter((n) => !old(n)); if (/ (zone|found)$/.test(this.toast.className) || (/ task$/.test(this.toast.className) && this.toastLeft < 2)) this.toastLeft = Math.min(this.toastLeft, 0); if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) { const name: Note = { type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), /* (in the middle of a mission only its name: it leads him there, and a warning is no news then) */ ...(this.mmo.leads ? {} : { ...((levels) => (levels ? { levels } : {}))(levelsIn(area, (q) => !!this.mmo.city?.done(q))), above: warnsIn(area, (q) => !!this.mmo.city?.done(q), this.mmo.level) }) }; this.news.names(name, area.id); this.toasts.push(name); } }
     this.calm = g.fight.fighting ? 0 : this.calm + dt;
     /* (dark, and he stood there again: nobody said that he had been beaten, nor that he keeps what he has. Only in the city: a bout or a drill elsewhere says itself how it ended) */ if (this.mmo.city) { const { alive, down } = g.fight.fighter; if (!alive || down) this.fell = true; else if (this.fell) { this.fell = false; this.note({ type: 'beaten' }); } } else this.fell = false;
     const { fight, hero } = g, f = fight.fighter;
@@ -284,7 +284,7 @@ export class Hud {
     // (and what had to wait long is no news any more, but a new level)
     let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', this.input.device !== 'touch' ? `New: ${x}` : /* (on glass it is on a button that wasn't there before, and from the second on they share it) */ n.level === 2 ? `New button: ${x}` : `New: ${x}. Hold \u2726 to pick it`))]
-      : n.type === 'zone' ? [h('strong', warns(n.foes) ? 'above' : '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', warns(n.foes) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', warns(n.foes) ? 'above' : '', SAYS[n.foes])] : [])] : [])]
+      : n.type === 'zone' ? [h('strong', n.above ? 'above' : '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', n.above ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.above ? [h('small', 'above', WARNING)] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
         : n.type === 'beaten' ? [h('strong', '', 'Beaten'), h('span', '', 'You keep your coins and your things')]
           : n.type === 'task' ? [h('small', '', titled(n)), h('strong', '', n.name), ...[this.after(n)].flatMap((x) => (x ? [h('span', '', x)] : []))] : [];

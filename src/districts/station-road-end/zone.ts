@@ -14,7 +14,7 @@ export const zone: Ground = {
     views: [{ id: 'gorge', name: 'The city from under the moons', on: S.gorge!, from: -2.6, to: -.8, shows: 110, down: .1 }, { id: 'sea', name: 'The sea from the end of the road', on: S.sea!, from: -.9, to: .9, shows: 90, down: .1 }],
     hidden: [{ id: 'end', look: 'suitcase', on: S['find 1']!, holds: { pockets: 8 } }, { id: 'stall', look: 'satchel', on: S['find 2']!, holds: { pockets: 6 } }, { id: 'rail', look: 'bundle', on: S['find 3']!, holds: { pockets: 6 } }],
   },
-  camps: [{ id: TOUTS, name: 'Stair touts', level: 3, respawn: 60, mark: M, box: { min: { x: 216.2, y: Y - 1.5, z: 165.8 }, max: { x: 222.2, y: Y + 3, z: 173 } }, bands: [[man('cleaver', -1, -.8), man('runner', 1, .6)], [man('runner', -.9, .8), man('cleaver', 1, -.7), man('runner', .1, 1.8)]] }],
+  camps: [{ id: TOUTS, name: 'Stair touts', level: 2, respawn: 60, mark: M, box: { min: { x: 216.2, y: Y - 1.5, z: 165.8 }, max: { x: 222.2, y: Y + 3, z: 173 } }, bands: [[man('cleaver', -1, -.8), man('runner', 1, .6)], [man('runner', -.9, .8), man('cleaver', 1, -.7), man('runner', .1, 1.8)]] }],
   jobs: [
     { id: 'station-road-end.touts', name: 'The way is free', text: 'Beat the touts at the head of the stair', of: 2, counts: (f) => f.den === TOUTS, at: M },
     workOf('station-road-end.moon', 'A moon for his daughter', 'Bring Porter Ming the small moon', { kind: 'bring', take: { at: by('makes-moons'), word: 'Take the moon' }, give: { at: by('waits-moon'), word: 'Give him the moon' }, to: 'It is made of paper: mind the crowd' }),

@@ -17,6 +17,7 @@ import { partsOf } from '../../../yard/parts';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import { sack, stool } from '../../../zone/stories/things';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-wrong-hand', F = DECK.y + 0.03, ROOM = 3.7;
 /** the deck: `on` metres out over the gap from its middle, `north` metres to the north */
@@ -140,7 +141,7 @@ export const story: Story = {
     it.sides = {
       waits: await Side.make(t, { game: 'jun-moves-too-soon', data: { who, room: ROOM }, ...common }), grip: await Side.make(t, { game: 'jun-grips-too-hard', data: { who, room: ROOM }, ...common }), watches: await Side.make(t, { game: 'jun-watches-his-hand', data: { who, room: ROOM }, ...common }),
       bout: await Side.make(t, { game: 'juns-left-hand-bout', data: { room: ROOM, foes: [{ kind: 'student', at: [0, -1.9] }] }, at: zero, turn: TURN, near: 5, leaves: 14,
-        sends(f, as) { it.nav ??= new GridNav(o.fight.phys, { min: { ...at(-3.8, -3.8), y: F - 0.4 }, max: { ...at(3.8, 3.8), y: F + 1.8 } }); const foe = o.fight.spawn('cleaver_boy', o.fight.fighter.level, f.at, { own: LEFT, facing: IN, ...as, nav: it.nav }), b = it.body.takes(foe); o.game.wears(foe, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); return foe; } }),
+        sends(f, as) { it.nav ??= new GridNav(o.fight.phys, { min: { ...at(-3.8, -3.8), y: F - 0.4 }, max: { ...at(3.8, 3.8), y: F + 1.8 } }); const foe = o.fight.spawn('cleaver_boy', shownLevel(t.quest), f.at, { own: LEFT, facing: IN, ...as, nav: it.nav }), b = it.body.takes(foe); o.game.wears(foe, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); return foe; } }),
     };
   },
   sets(t, step) {

@@ -1,8 +1,7 @@
 // The map of the whole city is data: one chart for each district. A mission whose place no chart names would have no mark on it.
 import { expect, it } from 'vitest';
-import { districtOf, farAbove, floorAt, foesOf, SAYS, levelsOf, warns, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
+import { districtOf, farAbove, floorAt, levelsOf, warnsOf, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
 import { CARDS } from '../../src/zone/city/district';
-import { metAt } from '../../src/zone/reach';
 import { story } from '../../src/zone/book';
 
 const all = Object.entries(SHEETS);
@@ -37,16 +36,10 @@ it.each(Object.entries(PAPERS))('sets no two names on each other, and leaves non
 it('puts a height on the right one of its four floors', () => {
   expect([80, 0, -58, -200].map(floorAt)).toEqual([0, 1, 2, 3]); expect(middle(SHEETS['dragon-gate']!).z).toBeGreaterThan(70);
 });
-it('warns only where the gangs keep their levels, and says elsewhere that they come down to his', () => {
-  const zones = import.meta.glob<string>('../../src/districts/*/zone.ts', { eager: true, query: '?raw', import: 'default' }), none = (): boolean => false; let warned = 0;
-  // (the chart says the same as the ground itself, or the map would warn of what doesn't happen)
-  for (const [path, text] of Object.entries(zones)) { const id = path.split('/').at(-2)!; if (SHEETS[id]) expect(!!SHEETS[id].fixed, `${id}: "fixed" in its chart.json and in its zone.ts`).toBe(/\bfixed: true/.test(text)); }
-  for (const [id, s] of all) { const is = foesOf(id, none, 1), low = s.levels[0]; if (warns(is)) warned++; expect(is, id).toBe(low < 5 ? null : s.fixed ? (metAt(low, 1) < low ? 'above' : 'far') : s.part ? null : 'meets'); expect(foesOf(id, none, 20), id).toBe(null); }
-  expect(warned).toBeGreaterThan(0); expect(foesOf('no such place', none, 1)).toBe(null);
-});
-it('says that the gangs of a high district stand a level above him, and warns of none for that', () => {
-  const none = (): boolean => false, [id, s] = all.find(([, x]) => !x.fixed && !x.part && x.levels[0] >= 10)!, low = s.levels[0];
-  expect([3, 4, low - 3, low - 2].map((his) => foesOf(id, none, his))).toEqual(['meets', 'bites', 'bites', null]); expect(warns('bites')).toBe(false); expect(SAYS.bites).toBe('Gangs a level above you');
+it('warns a beginner of every district far above him but the one that is only a way through, and nobody of level 20', () => {
+  const none = (): boolean => false; let warned = 0;
+  for (const [id, s] of all) { const is = warnsOf(id, none, 1); if (is) warned++; expect(is, id).toBe(s.levels[0] > 4 && !s.part); expect(warnsOf(id, none, 20), id).toBe(false); }
+  expect(warned).toBeGreaterThan(10); expect(warnsOf('no such place', none, 1)).toBe(false); expect(warnsOf('new-tower', () => true, 1)).toBe(true);
 });
 it('warns of a district whose weakest foes are more than 3 levels above him, and of no other', () => {
   const none = (): boolean => false; expect(farAbove(levelsOf('engine-row', none), 7)).toBe(true);

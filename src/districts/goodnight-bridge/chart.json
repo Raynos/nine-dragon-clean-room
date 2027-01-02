@@ -1,7 +1,7 @@
 {
   "number": 22,
   "name": "Goodnight Bridge",
-  "levels": [19, 20], "fixed": true,
+  "levels": [19, 20],
   "floor": 0,
   "places": [],
   "over": 2,

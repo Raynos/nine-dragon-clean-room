@@ -27,7 +27,7 @@ const BEAT = { from: 24, to: 13.5 }, step = { x: on(BEAT.to, 0).x - on(BEAT.from
 
 export const zone: Ground = {
   id: 'hum-street', name: 'Hum Street', levels: [4, 6], spots: card.spots, finds, keepers: ['tea'],
-  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  // (a camp keeps its level, whoever comes)
   camps: [{ id: CAMP, name: 'Gate contractors', level: 6, respawn: 60, mark: at(GANG.middle, 1.8), box: { min: { x: Math.min(a.x, b.x), y: FLOOR - 1.5, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: FLOOR + 2.5, z: Math.max(a.z, b.z) } }, bands: [
     [man('shield', 31, 1.8), man('baton', 32.1, 0.9), man('baton', 32.15, 2.5)],
     [man('baton', 30.9, 1.1), man('baton', 31.5, 2.4), man('rifle', 32.3, 1.5)],

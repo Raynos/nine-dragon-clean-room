@@ -31,11 +31,11 @@ export const zone: Ground = {
   // he comes through the arch at night, and stands on its far side
   rares: each<Rare>('station-road', 'rare', { 'night-porter': (id) => ({ id, name: 'Night Porter', from: 21, to: 5, days: 6, at: ['arch'], level: 3, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: card.spots['arch-end']!.facing }, spots: { arch: card.spots['arch-end']!.at } }) }),
   camps: [
-    camp(TOLL, 'Toll stair', 74, 13, 4.5, { level: 2, respawn: 60, bands: [
+    camp(TOLL, 'Toll stair', 74, 13, 4.5, { level: 1, respawn: 60, bands: [
       [man('cleaver', 72.6, 12), man('docker', 73, 14.2), man('cleaver', 75.4, 13.2)],
       [man('runner', 72.4, 13.4), man('cleaver', 74.2, 11.6), man('tollgun', 75.8, 14)],
     ] }),
-    camp(LORRY, 'Emptying crew', 100, 1, 6, { level: 3, respawn: 60, bands: [
+    camp(LORRY, 'Emptying crew', 100, 1, 6, { level: 2, respawn: 60, bands: [
       [man('docker', 98.2, 2.4), man('docker', 99.6, .4), man('runner', 101.6, 1.8)],
       [man('docker', 98, 1.2), man('cleaver', 99.8, 2.8), man('cleaver', 100.6, -.6), man('runner', 102.4, 1.4)],
     ] }),

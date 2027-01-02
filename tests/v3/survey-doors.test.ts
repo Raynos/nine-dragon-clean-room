@@ -6,7 +6,6 @@ import { thingsOf } from '../../src/zone/city/beside';
 import { faults } from '../../src/zone/rooms/open/room';
 import type { Address } from '../../src/zone/rooms/street/actions';
 import { boresWall, opening, atSite } from '../../src/zone/rooms/street/plan';
-import { SHEETS } from '../../src/mmo/hud/city-map';
 import { fitters, lower, railway, streets, village, walkA } from './survey-doors';
 
 test.each([
@@ -59,7 +58,6 @@ test('all trades, speakers and puzzles have reachable counters and return receip
   const keys = new Set<string>(), words = new Set<string>();
   let hands = 0, conversations = 0, menus = 0;
   for (const { zone, card, rooms, houses } of await streets([...walkA, ...lower, ...railway, ...village, ...fitters])) {
-    expect(zone.fixed, card.id).toBe(SHEETS[card.partOf!].fixed);
     const offers: readonly Address[] = zone.inside ?? [];
     expect(offers.length).toBe(rooms.filter(s => s.purpose !== 'route' && s.purpose !== 'fight').length);
     for (const q of offers) {

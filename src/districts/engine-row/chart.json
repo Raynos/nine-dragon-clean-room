@@ -1,7 +1,7 @@
 {
   "number": 23,
   "name": "Engine Row",
-  "levels": [19, 20], "fixed": true,
+  "levels": [19, 20],
   "floor": 0,
   "places": ["tower-last-street"],
   "post": {"stop": [3.6, 0.6], "lantern": [2.3, 0.4]},

@@ -393,6 +393,10 @@ of the six categories before rounding.
   The map does little to show how hard a giver's job is.
 - Evidence: opus: oz0.jpg, qd2.jpg, qc1.jpg, rd_4.jpg, oq_9.jpg, nb0.jpg;
   codex: cargo.png, fuse.png, turnin.png, southmap.png, engine.png
+- Since then (2027-01-02): every gang keeps its district's level, whoever
+  comes, and the 'Gangs a level above you' line is gone. The level 8 patrol
+  was the New Tower's (Letter Walk, 16 to 18) brought down to the hero,
+  beside the square and not in it. The score is for the version played.
 
 **M3 A hub: 8**
 

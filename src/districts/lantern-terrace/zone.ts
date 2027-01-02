@@ -14,7 +14,7 @@ export const zone: Ground = {
     views: [{ id: 'gorge', name: 'Over the gorge', on: card.spots.gorge!, from: -2.5, to: -.5, shows: 90, down: .2 }, { id: 'sea', name: 'The corner over the sea', on: card.spots.sea!, from: -1.2, to: .9, shows: 80, down: .15 }],
     hidden: [{ id: 'yard', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 4 } }, { id: 'lane', look: 'bundle', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'corner', look: 'suitcase', on: card.spots['find 3']!, holds: { pockets: 6 } }],
   },
-  camps: [{ id: COATS, name: 'Coat men', level: 3, respawn: 60, mark: M, box: { min: { x: LANE[0] + .4, y: M.y - 1.5, z: M.z - 10 }, max: { x: LANE[1] - .5, y: M.y + 2.5, z: M.z + 10 } }, bands: [
+  camps: [{ id: COATS, name: 'Coat men', level: 2, respawn: 60, mark: M, box: { min: { x: LANE[0] + .4, y: M.y - 1.5, z: M.z - 10 }, max: { x: LANE[1] - .5, y: M.y + 2.5, z: M.z + 10 } }, bands: [
     [man('cleaver', -1.5, -.8), man('runner', 1.6, .2), man('cleaver', .2, 2)],
     [man('docker', 0, .4), man('cleaver', -1.8, 1.2), man('runner', 1.7, -.6)],
   ] }],

@@ -32,7 +32,7 @@ export interface Quest {
   /** he gives it up. Left out: he can't */ drop?(): void;
 }
 /** One place with a name. `found`: what there is to be found in it, counted: { word: 'Viewpoints', have: 1, of: 4 } */
-export interface Area { id: string; name: string; under?: string; /** a part with a name of its own: what is said of its district's gangs holds for it */ in?: string; /** its own gangs keep their levels, though its district's don't */ fixed?: true; levels?: readonly [number, number]; found: readonly { word: string; have: number; of: number }[] }
+export interface Area { id: string; name: string; under?: string; /** of its gangs, whoever comes */ levels?: readonly [number, number]; found: readonly { word: string; have: number; of: number }[] }
 /** One thing on a shop's shelf. `slot`, `level`, `quality`, `better` and `than` as in Thing, if it is something to wear */
 export interface Offer {
   id: string; name: string; picture: PictureId; price: number; does: string; about?: string; quality?: Quality; slot?: Thing['slot']; level?: number; better?: -1 | 0 | 1; than?: string;
@@ -72,7 +72,7 @@ export type Note =
   | { type: 'coins'; amount: number; from?: string }
   | { type: 'loot'; name: string; count?: number; quality: Quality; picture?: PictureId }
   | { type: 'level'; level: number; /** what he can do now that he could not before: 'Rising Cut' */ gives: readonly string[] }
-  | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** far above him, a few levels above him, or cut down to one above him or to his own level (hud/city-map.ts, `foesOf`) */ foes?: 'far' | 'above' | 'bites' | 'meets' | null }
+  | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** they are far above him (hud/city-map.ts, `warnsIn`) */ above?: boolean }
   | { type: 'task'; name: string; what: 'new' | 'done' | 'failed' | /** a side story whose next part comes only after a mission */ 'rests'; /** left out: a job from the board */ of?: 'mission' | 'story' }
   | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
   | { type: 'say'; text: string }

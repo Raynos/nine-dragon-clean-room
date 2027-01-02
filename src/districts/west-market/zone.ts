@@ -25,19 +25,19 @@ const camp = (id: string, name: string, m: Mid, round: number, more: Pick<Camp, 
 const from = (den: string) => (f: Foe): boolean => f.den === den;
 
 export const zone: Ground = {
-  id: 'west-market', name: 'West Market', levels: [1, 4],
+  id: 'west-market', name: 'West Market', levels: [1, 3],
   inside: KITCHENS.map(q => q.inside!),
-  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  // (a camp keeps its level, whoever comes)
   camps: [
-    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 3, respawn: TOLL_BACK, bands: [
+    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 1, respawn: TOLL_BACK, bands: [
       [t('cleaver', 0.6, -1.5), t('cleaver', 0.8, 1.4), t('runner', -1.4, 0.2)],
       [t('tollgun', -1.8, 0.4), t('cleaver', 0.7, -1.2), t('docker', 0.4, 1.6), t('cleaver', -0.6, -2.4)],
     ] }),
-    camp(LOADS, 'Load thieves', loads, 5.5, { level: 4, respawn: 60, bands: [
+    camp(LOADS, 'Load thieves', loads, 5.5, { level: 2, respawn: 60, bands: [
       [l('docker', -1.5, -0.8), l('docker', 1.4, -0.4), l('runner', 0, 1.6)],
       [l('docker', 0.2, -1.2), l('cleaver', -1.8, 0.5), l('cleaver', 1.8, 0.7), l('runner', 0.1, 2.2)],
     ] }),
-    { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 90, mark: at(beat, 0, 0), walks: { by: BY, pace: 1.25, notices: 7.5 }, box: { min: { x: -211, y: ROAD - 1.5, z: 45 }, max: { x: -192.5, y: ROAD + 2.5, z: 81 } },
+    { id: PATROL, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: at(beat, 0, 0), walks: { by: BY, pace: 1.25, notices: 7.5 }, box: { min: { x: -211, y: ROAD - 1.5, z: 45 }, max: { x: -192.5, y: ROAD + 2.5, z: 81 } },
       bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (as mission 1 has him he is too much with two guards beside him) */ hp: 1.6, dmg: 0.8 }), at: at(beat, 0, 0), facing: NORTH }, p('baton', -1.4, 1.6), p('baton', 1.2, 1.9)]] },
   ],
   rares: [

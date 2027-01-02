@@ -7,6 +7,7 @@ import { OWN } from '../../../foes/kinds';
 import { Band } from '../../../zone/stories/band';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { CHIU, open, shut } from '../west-market/the-windows-still-dark';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'the-windows-still-dark', HIM = 'mr-chiu', Y = levelOf('kites'), T = TERRACES.kites, at = (x: number, z: number, up = 0): Vec => ({ x, y: Y + up, z });
 /** he has the terrace's southern railing at his back, and looks at whoever comes in from the stair */
@@ -28,7 +29,7 @@ function fights(t: Tools): Act {
   const { fight, game } = t.o, it = things.get(t)!; let over = 0, time = 0;
   const band = new Band(t, {
     foes: 'book-takers', den: ID, groups: [2, 3], near: 5.5, out: (h) => Math.abs(h.y - Y) > 2.6 || Math.hypot(h.x - HE.x, h.z - HE.z) > 15,
-    sends(i, as) { const [x, z, own] = STANDS[i]!, p = { x: HE.x + x, y: Y + 0.05, z: HE.z + z }; return fight.spawn('cleaver_boy', fight.fighter.level, p, { own: OWN[own], facing: Math.atan2(HE.x - p.x, HE.z - p.z), ...as }); },
+    sends(i, as) { const [x, z, own] = STANDS[i]!, p = { x: HE.x + x, y: Y + 0.05, z: HE.z + z }; return fight.spawn('cleaver_boy', shownLevel(t.quest), p, { own: OWN[own], facing: Math.atan2(HE.x - p.x, HE.z - p.z), ...as }); },
     fell(i) { if (i === 0) game.sound('cloth', HE); },
   });
   /** the one with the corner in his hand, as long as he has it: whoever wakes lets go of it */

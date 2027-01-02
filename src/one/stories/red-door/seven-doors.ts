@@ -18,6 +18,7 @@ import { partsOf } from '../../../yard/parts';
 import { Band } from '../../../zone/stories/band';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { chair } from '../../../zone/stories/things';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, /** on the flight and the landing under it, and a way to face there: 0 looks down */ on = (x: number, z: number): Vec => RUN.to(x, onRun(z), z), turn = (f: number): number => f + RUN.out;
 /** the landing's walls: hers on his left as he comes to the flight, and the one that goes up beside it on his right */ const WALL = -4, SIDE = 1.39;
@@ -113,7 +114,7 @@ function stair(t: Tools): Act {
   const band = new Band(t, {
     foes: FOES, den: DEN, groups: GROUPS, near: NEAR, out: (h) => RUN.from(h).y < EDGE, fell: (_, f) => game.sound('door', f.pos),
     sends(i, as) {
-      const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: RUN.at.y + onRun(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: RUN.out, ...as }), h = new Holds(f, it.men[i].takes(f), it.doors[i], i); holds[i] = h; offers[i].at = f.pos;
+      const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', shownLevel(t.quest), { ...on(x, z), y: RUN.at.y + onRun(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: RUN.out, ...as }), h = new Holds(f, it.men[i].takes(f), it.doors[i], i); holds[i] = h; offers[i].at = f.pos;
       game.wears(f, { get group() { return h.group; }, draw: (dt, him) => h.draw(dt, him) }); return f;
     },
   });

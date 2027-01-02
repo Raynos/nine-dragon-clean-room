@@ -18,6 +18,7 @@ import { Band } from '../../../zone/stories/band';
 import { GetsUp } from '../../../zone/stories/gets-up';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { bag, chair, sack, stool, table } from '../../../zone/stories/things';
+import { shownLevel } from '../../../zone/quest';
 
 const PI = Math.PI, ID = 'a-place-in-the-queue', /** on the last flight and the landing under it: 0 looks down */ on = (x: number, z: number): Vec => RUN.to(x, onRun(z), z), turn = (f: number): number => f + RUN.out;
 /** before the shut rice shop on the terrace, under its awning, the card table in the middle; and beside the foot of the flight, against its wall, where the rain comes in (at the rock stands what mission 3 needs) */
@@ -71,7 +72,7 @@ function cards(t: Tools): Act {
 const BACKERS: readonly (readonly [x: number, z: number, own: keyof typeof OWN])[] = [[-0.9, 5.4, 'cleaver'], [0.9, 5.8, 'cleaver'], [0.8, 7.9, 'docker'], [-0.8, 8.3, 'cleaver'], [-1.1, 10.3, 'cleaver'], [0.6, 10.6, 'docker']];
 function stairs(t: Tools): Act {
   const { fight, game } = t.o, it = things.get(t)!; let quiet = 0, gone = false;
-  const band = new Band(t, { foes: 'card-room-backers', den: ID, groups: [2, 2, 2], near: 3.4, out: (h) => RUN.from(h).y < -FLIGHT.rise - 0.9, sends(i, as) { const [x, z, own] = BACKERS[i]; return fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: RUN.at.y + onRun(z) + 0.1 }, { own: { ...OWN[own], name: 'Nam’s man' }, facing: turn(PI), ...as }); } });
+  const band = new Band(t, { foes: 'card-room-backers', den: ID, groups: [2, 2, 2], near: 3.4, out: (h) => RUN.from(h).y < -FLIGHT.rise - 0.9, sends(i, as) { const [x, z, own] = BACKERS[i]; return fight.spawn('cleaver_boy', shownLevel(t.quest), { ...on(x, z), y: RUN.at.y + onRun(z) + 0.1 }, { own: { ...OWN[own], name: 'Nam’s man' }, facing: turn(PI), ...as }); } });
   t.scene('backers');
   return {
     tick(dt) { /* (mission 3 begins on this very flight: they are not in its way) */ if (amid(t.o)) { if (!gone) band.end(); gone = true; return; } gone = false; band.tick(); quiet = band.left.length ? 0 : quiet + dt; if (quiet > 0.6 && t.o.near(STEP, 4.2)) t.done(); },

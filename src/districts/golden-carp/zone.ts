@@ -14,7 +14,7 @@ const camp = (id: string, name: string, x: number, y: number, z: number, roof: B
 /** the Golden Carp Boys, and the three who lead them */
 const DEALER = { elite: true, name: 'The Dealer', hp: OWN.dashsword!.hp * 2.6, dmg: 1.2, look: 'doorman' }, BLADE = { elite: true, name: 'Night Blade', hp: OWN.spear!.hp * 2.6, dmg: 1.2 }, WINCH = { elite: true, name: 'Cable Hand', hp: OWN.docker!.hp * 4, dmg: 1.35 };
 export const zone: Ground = {
-  id: card.id, name: 'The Golden Carp', levels: [15, 17], fixed: true, closed: true, rares: [], spots: card.spots, people, quiet: [card.spots.stop!.at],
+  id: card.id, name: 'The Golden Carp', levels: [15, 17], closed: true, rares: [], spots: card.spots, people, quiet: [card.spots.stop!.at],
   finds: {
     views: [{ id: 'deck', name: 'Under the neon carp', on: card.spots.view!, from: -.5, to: .5, shows: 120, down: .3 }, { id: 'terrace', name: 'The canyon from the gate', on: card.spots.river!, from: -.5, to: .5, shows: 90, down: .3 }],
     hidden: [{ id: 'safe', look: 'iron-chest', on: card.spots['find 1']!, holds: { pockets: 24 } }, { id: 'ice', look: 'kitbag', on: card.spots['find 2']!, holds: { pockets: 12 } }, { id: 'winch', look: 'red-chest', on: card.spots['find 3']!, holds: { pockets: 16 } }, { id: 'coal', look: 'satchel', on: card.spots['find 4']!, holds: { pockets: 12 } }],

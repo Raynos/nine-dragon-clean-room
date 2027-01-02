@@ -28,9 +28,9 @@ async function zone(parts?: readonly Part[], { level = 1, played = ALONE, ...mor
 /** (the heads for whoever is in trouble come from elsewhere) */
 const heads = (): Promise<void> => new Promise((done) => setTimeout(done, 20));
 describe('the open zone', () => {
-  it('finds its parts by folder, and holds the camps to a new hero\'s level', async () => {
+  it('finds its parts by folder, and shows a new hero the camps with the levels they have', async () => {
     expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'stories'])); const { open, mmo, haul } = await zone(); open.tick(1 / 60);
-    expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1, 1, 1]); expect(mmo.marks.some((m) => m.kind === 'elite'), 'the hard ones stay away yet').toBe(false);
+    expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual(GROUND.camps.filter((c) => !c.hard).map((c) => c.level)); expect(mmo.marks.some((m) => m.kind === 'elite'), 'the hard ones stay away yet').toBe(false);
     expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
   });
   it('knows where the loser of a fight gets up, and forgets it when he is beaten in the street the next time', async () => {

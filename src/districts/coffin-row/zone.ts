@@ -21,7 +21,7 @@ const of = (den: string) => (f: Foe): boolean => f.den === den, beat = on('low',
 
 export const zone: Ground = {
   id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds, races: [RACE], keepers: ['noodles', 'tea'],
-  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  // (a camp keeps its level, whoever comes)
   // (the stair in the rock comes out at z -59.9, between the two crews of the lower road: at its mouth both are asleep, and whoever steps back from one by 8 m has not met the
   // other. The cable crew stood on the upper road until a footbridge came out there, and nobody steps off a bridge into three men. Their hook men stand at the far end: a line
   // pulls him away from the other crew, not towards it)

@@ -15,7 +15,7 @@ export const zone: Ground = {
     views: [{ id: 'gorge', name: 'The city from the east stair', on: S.gorge!, from: -1.8, to: -.4, shows: 120, down: .1 }, { id: 'roofs', name: 'Over the roofs from the ring road', on: S.roofs!, from: -1.8, to: -.4, shows: 120, down: .1 }],
     hidden: [{ id: 'cards', look: 'satchel', on: S['find 1']!, holds: { pockets: 12 } }, { id: 'toll', look: 'suitcase', on: S['find 2']!, holds: { pockets: 16 } }, { id: 'shrine', look: 'bundle', on: S['find 3']!, holds: { pockets: 12 } }],
   },
-  camps: [{ id: TOLL, name: 'Toll men', level: 14, respawn: 75, mark: M, box: { min: { x: 191.8, y: Y - 1.5, z: 170.6 }, max: { x: 202.6, y: Y + 3, z: 182.8 } }, bands: [
+  camps: [{ id: TOLL, name: 'Toll men', level: 14, /* (missions 3 and 4 lead past them: whoever is three levels below them they let by, until he strikes) */ lets: 11, respawn: 75, mark: M, box: { min: { x: 191.8, y: Y - 1.5, z: 170.6 }, max: { x: 202.6, y: Y + 3, z: 182.8 } }, bands: [
     [man('cleaver', -1.8, -.8), man('tollgun', 1.6, -1.4), man('runner', .2, 1.8)], [man('docker', -1.4, .9), man('cleaver', 1.4, 1.2), man('tollgun', 0, -2)], [{ ...man('tollgun', .2, .2), own: HEAD }, man('docker', -2, -1), man('cleaver', 1.8, 1)],
   ] }],
   jobs: [
