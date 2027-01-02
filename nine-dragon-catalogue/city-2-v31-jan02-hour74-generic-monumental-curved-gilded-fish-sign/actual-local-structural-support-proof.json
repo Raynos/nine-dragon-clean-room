@@ -1,0 +1,47 @@
+{
+  "scope": "Actual local binary geometry checks; no engineering, electrical or original source placement claim.",
+  "results": [
+    {
+      "file": "monumental-curved-golden-river-fish-light-art-on-twin-mounted-steel-chassis.glb",
+      "groups": {
+        "bothTwinUprightBaseplatesActualPositiveOverlap": {
+          "pass": 18,
+          "total": 18
+        },
+        "bothTwinMountFeetActualPositiveOverlap": {
+          "pass": 18,
+          "total": 18
+        },
+        "bothRearBraceGroundFootings": {
+          "pass": 6,
+          "total": 6
+        },
+        "mainCrossrailAndBothUprightPositiveOverlap": {
+          "pass": 12,
+          "total": 12
+        },
+        "allNineMetalSupportBracketSockets": {
+          "pass": 27,
+          "total": 27
+        },
+        "allNineGlowingTubetoSocketPositiveOverlap": {
+          "pass": 27,
+          "total": 27
+        },
+        "openBelowSignNotSolidBackWall": {
+          "pass": 145,
+          "total": 145
+        },
+        "everySmallScaleFinEyeAndGillRearMountSocketOverlap": {
+          "pass": 81,
+          "total": 81
+        },
+        "everySmallScaleFinEyeAndGillGlowingTubeSocketOverlap": {
+          "pass": 81,
+          "total": 81
+        }
+      },
+      "pass": true
+    }
+  ]
+}

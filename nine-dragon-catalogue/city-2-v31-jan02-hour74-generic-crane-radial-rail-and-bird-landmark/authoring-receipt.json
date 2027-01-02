@@ -1,0 +1,141 @@
+[
+  {
+    "file": "fixed-ochre-tower-crane-triangular-jib-and-irregular-hollow-industrial-clinker-heap.glb",
+    "sha256": "ea952eaa6a6db4c3a5fb3f97d669ad890e7f564ab6d651f443f53efe6595f388",
+    "components": 537,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8510,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -12.268475960743043,
+        -0.4711758276969722,
+        -7.838553046609049
+      ],
+      [
+        16.13621173606528,
+        29.470000000000002,
+        5.474035716685158
+      ]
+    ],
+    "bytes": 1157912,
+    "roles": {
+      "anchored reinforced footing": 1,
+      "raised steel foot collar": 1,
+      "four lattice leg anchors": 4,
+      "four principal angle-section mast legs": 4,
+      "attached dark steel flange of mast legs": 4,
+      "alternating mast diagonal cross bracing": 48,
+      "horizontal mast bay tie": 48,
+      "riveted mast splice plates": 16,
+      "fixed rotating-form bearing visual plate": 1,
+      "cab lower floor": 1,
+      "cab upper cap": 1,
+      "cab lower enclosure": 1,
+      "cab opaque inset glass": 2,
+      "cab window steel mullion": 6,
+      "cab end opaque glazing": 2,
+      "cab end mullion": 6,
+      "full long lower jib chord and rear tail": 2,
+      "full upper apex chord": 1,
+      "individual triangular jib web": 52,
+      "lower jib zig-zag transverse stiffness": 13,
+      "fixed stacked rear balance blocks": 5,
+      "fixed tall kingpost pair": 2,
+      "non-operating diagonal outline stay": 2,
+      "kingpost cap": 1,
+      "single closed hollow jagged clinker mound": 1,
+      "angular detached clinker chunks": 124,
+      "embedded irregular angular fractured slag boulders": 173,
+      "isolated hardened hot mineral seam": 15
+    }
+  },
+  {
+    "file": "wide-radial-industrial-ground-and-five-fixed-wall-pipe-spans-with-open-curved-rail-route.glb",
+    "sha256": "7b7569e99534c08001c6db67682d0f64e081c33d11857a911ff91cfcdca810be",
+    "components": 759,
+    "componentClosedPositiveVolume": true,
+    "triangles": 17476,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -35.25934819954902,
+        -1.03,
+        -13.084251068023342
+      ],
+      [
+        36.386200345334665,
+        7.4,
+        13.749999496562502
+      ]
+    ],
+    "bytes": 1787320,
+    "roles": {
+      "continuous physical radial working terrace": 26,
+      "upper worn cooling yard paving": 26,
+      "separate open rail ballast ground": 26,
+      "outer pedestrian service paving": 26,
+      "deep outer weathered terrace fascia": 26,
+      "radial opaque structural wall buttress body": 26,
+      "worn reddish masonry wall lower belt": 26,
+      "upper wall arrest course": 26,
+      "deep vertical fixed structural wall pilaster": 13,
+      "fixed continuous rail head": 144,
+      "fixed continuous rail lower flange": 144,
+      "individual radial track sleepers": 72,
+      "fixed warm wall pipe full arc": 10,
+      "heavy fixed pipe collar": 20,
+      "fixed wall pipe anchor plate": 15,
+      "short fixed bracket strut": 15,
+      "short fixed bracket upper saddle": 15,
+      "low asymmetrical cooled cast slag rings": 90,
+      "hardened rough cooled slag cap": 9,
+      "three independent radial terrace connection treads": 3,
+      "raised side service landing": 1
+    }
+  },
+  {
+    "file": "monumental-backbraced-sculptural-luminous-bird-glass-landmark-and-fixed-service-scaffold.glb",
+    "sha256": "126703b687b439a6f002355a63a4b24481e9d5eef37a41b3ce2bc8c4565458b1",
+    "components": 165,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16334,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -4.965,
+        0.0,
+        -1.95
+      ],
+      [
+        4.965,
+        5.72,
+        0.697270772144586
+      ]
+    ],
+    "bytes": 1958180,
+    "roles": {
+      "individual tapered mineral bearing foot": 10,
+      "bearing baseplate": 10,
+      "tall scaffold primary post": 10,
+      "front and rear scaffold ties": 15,
+      "rear ground bearing inclined scaffold foot": 4,
+      "rear diagonal bearing plinth": 4,
+      "rear foot to scaffold lower tie": 4,
+      "continuous backing scaffold horizontal beams": 10,
+      "rear diagonal scaffold web": 16,
+      "separate narrow rear maintenance plank": 3,
+      "support below rear maintenance plank": 15,
+      "full sweeping luminous outer wing feather": 14,
+      "independent lower returning wing feather edge": 14,
+      "inner narrow rose feather line": 6,
+      "curved luminous body and neck outer profile": 1,
+      "bright head eye": 1,
+      "separated luminous crown crest": 3,
+      "nested mantle colored bands": 4,
+      "five full open swaying tail lines": 5,
+      "inner contrasting long tail accent": 4,
+      "fixed dark ceramic tube standoffs": 12
+    }
+  }
+]

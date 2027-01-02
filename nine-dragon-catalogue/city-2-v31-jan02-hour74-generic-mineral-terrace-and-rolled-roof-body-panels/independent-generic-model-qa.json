@@ -1,0 +1,280 @@
+[
+  {
+    "file": "cast-mineral-terrace-flank-lining.glb",
+    "sha256": "b4deb4ed5ea36b11fbc8fc0eb68e81921544a932529d716ca87daca897bbc8c6",
+    "triangles": 1556,
+    "materials": [
+      {
+        "name": "old_lime_dado",
+        "triangles": 120,
+        "minTriangleAreaM2": 0.0025144536048173904,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_lime_shadow",
+        "triangles": 1116,
+        "minTriangleAreaM2": 0.001574998488649726,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_lime_ochre",
+        "triangles": 240,
+        "minTriangleAreaM2": 0.0032504780683666468,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_lime_salt",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.004799995571374893,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a641f9da7a5777ed0b5ff1995419d4027156c4a7ae5e7154faa90ee9435cb48b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "00f33588d3e93daa2c8f2d517ece749002558243a7f2dea6c7ec21e573d23249",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b71dd2b33cee3b27d692e0cd8a225ee451238da9f02f47ed89d00c8c385f600a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7df78b77ae3c260eab0421d2bd3a2cfa1fc13601527932b952a579f9f7f52567",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6abd62d292b567238bc8ccf02532de3263e3c1902f3397044e80a497c7f289a5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "696ee4159148ba25bb838879fd8815e4cc37644486f251991d23cb41faedbdc6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "e417836614d50f2819ff635e1fbde9f582ea89493e6eee3eaae6b4741f4db23a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "1986c646abd60c2c0cb501c14445f3a8bdf0bb80a44c5b4dc7459eed0f7c4581",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "rolled-seam-rooftop-sheet-wall-panel.glb",
+    "sha256": "17a7f6fb89691a6b4f8222ace347604a5386fc37ec7721b58b86503d92eb14a9",
+    "triangles": 1900,
+    "materials": [
+      {
+        "name": "oxide_russet_sheet",
+        "triangles": 208,
+        "minTriangleAreaM2": 0.001956556225195527,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_sheet_joint",
+        "triangles": 1328,
+        "minTriangleAreaM2": 0.0011000001104548573,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_teal_sheet",
+        "triangles": 280,
+        "minTriangleAreaM2": 0.0018077942077070475,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "salt_bleached_sheet",
+        "triangles": 84,
+        "minTriangleAreaM2": 0.0026822008658200502,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fb6ac9cd137d7ea4a619e9030a42fd4d0c1a542b6d36cebf7c5da519c83bb1d9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "17d6e1fcf316dadb88c199ab7bbc195fc583cc995a5e35cefa9295248e8d94af",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "c020d8cbfea9b65cb37d9695dac6e306aee8b4490eb3ad615acd0bb4604df50f",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "22b80602f225d697f110659d5e63fa34c573ee317238683f58dfa6697662d2f1",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "f486c8aa02d03ee6dded429ac6d6c2bd99249bd1b47ca4ab1107d8858e725123",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "432a27bfe10fb63a27f60bd471b908fda0353d9a650acb5503c8fe7b87e2a701",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "2627969176ca343c8181c1eb99b1c74b3fac6265f7a16d8d7024189a009b979a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "acae3920dd85c7fabe0159c9b9d0b4fda3bd713c1a0c908047cad8a7498ea74d",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "occupied-rooftop-mineral-wall-panel.glb",
+    "sha256": "5ae4afaa62ee6d6e0dfd591ea6d59d25553233874d3603d92181a07ca70d887f",
+    "triangles": 1148,
+    "materials": [
+      {
+        "name": "muted_green_plaster",
+        "triangles": 120,
+        "minTriangleAreaM2": 0.0027999994345009327,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "plaster_damp_joint",
+        "triangles": 836,
+        "minTriangleAreaM2": 0.001289998646825552,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "worn_cream_plaster",
+        "triangles": 192,
+        "minTriangleAreaM2": 0.0024413145147264004,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d7e88764021ef35ab09633b928be13cb89d79fc271d227bb4eceb184b6a71cca",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "2c1b2316112ee6317d562d0dfefb1fd8caef339cedb8cad2ae49594270d752bd",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "cd32fe7a043d35501cdd028119f043cb5b235079f0c44475f059d38732e9c314",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "628b904723985a675ab537e39a8aba4fb856228dee9a36f0673356840f4af0ae",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "adee41f07f4c9fb5ed4dc6f27be3032d08d8926fa15c78f0dbd9c55f2f07abf8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b72c29a781136b2da924eec55829e9442ee5c1c72ceb7ffaa0ec0cfd6b301098",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

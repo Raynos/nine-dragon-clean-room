@@ -1,0 +1,358 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 1,
+  "triangleTotal": 40684,
+  "byteTotal": 5138368,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "monumental-curved-golden-river-fish-light-art-on-twin-mounted-steel-chassis.glb",
+      "sha256": "50b6d848d6843da1c084b1d1ac6761691b909d66f6ba81bb4cb5426010c73c2d",
+      "triangles": 40684,
+      "vertices": 105497,
+      "textureDimensions": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "sign_min_sandstone-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007697590190932016,
+            0.008600786114970923
+          ]
+        },
+        {
+          "name": "sign_min_sandstone-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005197718851320055,
+            0.006021466985744428
+          ],
+          "normalDecodeMaxUnitError": 0.004128348802530546
+        },
+        {
+          "name": "sign_min_sandstone-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005063107920333488,
+            0.005919664453707992
+          ],
+          "occlusionMin": 0.8352941176470589,
+          "roughnessRange": [
+            0.8549019607843137,
+            0.9882352941176471
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "sign_blackened_steel-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028318151407544638,
+            0.001690436673357007
+          ]
+        },
+        {
+          "name": "sign_blackened_steel-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020855848901240254,
+            0.0022941755442334386
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "sign_blackened_steel-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005035285111419896,
+            0.005851152797076836
+          ],
+          "occlusionMin": 0.8509803921568627,
+          "roughnessRange": [
+            0.8313725490196079,
+            0.9568627450980393
+          ],
+          "metallicRange": [
+            0.23921568627450981,
+            0.23921568627450981
+          ]
+        },
+        {
+          "name": "sign_weathered_patina-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00422681539807524,
+            0.0028628544593690495
+          ]
+        },
+        {
+          "name": "sign_weathered_patina-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020540630950542918,
+            0.002280022901549068
+          ],
+          "normalDecodeMaxUnitError": 0.0019204934149974484
+        },
+        {
+          "name": "sign_weathered_patina-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0050756523081673605,
+            0.0061351706036745415
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.8117647058823529,
+            0.9372549019607843
+          ],
+          "metallicRange": [
+            0.2196078431372549,
+            0.2196078431372549
+          ]
+        },
+        {
+          "name": "sign_bronze_socket-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004997169471463126,
+            0.0029067598167876072
+          ]
+        },
+        {
+          "name": "sign_bronze_socket-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020326733055426867,
+            0.002271820801811535
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "sign_bronze_socket-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005176811538263599,
+            0.005963248160156452
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.6980392156862745,
+            0.8235294117647058
+          ],
+          "metallicRange": [
+            0.2980392156862745,
+            0.2980392156862745
+          ]
+        },
+        {
+          "name": "sign_dark_amber-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005082085327569348,
+            0.0031552351911893367
+          ]
+        },
+        {
+          "name": "sign_dark_amber-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002080116823632337,
+            0.002324410735422775
+          ],
+          "normalDecodeMaxUnitError": 0.0019204934149974484
+        },
+        {
+          "name": "sign_dark_amber-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005094790540888272,
+            0.006088370387525088
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.615686274509804,
+            0.7490196078431373
+          ],
+          "metallicRange": [
+            0.2196078431372549,
+            0.2196078431372549
+          ]
+        },
+        {
+          "name": "golden_sign_glow-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00816816556018733,
+            0.005873829190468839
+          ]
+        },
+        {
+          "name": "golden_sign_glow-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020489166795327023,
+            0.0022764847408779753
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "golden_sign_glow-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005228275693479491,
+            0.006038836138129793
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.28627450980392155,
+            0.4117647058823529
+          ],
+          "metallicRange": [
+            0.03137254901960784,
+            0.03137254901960784
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999589964406,
+      "minimumAbsoluteUVTriangleDeterminant": 1.6991152108403185e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 5138368,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}

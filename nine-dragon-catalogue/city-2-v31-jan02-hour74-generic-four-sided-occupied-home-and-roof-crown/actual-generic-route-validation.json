@@ -1,0 +1,28 @@
+{
+  "scope": "Actual independent local housing GLB: frontmost ray proves physical inset window face behind broad wall surface on all four elevations; adjacent opaque coverage independently tested; no source fit, game admission or gameplay claim.",
+  "file": "four-sided-heavily-weathered-occupied-corner-housing-with-true-recesses-and-layered-roof-silhouettes.glb",
+  "sha256": "edaaeef047ba2cc1f0ff867ff95e47dc8f7c31e5ac25866e8cd00bc0e170eb15",
+  "results": [
+    {
+      "side": 0,
+      "verifiedActualRecessRays": 48,
+      "verifiedAdjacentClosedWallRays": 20
+    },
+    {
+      "side": 1,
+      "verifiedActualRecessRays": 36,
+      "verifiedAdjacentClosedWallRays": 16
+    },
+    {
+      "side": 2,
+      "verifiedActualRecessRays": 54,
+      "verifiedAdjacentClosedWallRays": 20
+    },
+    {
+      "side": 3,
+      "verifiedActualRecessRays": 42,
+      "verifiedAdjacentClosedWallRays": 16
+    }
+  ],
+  "totalActualRayCount": 252
+}

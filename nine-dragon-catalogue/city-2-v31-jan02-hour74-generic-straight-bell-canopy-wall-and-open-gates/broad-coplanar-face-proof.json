@@ -1,0 +1,14 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates.glb",
+      "actualSHA256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+      "exactCandidatePairChecks": 2004,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

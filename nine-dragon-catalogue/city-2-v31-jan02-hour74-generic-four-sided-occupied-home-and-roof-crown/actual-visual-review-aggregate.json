@@ -1,0 +1,33 @@
+{
+  "scope": "Actual six-angle independent local GLB CPU diagnostic, embedded PBR and geometry shadows; no current source position or gameplay.",
+  "imageSHA256": "8408e3210f5f5847662c2976b24ab910775b89fd9ce28079afb0c470c49ce8ad",
+  "visiblePixelCounts": [
+    {
+      "view": "FRONT NEAR",
+      "visiblePixels": 131862
+    },
+    {
+      "view": "SAME ANGLE DISTANCE",
+      "visiblePixels": 24647
+    },
+    {
+      "view": "REAR NEAR",
+      "visiblePixels": 138330
+    },
+    {
+      "view": "EXPOSED ROOF",
+      "visiblePixels": 77637
+    },
+    {
+      "view": "SIDE LOW",
+      "visiblePixels": 143621
+    },
+    {
+      "view": "SIDE HIGH",
+      "visiblePixels": 117074
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "edaaeef047ba2cc1f0ff867ff95e47dc8f7c31e5ac25866e8cd00bc0e170eb15"
+}

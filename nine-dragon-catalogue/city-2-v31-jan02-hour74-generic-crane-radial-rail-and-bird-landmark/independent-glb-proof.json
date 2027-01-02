@@ -1,0 +1,74 @@
+[
+  {
+    "file": "fixed-ochre-tower-crane-triangular-jib-and-irregular-hollow-industrial-clinker-heap.glb",
+    "sha256": "ea952eaa6a6db4c3a5fb3f97d669ad890e7f564ab6d651f443f53efe6595f388",
+    "triangles": 8510,
+    "bytes": 1157912,
+    "materialPrimitives": 11,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.268475532531738,
+        -0.47117581963539124,
+        -7.838552951812744
+      ],
+      [
+        16.136211395263672,
+        29.469999313354492,
+        5.474035739898682
+      ]
+    ]
+  },
+  {
+    "file": "wide-radial-industrial-ground-and-five-fixed-wall-pipe-spans-with-open-curved-rail-route.glb",
+    "sha256": "7b7569e99534c08001c6db67682d0f64e081c33d11857a911ff91cfcdca810be",
+    "triangles": 17476,
+    "bytes": 1787320,
+    "materialPrimitives": 17,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -35.25934982299805,
+        -1.0299999713897705,
+        -13.084251403808594
+      ],
+      [
+        36.386199951171875,
+        7.400000095367432,
+        13.749999046325684
+      ]
+    ]
+  },
+  {
+    "file": "monumental-backbraced-sculptural-luminous-bird-glass-landmark-and-fixed-service-scaffold.glb",
+    "sha256": "126703b687b439a6f002355a63a4b24481e9d5eef37a41b3ce2bc8c4565458b1",
+    "triangles": 16334,
+    "bytes": 1958180,
+    "materialPrimitives": 10,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -4.965000152587891,
+        0.0,
+        -1.9500000476837158
+      ],
+      [
+        4.965000152587891,
+        5.71999979019165,
+        0.6972707509994507
+      ]
+    ]
+  }
+]

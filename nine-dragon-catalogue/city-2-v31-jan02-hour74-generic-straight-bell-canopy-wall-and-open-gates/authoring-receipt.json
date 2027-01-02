@@ -1,0 +1,53 @@
+[
+  {
+    "file": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates.glb",
+    "sha256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+    "components": 425,
+    "componentClosedPositiveVolume": true,
+    "triangles": 24832,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -3.6,
+        -0.48,
+        -12.6
+      ],
+      [
+        3.805,
+        4.325,
+        12.645000000000001
+      ]
+    ],
+    "bytes": 2451512,
+    "roles": {
+      "complete stone bearing terrace floor": 1,
+      "weathered broad individual paving slabs": 25,
+      "raised paving edge course": 50,
+      "continuous solid masonry pier backing behind split weathered courses": 1,
+      "long pier-side masonry wall body": 12,
+      "pier lower aged green mineral band": 12,
+      "pier vertical structural pilaster": 4,
+      "heavy top masonry wall coping": 6,
+      "fixed outer cane stone plinth": 6,
+      "six tall independent outer bamboo support poles": 6,
+      "visible cane culm joint": 36,
+      "real wall anchor plate": 6,
+      "six complete over-lane cane cross bars": 6,
+      "cross cane rope joint binding": 24,
+      "individual fine bell suspension cord": 45,
+      "closed thin curved hollow bell glazing envelope": 45,
+      "tiny individual lower chime ring cord": 45,
+      "thin separate folded hanging paper streamer": 45,
+      "separate arch shoulder masonry walls": 2,
+      "true arch jamb lower column": 2,
+      "true half-round masonry arch ring wedge": 18,
+      "upper masonry shoulder above the side walls": 2,
+      "arched masonry solid spandrel backing": 18,
+      "arch full width slim upper stone coping": 1,
+      "yard gate shoulder solid masonry wall": 2,
+      "yard gate shoulder tiled coping": 2,
+      "yard gate timber jamb": 2,
+      "open opposite red yard gate overhead wooden lintel": 1
+    }
+  }
+]

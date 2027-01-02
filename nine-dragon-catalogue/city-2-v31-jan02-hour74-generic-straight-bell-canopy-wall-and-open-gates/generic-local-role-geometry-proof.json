@@ -1,0 +1,4042 @@
+{
+  "scope": "Independent local indexed mesh ray checks of true open north/south route, floor, wall, six structural canopy crossbars/anchors, 45 individual bell shell and streamer geometries, physical arch and gate caps. No source fitting, actual collision, dynamics or performance claims.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates.glb",
+      "actualSHA256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            -0.9,
+            0.6,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            -0.9,
+            1.2,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            -0.9,
+            1.9,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            -0.9,
+            2.35,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.0,
+            0.6,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.0,
+            1.2,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.0,
+            1.9,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.0,
+            2.35,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.9,
+            0.6,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.9,
+            1.2,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.9,
+            1.9,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical open entry arch and opposite gate route",
+          "origin": [
+            0.9,
+            2.35,
+            -13.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 25.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -6.571428571428571
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -6.571428571428571
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -6.571428571428571
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -6.571428571428571
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -6.571428571428571
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -6.571428571428571
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -4.928571428571429
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -4.928571428571429
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -4.928571428571429
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -4.928571428571429
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-iron-mineral-wall",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -4.928571428571429
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-iron-mineral-wall",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -4.928571428571429
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-iron-mineral-wall",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -3.2857142857142865
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -3.2857142857142865
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -3.2857142857142865
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -3.2857142857142865
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -3.2857142857142865
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -3.2857142857142865
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            -1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            -1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            -1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            -1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            -1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            -1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            1.6428571428571423
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            1.6428571428571423
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            3.2857142857142847
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            3.2857142857142847
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            3.2857142857142847
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            3.2857142857142847
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            3.2857142857142847
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            3.2857142857142847
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            4.928571428571427
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            4.928571428571427
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            4.928571428571427
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "dark-wet-stone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            4.928571428571427
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            4.928571428571427
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            4.928571428571427
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            6.571428571428569
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            6.571428571428569
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            6.571428571428569
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            6.571428571428569
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            6.571428571428569
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            6.571428571428569
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            8.214285714285715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "sandstone",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            8.214285714285715
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            9.857142857142858
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            9.857142857142858
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            -2.05,
+            0.5,
+            11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            0.0,
+            0.5,
+            11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous floor material walking strip",
+          "origin": [
+            2.05,
+            0.5,
+            11.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            0.8,
+            11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "dark-wet-stone",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            2.5,
+            11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous solid pier-side wall",
+          "origin": [
+            2.2,
+            3.9,
+            11.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "old-bell-arch-mineral",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            -10.18
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.62,
+            -10.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.8144362688288442,
+            -10.48931466708247
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.7491002586917372,
+            -10.47675004974841
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.7516494848992403,
+            -10.477240285557546
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.8144362688288447,
+            -10.48931466708247
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.280769230769231,
+            3.196888963642617,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.2747692307692313,
+            2.9708889636426172,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.5185314685314688,
+            3.0719813625872487,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.5125314685314688,
+            2.8381513625872485,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.7562937062937065,
+            2.9626227034219186,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.7502937062937065,
+            2.7209627034219186,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.00594405594405556,
+            3.0404978428998426,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.01194405594405556,
+            2.7910078428998424,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.7681818181818181,
+            3.054747840603912,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.7741818181818181,
+            2.828747840603912,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.5304195804195802,
+            3.0147824267598238,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.5364195804195802,
+            2.7809524267598236,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.2926573426573427,
+            3.155783690842454,
+            -10.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.2986573426573425,
+            2.914123690842454,
+            -10.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            -7.18
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.674832883673924,
+            -7.5
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.8692691525027683,
+            -7.48931466708247
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.8039331423656613,
+            -7.476750049748411
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.8064823685731644,
+            -7.477240285557547
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.8692691525027687,
+            -7.48931466708247
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.332208588957055,
+            3.1813076785286345,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.3262085889570554,
+            2.9474776785286343,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.6634969325153377,
+            3.061359887654708,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.6574969325153377,
+            2.819699887654708,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.99478527607362,
+            3.1171449114462564,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.98878527607362,
+            2.867654911446256,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.32607361963190185,
+            3.1004858625210434,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.32007361963190184,
+            2.8744858625210434,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.34263803680981564,
+            3.0258359423151724,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.34863803680981564,
+            2.792005942315172,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.0113496932515336,
+            3.134945582711706,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.0173496932515336,
+            2.893285582711706,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.6800613496932506,
+            3.0951321096345565,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.6860613496932506,
+            2.8456421096345563,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.3487730061349694,
+            3.1430334455525983,
+            -7.14
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.354773006134969,
+            2.9170334455525984,
+            -7.27
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            -1.5799999999999998
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.688169334161474,
+            -1.9
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.882605602990318,
+            -1.8893146670824699
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.817269592853211,
+            -1.8767500497484109
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.819818819060714,
+            -1.877240285557546
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.8826056029903184,
+            -1.88931466708247
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.280769230769231,
+            3.1167182978040913,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.2747692307692313,
+            2.8750582978040913,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.5185314685314688,
+            3.1568106967487224,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.5125314685314688,
+            2.907320696748722,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.7562937062937065,
+            3.124132037583392,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.7502937062937065,
+            2.898132037583392,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.00594405594405556,
+            3.0370071770613167,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.01194405594405556,
+            2.8031771770613165,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.7681818181818181,
+            3.1395771747653862,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.7741818181818181,
+            2.8979171747653862,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.5304195804195802,
+            3.099611760921297,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.5364195804195802,
+            2.8501217609212968,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.2926573426573427,
+            3.1522930250039276,
+            -1.54
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.2986573426573425,
+            2.9262930250039276,
+            -1.67
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            2.32
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.649916591616368,
+            2.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.844352860445212,
+            2.01068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.779016850308105,
+            2.023249950251589
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.7815660765156083,
+            2.022759714442454
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.8443528604452126,
+            2.01068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.332208588957055,
+            3.1730513864710783,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.3262085889570554,
+            2.923561386471078,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.6634969325153377,
+            3.1297835955971514,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.6574969325153377,
+            2.9037835955971514,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.99478527607362,
+            3.0205686193887007,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.98878527607362,
+            2.7867386193887005,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.32607361963190185,
+            3.0922295704634877,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.32007361963190184,
+            2.8505695704634877,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.34263803680981564,
+            3.0175796502576158,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.34863803680981564,
+            2.7680896502576156,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.0113496932515336,
+            3.03836929065415,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.0173496932515336,
+            2.81236929065415,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.6800613496932506,
+            3.163555817577001,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.6860613496932506,
+            2.9297258175770007,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.3487730061349694,
+            3.134777153495042,
+            2.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.354773006134969,
+            2.893117153495042,
+            2.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            6.7700000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.5890235689693606,
+            6.45
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.7834598377982047,
+            6.46068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.7181238276610977,
+            6.4732499502515894
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.720673053868601,
+            6.472759714442454
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.783459837798205,
+            6.46068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.332208588957055,
+            3.1146683638240704,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.3262085889570554,
+            2.8886683638240704,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.6634969325153377,
+            2.9947205729501447,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.6574969325153377,
+            2.7608905729501445,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.99478527607362,
+            3.0505055967416927,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.98878527607362,
+            2.8088455967416928,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.32607361963190185,
+            2.95716654781648,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.32007361963190184,
+            2.70767654781648,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.34263803680981564,
+            2.959196627610608,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.34863803680981564,
+            2.733196627610608,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.0113496932515336,
+            3.068306268007143,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.0173496932515336,
+            2.8344762680071427,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.6800613496932506,
+            3.028492794929993,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.6860613496932506,
+            2.786832794929993,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.3487730061349694,
+            2.999714130848035,
+            6.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.354773006134969,
+            2.750224130848035,
+            6.680000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six anchored outer support poles",
+          "origin": [
+            -2.97,
+            1.71,
+            11.32
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "deep-bamboo-joints",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "six separate wall anchor plates",
+          "origin": [
+            2.7,
+            3.5515728917634433,
+            11.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.6,
+          "first": "aged-bronze",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -2.3,
+            3.7460091605922874,
+            11.01068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            -0.8,
+            3.6806731504551804,
+            11.02324995025159
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            0.8,
+            3.6832223766626835,
+            11.022759714442454
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "six continuous overhead fixed transverse cane spans",
+          "origin": [
+            2.2,
+            3.746009160592288,
+            11.01068533291753
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "weathered-bamboo-cane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -2.280769230769231,
+            2.999291855406061,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -2.2747692307692313,
+            2.765461855406061,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -1.5185314685314688,
+            3.0393842543506917,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-teal",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -1.5125314685314688,
+            2.7977242543506917,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            -0.7562937062937065,
+            2.9300255951853615,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-jade",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            -0.7502937062937065,
+            2.6805355951853613,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.00594405594405556,
+            2.919580734663285,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-amber",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.01194405594405556,
+            2.693580734663285,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            0.7681818181818181,
+            3.022150732367356,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-rose",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            0.7741818181818181,
+            2.788320732367356,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            1.5304195804195802,
+            2.9821853185232663,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-blue",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            1.5364195804195802,
+            2.7405253185232663,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-cream",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct physical curved individual glass envelopes",
+          "origin": [
+            2.2926573426573427,
+            2.9581865826058973,
+            11.36
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.52,
+          "first": "luminous-glass-milk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "all 45 distinct suspended paper streamers",
+          "origin": [
+            2.2986573426573425,
+            2.708696582605897,
+            11.23
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.37,
+          "first": "paper-talisman-brick",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous single upper arch cap actual surface",
+          "origin": [
+            -1.25,
+            4.08,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous single upper arch cap actual surface",
+          "origin": [
+            -0.7,
+            4.08,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous single upper arch cap actual surface",
+          "origin": [
+            0.0,
+            4.08,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "bottle-green-ceramic",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "continuous single upper arch cap actual surface",
+          "origin": [
+            0.7,
+            4.08,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous single upper arch cap actual surface",
+          "origin": [
+            1.25,
+            4.08,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "north gate shoulder caps",
+          "origin": [
+            -2.4,
+            2.88,
+            12.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "north gate shoulder caps",
+          "origin": [
+            2.4,
+            2.88,
+            12.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "bottle-green-ceramic",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "true arch jamb solid side block",
+          "origin": [
+            -1.48,
+            0.83,
+            -11.61
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "old-concrete",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true arch jamb solid side block",
+          "origin": [
+            1.48,
+            0.83,
+            -11.61
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.6,
+          "first": "old-concrete",
+          "hits": 1,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

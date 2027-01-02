@@ -1,0 +1,27 @@
+{
+  "scope": "One independent large fixed sculptural sign assembly; no source placement or electrical simulation.",
+  "distinctDesignFamilies": 1,
+  "triangles": 40684,
+  "bytes": 5138368,
+  "models": [
+    {
+      "file": "monumental-curved-golden-river-fish-light-art-on-twin-mounted-steel-chassis.glb",
+      "sha256": "50b6d848d6843da1c084b1d1ac6761691b909d66f6ba81bb4cb5426010c73c2d",
+      "triangles": 40684,
+      "bytes": 5138368,
+      "localBounds": [
+        [
+          -6.150000095367432,
+          -0.03999999910593033,
+          -1.3200000524520874
+        ],
+        [
+          6.150000095367432,
+          5.800000190734863,
+          0.5600000023841858
+        ]
+      ],
+      "materials": 6
+    }
+  ]
+}

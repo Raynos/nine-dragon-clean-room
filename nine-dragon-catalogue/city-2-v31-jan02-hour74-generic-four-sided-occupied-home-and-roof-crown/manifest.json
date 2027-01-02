@@ -1,0 +1,27 @@
+{
+  "scope": "One freely authored local scenic four-sided housing building; no source dimensions, geometry, fit or installation.",
+  "distinctDesignFamilies": 1,
+  "triangles": 38772,
+  "bytes": 4186740,
+  "models": [
+    {
+      "file": "four-sided-heavily-weathered-occupied-corner-housing-with-true-recesses-and-layered-roof-silhouettes.glb",
+      "sha256": "edaaeef047ba2cc1f0ff867ff95e47dc8f7c31e5ac25866e8cd00bc0e170eb15",
+      "triangles": 38772,
+      "bytes": 4186740,
+      "localBounds": [
+        [
+          -10.069999694824219,
+          -0.2199999988079071,
+          -7.869999885559082
+        ],
+        [
+          10.069999694824219,
+          19.690000534057617,
+          7.869999885559082
+        ]
+      ],
+      "materials": 17
+    }
+  ]
+}

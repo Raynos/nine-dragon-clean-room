@@ -1,0 +1,20 @@
+{
+  "allByteIdentical": true,
+  "models": [
+    {
+      "file": "cast-mineral-terrace-flank-lining.glb",
+      "sha256": "b4deb4ed5ea36b11fbc8fc0eb68e81921544a932529d716ca87daca897bbc8c6",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "rolled-seam-rooftop-sheet-wall-panel.glb",
+      "sha256": "17a7f6fb89691a6b4f8222ace347604a5386fc37ec7721b58b86503d92eb14a9",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "occupied-rooftop-mineral-wall-panel.glb",
+      "sha256": "5ae4afaa62ee6d6e0dfd591ea6d59d25553233874d3603d92181a07ca70d887f",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}

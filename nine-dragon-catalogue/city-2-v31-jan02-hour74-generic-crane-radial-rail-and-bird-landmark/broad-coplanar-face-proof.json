@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "fixed-ochre-tower-crane-triangular-jib-and-irregular-hollow-industrial-clinker-heap.glb",
+      "actualSHA256": "ea952eaa6a6db4c3a5fb3f97d669ad890e7f564ab6d651f443f53efe6595f388",
+      "exactCandidatePairChecks": 1756,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "monumental-backbraced-sculptural-luminous-bird-glass-landmark-and-fixed-service-scaffold.glb",
+      "actualSHA256": "126703b687b439a6f002355a63a4b24481e9d5eef37a41b3ce2bc8c4565458b1",
+      "exactCandidatePairChecks": 780,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "wide-radial-industrial-ground-and-five-fixed-wall-pipe-spans-with-open-curved-rail-route.glb",
+      "actualSHA256": "7b7569e99534c08001c6db67682d0f64e081c33d11857a911ff91cfcdca810be",
+      "exactCandidatePairChecks": 7579,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

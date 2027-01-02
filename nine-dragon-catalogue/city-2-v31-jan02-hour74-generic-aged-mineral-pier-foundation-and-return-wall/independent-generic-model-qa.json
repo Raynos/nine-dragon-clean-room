@@ -1,0 +1,324 @@
+[
+  {
+    "file": "aged-vertical-cast-pier-relief-facing.glb",
+    "sha256": "c274bb0dd37c94a2007274eb94af42921cb94bb0c689ef7db90413edea38afd1",
+    "triangles": 2236,
+    "materials": [
+      {
+        "name": "moss_dark_ceramic_plinth",
+        "triangles": 120,
+        "minTriangleAreaM2": 0.0012037456035614014,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_aged_joint",
+        "triangles": 1442,
+        "minTriangleAreaM2": 0.0009999980684369802,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_ochre_mineral_belt",
+        "triangles": 90,
+        "minTriangleAreaM2": 0.0018718368373811245,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "cast_cool_old_lime",
+        "triangles": 304,
+        "minTriangleAreaM2": 0.0010024706134572625,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_warm_cast",
+        "triangles": 280,
+        "minTriangleAreaM2": 0.0010011127451434731,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "ff507bf103fa62341385a7caf50188fffd8f3056ed8f03af82de3dacf66e0fd6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "8809de0dce1ac69b9453517e715bf2c1d62e629dd4d17944735a10ae3fec49de",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "338e04ecaed96faf9389355e16be855d53af49643cc5beec4b2d8875c7d6db43",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "d91d5f728cf247f33dcbb69c31206ffb80508b03dde1563b16181cb6308bb40d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "d1a5edc2c0a64b4a00ce48c0c14ff5fb60505e75f5412baf496a0fd8c8d3e405",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "4872d99325847ca762ebd70cf384e3b8e14096a41c38bf7fb2d99469cb963a96",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "3131eb55e9ca32fff770419b7320dd0c7b0fc8c38e7297e5e16f1582c1d85928",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "9ff68f62d70a5a9cc3ce1ee556415e0e0ee442fe1d6fab53ecfae73533e1fd1c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "c3912ebf67a2a91a7cc630ceb782f9cd37afd60cd460060fcf31c3993192d0b7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "7c0b888c5c6af2fb9f96c0cf5725e67e1db3c5cb67c57fb89fe07d0a29cb6c75",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "waterline-aged-structural-plinth-facing.glb",
+    "sha256": "2a351c2c71f5daa89073481702a3858d9a1582357b8d5b31f3df5de7ef11257d",
+    "triangles": 1764,
+    "materials": [
+      {
+        "name": "wet_mineral_runoff",
+        "triangles": 320,
+        "minTriangleAreaM2": 0.001522060134448111,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_aged_joint",
+        "triangles": 964,
+        "minTriangleAreaM2": 0.0014999986160546541,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "water_stained_foundation",
+        "triangles": 288,
+        "minTriangleAreaM2": 0.0020876533817499876,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "salt_bleached_foundation",
+        "triangles": 192,
+        "minTriangleAreaM2": 0.0016075493767857552,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "d23964e1b2f66b7a4da70fe614688eb96b5ce0636ad9d9602a53f7921c32d47e",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "62683215ae728b0d4dea97a960b4ad55721c24b02c3649a9903e97bfb90444b2",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "338e04ecaed96faf9389355e16be855d53af49643cc5beec4b2d8875c7d6db43",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "d91d5f728cf247f33dcbb69c31206ffb80508b03dde1563b16181cb6308bb40d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "776dc8a907ffb6007de4e56cca6c243686c88120bc5013da7a05c8eaa707041c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "719734fc2446df50e44e0fbbc09eb03b5759bd1a167c3c09a78658a7d56f6519",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "2c4a5c79eeb1545d67c92dbb1fe8bd32c6202a7088a5792904c243c748b27c7b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "ae4b790bc05f791a06feeb9a3b4c5c418044bb5b9c7075187a9c6ee580be08aa",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "long-return-aged-mineral-course-facing.glb",
+    "sha256": "8a6755944931a0a7d4965252c02ac79d652e7adcb8efbe6b1bef15e7644f3ec6",
+    "triangles": 3324,
+    "materials": [
+      {
+        "name": "moss_dark_ceramic_plinth",
+        "triangles": 200,
+        "minTriangleAreaM2": 0.0018259811913594604,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_aged_joint",
+        "triangles": 1774,
+        "minTriangleAreaM2": 0.0014999971026554704,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_stone_return",
+        "triangles": 100,
+        "minTriangleAreaM2": 0.0015245035756379366,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_stone_return",
+        "triangles": 1250,
+        "minTriangleAreaM2": 0.0015258113853633404,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "ff507bf103fa62341385a7caf50188fffd8f3056ed8f03af82de3dacf66e0fd6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "8809de0dce1ac69b9453517e715bf2c1d62e629dd4d17944735a10ae3fec49de",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "338e04ecaed96faf9389355e16be855d53af49643cc5beec4b2d8875c7d6db43",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "d91d5f728cf247f33dcbb69c31206ffb80508b03dde1563b16181cb6308bb40d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "9a9b107e7c38dd8025b5659ede24085ecef96ce6df957310df0dbdf2c3fc74e6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "f0149324c810529e8ceb0c2e480daee359f35344f0f0cc2f5183875c3b1e9370",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "bb5cbefb9f7d6cb959bed93bc27c31ba6371c5186772583d62e1b025b9472f76",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "5cdef83a12570fb6d8c46d4a25b4d566bb25cbe1eb36ca63683ceacb604bfd38",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "scope": "Fresh separate empty model directory; independent exact reproduction from source-neutral script",
+  "allModelBytesExact": true,
+  "models": [
+    {
+      "file": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates.glb",
+      "bytes": 2451512,
+      "sha256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+      "independentRebuildSHA256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+      "exactByteParity": true
+    }
+  ]
+}

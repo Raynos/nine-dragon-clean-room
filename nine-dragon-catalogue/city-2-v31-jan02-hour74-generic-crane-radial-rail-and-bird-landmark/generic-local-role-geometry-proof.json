@@ -1,0 +1,4283 @@
+{
+  "scope": "Independent exact local indexed mesh rays of static solid architecture, anchors, open lattice, full fixed jib, occupied cab and recessed mound, physically curved terraces and rail/pipe continuity, full scaffold structure and luminous art geometry. No source fitting, live visibility, gameplay, engineering or hardware operation approval.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "fixed-ochre-tower-crane-triangular-jib-and-irregular-hollow-industrial-clinker-heap.glb",
+      "actualSHA256": "ea952eaa6a6db4c3a5fb3f97d669ad890e7f564ab6d651f443f53efe6595f388",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "four actual solid anchored principal mast legs",
+          "origin": [
+            -8.06,
+            12.0,
+            -0.6100000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.74,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "individual anchored foot plate",
+          "origin": [
+            -8.06,
+            1.34,
+            -1.06
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "four actual solid anchored principal mast legs",
+          "origin": [
+            -8.06,
+            12.0,
+            1.51
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.74,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "individual anchored foot plate",
+          "origin": [
+            -8.06,
+            1.34,
+            1.06
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "four actual solid anchored principal mast legs",
+          "origin": [
+            -5.94,
+            12.0,
+            -0.6100000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.74,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "individual anchored foot plate",
+          "origin": [
+            -5.94,
+            1.34,
+            -1.06
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "four actual solid anchored principal mast legs",
+          "origin": [
+            -5.94,
+            12.0,
+            1.51
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.74,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "individual anchored foot plate",
+          "origin": [
+            -5.94,
+            1.34,
+            1.06
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            2.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            5.8,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            9.8,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            14.6,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            19.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unoccluded center of tall four-legged lattice",
+          "origin": [
+            -7.0,
+            22.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -11.4,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -11.4,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -8.6,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -8.6,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -5.0,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -5.0,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -0.9,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            -0.9,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            3.5,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            3.5,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            8.8,
+            24.88,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous fixed lower triangular jib chord",
+          "origin": [
+            8.8,
+            24.88,
+            0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "weathered-ochre-truss",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "fixed rear counterweight bank physically present",
+          "origin": [
+            -11.0,
+            23.91,
+            1.12
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.75,
+          "first": "old-concrete",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "fixed rear counterweight bank physically present",
+          "origin": [
+            -10.0,
+            23.91,
+            1.12
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.75,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "fixed cab opaque lateral glazed opening",
+          "origin": [
+            -5.7,
+            23.42,
+            1.37
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "kingpost cap supported at elevated height",
+          "origin": [
+            -7.0,
+            29.9,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "weathered-ochre-truss",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "central open caldera is recessed below upper rim, physical surface exists",
+          "first": "dark-slag-shell",
+          "pass": true,
+          "hits": 38
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            11.59,
+            9.0,
+            -0.9
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            10.975056603370573,
+            9.0,
+            1.0549999999999997
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            9.295000000000002,
+            9.0,
+            2.4861593287971555
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            7.0,
+            9.0,
+            3.0100000000000002
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            4.705000000000001,
+            9.0,
+            2.4861593287971555
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            3.024943396629427,
+            9.0,
+            1.0550000000000015
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            2.41,
+            9.0,
+            -0.8999999999999996
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "black-cinder",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            3.0249433966294252,
+            9.0,
+            -2.854999999999999
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            4.704999999999998,
+            9.0,
+            -4.2861593287971544
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            6.999999999999999,
+            9.0,
+            -4.8100000000000005
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            9.294999999999998,
+            9.0,
+            -4.286159328797157
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "major broad physical sloping stratified slag shell",
+          "origin": [
+            10.975056603370572,
+            9.0,
+            -2.8550000000000018
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 7.8,
+          "first": "dark-slag-shell",
+          "hits": 1,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "wide-radial-industrial-ground-and-five-fixed-wall-pipe-spans-with-open-curved-rail-route.glb",
+      "actualSHA256": "7b7569e99534c08001c6db67682d0f64e081c33d11857a911ff91cfcdca810be",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            23.782081189373322,
+            0.55,
+            -10.959475697925072
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            26.993809195655246,
+            0.55,
+            -8.253038332371545
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            30.817294917419446,
+            0.55,
+            -5.0310890876649665
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            32.843742349954475,
+            0.55,
+            -3.323455987970476
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            30.817294917419446,
+            0.6,
+            -5.0310890876649665
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            29.196136971391425,
+            0.48,
+            -6.397195567420553
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            29.807894686873695,
+            0.48,
+            -5.881683688267504
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            23.552672046067467,
+            4.1,
+            -11.152792652607467
+          ],
+          "direction": [
+            -0.7646971443528399,
+            0.0,
+            -0.644389848941316
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            21.112430547680443,
+            0.55,
+            -8.164166834350674
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            23.96362695604886,
+            0.55,
+            -5.0802279502436924
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            27.357908394582694,
+            0.55,
+            -1.4088721358306202
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            29.15687755700563,
+            0.55,
+            0.5369464458083151
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            27.357908394582694,
+            0.6,
+            -1.4088721358306202
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            25.91873306464435,
+            0.48,
+            -2.965527001141762
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            26.46181809480976,
+            0.48,
+            -2.378110070835671
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            20.908773661368414,
+            4.1,
+            -8.384448183215458
+          ],
+          "direction": [
+            -0.6788562877067666,
+            0.0,
+            -0.734271162882615
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            18.116649788644764,
+            0.55,
+            -5.721610011007471
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            20.56327130350997,
+            0.55,
+            -2.307808147542243
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            23.47591596406379,
+            0.55,
+            1.756241689916358
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            25.019617634157317,
+            0.55,
+            3.9101881037694284
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            23.47591596406379,
+            0.6,
+            1.756241689916358
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            22.240954627988973,
+            0.48,
+            0.033084558833913036
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            22.706977773677583,
+            0.48,
+            0.6833325328272899
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            17.941891109011532,
+            4.1,
+            -5.965453001254986
+          ],
+          "direction": [
+            -0.5825289321107641,
+            0.0,
+            -0.8128099674917212
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            14.8410156461682,
+            0.55,
+            -3.6695361438889798
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            16.845268563014066,
+            0.55,
+            0.021394666261056017
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            19.231283940211526,
+            0.55,
+            4.415359916439677
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            20.49587209012618,
+            0.55,
+            6.744161499034348
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            19.231283940211526,
+            0.6,
+            4.415359916439677
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            18.219613420279803,
+            0.48,
+            2.5523186503639437
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            18.601375880631394,
+            0.48,
+            3.255353090392518
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            14.697854723536354,
+            4.1,
+            -3.9331740588996986
+          ],
+          "direction": [
+            -0.477203075439492,
+            0.0,
+            -0.878793050035724
+          ],
+          "length": 2.0,
+          "first": "damp-industrial-cast-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            11.336127834236564,
+            0.55,
+            -2.039644240343886
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            12.867051850435711,
+            0.55,
+            1.8714005889344278
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            14.689580441148985,
+            0.55,
+            6.527406338075281
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            15.655520594227022,
+            0.55,
+            8.99508938511994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            14.689580441148985,
+            0.6,
+            6.527406338075281
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            13.916828318686559,
+            0.48,
+            4.5532599004395635
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            14.208432893200682,
+            0.48,
+            5.298220820302099
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            11.226776118793767,
+            4.1,
+            -2.319004585292337
+          ],
+          "direction": [
+            -0.36450571814265476,
+            0.0,
+            -0.9312011498281708
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            7.656127417792478,
+            0.55,
+            -0.8571117348963
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            8.690073885790174,
+            0.55,
+            3.2136320179472833
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            9.920962538168386,
+            0.55,
+            8.059755533237265
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            10.57333352392884,
+            0.55,
+            10.628200996340965
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            9.920962538168386,
+            0.6,
+            8.059755533237265
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            9.399065749560025,
+            0.48,
+            6.004999162754316
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            9.596007933940538,
+            0.48,
+            6.780378925200715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            7.582274098649784,
+            4.1,
+            -1.1478791458136968
+          ],
+          "direction": [
+            -0.24617773047564234,
+            0.0,
+            -0.9692247030579968
+          ],
+          "length": 2.0,
+          "first": "damp-industrial-cast-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            3.857860479286081,
+            0.55,
+            -0.14020556577924026
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            4.378857714430825,
+            0.55,
+            4.027355097363113
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            4.999092518174567,
+            0.55,
+            8.988736839199248
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            5.327816964158752,
+            0.55,
+            11.6182691623724
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            4.999092518174567,
+            0.6,
+            8.988736839199248
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            4.736112961387221,
+            0.48,
+            6.885110980660727
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            4.835350529986219,
+            0.48,
+            7.6789320593545085
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            3.8206463910614565,
+            4.1,
+            -0.43788847028940836
+          ],
+          "direction": [
+            -0.12404696074874859,
+            0.0,
+            -0.992276348367227
+          ],
+          "length": 2.0,
+          "first": "old-oil-dark-spall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            1.9043257726741342e-15,
+            0.55,
+            0.10000000000000142
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            2.1615016004950783e-15,
+            0.55,
+            4.299999999999997
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            2.4676633002819165e-15,
+            0.55,
+            9.299999999999997
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            2.629929001168941e-15,
+            0.55,
+            11.950000000000003
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "old-concrete",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            2.4676633002819165e-15,
+            0.6,
+            9.299999999999997
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            2.337850739572297e-15,
+            0.48,
+            7.18
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            2.3868366115381914e-15,
+            0.48,
+            7.979999999999997
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            1.885956070686924e-15,
+            4.1,
+            -0.1999999999999993
+          ],
+          "direction": [
+            -6.123233995736766e-17,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "damp-industrial-cast-wall",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -3.8578604792860913,
+            0.55,
+            -0.14020556577924026
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -4.378857714430836,
+            0.55,
+            4.027355097363113
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -4.999092518174581,
+            0.55,
+            8.988736839199248
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -5.327816964158766,
+            0.55,
+            11.6182691623724
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -4.999092518174581,
+            0.6,
+            8.988736839199248
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -4.736112961387233,
+            0.48,
+            6.885110980660727
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -4.835350529986232,
+            0.48,
+            7.6789320593545085
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -3.8206463910614663,
+            4.1,
+            -0.43788847028940836
+          ],
+          "direction": [
+            0.12404696074874891,
+            0.0,
+            -0.992276348367227
+          ],
+          "length": 2.0,
+          "first": "old-oil-dark-spall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -7.656127417792474,
+            0.55,
+            -0.8571117348963
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -8.69007388579017,
+            0.55,
+            3.2136320179472833
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -9.92096253816838,
+            0.55,
+            8.059755533237265
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -10.573333523928834,
+            0.55,
+            10.628200996340965
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -9.92096253816838,
+            0.6,
+            8.059755533237265
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -9.39906574956002,
+            0.48,
+            6.004999162754316
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -9.596007933940534,
+            0.48,
+            6.780378925200715
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -7.582274098649781,
+            4.1,
+            -1.1478791458136968
+          ],
+          "direction": [
+            0.24617773047564223,
+            0.0,
+            -0.9692247030579968
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -11.336127834236567,
+            0.55,
+            -2.039644240343886
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -12.867051850435717,
+            0.55,
+            1.8714005889344278
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -14.68958044114899,
+            0.55,
+            6.527406338075281
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -15.655520594227028,
+            0.55,
+            8.99508938511994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -14.68958044114899,
+            0.6,
+            6.527406338075281
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -13.916828318686562,
+            0.48,
+            4.5532599004395635
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -14.208432893200685,
+            0.48,
+            5.298220820302099
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -11.22677611879377,
+            4.1,
+            -2.319004585292337
+          ],
+          "direction": [
+            0.36450571814265487,
+            0.0,
+            -0.9312011498281708
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -14.841015646168197,
+            0.55,
+            -3.6695361438889798
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -16.845268563014063,
+            0.55,
+            0.021394666261056017
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -19.231283940211522,
+            0.55,
+            4.415359916439677
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -20.495872090126177,
+            0.55,
+            6.744161499034348
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -19.231283940211522,
+            0.6,
+            4.415359916439677
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -18.2196134202798,
+            0.48,
+            2.5523186503639437
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -18.60137588063139,
+            0.48,
+            3.255353090392518
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -14.69785472353635,
+            4.1,
+            -3.9331740588996986
+          ],
+          "direction": [
+            0.47720307543949186,
+            0.0,
+            -0.878793050035724
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -18.116649788644768,
+            0.55,
+            -5.721610011007474
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -20.563271303509975,
+            0.55,
+            -2.30780814754225
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -23.475915964063795,
+            0.55,
+            1.756241689916358
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -25.019617634157324,
+            0.55,
+            3.9101881037694213
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -23.475915964063795,
+            0.6,
+            1.756241689916358
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -22.240954627988977,
+            0.48,
+            0.03308455883390948
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -22.706977773677586,
+            0.48,
+            0.6833325328272863
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -17.941891109011536,
+            4.1,
+            -5.965453001254989
+          ],
+          "direction": [
+            0.5825289321107642,
+            0.0,
+            -0.8128099674917211
+          ],
+          "length": 2.0,
+          "first": "damp-industrial-cast-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -21.112430547680447,
+            0.55,
+            -8.164166834350677
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -23.963626956048866,
+            0.55,
+            -5.0802279502436996
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -27.357908394582697,
+            0.55,
+            -1.4088721358306238
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -29.156877557005636,
+            0.55,
+            0.5369464458083115
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -27.357908394582697,
+            0.6,
+            -1.4088721358306238
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -25.918733064644353,
+            0.48,
+            -2.9655270011417656
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -26.461818094809765,
+            0.48,
+            -2.3781100708356746
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -20.908773661368418,
+            4.1,
+            -8.384448183215461
+          ],
+          "direction": [
+            0.6788562877067668,
+            0.0,
+            -0.7342711628826148
+          ],
+          "length": 2.0,
+          "first": "dark-iron-mineral-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -23.782081189373322,
+            0.55,
+            -10.959475697925072
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -26.993809195655246,
+            0.55,
+            -8.253038332371545
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "dark-wet-stone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -30.817294917419446,
+            0.55,
+            -5.0310890876649665
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "black-cinder",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "wide physically traveled different radial ground bands",
+          "origin": [
+            -32.843742349954475,
+            0.55,
+            -3.323455987970476
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.95,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear continuous track side circulation",
+          "origin": [
+            -30.817294917419446,
+            0.6,
+            -5.0310890876649665
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -29.196136971391425,
+            0.48,
+            -6.397195567420553
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "actual continuous two dark fixed rail heads",
+          "origin": [
+            -29.807894686873695,
+            0.48,
+            -5.881683688267504
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.51,
+          "first": "black-iron",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "full tall original-role opaque radial wall",
+          "origin": [
+            -23.552672046067467,
+            4.1,
+            -11.152792652607467
+          ],
+          "direction": [
+            0.7646971443528399,
+            0.0,
+            -0.644389848941316
+          ],
+          "length": 2.0,
+          "first": "damp-industrial-cast-wall",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            19.008205584812693,
+            2.1,
+            -6.385002123796646
+          ],
+          "direction": [
+            -0.6111963210550705,
+            0.0,
+            -0.7914790313891753
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            19.008205584812693,
+            1.47,
+            -6.385002123796646
+          ],
+          "direction": [
+            -0.6111963210550705,
+            0.0,
+            -0.7914790313891753
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            17.240011455480897,
+            2.1,
+            -5.1157962259820025
+          ],
+          "direction": [
+            -0.5543412043562989,
+            0.0,
+            -0.8322895104185851
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            17.240011455480897,
+            1.47,
+            -5.1157962259820025
+          ],
+          "direction": [
+            -0.5543412043562989,
+            0.0,
+            -0.8322895104185851
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            15.387375758773237,
+            2.1,
+            -3.9733711451406144
+          ],
+          "direction": [
+            -0.49477092471939665,
+            0.0,
+            -0.8690234358475686
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            15.387375758773237,
+            1.47,
+            -3.9733711451406144
+          ],
+          "direction": [
+            -0.49477092471939665,
+            0.0,
+            -0.8690234358475686
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            10.710010760981724,
+            2.1,
+            -1.802300270403908
+          ],
+          "direction": [
+            -0.34437333636597184,
+            0.0,
+            -0.9388327887329933
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            10.710010760981724,
+            1.47,
+            -1.802300270403908
+          ],
+          "direction": [
+            -0.34437333636597184,
+            0.0,
+            -0.9388327887329933
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            8.64161169254645,
+            2.1,
+            -1.1247167820078303
+          ],
+          "direction": [
+            -0.27786532773461253,
+            0.0,
+            -0.9606200391637353
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            8.64161169254645,
+            1.47,
+            -1.1247167820078303
+          ],
+          "direction": [
+            -0.27786532773461253,
+            0.0,
+            -0.9606200391637353
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            6.530886014418566,
+            2.1,
+            -0.5934624156798769
+          ],
+          "direction": [
+            -0.20999633486876415,
+            0.0,
+            -0.9777021731292643
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            6.530886014418566,
+            1.47,
+            -0.5934624156798769
+          ],
+          "direction": [
+            -0.20999633486876415,
+            0.0,
+            -0.9777021731292643
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            1.4167741669331668,
+            2.1,
+            0.06771235478903037
+          ],
+          "direction": [
+            -0.045555439451227225,
+            0.0,
+            -0.9989618120510941
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            1.4167741669331668,
+            1.47,
+            0.06771235478903037
+          ],
+          "direction": [
+            -0.045555439451227225,
+            0.0,
+            -0.9989618120510941
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -0.7596597750002043,
+            2.1,
+            0.09072075437053684
+          ],
+          "direction": [
+            0.02442635932476541,
+            0.0,
+            -0.9997016319733291
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -0.7596597750002043,
+            1.47,
+            0.09072075437053684
+          ],
+          "direction": [
+            0.02442635932476541,
+            0.0,
+            -0.9997016319733291
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -2.93237290374043,
+            2.1,
+            -0.038553180553577704
+          ],
+          "direction": [
+            0.09428851780515851,
+            0.0,
+            -0.9955449138085666
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -2.93237290374043,
+            1.47,
+            -0.038553180553577704
+          ],
+          "direction": [
+            0.09428851780515851,
+            0.0,
+            -0.9955449138085666
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -8.008091564240049,
+            2.1,
+            -0.9487026985731042
+          ],
+          "direction": [
+            0.2574949056025739,
+            0.0,
+            -0.9662796559944339
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -8.008091564240049,
+            1.47,
+            -0.9487026985731042
+          ],
+          "direction": [
+            0.2574949056025739,
+            0.0,
+            -0.9662796559944339
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -10.090353049476024,
+            2.1,
+            -1.5824070437955449
+          ],
+          "direction": [
+            0.3244486511085538,
+            0.0,
+            -0.9459033104888892
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -10.090353049476024,
+            1.47,
+            -1.5824070437955449
+          ],
+          "direction": [
+            0.3244486511085538,
+            0.0,
+            -0.9459033104888892
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -12.123191990587019,
+            2.1,
+            -2.360198744415719
+          ],
+          "direction": [
+            0.3898132472857562,
+            0.0,
+            -0.920893931047726
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -12.123191990587019,
+            1.47,
+            -2.360198744415719
+          ],
+          "direction": [
+            0.3898132472857562,
+            0.0,
+            -0.920893931047726
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -16.688944447622653,
+            2.1,
+            -4.757112711742916
+          ],
+          "direction": [
+            0.5366220079621432,
+            0.0,
+            -0.8438227423876875
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -16.688944447622653,
+            1.47,
+            -4.757112711742916
+          ],
+          "direction": [
+            0.5366220079621432,
+            0.0,
+            -0.8438227423876875
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -18.483575486196045,
+            2.1,
+            -5.988653829789715
+          ],
+          "direction": [
+            0.5943271860513197,
+            0.0,
+            -0.8042233495244464
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -18.483575486196045,
+            1.47,
+            -5.988653829789715
+          ],
+          "direction": [
+            0.5943271860513197,
+            0.0,
+            -0.8042233495244464
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -20.187673981401062,
+            2.1,
+            -7.342700508708468
+          ],
+          "direction": [
+            0.6491213498842785,
+            0.0,
+            -0.7606848711026216
+          ],
+          "length": 0.96,
+          "first": "warm-sheet-copper",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each physical fixed paired warming-pipe segment",
+          "origin": [
+            -20.187673981401062,
+            1.47,
+            -7.342700508708468
+          ],
+          "direction": [
+            0.6491213498842785,
+            0.0,
+            -0.7606848711026216
+          ],
+          "length": 0.96,
+          "first": "oxide-russet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "three physical broad side route treads",
+          "origin": [
+            33.62785795394464,
+            0.93,
+            -1.6115197836070116
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "sandstone",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "three physical broad side route treads",
+          "origin": [
+            33.97422639682002,
+            0.93,
+            -1.3088171212796311
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "sandstone",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "three physical broad side route treads",
+          "origin": [
+            34.3205948396954,
+            0.93,
+            -1.0061144589522542
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "sandstone",
+          "hits": 2,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "monumental-backbraced-sculptural-luminous-bird-glass-landmark-and-fixed-service-scaffold.glb",
+      "actualSHA256": "126703b687b439a6f002355a63a4b24481e9d5eef37a41b3ce2bc8c4565458b1",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            -4.55,
+            2.31,
+            -1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            -4.31,
+            0.68,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            -4.55,
+            2.31,
+            -0.35000000000000003
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            -4.31,
+            0.68,
+            0.05
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            -2.23,
+            2.31,
+            -1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            -1.99,
+            0.68,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            -2.23,
+            2.31,
+            -0.35000000000000003
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            -1.99,
+            0.68,
+            0.05
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            0.0,
+            2.31,
+            -1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            0.24,
+            0.68,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            0.0,
+            2.31,
+            -0.35000000000000003
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            0.24,
+            0.68,
+            0.05
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            2.23,
+            2.31,
+            -1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            2.4699999999999998,
+            0.68,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            2.23,
+            2.31,
+            -0.35000000000000003
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            2.4699999999999998,
+            0.68,
+            0.05
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            4.55,
+            2.31,
+            -1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            4.79,
+            0.68,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "anchored front rear scaffold uprights",
+          "origin": [
+            4.55,
+            2.31,
+            -0.35000000000000003
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.6,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "mineral plinth directly below each scaffold leg",
+          "origin": [
+            4.79,
+            0.68,
+            0.05
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "rough-rust-cast-iron",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -4.3,
+            1.8,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -4.3,
+            3.25,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -4.3,
+            4.7,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -2.0,
+            1.8,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -2.0,
+            3.25,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            -2.0,
+            4.7,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            0.3,
+            1.8,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            0.3,
+            3.25,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            0.3,
+            4.7,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            2.1,
+            1.8,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            2.1,
+            3.25,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            2.1,
+            4.7,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            4.2,
+            1.8,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            4.2,
+            3.25,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous rear cross-frame tie",
+          "origin": [
+            4.2,
+            4.7,
+            -0.98
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 0.65,
+          "first": "blackened-steel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -4.27,
+            4.98,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -4.116666666666666,
+            4.555000000000001,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-amber",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -3.963333333333333,
+            4.130000000000001,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -3.8099999999999996,
+            3.7050000000000005,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -3.6566666666666663,
+            3.2800000000000007,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -3.503333333333333,
+            2.8550000000000004,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-amber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            -3.3499999999999996,
+            2.4300000000000006,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-amber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            4.27,
+            4.98,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            4.116666666666666,
+            4.555000000000001,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-amber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            3.963333333333333,
+            4.130000000000001,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            3.8099999999999996,
+            3.7050000000000005,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            3.6566666666666663,
+            3.2800000000000007,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            3.503333333333333,
+            2.8550000000000004,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-amber",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "both physical colored feather tips on every sweeping arc",
+          "origin": [
+            3.3499999999999996,
+            2.4300000000000006,
+            1.05
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.83,
+          "first": "luminous-crimson",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "each visible full tail arc endpoint",
+          "origin": [
+            -2.27172,
+            0.6485550000000001,
+            0.93
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-turquoise",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each visible full tail arc endpoint",
+          "origin": [
+            -1.119615,
+            0.5285275,
+            0.93
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-amber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each visible full tail arc endpoint",
+          "origin": [
+            0.032490000000000026,
+            0.4085000000000001,
+            0.93
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-crimson",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each visible full tail arc endpoint",
+          "origin": [
+            1.184595,
+            0.5285275,
+            0.93
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-amber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each visible full tail arc endpoint",
+          "origin": [
+            2.3367,
+            0.6485550000000001,
+            0.93
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-turquoise",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical luminous eye tube",
+          "origin": [
+            -0.245,
+            4.69,
+            1.04
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.62,
+          "first": "luminous-ivory",
+          "hits": 4,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

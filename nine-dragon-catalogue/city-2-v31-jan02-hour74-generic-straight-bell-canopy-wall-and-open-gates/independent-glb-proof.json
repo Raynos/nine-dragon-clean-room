@@ -1,0 +1,26 @@
+[
+  {
+    "file": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates.glb",
+    "sha256": "df265c0e628871353c501cac0bdf75c9993b2c81142d5966fb419190e65559f9",
+    "triangles": 24832,
+    "bytes": 2451512,
+    "materialPrimitives": 18,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.5999999046325684,
+        -0.47999998927116394,
+        -12.600000381469727
+      ],
+      [
+        3.805000066757202,
+        4.324999809265137,
+        12.645000457763672
+      ]
+    ]
+  }
+]

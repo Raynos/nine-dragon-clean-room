@@ -1,0 +1,26 @@
+[
+  {
+    "file": "aged-vertical-cast-pier-relief-facing.glb",
+    "sha256": "c274bb0dd37c94a2007274eb94af42921cb94bb0c689ef7db90413edea38afd1",
+    "triangles": 2236,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "waterline-aged-structural-plinth-facing.glb",
+    "sha256": "2a351c2c71f5daa89073481702a3858d9a1582357b8d5b31f3df5de7ef11257d",
+    "triangles": 1764,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "long-return-aged-mineral-course-facing.glb",
+    "sha256": "8a6755944931a0a7d4965252c02ac79d652e7adcb8efbe6b1bef15e7644f3ec6",
+    "triangles": 3324,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]
