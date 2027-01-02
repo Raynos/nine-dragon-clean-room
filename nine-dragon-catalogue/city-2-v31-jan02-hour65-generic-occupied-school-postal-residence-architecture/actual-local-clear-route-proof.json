@@ -1,0 +1,304 @@
+[
+  {
+    "file": "end-girder-six-bunk-residence-and-open-changing-annex.glb",
+    "sha256": "977d5e5de73876fe7e34203158617428a6f8d2aa7c100b68788a4827d9b9c605",
+    "localRoutePrisms": [
+      {
+        "label": "open changing annex clear through-side lane",
+        "lo": [
+          8.25,
+          0.15,
+          1.04
+        ],
+        "hi": [
+          14.59,
+          2.48,
+          2.91
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.33,
+        "minimumShortPlanClearWidthM": 1.87
+      }
+    ]
+  },
+  {
+    "file": "four-level-ceramic-school-gallery-and-occupied-limestone-wings.glb",
+    "sha256": "a86625b6616b781137873fdb5d5995a4468bc96a6e4046896c667527a298f358",
+    "localRoutePrisms": [
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          0.08,
+          -1.38
+        ],
+        "hi": [
+          14.459999999999999,
+          2.3,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 1.2
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          3.36,
+          -1.38
+        ],
+        "hi": [
+          14.459999999999999,
+          5.58,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.22,
+        "minimumShortPlanClearWidthM": 1.2
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          6.64,
+          -1.38
+        ],
+        "hi": [
+          14.459999999999999,
+          8.86,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 1.2
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          9.92,
+          -1.38
+        ],
+        "hi": [
+          14.459999999999999,
+          12.14,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2200000000000006,
+        "minimumShortPlanClearWidthM": 1.2
+      }
+    ]
+  },
+  {
+    "file": "narrow-tall-postal-despatch-galleries-and-red-timber-banks.glb",
+    "sha256": "c16e9af71c29f73f1ba492842ad2cb8039e87a7c3a75f299c794eb7d820d4202",
+    "localRoutePrisms": [
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          0.08,
+          -1.18
+        ],
+        "hi": [
+          16.360000000000003,
+          2.3,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 1.0
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          3.13,
+          -1.18
+        ],
+        "hi": [
+          16.360000000000003,
+          5.35,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 1.0
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          6.18,
+          -1.18
+        ],
+        "hi": [
+          16.360000000000003,
+          8.399999999999999,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.219999999999999,
+        "minimumShortPlanClearWidthM": 1.0
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          9.229999999999999,
+          -1.18
+        ],
+        "hi": [
+          16.360000000000003,
+          11.45,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2200000000000006,
+        "minimumShortPlanClearWidthM": 1.0
+      }
+    ]
+  },
+  {
+    "file": "long-low-postal-receiving-hall-with-rear-entry-court.glb",
+    "sha256": "602270445cdeb5dffec61063a4a88262e8973809d37e924b6d569fddea95a451",
+    "localRoutePrisms": [
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          0.08,
+          -1.1099999999999999
+        ],
+        "hi": [
+          10.36,
+          2.3,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 0.9299999999999999
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          0.24,
+          3.2800000000000002,
+          -1.1099999999999999
+        ],
+        "hi": [
+          10.36,
+          5.5,
+          -0.18
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 0.9299999999999999
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          14.040000000000001,
+          0.08,
+          -0.48999999999999994
+        ],
+        "hi": [
+          25.76,
+          2.3,
+          0.44
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 0.9299999999999999
+      },
+      {
+        "label": "clear outer gallery walkway",
+        "lo": [
+          14.040000000000001,
+          3.2800000000000002,
+          -0.48999999999999994
+        ],
+        "hi": [
+          25.76,
+          5.5,
+          0.44
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.2199999999999998,
+        "minimumShortPlanClearWidthM": 0.9299999999999999
+      },
+      {
+        "label": "reserved rear arrival opening between receiving volumes; no terrain included",
+        "lo": [
+          10.89,
+          0.08,
+          -1.1
+        ],
+        "hi": [
+          13.51,
+          2.42,
+          7.08
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.34,
+        "minimumShortPlanClearWidthM": 2.619999999999999
+      }
+    ]
+  },
+  {
+    "file": "stepped-waterworks-domestic-door-bays-and-mineral-service-back.glb",
+    "sha256": "0e5c91c932c9073646b2eaf2f0b3a6a7e813c7d5f232b809f308a2ead3afcbcf",
+    "localRoutePrisms": [
+      {
+        "label": "reserved front terrace outside upper domestic doorway",
+        "lo": [
+          0.4,
+          3.4899999999999998,
+          0.35
+        ],
+        "hi": [
+          5.699999999999999,
+          5.58,
+          1.82
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.0900000000000003,
+        "minimumShortPlanClearWidthM": 1.4700000000000002
+      },
+      {
+        "label": "reserved front terrace outside upper domestic doorway",
+        "lo": [
+          7.12,
+          3.4899999999999998,
+          0.97
+        ],
+        "hi": [
+          13.319999999999999,
+          5.58,
+          2.44
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.0900000000000003,
+        "minimumShortPlanClearWidthM": 1.47
+      }
+    ]
+  }
+]

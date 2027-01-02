@@ -1,0 +1,37 @@
+[
+  {
+    "file": "end-girder-six-bunk-residence-and-open-changing-annex.glb",
+    "components": 54,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "four-level-ceramic-school-gallery-and-occupied-limestone-wings.glb",
+    "components": 630,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "narrow-tall-postal-despatch-galleries-and-red-timber-banks.glb",
+    "components": 704,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "long-low-postal-receiving-hall-with-rear-entry-court.glb",
+    "components": 563,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "stepped-waterworks-domestic-door-bays-and-mineral-service-back.glb",
+    "components": 214,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  }
+]

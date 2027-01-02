@@ -1,0 +1,47 @@
+[
+  {
+    "file": "end-girder-six-bunk-residence-and-open-changing-annex.glb",
+    "sha256": "977d5e5de73876fe7e34203158617428a6f8d2aa7c100b68788a4827d9b9c605",
+    "importedTriangles": 648,
+    "importedMeshes": 1,
+    "importedMaterials": 14,
+    "uvLayers": 1,
+    "vertexColorAttributes": 1
+  },
+  {
+    "file": "four-level-ceramic-school-gallery-and-occupied-limestone-wings.glb",
+    "sha256": "a86625b6616b781137873fdb5d5995a4468bc96a6e4046896c667527a298f358",
+    "importedTriangles": 7560,
+    "importedMeshes": 1,
+    "importedMaterials": 16,
+    "uvLayers": 1,
+    "vertexColorAttributes": 1
+  },
+  {
+    "file": "narrow-tall-postal-despatch-galleries-and-red-timber-banks.glb",
+    "sha256": "c16e9af71c29f73f1ba492842ad2cb8039e87a7c3a75f299c794eb7d820d4202",
+    "importedTriangles": 8444,
+    "importedMeshes": 1,
+    "importedMaterials": 19,
+    "uvLayers": 1,
+    "vertexColorAttributes": 1
+  },
+  {
+    "file": "long-low-postal-receiving-hall-with-rear-entry-court.glb",
+    "sha256": "602270445cdeb5dffec61063a4a88262e8973809d37e924b6d569fddea95a451",
+    "importedTriangles": 6748,
+    "importedMeshes": 1,
+    "importedMaterials": 16,
+    "uvLayers": 1,
+    "vertexColorAttributes": 1
+  },
+  {
+    "file": "stepped-waterworks-domestic-door-bays-and-mineral-service-back.glb",
+    "sha256": "0e5c91c932c9073646b2eaf2f0b3a6a7e813c7d5f232b809f308a2ead3afcbcf",
+    "importedTriangles": 2560,
+    "importedMeshes": 1,
+    "importedMaterials": 17,
+    "uvLayers": 1,
+    "vertexColorAttributes": 1
+  }
+]

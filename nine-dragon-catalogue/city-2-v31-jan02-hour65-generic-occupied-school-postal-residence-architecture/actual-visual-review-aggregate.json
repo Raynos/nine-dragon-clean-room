@@ -1,0 +1,167 @@
+{
+  "scope": "Actual independently exported binary CPU five-view review, no gameplay or source fit. Same front view framing scaled for far, rear/side/roof inspected.",
+  "viewCount": 25,
+  "allVisuallyInspected": true,
+  "models": [
+    {
+      "file": "end-girder-six-bunk-residence-and-open-changing-annex.glb",
+      "modelSHA256": "977d5e5de73876fe7e34203158617428a6f8d2aa7c100b68788a4827d9b9c605",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "d525d5cbd18550f194ee47e1efc323eb1e523782fee54f520ef4ba8ea2e7f3e3",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "c135db88e5aec729e89e191e7a43392de4a721286dcaadb1ad594f89d5283db8",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "08c8e6183e514bc529c0b0e8b7d8e346048b69c302dc4741627eaeaf2a410a90",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "8b5563dfd026e7dbd141d638a6c2bc8eb9bc605c70df5a5139722f40b126b82d",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "edf924309ac058c5dda8006916fdae364aff64e0a9157a019d67fae097653d9c",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "four-level-ceramic-school-gallery-and-occupied-limestone-wings.glb",
+      "modelSHA256": "a86625b6616b781137873fdb5d5995a4468bc96a6e4046896c667527a298f358",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "3a0b04322c2e20c7f7f212c8b34d69c3b57a15f8a7f193ced0f98acee0c7e35e",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "6ccdd647bcd667a4c5a2f431e0372d7ae9bbdf4cf4940434cc8d0d69d498d8d5",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "0fb2025a8392b0ed47d23acb2d71621a45facb84128172a7110aa8b757922ebd",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "cb282ce3f5da52272bb114a60f9c91a444bb282ad1e8984d6da5ae84c9c13e80",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "90782ce311339222b2b5258a14aec7b51ccedd32147ec33342f1b4d56af89dd2",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "narrow-tall-postal-despatch-galleries-and-red-timber-banks.glb",
+      "modelSHA256": "c16e9af71c29f73f1ba492842ad2cb8039e87a7c3a75f299c794eb7d820d4202",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "d99c4f10c11a609144503e868d1a568bef7bdeeb4769c957397e0c6759423c84",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "bd75d6f95e097222427cc66da25268310727c66498cf5670e4b528003805bc6e",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "bbc8374e88b02b599d51b264e7d0c7e7168e50ba842e54d55e0d995db5bbac9d",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "88aed3a6c763a884125046060f5ce09648654656463e2457986080b3c19c06ab",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "8b16306a3c1a4d7e04b56a465cd632bac1bb99334a2e43468e3a16abbace262f",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "long-low-postal-receiving-hall-with-rear-entry-court.glb",
+      "modelSHA256": "602270445cdeb5dffec61063a4a88262e8973809d37e924b6d569fddea95a451",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "e3e698dfc35662844684c4c95e366bfb1af8078b3f778c0016f3dc087017df10",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "ab8fc65dc34ee5911909b03422d966eed748e5445b5c1ead1f0ebf4e7aca85f7",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "ec5cf18c4726da38a1ab89b3fdc3fe6180867f4a902b7e6d9ef5941805a87dee",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "73f290dd9a084dc5f6a52819cba47e22f5b582659ff9ff084bf725d349a16a34",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "3fa3689366d8566cb664f09f3d7b7a8366374c598a8585999645a7b1c72f427b",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "stepped-waterworks-domestic-door-bays-and-mineral-service-back.glb",
+      "modelSHA256": "0e5c91c932c9073646b2eaf2f0b3a6a7e813c7d5f232b809f308a2ead3afcbcf",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "50056595bf4288b78331132ec1911c84b78039bede1e8eae1f329e7aa9bd318b",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "ce0258b583de650a6413fd62a7cabed82fbfae6422867c5505c46280c79eb176",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "30343195208a3fc5def457d5b5530a38aa49f989f795b989b867b63fee6c7be5",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "6f29e4fd543cc3899f5cad55a3b06eff001187639439775fec9fc7c230956f94",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "be3a8deee4f3d6c930a63589ac7e4c550b469da147d8c38684f50e34f8f92314",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    }
+  ]
+}
