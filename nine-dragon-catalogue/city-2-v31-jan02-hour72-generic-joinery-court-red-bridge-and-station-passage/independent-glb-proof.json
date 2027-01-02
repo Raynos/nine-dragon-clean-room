@@ -1,0 +1,74 @@
+[
+  {
+    "file": "twelve-door-polygonal-joinery-room-with-opposing-open-throughways-ten-closed-closets-and-complete-radial-roof.glb",
+    "sha256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+    "triangles": 11052,
+    "bytes": 1123804,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -6.054999828338623,
+        0.0,
+        -5.566631317138672
+      ],
+      [
+        6.054999828338623,
+        4.929999828338623,
+        5.566631317138672
+      ]
+    ]
+  },
+  {
+    "file": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck.glb",
+    "sha256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+    "triangles": 12336,
+    "bytes": 1124332,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.0,
+        0.019999999552965164,
+        -3.2049999237060547
+      ],
+      [
+        19.0,
+        4.21999979019165,
+        2.515000104904175
+      ]
+    ]
+  },
+  {
+    "file": "long-tiled-rising-station-passage-with-sixteen-steps-sloped-roofed-corridor-and-orthogonal-open-end-chamber.glb",
+    "sha256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+    "triangles": 2536,
+    "bytes": 622000,
+    "materialPrimitives": 9,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -4.164999961853027,
+        0.0,
+        -15.5600004196167
+      ],
+      [
+        9.494999885559082,
+        8.390000343322754,
+        23.600000381469727
+      ]
+    ]
+  }
+]

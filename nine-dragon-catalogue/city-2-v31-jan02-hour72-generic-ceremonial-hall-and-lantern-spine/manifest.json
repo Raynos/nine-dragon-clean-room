@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent original generic static major city architectures in freely chosen local scenic metres; no source geometry, placement, installation, route activation or functional machinery.",
+  "distinctDesignFamilies": 2,
+  "triangles": 25524,
+  "bytes": 3313292,
+  "models": [
+    {
+      "file": "soot-aged-ceremonial-column-hall-and-deep-coffer-roof-crown.glb",
+      "sha256": "1a83b58f324e73938bcdab7f28abc556f1ab44e540759da5eb3d17ebb6a3449e",
+      "triangles": 9820,
+      "bytes": 1431376,
+      "localBounds": [
+        [
+          -8.050000190734863,
+          -0.4000000059604645,
+          -15.600000381469727
+        ],
+        [
+          8.050000190734863,
+          19.25,
+          15.600000381469727
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "tall-lantern-spine-transfer-shaft-and-opposed-open-approach-terraces.glb",
+      "sha256": "413c5bc9def3b1529fdb3060b3abe5ccd2a62ef5bc25fcba9f964adf5a687301",
+      "triangles": 15704,
+      "bytes": 1881916,
+      "localBounds": [
+        [
+          -12.015000343322754,
+          -0.550000011920929,
+          -4.099999904632568
+        ],
+        [
+          12.170000076293945,
+          48.06999969482422,
+          4.099999904632568
+        ]
+      ],
+      "materials": 11
+    }
+  ]
+}

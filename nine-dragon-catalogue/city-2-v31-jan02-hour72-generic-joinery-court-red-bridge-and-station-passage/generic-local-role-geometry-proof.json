@@ -1,0 +1,3325 @@
+{
+  "scope": "Independent exact decoded indexed triangle local ray probes of true generic opposing throughways, closed closet leaf/walls, complete roof, bridge fixed interrupted side rail and open-sky portals, entire stair grade and turning room side exit. No original source fit, game collision, dynamic leaves, gameplay or engineering approval.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "twelve-door-polygonal-joinery-room-with-opposing-open-throughways-ten-closed-closets-and-complete-radial-roof.glb",
+      "actualSHA256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            0.72,
+            -0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            1.45,
+            -0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            2.02,
+            -0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            0.72,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            1.45,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            2.02,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            0.72,
+            0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            1.45,
+            0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire opposing open through-route clear",
+          "origin": [
+            -6.8,
+            2.02,
+            0.48
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 13.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            6.123233995736766e-17,
+            0.0,
+            1.0
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            6.123233995736766e-17,
+            0.0,
+            1.0
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            6.123233995736766e-17,
+            0.0,
+            1.0
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            -0.4999999999999998,
+            0.0,
+            0.8660254037844387
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            -0.4999999999999998,
+            0.0,
+            0.8660254037844387
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            -0.4999999999999998,
+            0.0,
+            0.8660254037844387
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844388,
+            0.0,
+            -0.4999999999999997
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844388,
+            0.0,
+            -0.4999999999999997
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            -0.8660254037844388,
+            0.0,
+            -0.4999999999999997
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            -0.5000000000000004,
+            0.0,
+            -0.8660254037844384
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            -0.5000000000000004,
+            0.0,
+            -0.8660254037844384
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            -0.5000000000000004,
+            0.0,
+            -0.8660254037844384
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            -1.8369701987210297e-16,
+            0.0,
+            -1.0
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            -1.8369701987210297e-16,
+            0.0,
+            -1.0
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            -1.8369701987210297e-16,
+            0.0,
+            -1.0
+          ],
+          "length": 5.5,
+          "first": "amber-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            -0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            -0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            0.5000000000000001,
+            0.0,
+            -0.8660254037844386
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844384,
+            0.0,
+            -0.5000000000000004
+          ],
+          "length": 5.5,
+          "first": "dark-walnut-joinery",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.22,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844384,
+            0.0,
+            -0.5000000000000004
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "physical closed radial closet leaf",
+          "origin": [
+            0.0,
+            1.66,
+            0.0
+          ],
+          "direction": [
+            0.8660254037844384,
+            0.0,
+            -0.5000000000000004
+          ],
+          "length": 5.5,
+          "first": "muted-frosted-pane",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.9659258262890683,
+            0.0,
+            0.25881904510252074
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.7071067811865476,
+            0.0,
+            0.7071067811865475
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.25881904510252074,
+            0.0,
+            0.9659258262890683
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.25881904510252063,
+            0.0,
+            0.9659258262890683
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.7071067811865475,
+            0.0,
+            0.7071067811865476
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.9659258262890682,
+            0.0,
+            0.258819045102521
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.9659258262890683,
+            0.0,
+            -0.2588190451025208
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.7071067811865479,
+            0.0,
+            -0.7071067811865471
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            -0.25881904510252063,
+            0.0,
+            -0.9659258262890683
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.2588190451025203,
+            0.0,
+            -0.9659258262890684
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.7071067811865474,
+            0.0,
+            -0.7071067811865477
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "solid polygonal joinery wall between openings",
+          "origin": [
+            0.0,
+            2.66,
+            0.0
+          ],
+          "direction": [
+            0.9659258262890681,
+            0.0,
+            -0.25881904510252157
+          ],
+          "length": 5.5,
+          "first": "pale-joinery-panel",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "closed opaque ceiling from interior",
+          "origin": [
+            1.7,
+            3.8,
+            0.6
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "dark-walnut-joinery",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous inner paved floor",
+          "origin": [
+            1.7,
+            0.85,
+            0.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "closed opaque ceiling from interior",
+          "origin": [
+            -2.0,
+            3.8,
+            1.2
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "dark-red-lacquer-timber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous inner paved floor",
+          "origin": [
+            -2.0,
+            0.85,
+            1.2
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "closed opaque ceiling from interior",
+          "origin": [
+            2.5,
+            3.8,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "dark-walnut-joinery",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous inner paved floor",
+          "origin": [
+            2.5,
+            0.85,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "closed opaque ceiling from interior",
+          "origin": [
+            -0.7,
+            3.8,
+            -1.8
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "dark-walnut-joinery",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous inner paved floor",
+          "origin": [
+            -0.7,
+            0.85,
+            -1.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "closed opaque ceiling from interior",
+          "origin": [
+            0.0,
+            3.8,
+            -3.9
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "dark-red-lacquer-timber",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous inner paved floor",
+          "origin": [
+            0.0,
+            0.85,
+            -3.9
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck.glb",
+      "actualSHA256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.1,
+            -1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.85,
+            -1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            2.43,
+            -1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.1,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.85,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            2.43,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.1,
+            1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            1.85,
+            1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "entire bridge open central path",
+          "origin": [
+            -20.0,
+            2.43,
+            1.05
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 40,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -13.3,
+            1.1,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -13.3,
+            1.55,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -13.3,
+            1.83,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.85,
+            1.1,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.85,
+            1.55,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.85,
+            1.83,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.4,
+            1.1,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.4,
+            1.55,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual missing side rail at landing interface",
+          "origin": [
+            -12.4,
+            1.83,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            -17.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            -17.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            -8.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            -8.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            0.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            0.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            8.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            8.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            17.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous neighbouring handrail outside side opening",
+          "origin": [
+            17.0,
+            1.84,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.7,
+          "first": "lacquer-red-timber",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "complete real transverse timber portal overhead",
+          "origin": [
+            -16.65,
+            3.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "lacquer-red-timber",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "complete real transverse timber portal overhead",
+          "origin": [
+            -11.89,
+            3.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "lacquer-red-timber",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "complete real transverse timber portal overhead",
+          "origin": [
+            16.65,
+            3.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dark-bronze",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "actual solid runway decking",
+          "origin": [
+            -18.0,
+            1.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "warm-oiled-oak",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual solid runway decking",
+          "origin": [
+            -9.0,
+            1.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "warm-oiled-oak",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual solid runway decking",
+          "origin": [
+            0.0,
+            1.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "old-mahogany",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual solid runway decking",
+          "origin": [
+            9.0,
+            1.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "warm-oiled-oak",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual solid runway decking",
+          "origin": [
+            18.0,
+            1.4,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "warm-oiled-oak",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "true open sky between overhead portal frames",
+          "origin": [
+            -14.0,
+            3.1,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true open sky between overhead portal frames",
+          "origin": [
+            -5.5,
+            3.1,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true open sky between overhead portal frames",
+          "origin": [
+            5.5,
+            3.1,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true open sky between overhead portal frames",
+          "origin": [
+            14.0,
+            3.1,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "long-tiled-rising-station-passage-with-sixteen-steps-sloped-roofed-corridor-and-orthogonal-open-end-chamber.glb",
+      "actualSHA256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            -2.0,
+            1.3,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            -2.0,
+            1.0,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            -2.0,
+            1.3,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            -2.0,
+            1.0,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            -2.0,
+            1.3,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            -2.0,
+            1.0,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            1.4068749999999999,
+            3.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            1.6037499999999998,
+            4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            1.800625,
+            4.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            1.9975,
+            5.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            2.194375,
+            5.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            2.39125,
+            6.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            2.5881250000000002,
+            6.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            2.785,
+            7.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            2.981875,
+            7.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            3.17875,
+            8.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            3.375625,
+            8.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            3.5725,
+            9.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            3.7693749999999997,
+            9.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            3.96625,
+            10.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            4.163125,
+            10.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            -2.0,
+            4.359999999999999,
+            11.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            0.0,
+            1.3,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            0.0,
+            1.0,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            0.0,
+            1.3,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            0.0,
+            1.0,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            0.0,
+            1.3,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            0.0,
+            1.0,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            1.4068749999999999,
+            3.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            1.4768750000000002,
+            3.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            1.6037499999999998,
+            4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            1.67375,
+            4.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            1.800625,
+            4.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            1.870625,
+            4.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            1.9975,
+            5.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            2.0675,
+            5.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            2.194375,
+            5.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            2.264375,
+            5.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            2.39125,
+            6.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            2.4612499999999997,
+            6.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            2.5881250000000002,
+            6.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            2.658125,
+            6.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            2.785,
+            7.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            2.855,
+            7.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            2.981875,
+            7.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            3.051875,
+            7.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            3.17875,
+            8.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            3.24875,
+            8.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            3.375625,
+            8.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            3.4456249999999997,
+            8.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            3.5725,
+            9.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            3.6424999999999996,
+            9.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            3.7693749999999997,
+            9.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            3.8393749999999995,
+            9.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            3.96625,
+            10.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            4.03625,
+            10.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            4.163125,
+            10.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            4.233125,
+            10.85
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            0.0,
+            4.359999999999999,
+            11.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual stepped-route clear overhead clearance",
+          "origin": [
+            0.0,
+            4.43,
+            11.35
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.2,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            2.0,
+            1.3,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            2.0,
+            1.0,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            2.0,
+            1.3,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            2.0,
+            1.0,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real lower corridor floor",
+          "origin": [
+            2.0,
+            1.3,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "worn-station-granite",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "lower corridor clear headroom",
+          "origin": [
+            2.0,
+            1.0,
+            2.8
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 2.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            1.4068749999999999,
+            3.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            1.6037499999999998,
+            4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            1.800625,
+            4.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            1.9975,
+            5.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            2.194375,
+            5.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            2.39125,
+            6.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            2.5881250000000002,
+            6.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            2.785,
+            7.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            2.981875,
+            7.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            3.17875,
+            8.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            3.375625,
+            8.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            3.5725,
+            9.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            3.7693749999999997,
+            9.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            3.96625,
+            10.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            4.163125,
+            10.85
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "each physically distinct rising stair tread",
+          "origin": [
+            2.0,
+            4.359999999999999,
+            11.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "worn-station-granite",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "clear upper longitudinal approach into turning room",
+          "origin": [
+            0.0,
+            4.2,
+            12.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 6.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real orthogonal side exit open across chamber",
+          "origin": [
+            0.0,
+            4.2,
+            19.66
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear upper longitudinal approach into turning room",
+          "origin": [
+            0.0,
+            5.2,
+            12.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 6.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real orthogonal side exit open across chamber",
+          "origin": [
+            0.0,
+            5.2,
+            19.66
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear upper longitudinal approach into turning room",
+          "origin": [
+            0.0,
+            6.1,
+            12.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 6.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real orthogonal side exit open across chamber",
+          "origin": [
+            0.0,
+            6.1,
+            19.66
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual continuous closed corridor or chamber roof",
+          "origin": [
+            0.0,
+            4.18,
+            -12.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "damp-mineral-bearing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous closed corridor or chamber roof",
+          "origin": [
+            0.0,
+            4.18,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "damp-mineral-bearing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous closed corridor or chamber roof",
+          "origin": [
+            0.0,
+            5.5975,
+            7.2
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "damp-mineral-bearing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous closed corridor or chamber roof",
+          "origin": [
+            0.0,
+            7.33,
+            13.6
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "damp-mineral-bearing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous closed corridor or chamber roof",
+          "origin": [
+            0.0,
+            7.33,
+            19.6
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": "damp-mineral-bearing",
+          "hits": 2,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

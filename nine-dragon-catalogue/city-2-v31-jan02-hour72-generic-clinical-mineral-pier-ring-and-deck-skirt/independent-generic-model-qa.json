@@ -1,0 +1,522 @@
+[
+  {
+    "file": "clinical-radial-mineral-pier.glb",
+    "sha256": "33bac10f27a5d5cbc5da7c3bad10ab1f2b02f56676c35471670e3666c87265dc",
+    "triangles": 1036,
+    "materials": [
+      {
+        "name": "shadowed_structural_mineral",
+        "triangles": 118,
+        "minTriangleAreaM2": 0.0006514713168144226,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_moss_glazed_border",
+        "triangles": 240,
+        "minTriangleAreaM2": 0.0024349018931388855,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "sea_mint_glazed_ceramic",
+        "triangles": 160,
+        "minTriangleAreaM2": 0.0029728487133979797,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "subtle_brushed_nickel",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.0010861641494557261,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "milky_ivory_glaze",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.05562002584338188,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "cool_mineral_ivory",
+        "triangles": 278,
+        "minTriangleAreaM2": 0.0006514713168144226,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_mint_mineral",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.002972251968458295,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b7b88bc0e117d695393950cbe8fb85a25c3314bfc373a9c5dd1ff663793635a7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "04c081e3dad661a96612aa946be255609b6b0593e3d8b8e4654ae15272ede9a9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6ad4e15f4fefcf5412596abadba00ee63874b5063fb61e0e96f584e4ab121a09",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7eb855e371a9b8c626e753e93cfab1cb27c6310ea8889aa6036e1997c7a2ea95",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "21c5afdb3cd8de2420efa591fcba5f3599ae7f73f13b50bdd686e0d1e34a8783",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b74d3c350b4ba740bccbc04683d3db38a366666e0cd8593c14c55c2658173b21",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6e8e550a12930b04dc910de7c154b03173b367c3da49b3a1861ffb153999841d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "735596814330862226041e3f5cc97fa1284ec3d561b05433c77d7569c787e941",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d8845b2b5e1821158891b3008b8a4cc6286bd823b1aefee696578f0a7c8a9175",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "3cd3afb54f262a1c1e35f70185a16dce03c7f016e25d4f9f388de9fa05a54487",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "73c8ac609a3a495236c3f77ea64ccbc0fc79f1986d9f66965f5a103ec2840a5d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ad8fae99c70359bf120b2cfe1f8b699d55267985306b13f45550c8f96f2cf2fe",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "284fb7a2e28fe325b5ffa44ba95948314f44b933abdbeee5288b612b0116b6b5",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "clinical-spiral-inner-ring-wall-lining.glb",
+    "sha256": "012593ce289050f227633274f0148ebdff0008f085cea6b8bf250a47fb89c9d1",
+    "triangles": 956,
+    "materials": [
+      {
+        "name": "shadowed_structural_mineral",
+        "triangles": 118,
+        "minTriangleAreaM2": 0.00046327151358127594,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_moss_glazed_border",
+        "triangles": 240,
+        "minTriangleAreaM2": 0.0032130831386893988,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_mint_mineral",
+        "triangles": 160,
+        "minTriangleAreaM2": 0.005444060545414686,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "sea_mint_glazed_ceramic",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.004484925884753466,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "subtle_brushed_nickel",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.0013046597596257925,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "cool_mineral_ivory",
+        "triangles": 198,
+        "minTriangleAreaM2": 0.00046327151358127594,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_lime_panel",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.0691198855638504,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b7b88bc0e117d695393950cbe8fb85a25c3314bfc373a9c5dd1ff663793635a7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "04c081e3dad661a96612aa946be255609b6b0593e3d8b8e4654ae15272ede9a9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6ad4e15f4fefcf5412596abadba00ee63874b5063fb61e0e96f584e4ab121a09",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7eb855e371a9b8c626e753e93cfab1cb27c6310ea8889aa6036e1997c7a2ea95",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ad8fae99c70359bf120b2cfe1f8b699d55267985306b13f45550c8f96f2cf2fe",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "284fb7a2e28fe325b5ffa44ba95948314f44b933abdbeee5288b612b0116b6b5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "21c5afdb3cd8de2420efa591fcba5f3599ae7f73f13b50bdd686e0d1e34a8783",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b74d3c350b4ba740bccbc04683d3db38a366666e0cd8593c14c55c2658173b21",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6e8e550a12930b04dc910de7c154b03173b367c3da49b3a1861ffb153999841d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "3cd3afb54f262a1c1e35f70185a16dce03c7f016e25d4f9f388de9fa05a54487",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "73c8ac609a3a495236c3f77ea64ccbc0fc79f1986d9f66965f5a103ec2840a5d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "aebb8b5049366a0e3ae325d124b19b8476fc4c298c2252e709b9a2d25e28e330",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a743781c2eb814d312260c5ea183044cb2f0b56897c7b13d89f0925fdf3cb565",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "clinical-spiral-structural-deck-skirt.glb",
+    "sha256": "c9583b6282b05408d9612921325902375f277eec08f7b8da425a07298af25c7f",
+    "triangles": 572,
+    "materials": [
+      {
+        "name": "shadowed_structural_mineral",
+        "triangles": 94,
+        "minTriangleAreaM2": 0.0017719159368425608,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_verdigreen_enamel",
+        "triangles": 64,
+        "minTriangleAreaM2": 0.0014999986160546541,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_moss_glazed_border",
+        "triangles": 128,
+        "minTriangleAreaM2": 0.000999998883344233,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_mint_mineral",
+        "triangles": 64,
+        "minTriangleAreaM2": 0.008499992080032825,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_teal_structural_band",
+        "triangles": 64,
+        "minTriangleAreaM2": 0.0012991303810849786,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "subtle_brushed_nickel",
+        "triangles": 64,
+        "minTriangleAreaM2": 0.0006790249608457088,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "sea_mint_glazed_ceramic",
+        "triangles": 64,
+        "minTriangleAreaM2": 0.003608942264690995,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "cool_mineral_ivory",
+        "triangles": 30,
+        "minTriangleAreaM2": 0.02374560758471489,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b7b88bc0e117d695393950cbe8fb85a25c3314bfc373a9c5dd1ff663793635a7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "04c081e3dad661a96612aa946be255609b6b0593e3d8b8e4654ae15272ede9a9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7f22eb2f103bfa07b79b0f6e5775a2cc79240d913a9bc5ec7320b6393413c0b5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9442d1c66c7815ac5a05df884494c3be478a2a8d4ea2f31375b8c4d682277ecf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6ad4e15f4fefcf5412596abadba00ee63874b5063fb61e0e96f584e4ab121a09",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7eb855e371a9b8c626e753e93cfab1cb27c6310ea8889aa6036e1997c7a2ea95",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ad8fae99c70359bf120b2cfe1f8b699d55267985306b13f45550c8f96f2cf2fe",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "284fb7a2e28fe325b5ffa44ba95948314f44b933abdbeee5288b612b0116b6b5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "f837e04f48fed0b9ffd5b82787d091f42dda4077cc4940a981b4123a2c38deb3",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "e79c9c5ec33a39e674250c8ae4cbd5a41e9fb1a80b6fc4d1c01437f5cbb65103",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6e8e550a12930b04dc910de7c154b03173b367c3da49b3a1861ffb153999841d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "21c5afdb3cd8de2420efa591fcba5f3599ae7f73f13b50bdd686e0d1e34a8783",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b74d3c350b4ba740bccbc04683d3db38a366666e0cd8593c14c55c2658173b21",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "3cd3afb54f262a1c1e35f70185a16dce03c7f016e25d4f9f388de9fa05a54487",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "73c8ac609a3a495236c3f77ea64ccbc0fc79f1986d9f66965f5a103ec2840a5d",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

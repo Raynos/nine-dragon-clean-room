@@ -1,0 +1,68 @@
+{
+  "scope": "Three independent source-neutral closed clinical structural architecture designs. No game source, windows, signs, light or placement metadata.",
+  "models": [
+    {
+      "file": "clinical-radial-mineral-pier.glb",
+      "sha256": "33bac10f27a5d5cbc5da7c3bad10ab1f2b02f56676c35471670e3666c87265dc",
+      "triangles": 1036,
+      "materials": 7,
+      "localBounds": [
+        [
+          -0.5751299858093262,
+          -4.48799991607666,
+          -3.2474820613861084
+        ],
+        [
+          0.5751299858093262,
+          4.48799991607666,
+          3.2474820613861084
+        ]
+      ],
+      "bytes": 316488,
+      "designFamily": "clinical-radial-mineral-pier",
+      "closedDisjointComponents": 1
+    },
+    {
+      "file": "clinical-spiral-inner-ring-wall-lining.glb",
+      "sha256": "012593ce289050f227633274f0148ebdff0008f085cea6b8bf250a47fb89c9d1",
+      "triangles": 956,
+      "materials": 7,
+      "localBounds": [
+        [
+          -3.9467239379882812,
+          -4.485000133514404,
+          -1.3681600093841553
+        ],
+        [
+          3.9467239379882812,
+          4.485000133514404,
+          1.3681600093841553
+        ]
+      ],
+      "bytes": 312964,
+      "designFamily": "clinical-spiral-inner-ring-wall-lining",
+      "closedDisjointComponents": 1
+    },
+    {
+      "file": "clinical-spiral-structural-deck-skirt.glb",
+      "sha256": "c9583b6282b05408d9612921325902375f277eec08f7b8da425a07298af25c7f",
+      "triangles": 572,
+      "materials": 8,
+      "localBounds": [
+        [
+          -3.5792601108551025,
+          -0.3889999985694885,
+          -5.405399799346924
+        ],
+        [
+          3.5792601108551025,
+          0.3889999985694885,
+          5.405399799346924
+        ]
+      ],
+      "bytes": 319376,
+      "designFamily": "clinical-spiral-structural-deck-skirt",
+      "closedDisjointComponents": 1
+    }
+  ]
+}

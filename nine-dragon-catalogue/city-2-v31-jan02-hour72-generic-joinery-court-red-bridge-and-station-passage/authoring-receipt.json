@@ -1,0 +1,142 @@
+[
+  {
+    "file": "twelve-door-polygonal-joinery-room-with-opposing-open-throughways-ten-closed-closets-and-complete-radial-roof.glb",
+    "sha256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+    "components": 573,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11052,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -6.055000000000001,
+        0.0,
+        -5.566631410126023
+      ],
+      [
+        6.055000000000001,
+        4.93,
+        5.566631410126023
+      ]
+    ],
+    "bytes": 1123804,
+    "roles": {
+      "complete circular paved floor": 1,
+      "closed faceted curved partition strip": 96,
+      "lower radial walnut baseboard on wall only": 48,
+      "upper radial walnut edge trim on wall only": 48,
+      "closed solid head over actual door threshold": 36,
+      "upper closed radial timber wall above door": 36,
+      "deep mortised radial door jamb": 24,
+      "mortised radial header": 12,
+      "trimmed brass doorstep threshold": 12,
+      "parked folded open leaf outside route": 4,
+      "parked leaf inset panel": 4,
+      "segmented ornamental radial bronze upper band": 60,
+      "closed jade door entire leaf": 10,
+      "fixed door frosted-pane backing": 20,
+      "lower raised walnut door inset panel": 20,
+      "bronze handle grip and fixed mount": 20,
+      "closed shallow radial closet backing": 10,
+      "shallow closet solid side return": 20,
+      "shallow closet top closure": 10,
+      "complete opaque overhead timber ceiling disk": 1,
+      "narrow continuous brass floor inlay": 64,
+      "radial overhead continuous timber ceiling beam": 12,
+      "central timber radial ceiling boss": 1,
+      "fixed central lamp stem": 1,
+      "inert opaque warm paper lamp body": 1,
+      "open opposing entrance exterior threshold plate": 2
+    }
+  },
+  {
+    "file": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck.glb",
+    "sha256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+    "components": 436,
+    "componentClosedPositiveVolume": true,
+    "triangles": 12336,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -19.0,
+        0.020000000000000004,
+        -3.205
+      ],
+      [
+        19.0,
+        4.22,
+        2.515
+      ]
+    ],
+    "bytes": 1124332,
+    "roles": {
+      "continuous bridge deck bearing slab": 1,
+      "continuous underdeck steel lower flange": 2,
+      "continuous underdeck steel upper flange": 2,
+      "long underdeck closed vertical web": 2,
+      "individual long bridge timber wear plank": 112,
+      "continuous side run low timber curb": 3,
+      "side handrail span actual clear interruption": 3,
+      "side mid rail": 3,
+      "side vertical timber lattice baluster": 185,
+      "red timber upright portal support": 16,
+      "post foot sleeve in aged bronze": 16,
+      "angled fixed portal haunch brace": 16,
+      "post cap and open roof edge interface": 16,
+      "actual transverse high portal head timber": 8,
+      "upper projecting capped head": 8,
+      "inert lantern steel hanger": 8,
+      "closed static octagonal paper lantern shell": 24,
+      "lantern separate lower bronze cap": 8,
+      "longitudinal upper portal binding timber": 2,
+      "short local side-stair landing interface": 1
+    }
+  },
+  {
+    "file": "long-tiled-rising-station-passage-with-sixteen-steps-sloped-roofed-corridor-and-orthogonal-open-end-chamber.glb",
+    "sha256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+    "components": 106,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2536,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -4.165,
+        0.0,
+        -15.56
+      ],
+      [
+        9.495,
+        8.39,
+        23.6
+      ]
+    ],
+    "bytes": 622000,
+    "roles": {
+      "continuous complete entry floor": 1,
+      "solid tiled individual rising tread": 16,
+      "bronze narrow tread nosing strip": 16,
+      "complete upper longitudinal approach floor": 1,
+      "structural lower protective slate dado": 6,
+      "rising tile wall body": 6,
+      "rising jade tiled mid wall band": 6,
+      "rising upper station tile walls": 6,
+      "grade-follow running wall guard brass rail": 6,
+      "complete roof slab following rise": 3,
+      "inner structural transverse overhead ceiling rib": 8,
+      "inert protected station ceiling lamp holder": 8,
+      "warm opaque station ceiling light panel": 8,
+      "deep stone entry jamb": 2,
+      "deep red station entry lintel": 1,
+      "protective stone cap above entry lintel": 1,
+      "full intermediate chamber floor": 1,
+      "chamber blank north back wall": 1,
+      "chamber closed left room return": 1,
+      "chamber front partition outside passage": 1,
+      "chamber right exit stone reveal side return": 2,
+      "chamber open side threshold upper header": 1,
+      "actual side exit jade tile jamb": 2,
+      "real chamber full overhead closed roof": 1,
+      "side exit threshold to future original route interface": 1
+    }
+  }
+]

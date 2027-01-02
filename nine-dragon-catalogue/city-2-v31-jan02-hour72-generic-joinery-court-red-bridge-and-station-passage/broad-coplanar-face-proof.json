@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck.glb",
+      "actualSHA256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+      "exactCandidatePairChecks": 3082,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "long-tiled-rising-station-passage-with-sixteen-steps-sloped-roofed-corridor-and-orthogonal-open-end-chamber.glb",
+      "actualSHA256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+      "exactCandidatePairChecks": 1110,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "twelve-door-polygonal-joinery-room-with-opposing-open-throughways-ten-closed-closets-and-complete-radial-roof.glb",
+      "actualSHA256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+      "exactCandidatePairChecks": 6396,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

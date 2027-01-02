@@ -1,0 +1,15 @@
+{
+  "scope": "Actual GLB triangle ray local selected floor, physical recess, roof and open-shaft geometry; static visual model only, no source fit, collision, engineering or working machinery certification.",
+  "models": {
+    "soot-aged-ceremonial-column-hall-and-deep-coffer-roof-crown.glb": {
+      "actualGrandOpenHallFloorAndHeadroomRays": 722,
+      "actualPhysicalInwardRecessRays": 72,
+      "actualTallCofferRoofPresenceClearVolumeRays": 32
+    },
+    "tall-lantern-spine-transfer-shaft-and-opposed-open-approach-terraces.glb": {
+      "actualOpposedApproachDeckFloorAndClearanceRays": 744,
+      "actualOpenVerticalShaftRays": 169,
+      "actualDecorativeLanternTierPresenceRays": 21
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 3,
+  "newMaterialDesigns": 0,
+  "models": [
+    {
+      "model": {
+        "file": "01-narrow-occupied-shaft-and-long-inhabited-transverse-crown-on-visible-trusses.glb",
+        "sha256": "3c704efb9fb1da97bc8d0bae2e761ccad0d00c826e7f9d2683cfaff8c77adfc8",
+        "bytes": 2902164,
+        "actualTriangleCount": 19336,
+        "geometryNormalizedByTranslationSHA256": "8cd80f7f38082b2f807a8af45b18ef2c51c1084ad821b5522263bc36e4169033",
+        "actualClosedPositiveVolumeComponents": 1612,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 1.3202669180145676e-08,
+        "localApertureGuards": 108,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -4.829999923706055,
+            -15.84000015258789,
+            -0.019999999552965164
+          ],
+          [
+            4.829999923706055,
+            15.960000038146973,
+            45.91999816894531
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "shaftDeckContacts": 11,
+        "actualCrownLowerMaxGirderContactM2": 11.220100000000002,
+        "actualCrownUpperMaxShellContactM2": 11.059200000000018,
+        "diagonalEndpointContacts": 4,
+        "verticalWebEndpointContacts": 4
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 43,
+        "upwardFaceCount": 45,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      }
+    },
+    {
+      "model": {
+        "file": "02-deep-occupied-projecting-bay-stack-and-wide-sheltered-timber-galleries.glb",
+        "sha256": "04bcac889e504f96c781d89becc43e8903f508ca0e619e37e86b8ce751f0f4b5",
+        "bytes": 2639448,
+        "actualTriangleCount": 16600,
+        "geometryNormalizedByTranslationSHA256": "bb3db00d83a4e400c21fad2e7a5d91486a0b82f38f89025926949c7655bee608",
+        "actualClosedPositiveVolumeComponents": 1384,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.6277197640034444e-08,
+        "localApertureGuards": 90,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -4.920000076293945,
+            -7.800000190734863,
+            -0.019999999552965164
+          ],
+          [
+            4.920000076293945,
+            6.050000190734863,
+            37.689998626708984
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "floorSectors": 30,
+        "actualGalleryLintelTwoPostPositiveContacts": 10
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 40,
+        "upwardFaceCount": 40,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      }
+    },
+    {
+      "model": {
+        "file": "03-three-joined-depth-backed-timber-homes-with-different-ridge-profiles-and-deep-veranda-bank.glb",
+        "sha256": "05461aad14c8d0b436b8077c750689c0d73a0c4b21aa4c7174f835443c780738",
+        "bytes": 1764216,
+        "actualTriangleCount": 10812,
+        "geometryNormalizedByTranslationSHA256": "face4ab65236dbc407dead24159d22f11b50f1404dc4a758b3a451ac95c0112d",
+        "actualClosedPositiveVolumeComponents": 901,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.4526545905345642e-08,
+        "localApertureGuards": 47,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -14.430000305175781,
+            -6.159999847412109,
+            0.0
+          ],
+          [
+            14.40999984741211,
+            4.769999980926514,
+            14.720000267028809
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "floorSectors": 20,
+        "actualVerandaLintelTwoPostPositiveContacts": 10,
+        "actualVerandaKneeBraceEndpointContacts": 14
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 34,
+        "upwardFaceCount": 34,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      }
+    }
+  ]
+}

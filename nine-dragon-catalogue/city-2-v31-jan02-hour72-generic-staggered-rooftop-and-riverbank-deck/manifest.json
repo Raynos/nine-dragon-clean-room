@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent generic static large local architectural assemblies. No source fit, moving parts, runtime gameplay or installation.",
+  "distinctDesignFamilies": 2,
+  "triangles": 17776,
+  "bytes": 2954636,
+  "models": [
+    {
+      "file": "staggered-four-bay-rooftop-bank-with-stilted-sheet-huts-and-closed-dormered-gables.glb",
+      "sha256": "38845cfed5cdd4b99c5b587498684f4f0eb29a2d3ef4b430d14b792a3838ae4e",
+      "triangles": 11412,
+      "bytes": 1860416,
+      "localBounds": [
+        [
+          -17.09000015258789,
+          -0.5,
+          -5.099999904632568
+        ],
+        [
+          23.290000915527344,
+          13.754791259765625,
+          4.349999904632568
+        ]
+      ],
+      "materials": 19
+    },
+    {
+      "file": "three-bent-riverbank-timber-deck-fields-with-raised-open-pavilion-and-deep-bearing-piles.glb",
+      "sha256": "df24d50a6741d598266e4abb682ec62093bc0ead02bf12d4c3a7ce2d8ac670bf",
+      "triangles": 6364,
+      "bytes": 1094220,
+      "localBounds": [
+        [
+          -12.100000381469727,
+          -7.25,
+          -1.1299999952316284
+        ],
+        [
+          12.319999694824219,
+          5.539399147033691,
+          7.034999847412109
+        ]
+      ],
+      "materials": 14
+    }
+  ]
+}

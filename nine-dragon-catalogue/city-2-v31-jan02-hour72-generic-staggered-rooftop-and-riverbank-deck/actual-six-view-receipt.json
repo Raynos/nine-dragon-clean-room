@@ -1,0 +1,93 @@
+{
+  "scope": "Six actual independently authored generic full GLB CPU studio views: four directional-shadow and two local-height perspective diagnostics. Not installed gameplay or source placement.",
+  "models": [
+    {
+      "file": "staggered-four-bay-rooftop-bank-with-stilted-sheet-huts-and-closed-dormered-gables.glb",
+      "sha256": "38845cfed5cdd4b99c5b587498684f4f0eb29a2d3ef4b430d14b792a3838ae4e",
+      "views": [
+        {
+          "view": "FULL STAGGERED HUT AND GABLE BANK",
+          "visiblePixels": 147586,
+          "cameraLook": [
+            0.4,
+            0.54,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE ROOF CROWN AND SUPPORTS",
+          "visiblePixels": 158182,
+          "cameraLook": [
+            -0.64,
+            0.69,
+            -1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "CROSS-GAP HUT AND GABLE DETAIL",
+          "visiblePixels": 165748,
+          "eye": [
+            17.4,
+            9.8,
+            8.8
+          ],
+          "aim": [
+            3.8,
+            8.15,
+            1.2
+          ],
+          "fov": 71,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "three-bent-riverbank-timber-deck-fields-with-raised-open-pavilion-and-deep-bearing-piles.glb",
+      "sha256": "df24d50a6741d598266e4abb682ec62093bc0ead02bf12d4c3a7ce2d8ac670bf",
+      "views": [
+        {
+          "view": "BENT RIVERBANK FIELD AND PAVILION",
+          "visiblePixels": 163262,
+          "cameraLook": [
+            0.7,
+            0.58,
+            1
+          ],
+          "fit": 0.88,
+          "perspective": false
+        },
+        {
+          "view": "DEEP PILE SUPPORTS / WATERSIDE",
+          "visiblePixels": 178316,
+          "cameraLook": [
+            -0.85,
+            -0.2,
+            1
+          ],
+          "fit": 0.88,
+          "perspective": false
+        },
+        {
+          "view": "AT OPEN HALL AND DECK",
+          "visiblePixels": 321819,
+          "eye": [
+            0.5,
+            1.7,
+            3.7
+          ],
+          "aim": [
+            9.5,
+            1.7,
+            3.8
+          ],
+          "fov": 72,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}

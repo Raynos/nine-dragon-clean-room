@@ -1,0 +1,7 @@
+# Three civic circulation architecture models
+
+- **Twelve-door radial joinery room (static at-rest version):** ten closed inset jade and walnut doors backed by physically separate shallow closets, two opposite open thoroughfares with parked leaves outside the route, real radial wall strips, brass floor inlay and complete overhead timber ceiling. This is static art only, not an interactive door system or quest.
+- **Long open-sky red timber lantern bridge:** eight repeated open portal frames, side lattice rails, deliberately absent rail area at one existing-style side stair interface, uninterrupted clear transverse and longitudinal route, fully authored planked deck plus independent underdeck web and flanges. Open roof, not a pavilion or generic roofed bridge.
+- **Long roofed station corridor and right-turn chamber:** true 16 modelled rising treads, physical stone mouth, enclosing rising ceramic side walls and sloped roof with timber/brass/stone cross-ribs and inert light housings, level head chamber, full roof and side exit. The passage and right-turn local exits are not gameplay placements.
+
+These are three independently authored generic static local-metre models. No original source geometry, coordinates, game data, collision, gameplay, dynamic door logic, emission or engineering certification is included. Embedded procedurally authored PBR maps; independent exact binary validation, geometric ray witnesses, all-orientation coplanar guard, exact independent byte rebuild. Actual isolated CPU model screenshots are different from in-engine gameplay.

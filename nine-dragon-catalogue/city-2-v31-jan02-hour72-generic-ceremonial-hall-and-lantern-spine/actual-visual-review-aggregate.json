@@ -1,0 +1,117 @@
+{
+  "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "soot-aged-ceremonial-column-hall-and-deep-coffer-roof-crown.glb",
+      "sha256": "1a83b58f324e73938bcdab7f28abc556f1ab44e540759da5eb3d17ebb6a3449e",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 133340,
+          "cameraLook": [
+            0.37,
+            0.12,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 20281,
+          "cameraLook": [
+            0.37,
+            0.12,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 111602,
+          "cameraLook": [
+            -0.48,
+            0.26,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 74150,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 107736,
+          "cameraLook": [
+            0.18,
+            0.035,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "tall-lantern-spine-transfer-shaft-and-opposed-open-approach-terraces.glb",
+      "sha256": "413c5bc9def3b1529fdb3060b3abe5ccd2a62ef5bc25fcba9f964adf5a687301",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 16037,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 2397,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 15810,
+          "cameraLook": [
+            -0.55,
+            0.16,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 63570,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 15252,
+          "cameraLook": [
+            0.48,
+            0.08,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

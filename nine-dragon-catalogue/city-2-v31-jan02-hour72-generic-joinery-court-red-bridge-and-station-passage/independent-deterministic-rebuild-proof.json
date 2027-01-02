@@ -1,0 +1,23 @@
+{
+  "freshIndependentExactByteRebuildAll": true,
+  "models": [
+    {
+      "file": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck.glb",
+      "canonicalSHA256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+      "rebuiltSHA256": "0073f6fef9e0a8ed9c7096bb26d47b7872bce52e226dfdffd4e7aa7b5b5f32fa",
+      "exact": true
+    },
+    {
+      "file": "long-tiled-rising-station-passage-with-sixteen-steps-sloped-roofed-corridor-and-orthogonal-open-end-chamber.glb",
+      "canonicalSHA256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+      "rebuiltSHA256": "35a4001e4bab78238550a73ac47f7af3e79ec3da20879fe0f88104190ee97239",
+      "exact": true
+    },
+    {
+      "file": "twelve-door-polygonal-joinery-room-with-opposing-open-throughways-ten-closed-closets-and-complete-radial-roof.glb",
+      "canonicalSHA256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+      "rebuiltSHA256": "90d532b8cf07bef46ed69c364d37aea95c6ed2d59e128b3cf026c09d3ec81577",
+      "exact": true
+    }
+  ]
+}

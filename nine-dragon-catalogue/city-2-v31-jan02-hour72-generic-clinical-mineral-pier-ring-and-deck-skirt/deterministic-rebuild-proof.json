@@ -1,0 +1,20 @@
+{
+  "allByteIdentical": true,
+  "models": [
+    {
+      "file": "clinical-radial-mineral-pier.glb",
+      "sha256": "33bac10f27a5d5cbc5da7c3bad10ab1f2b02f56676c35471670e3666c87265dc",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "clinical-spiral-inner-ring-wall-lining.glb",
+      "sha256": "012593ce289050f227633274f0148ebdff0008f085cea6b8bf250a47fb89c9d1",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "clinical-spiral-structural-deck-skirt.glb",
+      "sha256": "c9583b6282b05408d9612921325902375f277eec08f7b8da425a07298af25c7f",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}

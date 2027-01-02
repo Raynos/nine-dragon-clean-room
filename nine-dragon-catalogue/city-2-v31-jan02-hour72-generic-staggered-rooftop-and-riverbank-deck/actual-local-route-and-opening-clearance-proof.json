@@ -1,0 +1,61 @@
+{
+  "scope": "Exported binary geometry support, aperture and clearance probes in generic local coordinates, no source or gameplay placement.",
+  "results": [
+    {
+      "file": "staggered-four-bay-rooftop-bank-with-stilted-sheet-huts-and-closed-dormered-gables.glb",
+      "groups": {
+        "opaqueBearingMass": {
+          "pass": 144,
+          "total": 144
+        },
+        "roofCapSupport": {
+          "pass": 96,
+          "total": 96
+        },
+        "closedGableEnds": {
+          "pass": 16,
+          "total": 16
+        },
+        "recessedOpaqueHutWindows": {
+          "pass": 20,
+          "total": 20
+        },
+        "hutSolidFloorSupport": {
+          "pass": 10,
+          "total": 10
+        },
+        "actualRoofOverhangCoverage": {
+          "pass": 10,
+          "total": 10
+        }
+      },
+      "pass": true
+    },
+    {
+      "file": "three-bent-riverbank-timber-deck-fields-with-raised-open-pavilion-and-deep-bearing-piles.glb",
+      "groups": {
+        "deckFloorSupport": {
+          "pass": 195,
+          "total": 195
+        },
+        "clearDeckHallHeadroom": {
+          "pass": 195,
+          "total": 195
+        },
+        "deepBearingPostSupport": {
+          "pass": 24,
+          "total": 24
+        },
+        "actualGabledHallRoofCoverage": {
+          "pass": 75,
+          "total": 75
+        },
+        "continuousShoreAnchor": {
+          "pass": 21,
+          "total": 21
+        }
+      },
+      "pass": true
+    }
+  ]
+}
