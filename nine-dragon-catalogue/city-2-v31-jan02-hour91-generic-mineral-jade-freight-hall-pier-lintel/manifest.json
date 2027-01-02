@@ -1,0 +1,48 @@
+{
+  "scope": "Independent source-neutral visual static period freight-hall exterior facings, distinct paired pier and broad lintel systems, local metres. No source placement or install.",
+  "distinctDesignFamilies": 2,
+  "models": [
+    {
+      "file": "paired-tall-freight-hall-mineral-jade-pier-facings.glb",
+      "sha256": "88c131416b4aef91597eacf380290ca470c63f257b7a5df62b17511fb98a5537",
+      "triangles": 264,
+      "bytes": 211864,
+      "localBounds": [
+        [
+          -0.20999999344348907,
+          0.08500000089406967,
+          -7.339993953704834
+        ],
+        [
+          -0.04600000008940697,
+          9.414999961853027,
+          7.340000152587891
+        ]
+      ],
+      "materials": 5,
+      "role": "pier"
+    },
+    {
+      "file": "broad-freight-hall-mineral-lintel-jade-bronze-fascia.glb",
+      "sha256": "929c0d004dbc8918352175ccca538bc70aedc9ec9e674f0e04078f41b1bf45ce",
+      "triangles": 132,
+      "bytes": 245104,
+      "localBounds": [
+        [
+          -0.20999999344348907,
+          9.59000015258789,
+          -7.339993953704834
+        ],
+        [
+          -0.04600000008940697,
+          12.510005950927734,
+          7.340000152587891
+        ]
+      ],
+      "materials": 6,
+      "role": "lintel"
+    }
+  ],
+  "triangles": 396,
+  "bytes": 456968
+}

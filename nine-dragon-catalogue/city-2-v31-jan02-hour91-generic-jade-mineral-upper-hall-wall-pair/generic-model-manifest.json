@@ -1,0 +1,21 @@
+[
+  {
+    "file": "paired-monumental-mineral-and-jade-station-upper-wall-lining.glb",
+    "sha256": "b51f481db115874933e964ff11cb6e27c0689f73b7f06e2b067160c19312e5da",
+    "triangles": 18048,
+    "bytes": 1871512,
+    "localBounds": [
+      [
+        -13.399999618530273,
+        0.0,
+        -26.200000762939453
+      ],
+      [
+        13.399999618530273,
+        36.400001525878906,
+        28.0
+      ]
+    ],
+    "materials": 6
+  }
+]

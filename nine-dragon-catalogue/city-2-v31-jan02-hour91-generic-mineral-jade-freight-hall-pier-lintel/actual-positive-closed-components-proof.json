@@ -1,0 +1,18 @@
+[
+  {
+    "file": "paired-tall-freight-hall-mineral-jade-pier-facings.glb",
+    "sha256": "88c131416b4aef91597eacf380290ca470c63f257b7a5df62b17511fb98a5537",
+    "exactConnectedWeldedClosedComponents": 22,
+    "minimumPositiveVolumeM3": 0.01152825619883083,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "broad-freight-hall-mineral-lintel-jade-bronze-fascia.glb",
+    "sha256": "929c0d004dbc8918352175ccca538bc70aedc9ec9e674f0e04078f41b1bf45ce",
+    "exactConnectedWeldedClosedComponents": 11,
+    "minimumPositiveVolumeM3": 0.032052399925435994,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

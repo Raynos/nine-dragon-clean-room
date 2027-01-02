@@ -1,0 +1,11 @@
+[
+  {
+    "file": "paired-monumental-mineral-and-jade-station-upper-wall-lining.glb",
+    "triangles": 18048,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 8128.03035828382,
+    "sha256": "b51f481db115874933e964ff11cb6e27c0689f73b7f06e2b067160c19312e5da",
+    "embeddedMaterialCount": 6
+  }
+]
