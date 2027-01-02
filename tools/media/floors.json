@@ -1,12 +1,12 @@
 {
   "about": "The media library's floors and formats, read by check.mjs. A floor is the least a section holds; lower one in docs/media/README.md under 'Below the floor', with a reason, never here. In a still section, 'min' counts shots and each 'views' floor counts that view's takes: every still is shot in portrait, landscape and desktop (stills.takes), so each view holds at least the section's floor. Sizes are WxH in pixels.",
   "sections": {
-    "zone": { "kind": "stills", "min": 45, "views": { "p": 45, "l": 45, "d": 45 } },
-    "golden": { "kind": "stills", "min": 20, "views": { "p": 20, "l": 20, "d": 20 } },
-    "hud": { "kind": "stills", "min": 15, "views": { "p": 15, "l": 15, "d": 15 } },
-    "combat": { "kind": "stills", "min": 20, "views": { "p": 20, "l": 20, "d": 20 } },
-    "features": { "kind": "stills", "min": 20, "views": { "p": 20, "l": 20, "d": 20 } },
-    "clips": { "kind": "clips", "min": 15 },
+    "zone": { "kind": "stills", "min": 70, "views": { "p": 70, "l": 70, "d": 70 } },
+    "golden": { "kind": "stills", "min": 29, "views": { "p": 29, "l": 29, "d": 29 } },
+    "hud": { "kind": "stills", "min": 29, "views": { "p": 29, "l": 29, "d": 29 } },
+    "combat": { "kind": "stills", "min": 55, "views": { "p": 55, "l": 55, "d": 55 } },
+    "features": { "kind": "stills", "min": 60, "views": { "p": 60, "l": 60, "d": 60 } },
+    "clips": { "kind": "clips", "min": 28 },
     "trailer": { "kind": "trailers", "min": 3 }
   },
   "stills": {
