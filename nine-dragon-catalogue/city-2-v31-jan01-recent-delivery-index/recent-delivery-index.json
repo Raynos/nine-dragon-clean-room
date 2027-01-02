@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1114,
+  "canonicalDesignFamilies": 1121,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1276,
+  "standardGLBFilesInThisDeliveryIndex": 1283,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2061124176,
-  "totalCanonicalSceneInstanceTriangles": 19723344,
+  "totalCanonicalBytes": 2063228056,
+  "totalCanonicalSceneInstanceTriangles": 19735852,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -506,6 +506,34 @@
       "firstPublishedCommit": "2f2e132f4cb7395b97196a5d5d00e97168a6af0f",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-bird-loft-room-fixtures/README.md"
+    },
+    {
+      "name": "period-red-enamel-and-patina-long-gallery-horizontal-rail-bars",
+      "category": "bird-market-bridge-and-rail-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-bird-market-bridge-and-rail-architecture/models/period-red-enamel-and-patina-long-gallery-horizontal-rail-bars.glb",
+      "gitBlobSHA": "00df76274f66c71d3057eb1fc4f53c87ead53492",
+      "bytes": 133820,
+      "indexedMeshTriangles": 672,
+      "sceneInstanceTriangles": 672,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "cb9f80ff1b79ea315132088c660a33266ef4c903",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-bird-market-bridge-and-rail-architecture/README.md"
+    },
+    {
+      "name": "period-sandstone-and-painted-steel-public-approach-bridge",
+      "category": "bird-market-bridge-and-rail-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-bird-market-bridge-and-rail-architecture/models/period-sandstone-and-painted-steel-public-approach-bridge.glb",
+      "gitBlobSHA": "7f254062b7e737837364eddcbc2d352c2969c201",
+      "bytes": 107372,
+      "indexedMeshTriangles": 216,
+      "sceneInstanceTriangles": 216,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "cb9f80ff1b79ea315132088c660a33266ef4c903",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-bird-market-bridge-and-rail-architecture/README.md"
     },
     {
       "name": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays",
@@ -4748,6 +4776,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour67-generic-girder-radial-fin-crosshole-architecture/README.md"
     },
     {
+      "name": "wide-upturned-glazed-tile-shadow-stage-canopy",
+      "category": "glazed-curved-stage-canopy-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-glazed-curved-stage-canopy-architecture/models/wide-upturned-glazed-tile-shadow-stage-canopy.glb",
+      "gitBlobSHA": "10fe6c5d8e6211ba9471e942efef09dac4a6d3a3",
+      "bytes": 921132,
+      "indexedMeshTriangles": 5440,
+      "sceneInstanceTriangles": 5440,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "f49a3af2108500b58721231a85c48e5b6c3d99ad",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-glazed-curved-stage-canopy-architecture/README.md"
+    },
+    {
       "name": "long-underdeck-occupied-cliff-street-and-six-blank-bay-backs",
       "category": "goods-cliff-courts-underdeck-frontage",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour48-generic-goods-cliff-courts-underdeck-frontage/models/long-underdeck-occupied-cliff-street-and-six-blank-bay-backs.glb",
@@ -5249,6 +5291,48 @@
       "firstPublishedCommit": "fe7973c512f6e2d63f2fe82dee19dc56a38ce137",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour48-generic-industrial-and-rock-architecture/README.md"
+    },
+    {
+      "name": "period-capped-tall-fired-brick-industrial-gate-piers",
+      "category": "industrial-gate-and-rolling-bed-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/models/period-capped-tall-fired-brick-industrial-gate-piers.glb",
+      "gitBlobSHA": "7d70b70171f082bdadf1e69bdad063701a7df206",
+      "bytes": 111476,
+      "indexedMeshTriangles": 640,
+      "sceneInstanceTriangles": 640,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "bb744f2fd9c0607c7be6ea4bcdec3b2a79e40abf",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/README.md"
+    },
+    {
+      "name": "period-long-static-rolling-bed-steel-side-beams-and-cross-braces",
+      "category": "industrial-gate-and-rolling-bed-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/models/period-long-static-rolling-bed-steel-side-beams-and-cross-braces.glb",
+      "gitBlobSHA": "2f4932254d61bbac0cf003cc3487854eae142f8a",
+      "bytes": 177716,
+      "indexedMeshTriangles": 944,
+      "sceneInstanceTriangles": 944,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "bb744f2fd9c0607c7be6ea4bcdec3b2a79e40abf",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/README.md"
+    },
+    {
+      "name": "period-overlapped-heavy-pressed-steel-yard-gate-leaves",
+      "category": "industrial-gate-and-rolling-bed-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/models/period-overlapped-heavy-pressed-steel-yard-gate-leaves.glb",
+      "gitBlobSHA": "9ff1dfe9da50dff2a33a9203f078e3aaade89f1c",
+      "bytes": 99264,
+      "indexedMeshTriangles": 216,
+      "sceneInstanceTriangles": 216,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "bb744f2fd9c0607c7be6ea4bcdec3b2a79e40abf",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-industrial-gate-and-rolling-bed-architecture/README.md"
     },
     {
       "name": "copper-rear-wall-feed-and-distribution-pipe-bank",
@@ -15777,6 +15861,20 @@
       "firstPublishedCommit": "af4165b167df4dd772569088436d665f00c9d901",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour81-generic-weathered-public-playing-floor/README.md"
+    },
+    {
+      "name": "wide-seven-tier-wet-stone-riverside-staircase",
+      "category": "weathered-river-stair-and-wall-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-weathered-river-stair-and-wall-architecture/models/wide-seven-tier-wet-stone-riverside-staircase.glb",
+      "gitBlobSHA": "bae38c83f9e8f5e3898646fd3adcf6549b5c4933",
+      "bytes": 553100,
+      "indexedMeshTriangles": 4380,
+      "sceneInstanceTriangles": 4380,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "bb744f2fd9c0607c7be6ea4bcdec3b2a79e40abf",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-weathered-river-stair-and-wall-architecture/README.md"
     },
     {
       "name": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges",
