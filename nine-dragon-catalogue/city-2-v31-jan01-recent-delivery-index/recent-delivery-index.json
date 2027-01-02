@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1156,
+  "canonicalDesignFamilies": 1157,
   "optionalSameFamilyVariants": 164,
-  "standardGLBFilesInThisDeliveryIndex": 1320,
+  "standardGLBFilesInThisDeliveryIndex": 1321,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2090211744,
-  "totalCanonicalSceneInstanceTriangles": 19891866,
+  "totalCanonicalBytes": 2090925152,
+  "totalCanonicalSceneInstanceTriangles": 19895980,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -14948,6 +14948,20 @@
       "firstPublishedCommit": "aa590d44e4486200dbc483141b2ef591e18603a5",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour48-generic-suspended-stair-island-workshop-architecture/README.md"
+    },
+    {
+      "name": "tall-aged-redbrick-and-mineral-utility-blind-house-wall-skin",
+      "category": "tall-aged-redbrick-mineral-blind-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour99-generic-tall-aged-redbrick-mineral-blind-wall/tall-aged-redbrick-and-mineral-utility-blind-house-wall-skin.glb",
+      "gitBlobSHA": "a6d8b55f93940d31f8db0c317eb11ba96952eab8",
+      "bytes": 713408,
+      "indexedMeshTriangles": 4114,
+      "sceneInstanceTriangles": 4114,
+      "embeddedImageCount": 14,
+      "firstPublishedCommit": "a19f96e7b858896a3739d5ff91b098a79ef410ed",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour99-generic-tall-aged-redbrick-mineral-blind-wall/README.md"
     },
     {
       "name": "four-storey-deep-weathered-timber-structural-mass-with-two-open-lower-bays-and-closed-roof",
