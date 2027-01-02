@@ -1,0 +1,160 @@
+{
+  "scope": "Source-neutral actual local GLB validation only. No original source geometry, actual source windows, source installation, world placement or structural engineering certification.",
+  "uniqueIndependentModels": 4,
+  "GLB2": true,
+  "embeddedTextureMapDimensions": [
+    192,
+    192
+  ],
+  "textureMapRoles": [
+    "base colour",
+    "tangent normal",
+    "occlusion roughness metallic"
+  ],
+  "triangleCount": 11040,
+  "closedPositiveVolumeComponents": 920,
+  "totalVerifiedLocalClearVolumes": 66,
+  "actualIndividualApertureGuardCount": 52,
+  "verifiedLocalBalconyDoorAccessCorridorCount": 14,
+  "actualBalconyDeckCoverageCheckCount": 14,
+  "nonmanifoldComponentEdges": 0,
+  "invalidNormals": 0,
+  "guardViolationCount": 0,
+  "actualFinalImportedModelCPUViewCount": 8,
+  "models": [
+    {
+      "file": "01-broad-three-tier-folded-wall-parapet-balcony-frontage.glb",
+      "sha256": "1c318cfd33550ed0c2c2642771f0451959a3540492f41cc07561218727634074",
+      "bytes": 1484412,
+      "actualTriangleCount": 2340,
+      "geometryNormalizedByTranslationSHA256": "5eacc73aab2ee5116778b15ed0bfcca3d3c6a21b910698e7c0fd3d0fba33cc12",
+      "actualClosedPositiveVolumeComponents": 195,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.889639638681274e-08,
+      "localApertureGuards": 20,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -8.859999656677246,
+          -2.005000114440918,
+          0.0
+        ],
+        [
+          8.800000190734863,
+          2.890000104904175,
+          9.829999923706055
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS",
+      "actualBalconyAccessGuardCount": 5
+    },
+    {
+      "file": "02-narrow-tall-alternating-iron-balcony-side-envelope.glb",
+      "sha256": "849cad4d3ee1dfd6bd41de6fdf165973b742685da9e71bc882a78364ac9ecbf0",
+      "bytes": 1582212,
+      "actualTriangleCount": 2316,
+      "geometryNormalizedByTranslationSHA256": "236bfb76d522b885d049a2215782feb35fcae9196873497027d1a0fdc737198c",
+      "actualClosedPositiveVolumeComponents": 193,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 11,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -2.075000047683716,
+          -1.7999999523162842,
+          0.0
+        ],
+        [
+          2.075000047683716,
+          1.7899999618530273,
+          20.920000076293945
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS",
+      "actualBalconyAccessGuardCount": 4
+    },
+    {
+      "file": "03-stepped-corner-mixed-wall-and-iron-balcony-bank.glb",
+      "sha256": "3e984b4d3e87618a551aa3c100ab4e148936a67bc63ecbe5b7c32c770258d040",
+      "bytes": 1671000,
+      "actualTriangleCount": 3240,
+      "geometryNormalizedByTranslationSHA256": "c788531d99843ec55c64ec0667bc1c1c5bf96f7a0709f8408a9c1e1a0e7f7369",
+      "actualClosedPositiveVolumeComponents": 270,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.2869514504364474e-08,
+      "localApertureGuards": 23,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -6.730000019073486,
+          -3.125,
+          0.0
+        ],
+        [
+          6.889999866485596,
+          2.049999952316284,
+          15.880000114440918
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS",
+      "actualBalconyAccessGuardCount": 5
+    },
+    {
+      "file": "04-industrial-caged-window-and-folded-weatherhood-housing.glb",
+      "sha256": "b3101636e172db3db2909b5740c3634a969648f65077eba7c080b168886516ca",
+      "bytes": 1556752,
+      "actualTriangleCount": 3144,
+      "geometryNormalizedByTranslationSHA256": "fea6dfd1093e62f124a2cfa662930ca6e497c2a951f57c2c779198c227ee147a",
+      "actualClosedPositiveVolumeComponents": 262,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.7650983058791212e-08,
+      "localApertureGuards": 12,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -4.039999961853027,
+          -2.557499885559082,
+          0.0
+        ],
+        [
+          4.039999961853027,
+          1.7450000047683716,
+          18.520000457763672
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS",
+      "actualBalconyAccessGuardCount": 0
+    }
+  ],
+  "actualLocalDeckCoverageAdditionalProof": [
+    {
+      "file": "01-broad-three-tier-folded-wall-parapet-balcony-frontage.glb",
+      "sha256": "1c318cfd33550ed0c2c2642771f0451959a3540492f41cc07561218727634074",
+      "actualDeckClearCorridorProofCount": 5
+    },
+    {
+      "file": "02-narrow-tall-alternating-iron-balcony-side-envelope.glb",
+      "sha256": "849cad4d3ee1dfd6bd41de6fdf165973b742685da9e71bc882a78364ac9ecbf0",
+      "actualDeckClearCorridorProofCount": 4
+    },
+    {
+      "file": "03-stepped-corner-mixed-wall-and-iron-balcony-bank.glb",
+      "sha256": "3e984b4d3e87618a551aa3c100ab4e148936a67bc63ecbe5b7c32c770258d040",
+      "actualDeckClearCorridorProofCount": 5
+    },
+    {
+      "file": "04-industrial-caged-window-and-folded-weatherhood-housing.glb",
+      "sha256": "b3101636e172db3db2909b5740c3634a969648f65077eba7c080b168886516ca",
+      "actualDeckClearCorridorProofCount": 0
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "file": "monumental-curving-deep-coffer-ceiling-with-transverse-cast-ribs-and-separate-bearing-heads.glb",
+    "sha256": "a10d3db5c404023c8f515d2634e7e4db3d06b20792cb96f5a9992cd7e1957bee",
+    "components": 123,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2676,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -24.81071073993558,
+        0.0,
+        -12.120219940907665
+      ],
+      [
+        24.81071073993558,
+        8.91,
+        7.211252736643875
+      ]
+    ],
+    "bytes": 419220,
+    "roles": {
+      "whole deep transverse cast coffer roof rib": 6,
+      "long distinct low exposed transverse cast rib wearing underside": 6,
+      "actual short roof bearing head interface and seating foot": 12,
+      "short massive detachable coffer rib bearing-head block": 12,
+      "real large weathered bearing head compression collar": 12,
+      "broad individual exterior bearing plate strip": 24,
+      "whole closed continuous curved cast ceiling plane": 1,
+      "complete high longitudinal coffer supporting rib": 15,
+      "continuous narrow exposed longitudinal ceiling seam rib": 15,
+      "continuous deep exterior roof edge soffit and rain fascia": 10,
+      "actual upper oxide roof weather lip": 10
+    }
+  },
+  {
+    "file": "three-offset-receding-timber-occupied-pavilion-tiers-with-layered-mitred-eaves-and-full-exposed-side-facades.glb",
+    "sha256": "d5068e2e89ba8c51856e91e16935118cfc1af6e99044ddf5b6e861293071696a",
+    "components": 1041,
+    "componentClosedPositiveVolume": true,
+    "triangles": 15700,
+    "materialPrimitives": 19,
+    "bounds": [
+      [
+        -16.16,
+        0.0,
+        -11.759999999999998
+      ],
+      [
+        16.16,
+        24.585,
+        11.759999999999998
+      ]
+    ],
+    "bytes": 1616384,
+    "roles": {
+      "complete broad dark mineral timber pavilion bearing base": 1,
+      "continuous heavy opaque wall foot substrate": 3,
+      "genuine recessed rectilinear occupied front and rear wall ports": 156,
+      "actual framed deeply inset opaque window closure": 336,
+      "genuine closed side room walls with actual opening recesses": 120,
+      "separate opaque room-side glazing and sill": 252,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 3,
+      "true full mitred sloping timber pavilion perimeter roof and soffit": 8,
+      "continuous thick roof timber eave fascia": 4,
+      "separate deep closed side roof fascia": 4,
+      "actual stout outward sloping timber roof bearing brace": 28,
+      "actual stout side eave timber bearing brace": 20,
+      "broad external standing dark timber frame jamb rib": 40,
+      "whole continuous long deep timber head plate along front and back": 6,
+      "actual external timber side frame pier": 18,
+      "real layered upper building rain roof whole ceramic slope": 2,
+      "real layered upper building rain roof exterior weathered soffit eave": 2,
+      "real layered upper building rain roof closed triangular gable end cheek": 2,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 1,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 25,
+      "balcony newel": 2
+    }
+  },
+  {
+    "file": "three-grades-of-curved-staggered-inhabited-cassettes-with-independent-deep-projecting-rooms-and-service-fascia.glb",
+    "sha256": "ef28acd593dcbe98cb8de937a000509996621c30031628951df8e271df719810",
+    "components": 1820,
+    "componentClosedPositiveVolume": true,
+    "triangles": 28272,
+    "materialPrimitives": 24,
+    "bounds": [
+      [
+        -15.745118913699926,
+        0.0,
+        -6.6075446645093585
+      ],
+      [
+        15.745118913699926,
+        23.985,
+        8.185000000000002
+      ]
+    ],
+    "bytes": 2588688,
+    "roles": {
+      "whole broad curved lower structural support apron": 1,
+      "continuous rear integrated service sash support line": 4,
+      "entire closed angled curved occupied-cassette grade floor": 3,
+      "deep horizontal rear occupied-grade bearing channel": 60,
+      "continuous heavy opaque wall foot substrate": 12,
+      "genuine recessed rectilinear occupied front and rear wall ports": 336,
+      "actual framed deeply inset opaque window closure": 672,
+      "genuine closed side room walls with actual opening recesses": 192,
+      "separate opaque room-side glazing and sill": 336,
+      "broad weathered floor separation spandrel": 24,
+      "complete continuous closed upper occupied floor plate": 12,
+      "long roof weather coping": 12,
+      "side roof weather coping": 12,
+      "true diagonal deep projecting cassette floor bearing brace": 24,
+      "real layered upper building rain roof whole ceramic slope": 12,
+      "real layered upper building rain roof exterior weathered soffit eave": 12,
+      "real layered upper building rain roof closed triangular gable end cheek": 12,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 6,
+      "continuous mineral weathered occupied floor front fascia": 60,
+      "actual slim outward-raked exterior occupied grade interface tie": 9,
+      "real exterior grade tie bearing head block": 9
+    }
+  }
+]

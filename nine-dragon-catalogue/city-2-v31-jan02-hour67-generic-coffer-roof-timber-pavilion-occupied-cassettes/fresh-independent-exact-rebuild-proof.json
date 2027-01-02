@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "monumental-curving-deep-coffer-ceiling-with-transverse-cast-ribs-and-separate-bearing-heads.glb",
+      "exactActualBinarySHA256": "a10d3db5c404023c8f515d2634e7e4db3d06b20792cb96f5a9992cd7e1957bee",
+      "bytes": 419220,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "three-offset-receding-timber-occupied-pavilion-tiers-with-layered-mitred-eaves-and-full-exposed-side-facades.glb",
+      "exactActualBinarySHA256": "d5068e2e89ba8c51856e91e16935118cfc1af6e99044ddf5b6e861293071696a",
+      "bytes": 1616384,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "three-grades-of-curved-staggered-inhabited-cassettes-with-independent-deep-projecting-rooms-and-service-fascia.glb",
+      "exactActualBinarySHA256": "ef28acd593dcbe98cb8de937a000509996621c30031628951df8e271df719810",
+      "bytes": 2588688,
+      "independentWholeBytesExact": true
+    }
+  ]
+}
