@@ -1,0 +1,14 @@
+[
+  {
+    "file": "stationary-lacquered-iron-landing-frame-and-recessed-cast-brass-header.glb",
+    "bytes": 658080,
+    "triangles": 260,
+    "sha256": "2e8d3ac8e48c30ea09a6b41dd503c0d64296f6f3f2df10d7f49d27195dbd8397",
+    "materials": [
+      "header-bead",
+      "header-brass",
+      "header-edge",
+      "post"
+    ]
+  }
+]

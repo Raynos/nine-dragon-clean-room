@@ -1,0 +1,2 @@
+# Stationary iron landing frame, recessed brass header
+One complete 4.2m fixed two-post landing portal. Structural iron supports and brass lintel; central panel and double moulded bead recede into the old physical envelope. Embedded original procedural PBR maps for aged lacquer, oxidized brass and burnished edges. No moving lift cage, door, cable, signage or runtime geometry; no collision component. Generic local model in metres. Regenerate with Python 3, NumPy and Pillow: python build.py.
