@@ -1,0 +1,42 @@
+[
+  {
+    "file": "loaded-period-padded-ironing-station-two-irons-and-overhead-cords.glb",
+    "sha256": "1400c01c9c5d08a13be7a731f8ace87c0069403f090e3d5471170194dc5c7417",
+    "exactConnectedWeldedClosedComponents": 33,
+    "minimumPositiveVolumeM3": 1.5287984950567824e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "upright-copper-industrial-steam-vat-aged-dial-and-seam.glb",
+    "sha256": "90673286db2bfccc7ad5bf8a1728f702e1c203195865b2a0e10a9d23f56d12ef",
+    "exactConnectedWeldedClosedComponents": 22,
+    "minimumPositiveVolumeM3": 8.22405013522868e-08,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "copper-rear-wall-feed-and-distribution-pipe-bank.glb",
+    "sha256": "2d900cbef41458391877ed68612bfae5f6eb7ff28e80da72801c8860914e1951",
+    "exactConnectedWeldedClosedComponents": 35,
+    "minimumPositiveVolumeM3": 2.878217483221268e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "hanging-industrial-linen-rail-asymmetric-clear-passage.glb",
+    "sha256": "fac5576374035b1f5db623d88deb969933f94029938a5d164b81a0bf5bf4d27b",
+    "exactConnectedWeldedClosedComponents": 15,
+    "minimumPositiveVolumeM3": 3.771090129993374e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "hanging-industrial-linen-rail-full-loaded-back-run.glb",
+    "sha256": "94ca509b657a4459d0fc8842d438855b4b7c8f2ec7c7b2d896874ede988ce222",
+    "exactConnectedWeldedClosedComponents": 30,
+    "minimumPositiveVolumeM3": 3.771090129993374e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

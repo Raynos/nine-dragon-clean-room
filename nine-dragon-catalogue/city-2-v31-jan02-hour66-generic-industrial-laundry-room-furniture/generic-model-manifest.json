@@ -1,0 +1,105 @@
+{
+  "scope": "Four independently authored generic period industrial laundry furnishing design families; hanging rail has two role configurations. No source fit, source geometry or room data.",
+  "models": [
+    {
+      "file": "loaded-period-padded-ironing-station-two-irons-and-overhead-cords.glb",
+      "sha256": "1400c01c9c5d08a13be7a731f8ace87c0069403f090e3d5471170194dc5c7417",
+      "triangles": 3496,
+      "materials": 9,
+      "localBounds": [
+        [
+          -1.274999976158142,
+          0.0,
+          -0.4529750943183899
+        ],
+        [
+          1.274999976158142,
+          4.090634346008301,
+          0.45500001311302185
+        ]
+      ],
+      "bytes": 1215672,
+      "designFamily": "loaded-period-ironing-station"
+    },
+    {
+      "file": "upright-copper-industrial-steam-vat-aged-dial-and-seam.glb",
+      "sha256": "90673286db2bfccc7ad5bf8a1728f702e1c203195865b2a0e10a9d23f56d12ef",
+      "triangles": 3184,
+      "materials": 7,
+      "localBounds": [
+        [
+          -0.35899999737739563,
+          0.0,
+          -0.35899999737739563
+        ],
+        [
+          0.35899999737739563,
+          1.399999976158142,
+          0.37619999051094055
+        ]
+      ],
+      "bytes": 955960,
+      "designFamily": "upright-industrial-steam-vat"
+    },
+    {
+      "file": "copper-rear-wall-feed-and-distribution-pipe-bank.glb",
+      "sha256": "2d900cbef41458391877ed68612bfae5f6eb7ff28e80da72801c8860914e1951",
+      "triangles": 3280,
+      "materials": 4,
+      "localBounds": [
+        [
+          -2.0190000534057617,
+          0.0,
+          -0.06400000303983688
+        ],
+        [
+          2.0,
+          3.2738382816314697,
+          0.06699032336473465
+        ]
+      ],
+      "bytes": 629892,
+      "designFamily": "copper-feed-distribution-pipe-bank"
+    },
+    {
+      "file": "hanging-industrial-linen-rail-asymmetric-clear-passage.glb",
+      "sha256": "fac5576374035b1f5db623d88deb969933f94029938a5d164b81a0bf5bf4d27b",
+      "triangles": 9424,
+      "materials": 5,
+      "localBounds": [
+        [
+          -2.2300000190734863,
+          0.009999999776482582,
+          -0.052579477429389954
+        ],
+        [
+          2.2300000190734863,
+          1.6339999437332153,
+          0.054881513118743896
+        ]
+      ],
+      "bytes": 832716,
+      "designFamily": "hanging-industrial-linen-rail"
+    },
+    {
+      "file": "hanging-industrial-linen-rail-full-loaded-back-run.glb",
+      "sha256": "94ca509b657a4459d0fc8842d438855b4b7c8f2ec7c7b2d896874ede988ce222",
+      "triangles": 20904,
+      "materials": 7,
+      "localBounds": [
+        [
+          -2.6500000953674316,
+          0.009999999776482582,
+          -0.05488983541727066
+        ],
+        [
+          2.6500000953674316,
+          1.6339999437332153,
+          0.054881513118743896
+        ]
+      ],
+      "bytes": 1412636,
+      "designFamily": "hanging-industrial-linen-rail"
+    }
+  ]
+}
