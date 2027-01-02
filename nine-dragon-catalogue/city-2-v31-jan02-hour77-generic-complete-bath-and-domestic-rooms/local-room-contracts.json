@@ -1,0 +1,27 @@
+{
+  "complete-traditional-coopered-bath-and-laundry-room": {
+    "size": [
+      4.4,
+      3.3,
+      2.6
+    ],
+    "window": null,
+    "windowSide": null,
+    "centralRouteEndZ": 0.12
+  },
+  "complete-compact-brass-bed-and-cooking-household": {
+    "size": [
+      4.4,
+      3.2,
+      2.6
+    ],
+    "window": [
+      -0.35,
+      2.0,
+      0.75,
+      2.2
+    ],
+    "windowSide": "rear",
+    "centralRouteEndZ": 0.35
+  }
+}

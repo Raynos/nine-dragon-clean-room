@@ -1,0 +1,129 @@
+{
+  "scope": "Actual binary local shell, floor, ceiling and genuine access/window openings. Local static model only; source placement and gameplay collision not claimed.",
+  "models": [
+    {
+      "file": "complete-old-gym-locker-and-training-preparation-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.8200000524520874
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.13,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "4690b4ba9e4c574478c9de3fd51090e9285bf4eed608211d99802d26cf37aeeb"
+    },
+    {
+      "file": "complete-old-neighborhood-clinic-and-iron-bed-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.319999933242798,
+          2.680000066757202,
+          1.6699999570846558
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.17,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "da497588de6357cf0ad85f2868d88eb92b960ee95c597d300bb654987979f9aa"
+    },
+    {
+      "file": "complete-period-radio-repair-and-electrical-workroom.glb",
+      "actualLocalBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.2200000286102295,
+          2.619999885559082,
+          1.6699999570846558
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.08,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "4a4231e90d5d5e46202bf3f63cfaad176ecfc329943954e15308cc9169c1fa47"
+    },
+    {
+      "file": "complete-small-red-lacquer-neighborhood-shrine-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.0199999809265137,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.0199999809265137,
+          2.7200000286102295,
+          1.6699999570846558
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.09,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "71964cc4f61bbdd8ad489c3fde96fb0b5f8b1d01dc2cfbce286bbafd236766e6"
+    }
+  ]
+}

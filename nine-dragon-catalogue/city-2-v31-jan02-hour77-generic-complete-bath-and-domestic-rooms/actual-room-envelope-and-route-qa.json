@@ -1,0 +1,68 @@
+{
+  "scope": "Actual binary local shell, floor, ceiling and genuine access/window openings. Local static model only; source placement and gameplay collision not claimed.",
+  "models": [
+    {
+      "file": "complete-traditional-coopered-bath-and-laundry-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.7699999809265137
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.7699999809265137
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.12,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "4a4d0a2193608755ca7076dd2c3224864e2794b435c238e77ccd3d163812537e"
+    },
+    {
+      "file": "complete-compact-brass-bed-and-cooking-household.glb",
+      "actualLocalBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.7200000286102295
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.7200000286102295
+        ]
+      ],
+      "checks": 414,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.35,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 45,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42,
+        "independent-open-rear-window-slot": 60
+      },
+      "sampleChecksSHA256": "e18be42c96a79e812ae85c0d0142fb373174cc393c2ff3e0f250867a2ad9b8fd"
+    }
+  ]
+}

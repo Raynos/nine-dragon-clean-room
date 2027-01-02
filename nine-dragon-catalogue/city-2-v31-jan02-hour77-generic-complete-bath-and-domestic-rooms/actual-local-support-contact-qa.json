@@ -1,0 +1,611 @@
+{
+  "scope": "Actual generic model binary local zero-height floor support rays and positive two-material wall/ceiling contact witnesses. Not source fit or globally nonintersecting manifold.",
+  "models": [
+    {
+      "file": "complete-traditional-coopered-bath-and-laundry-room.glb",
+      "SHA256": "73c9f570b7312852457951630431f8af41fe79de97974374e3a03486bbc6d744",
+      "supportContactTests": 21,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "open stave bath solid base",
+          "mat": "bath_wet_wood",
+          "footWitness": [
+            1.58,
+            0.015,
+            -0.65
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "coopered vat solid base",
+          "mat": "bath_wet_wood",
+          "footWitness": [
+            -1.65,
+            0.015,
+            -1.15
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone wash trough foot",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -0.99,
+            0.015,
+            -1.34
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone wash trough foot",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -0.41,
+            0.015,
+            -1.34
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone bench pillar foot",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -1.93,
+            0.015,
+            1.15
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone bench pillar foot",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -1.93,
+            0.015,
+            -0.04999999999999993
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "rail wide steel floor pad",
+          "mat": "old_iron",
+          "footWitness": [
+            2.13,
+            0.015,
+            0.33000000000000007
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bamboo stool solid leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            0.66,
+            0.015,
+            -1.19
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000003384951298
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "rail wide steel floor pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.73,
+            0.015,
+            0.33000000000000007
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bamboo stool solid leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            0.66,
+            0.015,
+            -0.91
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999995143334059
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "rail wide steel floor pad",
+          "mat": "old_iron",
+          "footWitness": [
+            2.13,
+            0.015,
+            1.53
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bamboo stool solid leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            0.9400000000000001,
+            0.015,
+            -1.19
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000005445358676
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "rail wide steel floor pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.73,
+            0.015,
+            1.53
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bamboo stool solid leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            0.9400000000000001,
+            0.015,
+            -0.91
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999997203735177
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "zinc wash pail bottom",
+          "mat": "steel_glass",
+          "footWitness": [
+            0.8,
+            0.015,
+            -0.45
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "long mirror wall casing",
+          "materials": [
+            "old_iron",
+            "bath_wall"
+          ],
+          "localWitness": [
+            -2.204,
+            1.3,
+            -0.3
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "round clock wood case",
+          "materials": [
+            "dark_walnut",
+            "bath_wall"
+          ],
+          "localWitness": [
+            -0.7,
+            1.98,
+            -1.656
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "shelf wall mounting strip",
+          "materials": [
+            "dark_walnut",
+            "bath_wall"
+          ],
+          "localWitness": [
+            -1.55,
+            1.51,
+            -1.658
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "towel rail rear wall bracket",
+          "materials": [
+            "old_iron",
+            "bath_wall"
+          ],
+          "localWitness": [
+            0.51,
+            2.4,
+            -1.658
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "towel rail rear wall bracket",
+          "materials": [
+            "old_iron",
+            "bath_wall"
+          ],
+          "localWitness": [
+            1.99,
+            2.4,
+            -1.658
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling lamp cord",
+          "materials": [
+            "old_iron",
+            "bath_wall"
+          ],
+          "localWitness": [
+            -0.5,
+            2.603,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-compact-brass-bed-and-cooking-household.glb",
+      "SHA256": "52b97b938eb734f3a608a30397cc931983ca0bff784bbcd3327452161455e5b9",
+      "supportContactTests": 27,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "brass bed foot",
+          "mat": "aged_brass",
+          "footWitness": [
+            1.08,
+            0.015,
+            0.24999999999999997
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "brass bed foot",
+          "mat": "aged_brass",
+          "footWitness": [
+            2.08,
+            0.015,
+            0.25000000000000006
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "brass bed foot",
+          "mat": "aged_brass",
+          "footWitness": [
+            1.08,
+            0.015,
+            -1.51
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "brass bed foot",
+          "mat": "aged_brass",
+          "footWitness": [
+            2.08,
+            0.015,
+            -1.51
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "mirrored wardrobe timber feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.9,
+            0.015,
+            -0.6400000000000001
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "mirrored wardrobe timber feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.9,
+            0.015,
+            -1.46
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "clay cooker solid plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -1.9,
+            0.015,
+            0.15
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household table leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.065,
+            0.015,
+            -0.685
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "television stand leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            1.955,
+            0.015,
+            0.815
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household timber stool leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.49,
+            0.015,
+            -0.99
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000001766063914
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household table leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.065,
+            0.015,
+            0.08500000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "television stand leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            1.605,
+            0.015,
+            0.815
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household timber stool leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.49,
+            0.015,
+            -0.71
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000002943434074
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household table leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.835,
+            0.015,
+            -0.685
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "television stand leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            1.955,
+            0.015,
+            1.4849999999999999
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household timber stool leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.20999999999999996,
+            0.015,
+            -0.99
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000001508512583
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household table leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.835,
+            0.015,
+            0.08500000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "television stand leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            1.605,
+            0.015,
+            1.4849999999999999
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "household timber stool leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.20999999999999996,
+            0.015,
+            -0.71
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000002685883586
+        },
+        {
+          "kind": "positive material overlap along rear wall normal",
+          "role": "rear window curtain upper rail wall fixing",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            -1.72,
+            2.36,
+            -1.608
+          ]
+        },
+        {
+          "kind": "positive material overlap along rear wall normal",
+          "role": "rear window curtain upper rail wall fixing",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            -1.28,
+            2.36,
+            -1.608
+          ]
+        },
+        {
+          "kind": "positive material overlap along rear wall normal",
+          "role": "rear window curtain upper rail wall fixing",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            0.63,
+            2.36,
+            -1.608
+          ]
+        },
+        {
+          "kind": "positive material overlap along rear wall normal",
+          "role": "rear window curtain upper rail wall fixing",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            1.07,
+            2.36,
+            -1.608
+          ]
+        },
+        {
+          "kind": "positive material overlap along rear wall normal",
+          "role": "window frame fixed timber jamb",
+          "materials": [
+            "honey_timber",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            -1.374,
+            2.0,
+            -1.608
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall calendar backing",
+          "materials": [
+            "dark_walnut",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            -2.205,
+            1.6,
+            0.95
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling lamp cord",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            0.47,
+            2.603,
+            0.56
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling lamp cord",
+          "materials": [
+            "old_iron",
+            "tea_house_wall"
+          ],
+          "localWitness": [
+            -1.18,
+            2.603,
+            -0.36
+          ]
+        }
+      ]
+    }
+  ]
+}

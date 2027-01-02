@@ -1,0 +1,942 @@
+{
+  "scope": "Actual generic model binary local zero-height floor support rays and positive two-material wall/ceiling contact witnesses. Not source fit or globally nonintersecting manifold.",
+  "models": [
+    {
+      "file": "complete-old-gym-locker-and-training-preparation-room.glb",
+      "SHA256": "eff4e00d814ecbcd1573ff89e74bc6ba79aadb2f50843254ba2cf80c179b7ee6",
+      "supportContactTests": 21,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel locker plinth",
+          "mat": "old_iron",
+          "footWitness": [
+            -2.0,
+            0.015,
+            -1.45
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel locker plinth",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.3,
+            0.015,
+            -1.45
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "training bench feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -2.1,
+            0.015,
+            0.9199999999999999
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999996
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bottle rack steel feet",
+          "mat": "old_iron",
+          "footWitness": [
+            2.14,
+            0.015,
+            0.3999999999999999
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "training bench feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.76,
+            0.015,
+            0.9199999999999999
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999996
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bottle rack steel feet",
+          "mat": "old_iron",
+          "footWitness": [
+            1.72,
+            0.015,
+            0.3999999999999999
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "training bench feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -2.1,
+            0.015,
+            -0.32
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999996
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bottle rack steel feet",
+          "mat": "old_iron",
+          "footWitness": [
+            2.14,
+            0.015,
+            1.5
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "training bench feet",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.76,
+            0.015,
+            -0.32
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999996
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "bottle rack steel feet",
+          "mat": "old_iron",
+          "footWitness": [
+            1.72,
+            0.015,
+            1.5
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "zinc pail solid foot",
+          "mat": "steel_glass",
+          "footWitness": [
+            1.85,
+            0.015,
+            -1.35
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.014999999999999996
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "gym steel stool formed leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.6600000000000001,
+            0.015,
+            -0.64
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000001548163966
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "gym steel stool formed leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.6600000000000001,
+            0.015,
+            -0.36
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000001548169245
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "gym steel stool formed leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.94,
+            0.015,
+            -0.64
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000003715599631
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "gym steel stool formed leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.94,
+            0.015,
+            -0.36
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000003715608211
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall mirror casing",
+          "materials": [
+            "old_iron",
+            "hospital_green"
+          ],
+          "localWitness": [
+            2.201,
+            1.0,
+            -0.39
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall extractor fan case",
+          "materials": [
+            "old_iron",
+            "wall_gym_upper"
+          ],
+          "localWitness": [
+            1.75,
+            2.03,
+            -1.706
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall clothing rail bracket",
+          "materials": [
+            "old_iron",
+            "wall_gym_upper"
+          ],
+          "localWitness": [
+            -0.475,
+            2.21,
+            -1.708
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall clothing rail bracket",
+          "materials": [
+            "old_iron",
+            "wall_gym_upper"
+          ],
+          "localWitness": [
+            1.175,
+            2.21,
+            -1.708
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling tube suspension",
+          "materials": [
+            "old_iron",
+            "wall_gym_upper"
+          ],
+          "localWitness": [
+            -0.646,
+            2.606,
+            0.35
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling tube suspension",
+          "materials": [
+            "old_iron",
+            "wall_gym_upper"
+          ],
+          "localWitness": [
+            0.446,
+            2.606,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-old-neighborhood-clinic-and-iron-bed-room.glb",
+      "SHA256": "bf79ca608a6aec4499a47fe3461b843e66f13f85176d33ba5eb381b73e3b546f",
+      "supportContactTests": 20,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "clinic cupboard plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.3715,
+            0.015,
+            -1.33
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "clinic cupboard plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.4285,
+            0.015,
+            -1.33
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron cot rail foot",
+          "mat": "old_iron",
+          "footWitness": [
+            1.09,
+            0.015,
+            0.27999999999999997
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "waiting bench solid foot",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -2.09,
+            0.015,
+            1.12
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron cot rail foot",
+          "mat": "old_iron",
+          "footWitness": [
+            2.0700000000000003,
+            0.015,
+            0.2800000000000001
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "waiting bench solid foot",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.75,
+            0.015,
+            1.12
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron cot rail foot",
+          "mat": "old_iron",
+          "footWitness": [
+            1.09,
+            0.015,
+            -1.44
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "waiting bench solid foot",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -2.09,
+            0.015,
+            -0.12000000000000001
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron cot rail foot",
+          "mat": "old_iron",
+          "footWitness": [
+            2.0700000000000003,
+            0.015,
+            -1.44
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "waiting bench solid foot",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.75,
+            0.015,
+            -0.11999999999999998
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone wash trough plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            1.93,
+            0.015,
+            0.7
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone wash trough plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            1.93,
+            0.015,
+            1.28
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "enamel basin tripod footing",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.7049999999999998,
+            0.015,
+            -1.26
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999995529662628
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "enamel basin tripod footing",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.9974999999999998,
+            0.015,
+            -1.0911250462620345
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.01500000016070884
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "enamel basin tripod footing",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.9975,
+            0.015,
+            -1.4288749537379655
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999998440102535
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "medicine shelf back mounting strip",
+          "materials": [
+            "dark_walnut",
+            "wall_clinic_upper"
+          ],
+          "localWitness": [
+            1.58,
+            1.575,
+            -1.559
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tube to ceiling suspension",
+          "materials": [
+            "old_iron",
+            "wall_clinic_upper"
+          ],
+          "localWitness": [
+            -0.783,
+            2.566,
+            0
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tube to ceiling suspension",
+          "materials": [
+            "old_iron",
+            "wall_clinic_upper"
+          ],
+          "localWitness": [
+            0.183,
+            2.566,
+            0
+          ]
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "privacy rail support foot",
+          "mat": "old_iron",
+          "footWitness": [
+            0.93,
+            0.015,
+            0.11499999999999999
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "privacy rail support foot",
+          "mat": "old_iron",
+          "footWitness": [
+            0.93,
+            0.015,
+            -1.275
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        }
+      ]
+    },
+    {
+      "file": "complete-period-radio-repair-and-electrical-workroom.glb",
+      "SHA256": "101a66eeeca9e3b20a30c46776e5ccd6a89fa8f10a789123188200d073a5a4ef",
+      "supportContactTests": 20,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "timber service workbench leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.06499999999999995,
+            0.015,
+            -0.885
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "timber service workbench leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.06499999999999995,
+            0.015,
+            -0.315
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "timber service workbench leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.5350000000000001,
+            0.015,
+            -0.885
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "timber service workbench leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.5350000000000001,
+            0.015,
+            -0.315
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron storage shelf leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.9500000000000002,
+            0.015,
+            -1.51
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron storage shelf leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.9500000000000002,
+            0.015,
+            -1.1500000000000001
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron storage shelf leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.15,
+            0.015,
+            -1.51
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "iron storage shelf leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.15,
+            0.015,
+            -1.1500000000000001
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "radio cabinet steel plinth",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.83,
+            0.015,
+            -0.2
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "carton stack supporting timber plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.83,
+            0.015,
+            1.1
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "winding reel flat foot",
+          "mat": "old_iron",
+          "footWitness": [
+            1.73,
+            0.015,
+            0.56
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "winding reel flat foot",
+          "mat": "old_iron",
+          "footWitness": [
+            1.73,
+            0.015,
+            1.04
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "service stool grounded leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -1.0899999999999999,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000003826464573
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "service stool grounded leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -1.0899999999999999,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.0150000035321217
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "service stool grounded leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.8099999999999999,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000735860042
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "service stool grounded leg",
+          "mat": "honey_timber",
+          "footWitness": [
+            -0.8099999999999999,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.01500000044151599
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "switchboard fixed wall plate",
+          "materials": [
+            "dark_walnut",
+            "wall_repair_upper"
+          ],
+          "localWitness": [
+            0.8,
+            1.52,
+            -1.562
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "telephone wall casing",
+          "materials": [
+            "radio_bakelite",
+            "wall_repair_upper"
+          ],
+          "localWitness": [
+            -2.108,
+            1.48,
+            0.55
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tube support brackets",
+          "materials": [
+            "old_iron",
+            "wall_repair_upper"
+          ],
+          "localWitness": [
+            -0.483,
+            2.506,
+            0.14
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tube support brackets",
+          "materials": [
+            "old_iron",
+            "wall_repair_upper"
+          ],
+          "localWitness": [
+            0.483,
+            2.506,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-small-red-lacquer-neighborhood-shrine-room.glb",
+      "SHA256": "ad025889f33226a95d919f330e93938571d6b5b7fdab5fb57f6be59dd16f22d7",
+      "supportContactTests": 13,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "red lacquer altar plinth",
+          "mat": "dark_oxide",
+          "footWitness": [
+            0,
+            0.015,
+            -1.34
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "altar table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.435,
+            0.015,
+            -1.03
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "altar table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.435,
+            0.015,
+            -0.71
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "altar table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.435,
+            0.015,
+            -1.03
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "altar table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.435,
+            0.015,
+            -0.71
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone sitting bench plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -1.63,
+            0.015,
+            0.72
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "stone sitting bench plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            -1.63,
+            0.015,
+            -0.21999999999999997
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "earth-stone carved slab plinth",
+          "mat": "weathered_stone",
+          "footWitness": [
+            1.64,
+            0.015,
+            0.6
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "glazed plant pot floor witness",
+          "mat": "enameled_jade",
+          "footWitness": [
+            1.65,
+            0.015,
+            -1.3
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "right wall altar candle shelf",
+          "materials": [
+            "dark_oxide",
+            "wall_shrine_upper"
+          ],
+          "localWitness": [
+            1.905,
+            1.082,
+            -0.4
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "left wall picture frame",
+          "materials": [
+            "dark_walnut",
+            "wall_shrine_upper"
+          ],
+          "localWitness": [
+            -1.903,
+            1.28,
+            -0.75
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "anchored ceiling lamp cord",
+          "materials": [
+            "old_iron",
+            "wall_shrine_upper"
+          ],
+          "localWitness": [
+            -0.49,
+            2.603,
+            -0.46
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "anchored ceiling lamp cord",
+          "materials": [
+            "old_iron",
+            "wall_shrine_upper"
+          ],
+          "localWitness": [
+            0.71,
+            2.603,
+            0.76
+          ]
+        }
+      ]
+    }
+  ]
+}

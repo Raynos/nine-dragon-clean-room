@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent complete closed local room designs including fixed furnishings. Original gameplay or authored source fit not claimed. Generic local dimensions and model tests only.",
+  "distinctDesignFamilies": 2,
+  "triangles": 18972,
+  "bytes": 2435208,
+  "models": [
+    {
+      "file": "complete-traditional-coopered-bath-and-laundry-room.glb",
+      "sha256": "73c9f570b7312852457951630431f8af41fe79de97974374e3a03486bbc6d744",
+      "triangles": 8132,
+      "bytes": 1025484,
+      "localBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.7699999809265137
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.7699999809265137
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "complete-compact-brass-bed-and-cooking-household.glb",
+      "sha256": "52b97b938eb734f3a608a30397cc931983ca0bff784bbcd3327452161455e5b9",
+      "triangles": 10840,
+      "bytes": 1409724,
+      "localBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.7200000286102295
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.7200000286102295
+        ]
+      ],
+      "materials": 28
+    }
+  ]
+}

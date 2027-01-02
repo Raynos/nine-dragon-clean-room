@@ -1,0 +1,18 @@
+{
+  "scope": "Independent fresh process deterministic actual candidate binary rebuild check.",
+  "models": [
+    {
+      "file": "complete-traditional-coopered-bath-and-laundry-room.glb",
+      "SHA256": "73c9f570b7312852457951630431f8af41fe79de97974374e3a03486bbc6d744",
+      "bytes": 1025484,
+      "bitIdentical": true
+    },
+    {
+      "file": "complete-compact-brass-bed-and-cooking-household.glb",
+      "SHA256": "52b97b938eb734f3a608a30397cc931983ca0bff784bbcd3327452161455e5b9",
+      "bytes": 1409724,
+      "bitIdentical": true
+    }
+  ],
+  "allByteIdentical": true
+}

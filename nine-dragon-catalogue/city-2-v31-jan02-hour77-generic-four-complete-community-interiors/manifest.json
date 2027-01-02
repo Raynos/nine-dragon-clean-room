@@ -1,0 +1,84 @@
+{
+  "scope": "Four independent complete closed local room designs including fixed furnishings. Original gameplay or authored source fit not claimed. Generic local dimensions and model tests only.",
+  "distinctDesignFamilies": 4,
+  "triangles": 34176,
+  "bytes": 5355484,
+  "models": [
+    {
+      "file": "complete-old-gym-locker-and-training-preparation-room.glb",
+      "sha256": "eff4e00d814ecbcd1573ff89e74bc6ba79aadb2f50843254ba2cf80c179b7ee6",
+      "triangles": 9276,
+      "bytes": 1367396,
+      "localBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.319999933242798,
+          2.7200000286102295,
+          1.8200000524520874
+        ]
+      ],
+      "materials": 19
+    },
+    {
+      "file": "complete-old-neighborhood-clinic-and-iron-bed-room.glb",
+      "sha256": "bf79ca608a6aec4499a47fe3461b843e66f13f85176d33ba5eb381b73e3b546f",
+      "triangles": 6548,
+      "bytes": 1088640,
+      "localBounds": [
+        [
+          -2.319999933242798,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.319999933242798,
+          2.680000066757202,
+          1.6699999570846558
+        ]
+      ],
+      "materials": 18
+    },
+    {
+      "file": "complete-period-radio-repair-and-electrical-workroom.glb",
+      "sha256": "101a66eeeca9e3b20a30c46776e5ccd6a89fa8f10a789123188200d073a5a4ef",
+      "triangles": 8624,
+      "bytes": 1311620,
+      "localBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.2200000286102295,
+          2.619999885559082,
+          1.6699999570846558
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "complete-small-red-lacquer-neighborhood-shrine-room.glb",
+      "sha256": "ad025889f33226a95d919f330e93938571d6b5b7fdab5fb57f6be59dd16f22d7",
+      "triangles": 9728,
+      "bytes": 1587828,
+      "localBounds": [
+        [
+          -2.0199999809265137,
+          -0.10000000149011612,
+          -1.6699999570846558
+        ],
+        [
+          2.0199999809265137,
+          2.7200000286102295,
+          1.6699999570846558
+        ]
+      ],
+      "materials": 24
+    }
+  ]
+}

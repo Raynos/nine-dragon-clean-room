@@ -1,0 +1,30 @@
+{
+  "scope": "Independent fresh process deterministic actual candidate binary rebuild check, one file per iteration.",
+  "models": [
+    {
+      "file": "complete-old-gym-locker-and-training-preparation-room.glb",
+      "SHA256": "eff4e00d814ecbcd1573ff89e74bc6ba79aadb2f50843254ba2cf80c179b7ee6",
+      "bytes": 1367396,
+      "bitIdentical": true
+    },
+    {
+      "file": "complete-old-neighborhood-clinic-and-iron-bed-room.glb",
+      "SHA256": "bf79ca608a6aec4499a47fe3461b843e66f13f85176d33ba5eb381b73e3b546f",
+      "bytes": 1088640,
+      "bitIdentical": true
+    },
+    {
+      "file": "complete-period-radio-repair-and-electrical-workroom.glb",
+      "SHA256": "101a66eeeca9e3b20a30c46776e5ccd6a89fa8f10a789123188200d073a5a4ef",
+      "bytes": 1311620,
+      "bitIdentical": true
+    },
+    {
+      "file": "complete-small-red-lacquer-neighborhood-shrine-room.glb",
+      "SHA256": "ad025889f33226a95d919f330e93938571d6b5b7fdab5fb57f6be59dd16f22d7",
+      "bytes": 1587828,
+      "bitIdentical": true
+    }
+  ],
+  "allByteIdentical": true
+}
