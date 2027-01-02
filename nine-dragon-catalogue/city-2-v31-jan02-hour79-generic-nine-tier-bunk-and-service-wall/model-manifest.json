@@ -1,0 +1,34 @@
+[
+  {
+    "file": "nine-tier-hardwood-grain-store-sleeping-wall-frame.glb",
+    "bytes": 811724,
+    "triangles": 1956,
+    "sha256": "755f6a6a6d638d7db46ffc54b131ef46775d0e8a67580bc3fc2fcd093f5f523d",
+    "materials": [
+      "backboard",
+      "deck",
+      "lip",
+      "post"
+    ]
+  },
+  {
+    "file": "sectioned-petrol-enamel-control-panel-wall-and-hardwood-cap.glb",
+    "bytes": 295872,
+    "triangles": 88,
+    "sha256": "35a9892705112f194a550c793351c55e249059bb10131f10ed0cda136c65e401",
+    "materials": [
+      "board",
+      "cap"
+    ]
+  },
+  {
+    "file": "eight-metre-patinated-steel-service-trunk-casing.glb",
+    "bytes": 245024,
+    "triangles": 44,
+    "sha256": "c4d2db807f3e69a8f5528297e3703ffef99867d1a9ea732718652dd49cdabc53",
+    "materials": [
+      "trunk",
+      "trunk-top"
+    ]
+  }
+]
