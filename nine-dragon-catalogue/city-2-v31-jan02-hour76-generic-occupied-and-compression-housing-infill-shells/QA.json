@@ -1,0 +1,119 @@
+{
+  "scope": "Independent generic local model binary inspection only. Four distinct static architectural design families. No source-world fit, gameplay activation or render claims.",
+  "newDesignFamilies": 4,
+  "modelGLBs": 4,
+  "triangles": 15516,
+  "closedComponents": 1293,
+  "localClearApertureGuards": 19,
+  "rebuildExactBytes": true,
+  "models": [
+    {
+      "file": "01-tall-inward-occupied-paired-aperture-stack-and-blind-lower-apron.glb",
+      "sha256": "56b082bd4f4dc0321a89c8e5e1fe0c4cb00574f6a4bdda0225e5083c6b76a55a",
+      "bytes": 1299380,
+      "actualTriangleCount": 5508,
+      "geometryNormalizedByTranslationSHA256": "4f065e8da18942ff2ae197ba956c0c42b1a4213e26e0cc2169da1166ca91d5ef",
+      "actualClosedPositiveVolumeComponents": 459,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.7558259896309778e-08,
+      "localApertureGuards": 7,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -2.434999942779541,
+          -1.5800000429153442,
+          0.0
+        ],
+        [
+          2.434999942779541,
+          1.5399999618530273,
+          23.06999969482422
+        ]
+      ],
+      "status": "PASS",
+      "guardScope": "Local clear opening prism, not a source-world placement or collision test"
+    },
+    {
+      "file": "02-sealed-tall-interstitial-compression-home-backing-with-deep-weathered-piers.glb",
+      "sha256": "4c84050cee2e2597a9807a2a703583bbd9528ce3b72ec11681fda158be8aa6f1",
+      "bytes": 1194536,
+      "actualTriangleCount": 4524,
+      "geometryNormalizedByTranslationSHA256": "42fca9113201f89c9e71e5bc4b07c9403a2dddc1d567d0337016fbc23b2c3a43",
+      "actualClosedPositiveVolumeComponents": 377,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.92315510183505e-08,
+      "localApertureGuards": 0,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -2.815000057220459,
+          -1.5800000429153442,
+          0.0
+        ],
+        [
+          2.815000057220459,
+          1.5399999618530273,
+          23.06999969482422
+        ]
+      ],
+      "status": "PASS",
+      "guardScope": "Local clear opening prism, not a source-world placement or collision test"
+    },
+    {
+      "file": "03-double-tier-triple-column-ceramic-crowned-occupied-rim.glb",
+      "sha256": "7c2631b70c27642bb7f34663e224e1adb0dfcf173af8d0bc4c0a5c70c50816e1",
+      "bytes": 1008992,
+      "actualTriangleCount": 3540,
+      "geometryNormalizedByTranslationSHA256": "f694d41327440c802c2ca83ae89bcf4ac006e9fff7a9b9e51aa3f1dae42eb2c2",
+      "actualClosedPositiveVolumeComponents": 295,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.9589219741055217e-08,
+      "localApertureGuards": 6,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.819999933242798,
+          -2.319999933242798,
+          0.0
+        ],
+        [
+          3.819999933242798,
+          2.2799999713897705,
+          7.119999885559082
+        ]
+      ],
+      "status": "PASS",
+      "guardScope": "Local clear opening prism, not a source-world placement or collision test"
+    },
+    {
+      "file": "04-three-level-six-aperture-under-street-gap-infill-and-ceramic-pier.glb",
+      "sha256": "da5a99ef1913355ef7c4e36ae39ac11bc56a2d83400096c0a1d942bfde8fbcf4",
+      "bytes": 735216,
+      "actualTriangleCount": 1944,
+      "geometryNormalizedByTranslationSHA256": "6772828ab794780fc3cccd7ba8b5ce28664f5a19b17f8638d7a827d323ae8b63",
+      "actualClosedPositiveVolumeComponents": 162,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.3209203225960096e-08,
+      "localApertureGuards": 6,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -2.8515372276306152,
+          0.02500000037252903,
+          0.0
+        ],
+        [
+          2.8515372276306152,
+          0.20000000298023224,
+          11.699999809265137
+        ]
+      ],
+      "status": "PASS",
+      "guardScope": "Local clear opening prism, not a source-world placement or collision test"
+    }
+  ]
+}

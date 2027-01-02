@@ -1,0 +1,106 @@
+{
+  "scope": "Two independently authored source-neutral historic urban open structural assemblies. Standalone static models only; original source, project IDs, placement coordinates and gameplay excluded.",
+  "models": [
+    {
+      "file": "lacquered-open-craft-hall-gateway-with-mineral-head.glb",
+      "sha256": "fd3a492a95bccf7ef7cf4a4e584dae4a4c6fac96ad8943d2bc3eb052293ccac8",
+      "triangles": 1824,
+      "materials": 8,
+      "localBounds": [
+        [
+          -2.700000047683716,
+          0.0,
+          -0.4099999964237213
+        ],
+        [
+          2.700000047683716,
+          4.550000190734863,
+          0.41999998688697815
+        ]
+      ],
+      "bytes": 1266052,
+      "role": "gate",
+      "parts": [
+        {
+          "part": "post",
+          "componentIndex": 0,
+          "triangleCount": 320
+        },
+        {
+          "part": "foot",
+          "componentIndex": 1,
+          "triangleCount": 224
+        },
+        {
+          "part": "post",
+          "componentIndex": 2,
+          "triangleCount": 320
+        },
+        {
+          "part": "foot",
+          "componentIndex": 3,
+          "triangleCount": 224
+        },
+        {
+          "part": "beam",
+          "componentIndex": 4,
+          "triangleCount": 320
+        },
+        {
+          "part": "gold",
+          "componentIndex": 5,
+          "triangleCount": 128
+        },
+        {
+          "part": "head",
+          "componentIndex": 6,
+          "triangleCount": 288
+        }
+      ],
+      "designFamily": "lacquered-open-craft-hall-gateway-with-mineral-head"
+    },
+    {
+      "file": "tall-rock-stair-mouth-with-solid-weathered-mineral-head.glb",
+      "sha256": "3d80f890901dd05fe44d9ba2c3d2d9451103df4d79ccf32a5f9075791a62f6d1",
+      "triangles": 2112,
+      "materials": 8,
+      "localBounds": [
+        [
+          -1.2999999523162842,
+          0.0,
+          -0.4300000071525574
+        ],
+        [
+          1.2999999523162842,
+          7.949999809265137,
+          0.4300000071525574
+        ]
+      ],
+      "bytes": 1414260,
+      "role": "mouth",
+      "parts": [
+        {
+          "part": "post",
+          "componentIndex": 0,
+          "triangleCount": 512
+        },
+        {
+          "part": "post",
+          "componentIndex": 1,
+          "triangleCount": 512
+        },
+        {
+          "part": "beam",
+          "componentIndex": 2,
+          "triangleCount": 448
+        },
+        {
+          "part": "head",
+          "componentIndex": 3,
+          "triangleCount": 640
+        }
+      ],
+      "designFamily": "tall-rock-stair-mouth-with-solid-weathered-mineral-head"
+    }
+  ]
+}

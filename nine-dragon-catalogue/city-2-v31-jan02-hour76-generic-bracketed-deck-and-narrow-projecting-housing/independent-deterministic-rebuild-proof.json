@@ -1,0 +1,18 @@
+{
+  "scope": "Independent fresh directory reconstruction from generic generator; exact binary GLB bytes only.",
+  "models": [
+    {
+      "file": "paired-open-riveted-steel-bracket-deck-with-diagonal-bearing-and-exposed-concrete-edge.glb",
+      "bytes": 509420,
+      "sha256": "e880ebef38c933a1a59fd0c5a51d540259e68343e0285d650ab99de13fd3f8ed",
+      "sameRebuiltBytes": true
+    },
+    {
+      "file": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays.glb",
+      "bytes": 1936728,
+      "sha256": "c935ea9c9478b510ba7a2ee20df22618bbdb35327f7506b6269417b9178c6418",
+      "sameRebuiltBytes": true
+    }
+  ],
+  "allMatched": true
+}

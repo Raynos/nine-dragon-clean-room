@@ -1,0 +1,50 @@
+[
+  {
+    "file": "paired-open-riveted-steel-bracket-deck-with-diagonal-bearing-and-exposed-concrete-edge.glb",
+    "sha256": "e880ebef38c933a1a59fd0c5a51d540259e68343e0285d650ab99de13fd3f8ed",
+    "triangles": 3184,
+    "bytes": 509420,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.492000102996826,
+        -6.521061897277832,
+        -4.329999923706055
+      ],
+      [
+        5.492000102996826,
+        1.0449999570846558,
+        4.329999923706055
+      ]
+    ]
+  },
+  {
+    "file": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays.glb",
+    "sha256": "c935ea9c9478b510ba7a2ee20df22618bbdb35327f7506b6269417b9178c6418",
+    "triangles": 22468,
+    "bytes": 1936728,
+    "materialPrimitives": 11,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.619999885559082,
+        0.0,
+        -5.619999885559082
+      ],
+      [
+        3.619999885559082,
+        20.09000015258789,
+        5.619999885559082
+      ]
+    ]
+  }
+]

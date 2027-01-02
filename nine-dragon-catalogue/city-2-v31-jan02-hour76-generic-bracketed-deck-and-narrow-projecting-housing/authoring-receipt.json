@@ -1,0 +1,87 @@
+[
+  {
+    "file": "paired-open-riveted-steel-bracket-deck-with-diagonal-bearing-and-exposed-concrete-edge.glb",
+    "sha256": "e880ebef38c933a1a59fd0c5a51d540259e68343e0285d650ab99de13fd3f8ed",
+    "components": 172,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3184,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -5.492,
+        -6.521061761774769,
+        -4.33
+      ],
+      [
+        5.492,
+        1.045,
+        4.33
+      ]
+    ],
+    "bytes": 509420,
+    "roles": {
+      "horizontal support open steel web": 2,
+      "horizontal support deep exterior flange": 4,
+      "horizontal support raised shear bolt": 48,
+      "raking diagonal support open steel web": 2,
+      "raking diagonal support deep exterior flange": 4,
+      "raking diagonal support raised shear bolt": 48,
+      "distinct triangular bearing gusset": 8,
+      "bearing plate large fastening": 24,
+      "wall-end shear bearing shoe": 2,
+      "raking bearing shoe": 2,
+      "horizontal closed transverse cross tie": 3,
+      "tie bearing saddle": 6,
+      "shallow actual reinforced-concrete platform": 1,
+      "wet underside drip edge": 1,
+      "concrete foundation cross-rib": 3,
+      "varied slab edge weathered cover plate": 6,
+      "fixed exposed drip outlet": 8
+    }
+  },
+  {
+    "file": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays.glb",
+    "sha256": "c935ea9c9478b510ba7a2ee20df22618bbdb35327f7506b6269417b9178c6418",
+    "components": 819,
+    "componentClosedPositiveVolume": true,
+    "triangles": 22468,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -3.6200000000000006,
+        0.0,
+        -5.619999999999999
+      ],
+      [
+        3.6200000000000006,
+        20.090000000000003,
+        5.619999999999999
+      ]
+    ],
+    "bytes": 1936728,
+    "roles": {
+      "massive independent lower mineral plinth": 1,
+      "stone bearing shoulder course": 1,
+      "inset sealed floor edge at course junction": 20,
+      "five independent broad lower wall courses": 20,
+      "five solid upper lintels": 20,
+      "deep load-bearing aperture reveal": 70,
+      "closed deep glazing set behind wall face": 70,
+      "thin patinated glazing stile": 140,
+      "thin old glazing rail": 140,
+      "center window mullion": 70,
+      "varied partially lowered closed blind": 36,
+      "projecting narrow stone sill": 70,
+      "upper folded rain-head flashing": 70,
+      "last wall bearing jamb": 20,
+      "heavy dark mineral floor spandrel": 20,
+      "thin recessed horizontal roof-drip belt": 20,
+      "old cast-iron gravity discharge": 2,
+      "isolated larger pipe sleeve": 12,
+      "pipe clasp masonry mount": 12,
+      "closed flat mineral roof": 1,
+      "long thin weathered metal roof rim": 2,
+      "short thin weathered metal roof rim": 2
+    }
+  }
+]

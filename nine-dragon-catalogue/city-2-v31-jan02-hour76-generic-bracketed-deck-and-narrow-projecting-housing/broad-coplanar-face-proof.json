@@ -1,0 +1,22 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays.glb",
+      "actualSHA256": "c935ea9c9478b510ba7a2ee20df22618bbdb35327f7506b6269417b9178c6418",
+      "exactCandidatePairChecks": 4594,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "paired-open-riveted-steel-bracket-deck-with-diagonal-bearing-and-exposed-concrete-edge.glb",
+      "actualSHA256": "e880ebef38c933a1a59fd0c5a51d540259e68343e0285d650ab99de13fd3f8ed",
+      "exactCandidatePairChecks": 348,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

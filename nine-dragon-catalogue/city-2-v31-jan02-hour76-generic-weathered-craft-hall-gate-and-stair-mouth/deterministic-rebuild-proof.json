@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "file": "lacquered-open-craft-hall-gateway-with-mineral-head.glb",
+      "sha256": "fd3a492a95bccf7ef7cf4a4e584dae4a4c6fac96ad8943d2bc3eb052293ccac8",
+      "bytes": 1266052,
+      "exactDeterministicRegeneration": true
+    },
+    {
+      "file": "tall-rock-stair-mouth-with-solid-weathered-mineral-head.glb",
+      "sha256": "3d80f890901dd05fe44d9ba2c3d2d9451103df4d79ccf32a5f9075791a62f6d1",
+      "bytes": 1414260,
+      "exactDeterministicRegeneration": true
+    }
+  ]
+}

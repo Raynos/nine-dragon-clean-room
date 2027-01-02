@@ -1,0 +1,172 @@
+[
+  {
+    "file": "lacquered-open-craft-hall-gateway-with-mineral-head.glb",
+    "sha256": "fd3a492a95bccf7ef7cf4a4e584dae4a4c6fac96ad8943d2bc3eb052293ccac8",
+    "triangles": 1824,
+    "closedOrientedComponents": 7,
+    "positiveVolumeMinimumM3": 0.022237467874243206,
+    "minTriangleAreaM2": 0.0002577345737364567,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "actualClearOpeningProbes": 713,
+    "actualSolidHitProbes": 59,
+    "embeddedMaterials": [
+      {
+        "name": "old_red_earth_dark",
+        "roughness": 0.85,
+        "metallic": 0,
+        "mapSHA256": [
+          "6d6df6a2829c8cbc408d2558d93b8aa3cb92e827705449301a3e3bd715827afe",
+          "3ad982958aaa611b93a8ea87c42f8184a73ddf07fa478afa7b572d8401fbfc5e"
+        ]
+      },
+      {
+        "name": "lacquered_oxide_red",
+        "roughness": 0.76,
+        "metallic": 0,
+        "mapSHA256": [
+          "d1a55269ea18fe725586066c0318e5779ad6f0ec116632c106992c771488f808",
+          "0e9a614dc5e4add3e11c0d9c92d884fb91e7a534040db45023db813998589cea"
+        ]
+      },
+      {
+        "name": "dark_amber_endgrain",
+        "roughness": 0.86,
+        "metallic": 0,
+        "mapSHA256": [
+          "f4f45c23b6556a60f773fe11d56702353bfa36a6097ffc8698c72aa753654874",
+          "eb20c8d9af58261ef4baaaf184709a7c0403674ed8af0349212ba38560f69096"
+        ]
+      },
+      {
+        "name": "damp_plinth_mineral",
+        "roughness": 0.94,
+        "metallic": 0,
+        "mapSHA256": [
+          "ed755b0d7c26177c986844331cc8cd0c46e911cb207d579b33c2ba732b62acc5",
+          "df9def9fd1879e9bbcb8ed03b62c1a6864934ce5c68370bf3e3972d86e7554e1"
+        ]
+      },
+      {
+        "name": "salt_washed_granite",
+        "roughness": 0.92,
+        "metallic": 0,
+        "mapSHA256": [
+          "13466a525f060d76a418d2326020fd702b591548c0b24c36867ca2fe30c2eeb6",
+          "14b986778d1d6a28823d779d1d0995755b1d5a8198f289de31b7f1703d74e08c"
+        ]
+      },
+      {
+        "name": "lacquer_longgrain_red",
+        "roughness": 0.79,
+        "metallic": 0,
+        "mapSHA256": [
+          "cbb2c37abdf28ba3e59ef17508d03e1472ce58823607287830dea56b1bbff874",
+          "d8904866adae06ec4013ba1156b4f848f49cb453816225e4022b47dce4db7bb3"
+        ]
+      },
+      {
+        "name": "oxidised_bronze_trim",
+        "roughness": 0.57,
+        "metallic": 0.73,
+        "mapSHA256": [
+          "54fff10d08f33754fef7551c5090fd377b87787f85a799da2540eee797563d8f",
+          "aa54597e233a1469b9f282ac6d6a3b17d9a49b2535fb19347ea908d75e472a58"
+        ]
+      },
+      {
+        "name": "aged_warm_lime_masonry",
+        "roughness": 0.88,
+        "metallic": 0,
+        "mapSHA256": [
+          "db7df4cae705251e68ea40965e83895a981c3834725e19baec2056b7e133cc5e",
+          "e2b8ddb1c601328dcf04ddae5026b501b4fabfe4552248ee1da9055615fcc658"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "tall-rock-stair-mouth-with-solid-weathered-mineral-head.glb",
+    "sha256": "3d80f890901dd05fe44d9ba2c3d2d9451103df4d79ccf32a5f9075791a62f6d1",
+    "triangles": 2112,
+    "closedOrientedComponents": 4,
+    "positiveVolumeMinimumM3": 0.46552386152946723,
+    "minTriangleAreaM2": 0.0011578115089607211,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "actualClearOpeningProbes": 483,
+    "actualSolidHitProbes": 259,
+    "embeddedMaterials": [
+      {
+        "name": "dark_amber_endgrain",
+        "roughness": 0.86,
+        "metallic": 0,
+        "mapSHA256": [
+          "f4f45c23b6556a60f773fe11d56702353bfa36a6097ffc8698c72aa753654874",
+          "eb20c8d9af58261ef4baaaf184709a7c0403674ed8af0349212ba38560f69096"
+        ]
+      },
+      {
+        "name": "warm_weathered_timber",
+        "roughness": 0.82,
+        "metallic": 0,
+        "mapSHA256": [
+          "26b84a69d8bb3208b824ad819d009f477bd703244f5a8860e8ffb3c6184d74eb",
+          "633b3a5e60c9dd5751476b77ebeb02e33a01c87b6c02d494be8240931e50b300"
+        ]
+      },
+      {
+        "name": "dark_riveted_iron_binding",
+        "roughness": 0.74,
+        "metallic": 0.7,
+        "mapSHA256": [
+          "b05ab6a1a3865d211f5260cb7af25659fa61057969a7655c41d25a0c449780fd",
+          "053a5225ff3fc2506dd3630146443d0b6424889bdfc9520bad3ad8f7dc20aaf5"
+        ]
+      },
+      {
+        "name": "long_weathered_timber",
+        "roughness": 0.82,
+        "metallic": 0,
+        "mapSHA256": [
+          "c0871ae36cae18c4ea91100d5fbc318b2848810c4bf90f8175d608970ed5220a",
+          "0273ccda6ff9061e902a54f2636daf16f7d7e81141d99f29cfe27bd35b88bc1b"
+        ]
+      },
+      {
+        "name": "damp_plinth_mineral",
+        "roughness": 0.94,
+        "metallic": 0,
+        "mapSHA256": [
+          "ed755b0d7c26177c986844331cc8cd0c46e911cb207d579b33c2ba732b62acc5",
+          "df9def9fd1879e9bbcb8ed03b62c1a6864934ce5c68370bf3e3972d86e7554e1"
+        ]
+      },
+      {
+        "name": "aged_warm_lime_masonry",
+        "roughness": 0.88,
+        "metallic": 0,
+        "mapSHA256": [
+          "db7df4cae705251e68ea40965e83895a981c3834725e19baec2056b7e133cc5e",
+          "e2b8ddb1c601328dcf04ddae5026b501b4fabfe4552248ee1da9055615fcc658"
+        ]
+      },
+      {
+        "name": "salt_washed_granite",
+        "roughness": 0.92,
+        "metallic": 0,
+        "mapSHA256": [
+          "13466a525f060d76a418d2326020fd702b591548c0b24c36867ca2fe30c2eeb6",
+          "14b986778d1d6a28823d779d1d0995755b1d5a8198f289de31b7f1703d74e08c"
+        ]
+      },
+      {
+        "name": "old_formwork_joint_silt",
+        "roughness": 0.94,
+        "metallic": 0,
+        "mapSHA256": [
+          "d751c9ec5101a4ea10dc1a40bd9e75dfcc7208c1e3e63a195136be2097fde628",
+          "735a65b06ae8a325dae5d73e193633dede107be0c001f6513b3f917887b6a9ae"
+        ]
+      }
+    ]
+  }
+]
