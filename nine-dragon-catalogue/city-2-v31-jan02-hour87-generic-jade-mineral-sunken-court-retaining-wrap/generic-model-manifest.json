@@ -1,0 +1,21 @@
+[
+  {
+    "file": "three-sided-aged-jade-and-mineral-public-court-wall-wrap.glb",
+    "sha256": "679e94f420250158428e956e0bb6fdb292f0f047967f150adfafc05181a43cd4",
+    "triangles": 5280,
+    "bytes": 788956,
+    "localBounds": [
+      [
+        -8.300000190734863,
+        -0.5,
+        0.00019999999494757503
+      ],
+      [
+        8.300000190734863,
+        1.840000033378601,
+        11.569999694824219
+      ]
+    ],
+    "materials": 5
+  }
+]
