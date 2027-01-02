@@ -1,0 +1,30 @@
+[
+  {
+    "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+    "components": 182,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+    "components": 656,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+    "components": 1329,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+    "components": 1537,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  }
+]

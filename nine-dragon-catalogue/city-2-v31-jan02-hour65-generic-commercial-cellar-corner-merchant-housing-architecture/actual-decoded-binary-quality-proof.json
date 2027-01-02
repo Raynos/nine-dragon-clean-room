@@ -1,0 +1,390 @@
+[
+  {
+    "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+    "triangles": 2184,
+    "components": 182,
+    "minimumPositiveVolume": 0.01091066525000003,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 12,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999938964844063,
+    "maxApertureDepth": 1.3100002288818358,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008442265912890434,
+        "seamMeanY": 0.0099673205986619
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008814451284706593,
+        "seamMeanY": 0.009631446562707424
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008269788697361946,
+        "seamMeanY": 0.0072349305264651775
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0011528684990480542,
+        "seamMeanY": 0.0012527232756838202
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.006699346471577883,
+        "seamMeanY": 0.008678285405039787
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007961147464811802,
+        "seamMeanY": 0.008687363937497139
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0070533761754632,
+        "seamMeanY": 0.00781590398401022
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007271241396665573,
+        "seamMeanY": 0.008496731519699097
+      }
+    ],
+    "bytes": 229852,
+    "sha256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998"
+  },
+  {
+    "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+    "triangles": 7864,
+    "components": 656,
+    "minimumPositiveVolume": 0.009855573000000025,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 48,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999946594238424,
+    "maxApertureDepth": 1.2800000476837157,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008442265912890434,
+        "seamMeanY": 0.0099673205986619
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008814451284706593,
+        "seamMeanY": 0.009631446562707424
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008269788697361946,
+        "seamMeanY": 0.0072349305264651775
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0011528684990480542,
+        "seamMeanY": 0.0012527232756838202
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.006699346471577883,
+        "seamMeanY": 0.008678285405039787
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007961147464811802,
+        "seamMeanY": 0.008687363937497139
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0070533761754632,
+        "seamMeanY": 0.00781590398401022
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007271241396665573,
+        "seamMeanY": 0.008496731519699097
+      }
+    ],
+    "bytes": 665252,
+    "sha256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182"
+  },
+  {
+    "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+    "triangles": 15940,
+    "components": 1329,
+    "minimumPositiveVolume": 0.0018899999999999722,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 87,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999908447265554,
+    "maxApertureDepth": 1.2800002098083496,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008442265912890434,
+        "seamMeanY": 0.0099673205986619
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008814451284706593,
+        "seamMeanY": 0.009631446562707424
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008269788697361946,
+        "seamMeanY": 0.0072349305264651775
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0011528684990480542,
+        "seamMeanY": 0.0012527232756838202
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.006699346471577883,
+        "seamMeanY": 0.008678285405039787
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007961147464811802,
+        "seamMeanY": 0.008687363937497139
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0070533761754632,
+        "seamMeanY": 0.00781590398401022
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007271241396665573,
+        "seamMeanY": 0.008496731519699097
+      }
+    ],
+    "bytes": 1279056,
+    "sha256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171"
+  },
+  {
+    "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+    "triangles": 18432,
+    "components": 1537,
+    "minimumPositiveVolume": 0.0018896219999999747,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 105,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999931335449347,
+    "maxApertureDepth": 1.2800001144409179,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008442265912890434,
+        "seamMeanY": 0.0099673205986619
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008814451284706593,
+        "seamMeanY": 0.009631446562707424
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.008269788697361946,
+        "seamMeanY": 0.0072349305264651775
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0011528684990480542,
+        "seamMeanY": 0.0012527232756838202
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.006699346471577883,
+        "seamMeanY": 0.008678285405039787
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007961147464811802,
+        "seamMeanY": 0.008687363937497139
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.0070533761754632,
+        "seamMeanY": 0.00781590398401022
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          144,
+          144
+        ],
+        "seamMeanX": 0.007271241396665573,
+        "seamMeanY": 0.008496731519699097
+      }
+    ],
+    "bytes": 1468556,
+    "sha256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77"
+  }
+]

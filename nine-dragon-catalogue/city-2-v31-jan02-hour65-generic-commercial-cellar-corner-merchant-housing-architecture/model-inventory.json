@@ -1,0 +1,82 @@
+[
+  {
+    "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+    "bytes": 229852,
+    "sha256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+    "triangles": 2184,
+    "components": 182,
+    "materialCount": 15,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.23999999463558197,
+        -14.079999923706055
+      ],
+      [
+        21.559999465942383,
+        4.880000114440918,
+        6.079999923706055
+      ]
+    ]
+  },
+  {
+    "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+    "bytes": 665252,
+    "sha256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+    "triangles": 7864,
+    "components": 656,
+    "materialCount": 18,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.23999999463558197,
+        -1.0399999618530273
+      ],
+      [
+        26.639999389648438,
+        10.670000076293945,
+        9.15999984741211
+      ]
+    ]
+  },
+  {
+    "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+    "bytes": 1279056,
+    "sha256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+    "triangles": 15940,
+    "components": 1329,
+    "materialCount": 18,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.23999999463558197,
+        -0.9549999833106995
+      ],
+      [
+        17.989999771118164,
+        23.079999923706055,
+        11.984999656677246
+      ]
+    ]
+  },
+  {
+    "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+    "bytes": 1468556,
+    "sha256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+    "triangles": 18432,
+    "components": 1537,
+    "materialCount": 18,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.2199999988079071,
+        -0.30000001192092896
+      ],
+      [
+        38.65999984741211,
+        15.550000190734863,
+        8.899999618530273
+      ]
+    ]
+  }
+]

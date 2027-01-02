@@ -1,0 +1,6 @@
+# Commercial and civic frontage architecture — independent local models
+Four genuinely distinct independently authored architecture assemblies: eight lower market commercial room cuts in opposed masonry banks; three sheltered quayside trade corner houses; two tall outer tea/hardware merchant residential bodies; and five stepped kitchen-service street house backs. Separate real openings, deeper backed commercial pockets, weathered broad materials, differentiated side/rear/window rhythms, complete roof/underside assemblies and structural support are baked into actual exported geometry.
+
+No original source mesh, source identities, dimensions, coordinates, gameplay, collision installation or fit. The local aisle/arrival space is reserved clear but does not include world terrain. These are prototype art assets and are not PS5-certified gameplay.
+
+All four pass independent actual local binary checks: positive closed components, aperture rays, strict same-facing axis and all-oriented triangle-plane overlap checks, explicit roof top/underside coverage, local bearing witnesses and reserved clearance prisms. Actual binary near/rear/side/roof/far CPU model views reviewed; fresh deterministic rebuild and Blender GLB import pass. No linked assets, rooms, openings, individual components, or alternate states counted as design families.

@@ -1,0 +1,75 @@
+[
+  {
+    "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+    "sha256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+    "localRoutePrisms": [
+      {
+        "label": "reserved clear aisle between opposed commercial cut banks; no terrain included",
+        "lo": [
+          2.05,
+          0.12,
+          -6.94
+        ],
+        "hi": [
+          18.42,
+          2.76,
+          -0.72
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.6399999999999997,
+        "minimumShortPlanClearWidthM": 6.220000000000001
+      }
+    ]
+  },
+  {
+    "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+    "sha256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+    "localRoutePrisms": [
+      {
+        "label": "reserved opening between first and central bodies; no terrain included",
+        "lo": [
+          7.76,
+          0.08,
+          1.92
+        ],
+        "hi": [
+          8.49,
+          2.42,
+          5.98
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.34,
+        "minimumShortPlanClearWidthM": 0.7300000000000004
+      },
+      {
+        "label": "reserved opening between central and third bodies; no terrain included",
+        "lo": [
+          17.62,
+          0.08,
+          1.92
+        ],
+        "hi": [
+          18.3,
+          2.42,
+          5.99
+        ],
+        "actualTriangleCandidatePairs": 0,
+        "positiveAreaTriangleCrossings": 0,
+        "minimumHeadClearanceM": 2.34,
+        "minimumShortPlanClearWidthM": 0.6799999999999997
+      }
+    ]
+  },
+  {
+    "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+    "sha256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+    "localRoutePrisms": []
+  },
+  {
+    "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+    "sha256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+    "localRoutePrisms": []
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "independentFreshOutputDirectory": true,
+  "modelAndDatumBytesExact": true,
+  "models": [
+    {
+      "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+      "sha256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+      "freshSHA256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+      "exact": true
+    },
+    {
+      "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+      "sha256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+      "freshSHA256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+      "exact": true
+    },
+    {
+      "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+      "sha256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+      "freshSHA256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+      "exact": true
+    },
+    {
+      "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+      "sha256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+      "freshSHA256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+      "exact": true
+    }
+  ]
+}

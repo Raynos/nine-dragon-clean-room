@@ -1,0 +1,135 @@
+{
+  "scope": "Actual binary CPU five-view model QA; not source/gameplay. Same front camera at far scale.",
+  "viewCount": 20,
+  "visuallyInspected": true,
+  "models": [
+    {
+      "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+      "modelSHA256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "9ebc5cdc90b3c6e93a21c1c8e33e0a9967141c2cb8678946cbb14d2f6059a8e4",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "07fd9ede644af64a7700270e61c4899fe07bb2d078ccc55bb0cdec5c951abe65",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "0d3dc331d597d95c657639b3a7874f9119e4c6921a954359f59f9d56717879cd",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "35050cd542c406e2d022c41d60ba9167685cdd3ebac35e484db5a410d857a286",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "f4fe3666ac2718714c62bdf70f50ffb9c376e780d75db0371398252fa0214759",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+      "modelSHA256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "c844ceed22a92d18dec48aa51cc66fe829da98f3339b9fb942508c26adf33a90",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "674599d1d851c7ff85e1577e76ba53b9828bdf9ff8b47b3b7f35ee513a668ee3",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "7af333c186d223d1b20e29b1c1927367e521a51a2195ad1a5e9d4b0972eda19e",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "2fd64f8922792ea65eb7661e57e8a4e18c6597af38a7e15480f00f8377ae47fa",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "412310bb49763242a7bfc7296e23d51b7ac5a946e93f93f3f9813229dcf1cde6",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+      "modelSHA256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "385297bfd3bf1d8ae2bc17a94edd71e11a2df9c4f33f20c4019b13bb67eed9b0",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "2c7956fe3db06724aee3650cf42c729087134ab9d9a9e08cf29d479e24a51a23",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "0641ae49acb20ec179fa83e0afc9dfd8c5340640db4d44a903cd895b76089889",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "8d55c921e8cd86988c4dcae7eb8123e865afddc8c23a8e2e97aadb42fd337e0a",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "b85fc0a4abe317f6bf88e158f08b2673b84146059f4ce41480a94ed6648dd049",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    },
+    {
+      "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+      "modelSHA256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+      "visualInspectionCompleted": true,
+      "views": [
+        {
+          "view": "front-oblique",
+          "sha256": "5062757b4dc4ac97df0e261565b34c050365bec6cc03b2419e2b6ca267a1931f",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "rear-oblique",
+          "sha256": "24a7b9eee9238e111e2063bd36fe40a7a1b93d1587d37334f0aa27c812b510fd",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "side-return",
+          "sha256": "48378d5da03b93e2b9d687907abf0c577508938d0702e9b1ce74b01dab1b0ff5",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "roof-overhead",
+          "sha256": "55bff3c0cad3e7ea07285f47563d662640623024582552901e26ee85b33b0a63",
+          "actualDecodedBinaryCPU": true
+        },
+        {
+          "view": "far-scale-front",
+          "sha256": "eedf251c513c8ac756d4e80b25be3ed623bfd8e994446d05ea6f01d811c35fb8",
+          "actualDecodedBinaryCPU": true
+        }
+      ]
+    }
+  ]
+}

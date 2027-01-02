@@ -1,0 +1,2478 @@
+[
+  {
+    "file": "eight-recessed-cellar-trade-fronts-and-heavy-market-decks.glb",
+    "sha256": "2dd1a097035fdecd0de52f411dbdff3eb75058c6538393a3f5741498f1531998",
+    "explicitRoofComponents": 4,
+    "orientedPlaneTrianglePairChecks": 0,
+    "sameFacingAllTrianglePositiveAreaOverlapCount": 0,
+    "overlaps": [],
+    "unsupportedOrFootprintFailures": [],
+    "roof": [
+      {
+        "component": 85,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 115.49339443605245,
+        "projectedUndersideM2": 115.49339443605245,
+        "footprintM2": 115.49339443605245,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              0.09214000210165978,
+              0.04199999928474426
+            ],
+            "roofUnderside": 4.059999942779541,
+            "supportTop": 4.25
+          },
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              0.09214000210165978,
+              0.12249999791383742
+            ],
+            "roofUnderside": 4.059999942779541,
+            "supportTop": 4.25
+          },
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              0.09214000210165978,
+              0.17499999701976776
+            ],
+            "roofUnderside": 4.059999942779541,
+            "supportTop": 4.25
+          }
+        ]
+      },
+      {
+        "component": 86,
+        "role": "roof-cover",
+        "projectedTopM2": 117.93840156484244,
+        "projectedUndersideM2": 117.93840156484244,
+        "footprintM2": 117.93840156484244,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              2.2021998995542527,
+              0.6168000000715256
+            ],
+            "roofUnderside": 4.269999980926514,
+            "supportTop": 4.269999980926514
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              2.2021998995542527,
+              2.0289999950677156
+            ],
+            "roofUnderside": 4.269999980926514,
+            "supportTop": 4.269999980926514
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              2.2021998995542527,
+              2.9499999918043613
+            ],
+            "roofUnderside": 4.269999980926514,
+            "supportTop": 4.269999980926514
+          }
+        ]
+      },
+      {
+        "component": 172,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 126.93241000423427,
+        "projectedUndersideM2": 126.93241000423427,
+        "footprintM2": 126.93241000423427,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              1.895380039215088,
+              -8.008000144958496
+            ],
+            "roofUnderside": 4.309999942779541,
+            "supportTop": 4.5
+          },
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              1.895380039215088,
+              -7.927500057220459
+            ],
+            "roofUnderside": 4.309999942779541,
+            "supportTop": 4.5
+          },
+          {
+            "bearingRole": "trade-masonry-pier",
+            "positionXZ": [
+              1.895380039215088,
+              -7.875
+            ],
+            "roofUnderside": 4.309999942779541,
+            "supportTop": 4.5
+          }
+        ]
+      },
+      {
+        "component": 173,
+        "role": "roof-cover",
+        "projectedTopM2": 129.49439424095158,
+        "projectedUndersideM2": 129.49439424095158,
+        "footprintM2": 129.49439424095158,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              4.110199995040894,
+              -13.247200393676758
+            ],
+            "roofUnderside": 4.519999980926514,
+            "supportTop": 4.519999980926514
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              4.110199995040894,
+              -11.766000270843506
+            ],
+            "roofUnderside": 4.519999980926514,
+            "supportTop": 4.519999980926514
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              4.110199995040894,
+              -10.800000190734863
+            ],
+            "roofUnderside": 4.519999980926514,
+            "supportTop": 4.519999980926514
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "three-quayside-commercial-corner-houses-with-sheltered-goods-mouths.glb",
+    "sha256": "5c56ac2d3b47a0d109d03bf2ae59543c968036c2ae31e936f1be1bf0b35c7182",
+    "explicitRoofComponents": 16,
+    "orientedPlaneTrianglePairChecks": 0,
+    "sameFacingAllTrianglePositiveAreaOverlapCount": 0,
+    "overlaps": [],
+    "unsupportedOrFootprintFailures": [],
+    "roof": [
+      {
+        "component": 185,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 50.8859999581575,
+        "projectedUndersideM2": 50.8859999581575,
+        "footprintM2": 50.8859999581575,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.09823500379920005,
+              0.03839999914169311
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.09823500379920005,
+              0.11199999749660491
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.09823500379920005,
+              0.1599999964237213
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          }
+        ]
+      },
+      {
+        "component": 186,
+        "role": "gable-roof",
+        "projectedTopM2": 52.273801085007186,
+        "projectedUndersideM2": 52.27380108500718,
+        "footprintM2": 52.27380108500718,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              0.6419999718666076
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              2.159999929368496
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              3.149999901652336
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      },
+      {
+        "component": 187,
+        "role": "eave-band",
+        "projectedTopM2": 1.235200062799452,
+        "projectedUndersideM2": 1.235200062799452,
+        "footprintM2": 1.235200062799452,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              -0.14880000531673432
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              -0.14650000408291816
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              -0.14500000327825546
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      },
+      {
+        "component": 188,
+        "role": "eave-band",
+        "projectedTopM2": 1.2351987973928686,
+        "projectedUndersideM2": 1.2351987973928686,
+        "footprintM2": 1.2351987973928686,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              6.44120002746582
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              6.443499970436096
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.8702000254392623,
+              6.444999933242798
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      },
+      {
+        "component": 460,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 66.82498851656953,
+        "projectedUndersideM2": 66.82498851656953,
+        "footprintM2": 66.82498851656953,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              8.767750205993652,
+              1.83839994430542
+            ],
+            "roofUnderside": 9.680000305175781,
+            "supportTop": 9.899999618530273
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              8.767750205993652,
+              1.9119999289512635
+            ],
+            "roofUnderside": 9.680000305175781,
+            "supportTop": 9.899999618530273
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              8.767750205993652,
+              1.959999918937683
+            ],
+            "roofUnderside": 9.680000305175781,
+            "supportTop": 9.899999618530273
+          }
+        ]
+      },
+      {
+        "component": 461,
+        "role": "roof-cover",
+        "projectedTopM2": 64.9699989128112,
+        "projectedUndersideM2": 64.9699989128112,
+        "footprintM2": 64.9699989128112,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              9.668000335693359,
+              2.6260000228881837
+            ],
+            "roofUnderside": 9.920000076293945,
+            "supportTop": 9.920000076293945
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              9.668000335693359,
+              4.305000066757202
+            ],
+            "roofUnderside": 9.920000076293945,
+            "supportTop": 9.920000076293945
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              9.668000335693359,
+              5.400000095367432
+            ],
+            "roofUnderside": 9.920000076293945,
+            "supportTop": 9.920000076293945
+          }
+        ]
+      },
+      {
+        "component": 462,
+        "role": "parapet",
+        "projectedTopM2": 1.6019994645118913,
+        "projectedUndersideM2": 1.6019994645118913,
+        "footprintM2": 1.6019994645118913,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              1.7703999948501588
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              1.8094999849796296
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              1.8349999785423279
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          }
+        ]
+      },
+      {
+        "component": 463,
+        "role": "parapet-cap",
+        "projectedTopM2": 2.1408001033782966,
+        "projectedUndersideM2": 2.1408001033782966,
+        "footprintM2": 2.1408001033782966,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              1.7616000032424928
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              1.8029999911785126
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              1.8299999833106995
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          }
+        ]
+      },
+      {
+        "component": 464,
+        "role": "parapet",
+        "projectedTopM2": 1.602002647399786,
+        "projectedUndersideM2": 1.602002647399786,
+        "footprintM2": 1.602002647399786,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              8.900400123596192
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              8.9395001411438
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              9.668000335693359,
+              8.96500015258789
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          }
+        ]
+      },
+      {
+        "component": 465,
+        "role": "parapet-cap",
+        "projectedTopM2": 2.140797976684553,
+        "projectedUndersideM2": 2.140797976684553,
+        "footprintM2": 2.140797976684553,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              8.901600151062011
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              8.943000221252442
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              9.668000335693359,
+              8.970000267028809
+            ],
+            "roofUnderside": 10.569999694824219,
+            "supportTop": 10.569999694824219
+          }
+        ]
+      },
+      {
+        "component": 466,
+        "role": "parapet-return",
+        "projectedTopM2": 1.2528021523476127,
+        "projectedUndersideM2": 1.2528021523476127,
+        "footprintM2": 1.2528021523476127,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.620400390625,
+              2.755199975967407
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.620400390625,
+              4.356000012159347
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.620400390625,
+              5.400000035762787
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          }
+        ]
+      },
+      {
+        "component": 467,
+        "role": "parapet-return",
+        "projectedTopM2": 1.2528021523476127,
+        "projectedUndersideM2": 1.2528021523476127,
+        "footprintM2": 1.2528021523476127,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              17.35039993286133,
+              2.755199975967407
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              17.35039993286133,
+              4.356000012159347
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              17.35039993286133,
+              5.400000035762787
+            ],
+            "roofUnderside": 10.050000190734863,
+            "supportTop": 10.050000190734863
+          }
+        ]
+      },
+      {
+        "component": 652,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 51.09300515037785,
+        "projectedUndersideM2": 51.09300515037785,
+        "footprintM2": 51.09300515037785,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              18.589269332885742,
+              0.45839998960494993
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              18.589269332885742,
+              0.5319999948143959
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              18.589269332885742,
+              0.5799999982118607
+            ],
+            "roofUnderside": 6.380000114440918,
+            "supportTop": 6.599999904632568
+          }
+        ]
+      },
+      {
+        "component": 653,
+        "role": "gable-roof",
+        "projectedTopM2": 52.552802659582994,
+        "projectedUndersideM2": 52.552802659582994,
+        "footprintM2": 52.552802659582994,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              1.0260000300407408
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              2.475000067055225
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              3.4200000911951065
+            ],
+            "roofUnderside": 6.619999885559082,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      },
+      {
+        "component": 654,
+        "role": "eave-band",
+        "projectedTopM2": 1.2992001657366785,
+        "projectedUndersideM2": 1.2992001657366785,
+        "footprintM2": 1.2992001657366785,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              0.27120000958442686
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              0.27350000739097596
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              0.2750000059604645
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      },
+      {
+        "component": 655,
+        "role": "eave-band",
+        "projectedTopM2": 1.2991988952635438,
+        "projectedUndersideM2": 1.2991988952635438,
+        "footprintM2": 1.2991988952635438,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              6.561199970245362
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              6.563500022888183
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              19.398199310302733,
+              6.565000057220459
+            ],
+            "roofUnderside": 6.614999771118164,
+            "supportTop": 6.619999885559082
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "two-tall-food-street-hardware-and-tea-merchant-residential-bodies.glb",
+    "sha256": "c0f0cb4cc2b0ccdf9adecffdb14b64b51ee574f03564ad0bd6c648d3936a1171",
+    "explicitRoofComponents": 16,
+    "orientedPlaneTrianglePairChecks": 0,
+    "sameFacingAllTrianglePositiveAreaOverlapCount": 0,
+    "overlaps": [],
+    "unsupportedOrFootprintFailures": [],
+    "roof": [
+      {
+        "component": 645,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 78.40799262326973,
+        "projectedUndersideM2": 78.40799262326973,
+        "footprintM2": 78.40799262326973,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.11774999842047691,
+              0.03839999914169311
+            ],
+            "roofUnderside": 21.479999542236328,
+            "supportTop": 21.700000762939453
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.11774999842047691,
+              0.11199999749660491
+            ],
+            "roofUnderside": 21.479999542236328,
+            "supportTop": 21.700000762939453
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.11774999842047691,
+              0.1599999964237213
+            ],
+            "roofUnderside": 21.479999542236328,
+            "supportTop": 21.700000762939453
+          }
+        ]
+      },
+      {
+        "component": 646,
+        "role": "roof-cover",
+        "projectedTopM2": 76.54000499121852,
+        "projectedUndersideM2": 76.54000499121852,
+        "footprintM2": 76.54000499121852,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              1.018000045120716,
+              0.9820000222325325
+            ],
+            "roofUnderside": 21.719999313354492,
+            "supportTop": 21.719999313354492
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              1.018000045120716,
+              2.9600000662729142
+            ],
+            "roofUnderside": 21.719999313354492,
+            "supportTop": 21.719999313354492
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              1.018000045120716,
+              4.250000094994903
+            ],
+            "roofUnderside": 21.719999313354492,
+            "supportTop": 21.719999313354492
+          }
+        ]
+      },
+      {
+        "component": 647,
+        "role": "parapet",
+        "projectedTopM2": 1.6020000329911694,
+        "projectedUndersideM2": 1.6020000329911694,
+        "footprintM2": 1.6020000329911694,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              -0.029600000977516173
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              0.009499998576939103
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              0.03499999828636646
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 648,
+        "role": "parapet-cap",
+        "projectedTopM2": 2.1408000023484197,
+        "projectedUndersideM2": 2.1408000023484197,
+        "footprintM2": 2.1408000023484197,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              -0.03839999914169312
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              0.0029999999329447663
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              0.029999999329447746
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          }
+        ]
+      },
+      {
+        "component": 649,
+        "role": "parapet",
+        "projectedTopM2": 1.602002784863231,
+        "projectedUndersideM2": 1.602002784863231,
+        "footprintM2": 1.602002784863231,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              8.400400123596192
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              8.4395001411438
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              1.018000045120716,
+              8.46500015258789
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 650,
+        "role": "parapet-cap",
+        "projectedTopM2": 2.1407978756547763,
+        "projectedUndersideM2": 2.1407978756547763,
+        "footprintM2": 2.1407978756547763,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              8.401600151062011
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              8.443000221252442
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              1.018000045120716,
+              8.470000267028809
+            ],
+            "roofUnderside": 22.3700008392334,
+            "supportTop": 22.3700008392334
+          }
+        ]
+      },
+      {
+        "component": 651,
+        "role": "parapet-return",
+        "projectedTopM2": 1.4867999878495928,
+        "projectedUndersideM2": 1.4867999878495928,
+        "footprintM2": 1.4867999878495928,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              -0.029600000977516173,
+              1.1112000113725662
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              -0.029600000977516173,
+              3.0110000383108853
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              -0.029600000977516173,
+              4.2500000558793545
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 652,
+        "role": "parapet-return",
+        "projectedTopM2": 1.4867946644841865,
+        "projectedUndersideM2": 1.4867946644841865,
+        "footprintM2": 1.4867946644841865,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.700400314331056,
+              1.1112000113725662
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.700400314331056,
+              3.0110000383108853
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              8.700400314331056,
+              4.2500000558793545
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 653,
+        "role": "roof-room",
+        "projectedTopM2": 8.901200057315805,
+        "projectedUndersideM2": 8.901200057315805,
+        "footprintM2": 8.901200057315805,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              2.3935999488830566,
+              3.4917999649047853
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              2.3935999488830566,
+              4.156499934196472
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              2.3935999488830566,
+              4.5899999141693115
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 654,
+        "role": "roof-room-cap",
+        "projectedTopM2": 10.135200412082668,
+        "projectedUndersideM2": 10.135200412082668,
+        "footprintM2": 10.135200412082668,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-room",
+            "positionXZ": [
+              2.3935999488830566,
+              3.4917999649047853
+            ],
+            "roofUnderside": 22.700000762939453,
+            "supportTop": 22.700000762939453
+          },
+          {
+            "bearingRole": "roof-room",
+            "positionXZ": [
+              2.3935999488830566,
+              4.156499934196472
+            ],
+            "roofUnderside": 22.700000762939453,
+            "supportTop": 22.700000762939453
+          },
+          {
+            "bearingRole": "roof-room",
+            "positionXZ": [
+              2.3935999488830566,
+              4.5899999141693115
+            ],
+            "roofUnderside": 22.700000762939453,
+            "supportTop": 22.700000762939453
+          }
+        ]
+      },
+      {
+        "component": 658,
+        "role": "roof-vent-tower",
+        "projectedTopM2": 2.528240161666872,
+        "projectedUndersideM2": 2.528240161666872,
+        "footprintM2": 2.528240161666872,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.473279972076416,
+              4.770200119018555
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.473279972076416,
+              5.278500127792358
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.473279972076416,
+              5.610000133514404
+            ],
+            "roofUnderside": 21.850000381469727,
+            "supportTop": 21.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 659,
+        "role": "roof-vent-cap",
+        "projectedTopM2": 4.78719895629888,
+        "projectedUndersideM2": 4.78719895629888,
+        "footprintM2": 4.78719895629888,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-vent-tower",
+            "positionXZ": [
+              6.473279972076416,
+              4.770200119018555
+            ],
+            "roofUnderside": 22.8799991607666,
+            "supportTop": 22.889999389648438
+          },
+          {
+            "bearingRole": "roof-vent-tower",
+            "positionXZ": [
+              6.473279972076416,
+              5.278500127792358
+            ],
+            "roofUnderside": 22.8799991607666,
+            "supportTop": 22.889999389648438
+          },
+          {
+            "bearingRole": "roof-vent-tower",
+            "positionXZ": [
+              6.473279972076416,
+              5.610000133514404
+            ],
+            "roofUnderside": 22.8799991607666,
+            "supportTop": 22.889999389648438
+          }
+        ]
+      },
+      {
+        "component": 1324,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 67.73200424003608,
+        "projectedUndersideM2": 67.73200424003608,
+        "footprintM2": 67.73200424003608,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              9.769394912719726,
+              3.288399991989136
+            ],
+            "roofUnderside": 18.3799991607666,
+            "supportTop": 18.600000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              9.769394912719726,
+              3.361999976634979
+            ],
+            "roofUnderside": 18.3799991607666,
+            "supportTop": 18.600000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              9.769394912719726,
+              3.409999966621399
+            ],
+            "roofUnderside": 18.3799991607666,
+            "supportTop": 18.600000381469727
+          }
+        ]
+      },
+      {
+        "component": 1325,
+        "role": "gable-roof",
+        "projectedTopM2": 69.21880483264931,
+        "projectedUndersideM2": 69.21880483264931,
+        "footprintM2": 69.21880483264931,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              4.083999938964844
+            ],
+            "roofUnderside": 18.6200008392334,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              5.970000004768371
+            ],
+            "roofUnderside": 18.6200008392334,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              7.200000047683716
+            ],
+            "roofUnderside": 18.6200008392334,
+            "supportTop": 18.6200008392334
+          }
+        ]
+      },
+      {
+        "component": 1326,
+        "role": "eave-band",
+        "projectedTopM2": 1.323198658752517,
+        "projectedUndersideM2": 1.323198658752517,
+        "footprintM2": 1.323198658752517,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              3.101199903488159
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              3.1034999012947084
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              3.1049998998641968
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          }
+        ]
+      },
+      {
+        "component": 1327,
+        "role": "eave-band",
+        "projectedTopM2": 1.323198658752517,
+        "projectedUndersideM2": 1.323198658752517,
+        "footprintM2": 1.323198658752517,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              11.291199989318848
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              11.29350004196167
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              10.61620002746582,
+              11.295000076293945
+            ],
+            "roofUnderside": 18.614999771118164,
+            "supportTop": 18.6200008392334
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "five-stepped-kitchen-street-service-house-backs-and-aged-roofline.glb",
+    "sha256": "5872ffe6ded0547054fe90ec3e713c9b5823dcee6242404186e6f3fee9c64c77",
+    "explicitRoofComponents": 28,
+    "orientedPlaneTrianglePairChecks": 0,
+    "sameFacingAllTrianglePositiveAreaOverlapCount": 0,
+    "overlaps": [],
+    "unsupportedOrFootprintFailures": [],
+    "roof": [
+      {
+        "component": 247,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 41.60700262519721,
+        "projectedUndersideM2": 41.60700262519721,
+        "footprintM2": 41.60700262519721,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.07824000105261802,
+              0.03839999914169311
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.07824000105261802,
+              0.11199999749660491
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              0.07824000105261802,
+              0.1599999964237213
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 248,
+        "role": "gable-roof",
+        "projectedTopM2": 42.72480057899352,
+        "projectedUndersideM2": 42.72480057899353,
+        "footprintM2": 42.72480057899353,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              0.6540000176429748
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              2.1950000628829
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              3.2000000923871994
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          }
+        ]
+      },
+      {
+        "component": 249,
+        "role": "eave-band",
+        "projectedTopM2": 0.9952000458121282,
+        "projectedUndersideM2": 0.9952000458121282,
+        "footprintM2": 0.9952000458121282,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              -0.14880000531673432
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              -0.14650000408291816
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              -0.14500000327825546
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          }
+        ]
+      },
+      {
+        "component": 250,
+        "role": "eave-band",
+        "projectedTopM2": 0.9951990262747046,
+        "projectedUndersideM2": 0.9951990262747046,
+        "footprintM2": 0.9951990262747046,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              6.541199989318848
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              6.54350004196167
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              0.6902000254392624,
+              6.545000076293945
+            ],
+            "roofUnderside": 8.864999771118164,
+            "supportTop": 8.869999885559082
+          }
+        ]
+      },
+      {
+        "component": 549,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 44.70199719417096,
+        "projectedUndersideM2": 44.70199719417096,
+        "footprintM2": 44.70199719417096,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              6.54338493347168,
+              0.7383999872207642
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              6.54338493347168,
+              0.811999985575676
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              6.54338493347168,
+              0.8599999845027924
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          }
+        ]
+      },
+      {
+        "component": 550,
+        "role": "roof-cover",
+        "projectedTopM2": 43.20000257492069,
+        "projectedUndersideM2": 43.20000257492069,
+        "footprintM2": 43.20000257492069,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              7.264000129699707,
+              1.3699999904632567
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              7.264000129699707,
+              2.7500000178813933
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              7.264000129699707,
+              3.650000035762787
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          }
+        ]
+      },
+      {
+        "component": 551,
+        "role": "parapet",
+        "projectedTopM2": 1.2960001029968282,
+        "projectedUndersideM2": 1.2960001029968282,
+        "footprintM2": 1.2960001029968282,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              0.6703999781608582
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              0.7094999819993972
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              0.7349999845027924
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          }
+        ]
+      },
+      {
+        "component": 552,
+        "role": "parapet-cap",
+        "projectedTopM2": 1.7328000185012797,
+        "projectedUndersideM2": 1.7328000185012797,
+        "footprintM2": 1.7328000185012797,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              0.6615999865531922
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              0.7029999881982804
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              0.7299999892711639
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          }
+        ]
+      },
+      {
+        "component": 553,
+        "role": "parapet",
+        "projectedTopM2": 1.29599881553645,
+        "projectedUndersideM2": 1.29599881553645,
+        "footprintM2": 1.29599881553645,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              6.50040002822876
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              6.539500045776367
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              7.264000129699707,
+              6.565000057220459
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          }
+        ]
+      },
+      {
+        "component": 554,
+        "role": "parapet-cap",
+        "projectedTopM2": 1.7328017398833708,
+        "projectedUndersideM2": 1.7328017398833708,
+        "footprintM2": 1.7328017398833708,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              6.501599998474121
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              6.542999958992004
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              7.264000129699707,
+              6.569999933242798
+            ],
+            "roofUnderside": 12.470000267028809,
+            "supportTop": 12.470000267028809
+          }
+        ]
+      },
+      {
+        "component": 555,
+        "role": "parapet-return",
+        "projectedTopM2": 1.0188017320156177,
+        "projectedUndersideM2": 1.0188017320156177,
+        "footprintM2": 1.0188017320156177,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.420400104522705,
+              1.4991999959945679
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.420400104522705,
+              2.8010000020265577
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              6.420400104522705,
+              3.6500000059604645
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          }
+        ]
+      },
+      {
+        "component": 556,
+        "role": "parapet-return",
+        "projectedTopM2": 1.0187963342189619,
+        "projectedUndersideM2": 1.0187963342189619,
+        "footprintM2": 1.0187963342189619,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              13.450400314331056,
+              1.4991999959945679
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              13.450400314331056,
+              2.8010000020265577
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              13.450400314331056,
+              3.6500000059604645
+            ],
+            "roofUnderside": 11.949999809265137,
+            "supportTop": 11.949999809265137
+          }
+        ]
+      },
+      {
+        "component": 858,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 68.4760019543171,
+        "projectedUndersideM2": 68.4760019543171,
+        "footprintM2": 68.4760019543171,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              14.02287971496582,
+              1.3383999586105346
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              14.02287971496582,
+              1.4119999706745148
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              14.02287971496582,
+              1.4599999785423279
+            ],
+            "roofUnderside": 11.579999923706055,
+            "supportTop": 11.800000190734863
+          }
+        ]
+      },
+      {
+        "component": 859,
+        "role": "gable-roof",
+        "projectedTopM2": 70.09780367107396,
+        "projectedUndersideM2": 70.09780367107396,
+        "footprintM2": 70.09780367107396,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              2.061999979019165
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              3.809999984502792
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              4.949999988079071
+            ],
+            "roofUnderside": 11.819999694824219,
+            "supportTop": 11.819999694824219
+          }
+        ]
+      },
+      {
+        "component": 860,
+        "role": "eave-band",
+        "projectedTopM2": 1.4431996195793317,
+        "projectedUndersideM2": 1.4431996195793317,
+        "footprintM2": 1.4431996195793317,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              1.151199975013733
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              1.153499972820282
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              1.1549999713897705
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          }
+        ]
+      },
+      {
+        "component": 861,
+        "role": "eave-band",
+        "projectedTopM2": 1.443198544311599,
+        "projectedUndersideM2": 1.443198544311599,
+        "footprintM2": 1.443198544311599,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              8.741199798583985
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              8.743499851226806
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              14.946199798583985,
+              8.744999885559082
+            ],
+            "roofUnderside": 11.8149995803833,
+            "supportTop": 11.819999694824219
+          }
+        ]
+      },
+      {
+        "component": 1077,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 57.33899908876401,
+        "projectedUndersideM2": 57.33899908876401,
+        "footprintM2": 57.33899908876401,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              23.296720275878908,
+              2.1383999252319335
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              23.296720275878908,
+              2.2119999647140505
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              23.296720275878908,
+              2.259999990463257
+            ],
+            "roofUnderside": 8.630000114440918,
+            "supportTop": 8.850000381469727
+          }
+        ]
+      },
+      {
+        "component": 1078,
+        "role": "roof-cover",
+        "projectedTopM2": 55.6100080633164,
+        "projectedUndersideM2": 55.6100080633164,
+        "footprintM2": 55.6100080633164,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              24.145999755859375,
+              2.85399995803833
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              24.145999755859375,
+              4.3949999690055845
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              24.145999755859375,
+              5.399999976158142
+            ],
+            "roofUnderside": 8.869999885559082,
+            "supportTop": 8.869999885559082
+          }
+        ]
+      },
+      {
+        "component": 1079,
+        "role": "parapet",
+        "projectedTopM2": 1.4940007600785066,
+        "projectedUndersideM2": 1.4940007600785066,
+        "footprintM2": 1.4940007600785066,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              2.0703999614715576
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              2.109499979019165
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              2.134999990463257
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          }
+        ]
+      },
+      {
+        "component": 1080,
+        "role": "parapet-cap",
+        "projectedTopM2": 1.9968000061035127,
+        "projectedUndersideM2": 1.9968000061035127,
+        "footprintM2": 1.9968000061035127,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              2.0615999698638916
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              2.102999985218048
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              2.1299999952316284
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          }
+        ]
+      },
+      {
+        "component": 1081,
+        "role": "parapet",
+        "projectedTopM2": 1.494002738952986,
+        "projectedUndersideM2": 1.494002738952986,
+        "footprintM2": 1.494002738952986,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              8.600399932861329
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              8.639499950408936
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              24.145999755859375,
+              8.664999961853027
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          }
+        ]
+      },
+      {
+        "component": 1082,
+        "role": "parapet-cap",
+        "projectedTopM2": 1.9967980224610073,
+        "projectedUndersideM2": 1.9967980224610073,
+        "footprintM2": 1.9967980224610073,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              8.601599960327148
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              8.643000030517578
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          },
+          {
+            "bearingRole": "parapet",
+            "positionXZ": [
+              24.145999755859375,
+              8.670000076293945
+            ],
+            "roofUnderside": 9.520000457763672,
+            "supportTop": 9.520000457763672
+          }
+        ]
+      },
+      {
+        "component": 1083,
+        "role": "parapet-return",
+        "projectedTopM2": 1.1448019220351853,
+        "projectedUndersideM2": 1.1448019220351853,
+        "footprintM2": 1.1448019220351853,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              23.170399627685548,
+              2.9832000160217285
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              23.170399627685548,
+              4.445999991893768
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              23.170399627685548,
+              5.399999976158142
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          }
+        ]
+      },
+      {
+        "component": 1084,
+        "role": "parapet-return",
+        "projectedTopM2": 1.1447897912980807,
+        "projectedUndersideM2": 1.1447897912980807,
+        "footprintM2": 1.1447897912980807,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              31.300400695800782,
+              2.9832000160217285
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              31.300400695800782,
+              4.445999991893768
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          },
+          {
+            "bearingRole": "roof-cover",
+            "positionXZ": [
+              31.300400695800782,
+              5.399999976158142
+            ],
+            "roofUnderside": 9.0,
+            "supportTop": 9.0
+          }
+        ]
+      },
+      {
+        "component": 1532,
+        "role": "roof-bearing-cornice",
+        "projectedTopM2": 45.286497097969004,
+        "projectedUndersideM2": 45.286497097969004,
+        "footprintM2": 45.286497097969004,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              31.88352081298828,
+              0.9584000158309937
+            ],
+            "roofUnderside": 14.529999732971191,
+            "supportTop": 14.75
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              31.88352081298828,
+              1.0320000141859054
+            ],
+            "roofUnderside": 14.529999732971191,
+            "supportTop": 14.75
+          },
+          {
+            "bearingRole": "wall-pier",
+            "positionXZ": [
+              31.88352081298828,
+              1.0800000131130219
+            ],
+            "roofUnderside": 14.529999732971191,
+            "supportTop": 14.75
+          }
+        ]
+      },
+      {
+        "component": 1533,
+        "role": "gable-roof",
+        "projectedTopM2": 46.51229786236274,
+        "projectedUndersideM2": 46.51229786236274,
+        "footprintM2": 46.51229786236274,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              1.5679999923706054
+            ],
+            "roofUnderside": 14.770000457763672,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              3.0975000143051146
+            ],
+            "roofUnderside": 14.770000457763672,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              4.0950000286102295
+            ],
+            "roofUnderside": 14.770000457763672,
+            "supportTop": 14.770000457763672
+          }
+        ]
+      },
+      {
+        "component": 1534,
+        "role": "eave-band",
+        "projectedTopM2": 1.0912000287055434,
+        "projectedUndersideM2": 1.0912000287055434,
+        "footprintM2": 1.0912000287055434,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              0.7711999797821045
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              0.7734999775886535
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              0.7749999761581421
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          }
+        ]
+      },
+      {
+        "component": 1535,
+        "role": "eave-band",
+        "projectedTopM2": 1.0912024677281806,
+        "projectedUndersideM2": 1.0912024677281806,
+        "footprintM2": 1.0912024677281806,
+        "actualSupportSamples": 25,
+        "attemptedSamples": 25,
+        "proof": [
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              7.41119987487793
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              7.413499927520752
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          },
+          {
+            "bearingRole": "roof-bearing-cornice",
+            "positionXZ": [
+              32.562200775146486,
+              7.414999961853027
+            ],
+            "roofUnderside": 14.765000343322754,
+            "supportTop": 14.770000457763672
+          }
+        ]
+      }
+    ]
+  }
+]
