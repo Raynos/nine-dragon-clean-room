@@ -1,0 +1,25 @@
+{
+  "scope": "One statically authored abstract cladding system; no original source objects, placements, art or lighting.",
+  "models": [
+    {
+      "file": "tall-historic-square-column-open-core-facade-cladding-assembly.glb",
+      "sha256": "86c2d7ebdb509a489e0ac2215932d8c333b69ae650950674e2bd8cca1fefa251",
+      "triangles": 1184,
+      "materials": 7,
+      "localBounds": [
+        [
+          -1.7760000228881836,
+          0.0010000000474974513,
+          -1.7760000228881836
+        ],
+        [
+          1.7760000228881836,
+          40.3489990234375,
+          1.7760000228881836
+        ]
+      ],
+      "bytes": 1107204,
+      "designFamily": "tall-historic-square-column-open-core-facade-cladding-assembly"
+    }
+  ]
+}

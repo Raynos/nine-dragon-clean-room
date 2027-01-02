@@ -1,0 +1,165 @@
+{
+  "scope": "source-neutral generic material module examples only; no installed or structural geometry claim",
+  "canonicalMaterialDesignFamilies": 4,
+  "structuralGLBDesigns": 0,
+  "files": [
+    {
+      "file": "01-fired-clinker-and-lime-joint-repair-course.glb",
+      "bytes": 578436,
+      "sha256": "0be59ac3dcddeed89b4a6409f853e0497cd1369a62a85ed449921a2cdbdf6267",
+      "description": "Six alternating stagger-bond clinker courses, recessed sand-lime joints, distinct individual fired units and chipped edges. Orange clay with age-darkened runoff; non-displaced PB relief.",
+      "physicalM": [
+        1.2,
+        0.48,
+        0
+      ],
+      "designStructure": {
+        "courses": 6,
+        "nominal_brick_m": [
+          0.24,
+          0.08
+        ],
+        "bond": "half lap",
+        "heightReliefM": 0.0035
+      },
+      "textureResolution": [
+        720,
+        288
+      ],
+      "textureEncoding": [
+        "embedded JPEG base color",
+        "embedded PNG normal",
+        "embedded PNG packed AO/roughness/metal"
+      ],
+      "roughnessRange": [
+        0.729,
+        1.021
+      ],
+      "heightSpanM": 0.008504000000000001,
+      "colorRGBMean": [
+        136.41426946322088,
+        83.91448404238814,
+        57.300527158419364
+      ]
+    },
+    {
+      "file": "02-hand-glazed-jade-split-band-with-roll-beads.glb",
+      "bytes": 174820,
+      "sha256": "7782a7f8fff74b40c00683fd90c902be7363a4d8afab0ca755d89a178aaa642e",
+      "description": "Two staggered broad green ceramic bands enclosed by two narrow moulded bead rails. Hand-glazed color variation, sanded grout, edge rounding and very fine glaze crazing; restrained specular response.",
+      "physicalM": [
+        1.2,
+        0.48,
+        0
+      ],
+      "designStructure": {
+        "fieldCourses": 2,
+        "narrowBorderCourses": 2,
+        "centerTileM": [
+          0.2,
+          0.16
+        ],
+        "borderTileM": [
+          0.1,
+          0.08
+        ],
+        "heightReliefM": 0.0037
+      },
+      "textureResolution": [
+        720,
+        288
+      ],
+      "textureEncoding": [
+        "embedded JPEG base color",
+        "embedded PNG normal",
+        "embedded PNG packed AO/roughness/metal"
+      ],
+      "roughnessRange": [
+        0.29,
+        0.9025060064586853
+      ],
+      "heightSpanM": 0.004332469386800192,
+      "colorRGBMean": [
+        53.77382554016829,
+        90.31581978015916,
+        79.37310332507035
+      ]
+    },
+    {
+      "file": "03-split-coursed-sandstone-ashlar-plinth.glb",
+      "bytes": 607436,
+      "sha256": "5ef5a79fd2959ecd3bbaf752cc0db89e9d299a4de012be4e5cf9457b5207f0cc",
+      "description": "Three irregular-width ashlar courses, long split-mineral cleavage, chiseled broad edges and recessed darker mortar. Thick ochre field reads as historical stone plinth, not a brick recolor.",
+      "physicalM": [
+        1.2,
+        0.48,
+        0
+      ],
+      "designStructure": {
+        "courses": 3,
+        "unitsPerCourse": [
+          3,
+          4,
+          3
+        ],
+        "heightReliefM": 0.0046,
+        "pattern": "split horizontal mineral cleavage"
+      },
+      "textureResolution": [
+        720,
+        288
+      ],
+      "textureEncoding": [
+        "embedded JPEG base color",
+        "embedded PNG normal",
+        "embedded PNG packed AO/roughness/metal"
+      ],
+      "roughnessRange": [
+        0.782,
+        1.008
+      ],
+      "heightSpanM": 0.00850599800251494,
+      "colorRGBMean": [
+        146.30216462144105,
+        119.74408010959063,
+        82.84577525907913
+      ]
+    },
+    {
+      "file": "04-reclaimed-polygon-mineral-and-troweled-lime-repair.glb",
+      "bytes": 548692,
+      "sha256": "39da97f2554285358d1e527f295aff49b5504452d65fe0b57c78cea6020daefd",
+      "description": "Non-repeating-shaped mineral repair patches within a periodically bounded panel: translucent age-darkened limewash, trowel scoring, old mineral infill and sparse peeling seams. No invented physical openings.",
+      "physicalM": [
+        1.2,
+        0.48,
+        0
+      ],
+      "designStructure": {
+        "patchCells": 11,
+        "exposedInfillTypes": 3,
+        "heightReliefM": 0.0012,
+        "pattern": "irregular polygonal reclaimed infill"
+      },
+      "textureResolution": [
+        720,
+        288
+      ],
+      "textureEncoding": [
+        "embedded JPEG base color",
+        "embedded PNG normal",
+        "embedded PNG packed AO/roughness/metal"
+      ],
+      "roughnessRange": [
+        0.7,
+        0.98
+      ],
+      "heightSpanM": 0.0036374255099037595,
+      "colorRGBMean": [
+        145.44386311404614,
+        133.63227590505957,
+        109.55587370741522
+      ]
+    }
+  ]
+}

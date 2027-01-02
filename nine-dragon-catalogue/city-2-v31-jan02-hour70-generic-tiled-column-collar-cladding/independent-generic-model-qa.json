@@ -1,0 +1,250 @@
+{
+  "file": "tall-historic-square-column-open-core-facade-cladding-assembly.glb",
+  "sha256": "86c2d7ebdb509a489e0ac2215932d8c333b69ae650950674e2bd8cca1fefa251",
+  "triangles": 1184,
+  "materials": [
+    {
+      "name": "dark_mineral_foot",
+      "triangles": 160,
+      "minTriangleAreaM2": 0.0001225057349074632,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.7760000228881836,
+          0.0010000000474974513,
+          -1.7760000228881836
+        ],
+        [
+          1.7760000228881836,
+          0.5490000247955322,
+          1.7760000228881836
+        ]
+      ]
+    },
+    {
+      "name": "aged_cream_green_faience",
+      "triangles": 64,
+      "minTriangleAreaM2": 5.8502726460574195e-05,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.6649999618530273,
+          0.5509999990463257,
+          -1.6649999618530273
+        ],
+        [
+          1.6649999618530273,
+          2.499000072479248,
+          1.6649999618530273
+        ]
+      ]
+    },
+    {
+      "name": "oxblood_glazed_collar",
+      "triangles": 128,
+      "minTriangleAreaM2": 6.750314787495881e-05,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.715000033378601,
+          2.500999927520752,
+          -1.715000033378601
+        ],
+        [
+          1.715000033378601,
+          2.7990000247955322,
+          1.715000033378601
+        ]
+      ]
+    },
+    {
+      "name": "burnished_red_moulding",
+      "triangles": 32,
+      "minTriangleAreaM2": 0.0004772957181558013,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.715000033378601,
+          2.5280001163482666,
+          -1.715000033378601
+        ],
+        [
+          1.715000033378601,
+          2.7699999809265137,
+          1.715000033378601
+        ]
+      ]
+    },
+    {
+      "name": "antique_warm_brass",
+      "triangles": 128,
+      "minTriangleAreaM2": 4.9002257583197206e-05,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.684999942779541,
+          4.35099983215332,
+          -1.684999942779541
+        ],
+        [
+          1.684999942779541,
+          4.548999786376953,
+          1.684999942779541
+        ]
+      ]
+    },
+    {
+      "name": "gilt_raised_bead",
+      "triangles": 32,
+      "minTriangleAreaM2": 0.00027577162836678326,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.684999942779541,
+          4.374000072479248,
+          -1.684999942779541
+        ],
+        [
+          1.684999942779541,
+          4.526000022888184,
+          1.684999942779541
+        ]
+      ]
+    },
+    {
+      "name": "deep_patinated_iron",
+      "triangles": 640,
+      "minTriangleAreaM2": 3.3001535484800115e-05,
+      "normalizedVertexNormals": true,
+      "localBounds": [
+        [
+          -1.6759999990463257,
+          10.00100040435791,
+          -1.6759999990463257
+        ],
+        [
+          1.6759999990463257,
+          40.3489990234375,
+          1.6759999990463257
+        ]
+      ]
+    }
+  ],
+  "embeddedImages": [
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "5c48da67e94e123372aabee3cc55eedcff9a80eaa46b6655ee9955d87106fe95",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "5fbbd59a2b4c44c26bafd01c1cffb02007ef2619dfbd106817b6ed93bd60f8e4",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "70e8ca4f7e7f13c5693349b9587adbd90354d0b868fea30624afe6261da04e6f",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "cae0932b31def80bdcb9183eae2f9b93321c47516f7f4a8f41fb696ec0efac43",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "7728730d74f3916f86d4c143cf03a2e904a63e31d3412f221755bdf5734c0455",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "af314455ef823f7f7dcdfc918b3bbf7214f7d9f4b5ada967214be0ea7ee23d88",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "038ed5cda99ee5739258cc41c772345465b108e64ef6959107d73c9de17a3a7b",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f436dd5e54c5d5dd2603fe8db6a66a35b51a5d1017b9ae5812d203f659f291c6",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "749708e12eeca8c800b8c8b3665971434bf7377e57bfc0ec5845297eaa88aa34",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f81c3de0c38187c938bd7cedff0eda2df8c62c6d1c3df64c9bc32151071cc9b6",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "eca45e9b1bba20ea5ec1257e5ff8c388df97fe55d1c85330573433675e12e25d",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "545c56bd3532b4fa5deb25ae4399c8f5791424ad3d90412d9de2a994fe369615",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "83b42c447cc4003f5398feaf5547df9424e303cecc35b493704675c7ae29f4c9",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f826510db1c9e25665debc10154234ce8ffc942fe018f3d9b3e6acf6578417ff",
+      "mode": "RGB"
+    }
+  ],
+  "geometryFiniteAndPositive": true,
+  "opaqueStaticOneMesh": true,
+  "sourceNeutral": true
+}

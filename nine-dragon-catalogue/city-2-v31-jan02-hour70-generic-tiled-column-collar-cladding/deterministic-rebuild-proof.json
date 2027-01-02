@@ -1,0 +1,10 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "tall-historic-square-column-open-core-facade-cladding-assembly.glb",
+      "sha256": "86c2d7ebdb509a489e0ac2215932d8c333b69ae650950674e2bd8cca1fefa251",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}
