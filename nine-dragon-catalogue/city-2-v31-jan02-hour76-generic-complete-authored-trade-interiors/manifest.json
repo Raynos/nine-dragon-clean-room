@@ -1,0 +1,84 @@
+{
+  "scope": "Four independent complete closed local room architecture designs incl. fixed craft furnishings. Original gameplay or authored source fit not claimed. Generic dimensions and model tests only.",
+  "distinctDesignFamilies": 4,
+  "triangles": 60168,
+  "bytes": 8786216,
+  "models": [
+    {
+      "file": "complete-occupied-tailoring-and-ticketed-suit-stock-room.glb",
+      "sha256": "5adf792a7a31809211dc9eb037bcf1b662c3d36e661655477ce07c6cebef8ebd",
+      "triangles": 17988,
+      "bytes": 2712184,
+      "localBounds": [
+        [
+          -2.119999885559082,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.119999885559082,
+          2.819999933242798,
+          1.8200000524520874
+        ]
+      ],
+      "materials": 22
+    },
+    {
+      "file": "complete-traditional-apothecary-and-drawer-workroom.glb",
+      "sha256": "182ec08685123803de0104b7b254676a53036f9abcab77c24284281d3d9ceccc",
+      "triangles": 23844,
+      "bytes": 2917952,
+      "localBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.9199999570846558
+        ],
+        [
+          2.2200000286102295,
+          3.0199999809265137,
+          1.9199999570846558
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "complete-private-tea-tasting-and-sample-chest-room.glb",
+      "sha256": "232935bb3f30dfd068d0c5aeb2f39d358c2d0640472da15d4dc7ae3d84b54f3c",
+      "triangles": 11468,
+      "bytes": 1825336,
+      "localBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.9199999570846558
+        ],
+        [
+          2.2200000286102295,
+          2.819999933242798,
+          1.9199999570846558
+        ]
+      ],
+      "materials": 21
+    },
+    {
+      "file": "complete-commercial-scale-arbitration-and-record-room.glb",
+      "sha256": "619e2aa08d8a28ba97df3008fda6d182a1037c282c5566fdbb071424ca4ae59c",
+      "triangles": 6868,
+      "bytes": 1330744,
+      "localBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.2200000286102295,
+          2.9200000762939453,
+          1.8200000524520874
+        ]
+      ],
+      "materials": 17
+    }
+  ]
+}

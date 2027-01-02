@@ -1,0 +1,53 @@
+{
+  "complete-occupied-tailoring-and-ticketed-suit-stock-room": {
+    "size": [
+      4.0,
+      3.4,
+      2.7
+    ],
+    "window": [
+      1.13,
+      0.9,
+      1.05,
+      2.05
+    ],
+    "centralRouteEndZ": 0.1
+  },
+  "complete-traditional-apothecary-and-drawer-workroom": {
+    "size": [
+      4.2,
+      3.6,
+      2.9
+    ],
+    "window": [
+      1.25,
+      0.9,
+      1.05,
+      2.05
+    ],
+    "centralRouteEndZ": -0.1
+  },
+  "complete-private-tea-tasting-and-sample-chest-room": {
+    "size": [
+      4.2,
+      3.6,
+      2.7
+    ],
+    "window": [
+      1.2,
+      1.1,
+      1.0,
+      2.1
+    ],
+    "centralRouteEndZ": 0.27
+  },
+  "complete-commercial-scale-arbitration-and-record-room": {
+    "size": [
+      4.2,
+      3.4,
+      2.8
+    ],
+    "window": null,
+    "centralRouteEndZ": -0.15
+  }
+}

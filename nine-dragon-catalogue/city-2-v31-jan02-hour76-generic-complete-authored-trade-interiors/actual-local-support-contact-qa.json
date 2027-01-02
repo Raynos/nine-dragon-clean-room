@@ -1,0 +1,850 @@
+{
+  "scope": "Actual generic model binary local zero-height floor support rays and positive two-material wall/ceiling contact witnesses. Not source fit or globally nonintersecting manifold.",
+  "models": [
+    {
+      "file": "complete-occupied-tailoring-and-ticketed-suit-stock-room.glb",
+      "SHA256": "5adf792a7a31809211dc9eb037bcf1b662c3d36e661655477ce07c6cebef8ebd",
+      "supportContactTests": 19,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.89,
+            0.008,
+            0.21000000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.54,
+            0.008,
+            0.21000000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.89,
+            0.008,
+            -1.07
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.54,
+            0.008,
+            -1.07
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.63,
+            0.008,
+            -1.5999999999999999
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -1.63,
+            0.008,
+            -1.25
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.35,
+            0.008,
+            -1.5999999999999999
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual anchored stock rail pad",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.35,
+            0.008,
+            -1.25
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.008
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling cord",
+          "materials": [
+            "old_iron",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.35,
+            2.703,
+            0.1
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "secondary ceiling cord",
+          "materials": [
+            "old_iron",
+            "warm_lime"
+          ],
+          "localWitness": [
+            -0.77,
+            2.703,
+            -1.26
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear cloth bolt shelf wall strip",
+          "materials": [
+            "dark_walnut",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0,
+            1.989,
+            -1.708
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tailoring paper pattern metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            2.004,
+            1.84,
+            -0.55
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tailoring paper pattern metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            2.004,
+            1.84,
+            -0.30000000000000004
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tailoring paper pattern metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            2.004,
+            1.84,
+            -0.050000000000000044
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tailoring paper pattern metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            2.004,
+            1.84,
+            0.19999999999999996
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tailoring paper pattern metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            2.004,
+            1.84,
+            0.44999999999999996
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "tear-off calendar metal wall pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            -2.004,
+            1.802,
+            0.58
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod anchored at upper wall",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.6179999999999999,
+            2.142,
+            1.709
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod anchored at upper wall",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            1.642,
+            2.142,
+            1.709
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-traditional-apothecary-and-drawer-workroom.glb",
+      "SHA256": "182ec08685123803de0104b7b254676a53036f9abcab77c24284281d3d9ceccc",
+      "supportContactTests": 12,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "four under-chest timber feet and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.8605,
+            0.015,
+            0.8887
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "four under-chest timber feet and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.5995,
+            0.015,
+            0.8887
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "four under-chest timber feet and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.8605,
+            0.015,
+            0.4113
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "four under-chest timber feet and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.5995,
+            0.015,
+            0.4113
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "actual topmost visible lid no coincident surface",
+          "role": "four under-chest timber feet and lid",
+          "probes": 35,
+          "allSingleMaterialTriangle": true,
+          "witnessSHA256": "57cfdef0b6b6eb26a92b3ba07123cbcb78f814801de5a05009dd338ca1926708"
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear loaded medicine shelf wall strip",
+          "materials": [
+            "dark_walnut",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            1.2,
+            1.508,
+            -1.808
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear loaded medicine shelf wall strip",
+          "materials": [
+            "dark_walnut",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            1.2,
+            1.898,
+            -1.808
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear scroll wall pin",
+          "materials": [
+            "brass",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            -1.19,
+            2.22,
+            -1.819
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling cord",
+          "materials": [
+            "old_iron",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            1.17,
+            2.903,
+            -0.3
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "secondary ceiling cord",
+          "materials": [
+            "old_iron",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            -0.6,
+            2.903,
+            1.2
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod anchored at upper wall",
+          "materials": [
+            "brass",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            0.738,
+            2.142,
+            1.809
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod anchored at upper wall",
+          "materials": [
+            "brass",
+            "aged_celadon"
+          ],
+          "localWitness": [
+            1.762,
+            2.142,
+            1.809
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-private-tea-tasting-and-sample-chest-room.glb",
+      "SHA256": "232935bb3f30dfd068d0c5aeb2f39d358c2d0640472da15d4dc7ae3d84b54f3c",
+      "supportContactTests": 23,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.9324999999999999,
+            0.015,
+            -1.6376
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.9324999999999999,
+            0.015,
+            -1.3824
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.4675,
+            0.015,
+            -1.6376
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.4675,
+            0.015,
+            -1.3824
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "actual topmost visible lid no coincident surface",
+          "role": "individual tea sample chest timber foot and lid",
+          "probes": 35,
+          "allSingleMaterialTriangle": true,
+          "witnessSHA256": "2a267e1e65ee2c6b04b4eac688b3fd8ecf055858879ec6c357be67dfbccdb565"
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.0956,
+            0.015,
+            -1.6376
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.0956,
+            0.015,
+            -1.3824
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.6244,
+            0.015,
+            -1.6376
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.6244,
+            0.015,
+            -1.3824
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "actual topmost visible lid no coincident surface",
+          "role": "individual tea sample chest timber foot and lid",
+          "probes": 35,
+          "allSingleMaterialTriangle": true,
+          "witnessSHA256": "1cdfd864c40973117471399f5ff3833f5c73a017ee66c224a4139290ad27ec71"
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.8805,
+            0.015,
+            -0.9418
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.6195,
+            0.015,
+            -0.9418
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.8805,
+            0.015,
+            -0.45819999999999994
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual tea sample chest timber foot and lid",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.6195,
+            0.015,
+            -0.45819999999999994
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "actual topmost visible lid no coincident surface",
+          "role": "individual tea sample chest timber foot and lid",
+          "probes": 35,
+          "allSingleMaterialTriangle": true,
+          "witnessSHA256": "260b6e29adec02188bf8b4dbd2fdc430acc301bcda44bc7018d1e9497ee83cb3"
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "brass urn integral floor pedestal",
+          "mat": "brass",
+          "footWitness": [
+            1.35,
+            0.018,
+            -1.48
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.018000000000000002
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear cup and specimen jar shelf wall strip",
+          "materials": [
+            "dark_walnut",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.55,
+            1.558,
+            -1.808
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "rear cup and specimen jar shelf wall strip",
+          "materials": [
+            "dark_walnut",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.55,
+            1.918,
+            -1.808
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "wall scroll metal pin",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            -2.117,
+            2.27,
+            0.5
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling cord",
+          "materials": [
+            "old_iron",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.04,
+            2.703,
+            -0.34
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "secondary ceiling cord",
+          "materials": [
+            "old_iron",
+            "warm_lime"
+          ],
+          "localWitness": [
+            1.12,
+            2.703,
+            1.1
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod upper wall fixing",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            0.5879999999999999,
+            2.192,
+            1.809
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "window curtain rod upper wall fixing",
+          "materials": [
+            "brass",
+            "warm_lime"
+          ],
+          "localWitness": [
+            1.812,
+            2.192,
+            1.809
+          ]
+        }
+      ]
+    },
+    {
+      "file": "complete-commercial-scale-arbitration-and-record-room.glb",
+      "SHA256": "619e2aa08d8a28ba97df3008fda6d182a1037c282c5566fdbb071424ca4ae59c",
+      "supportContactTests": 13,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.178,
+            0.015,
+            -1.5579999999999998
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.178,
+            0.015,
+            -1.302
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.4420000000000002,
+            0.015,
+            -1.5579999999999998
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.4420000000000002,
+            0.015,
+            -1.302
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.6179999999999999,
+            0.015,
+            -1.5579999999999998
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.6179999999999999,
+            0.015,
+            -1.302
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.8820000000000001,
+            0.015,
+            -1.5579999999999998
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "steel filing bank separate support pad",
+          "mat": "old_iron",
+          "footWitness": [
+            1.8820000000000001,
+            0.015,
+            -1.302
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "timber pigeonhole closed plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.83,
+            0.01,
+            -0.1
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.01
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "record board rear wood mount",
+          "materials": [
+            "dark_walnut",
+            "blue_plaster"
+          ],
+          "localWitness": [
+            -1.58,
+            1.65,
+            -1.708
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "record board rear wood mount",
+          "materials": [
+            "dark_walnut",
+            "blue_plaster"
+          ],
+          "localWitness": [
+            -0.45,
+            1.65,
+            -1.708
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "clock casing rear wall contact",
+          "materials": [
+            "dark_walnut",
+            "blue_plaster"
+          ],
+          "localWitness": [
+            0,
+            1.75,
+            -1.703
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling cord",
+          "materials": [
+            "old_iron",
+            "blue_plaster"
+          ],
+          "localWitness": [
+            -1.35,
+            2.803,
+            -1.03
+          ]
+        }
+      ]
+    }
+  ]
+}

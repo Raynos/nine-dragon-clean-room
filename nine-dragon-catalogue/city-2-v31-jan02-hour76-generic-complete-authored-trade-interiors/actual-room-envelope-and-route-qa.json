@@ -1,0 +1,132 @@
+{
+  "scope": "Actual binary local shell, floor, ceiling and genuine access/window openings. Local static model only; source placement and gameplay collision not claimed.",
+  "models": [
+    {
+      "file": "complete-occupied-tailoring-and-ticketed-suit-stock-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.119999885559082,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.119999885559082,
+          2.819999933242798,
+          1.8200000524520874
+        ]
+      ],
+      "checks": 408,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.1,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 37,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42,
+        "independent-open-window-sill-slot": 50
+      },
+      "sampleChecksSHA256": "ee9cc1339941f2c01a7780b6e8c0f1270ee952b61b348e77e7386cc5fa1b12f3"
+    },
+    {
+      "file": "complete-traditional-apothecary-and-drawer-workroom.glb",
+      "actualLocalBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.9199999570846558
+        ],
+        [
+          2.2200000286102295,
+          3.0199999809265137,
+          1.9199999570846558
+        ]
+      ],
+      "checks": 408,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": -0.1,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 37,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42,
+        "independent-open-window-sill-slot": 50
+      },
+      "sampleChecksSHA256": "5ca41d254209f5a17889d460ad0f3cbcad56a2c87023aec1e696aa638e97219c"
+    },
+    {
+      "file": "complete-private-tea-tasting-and-sample-chest-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.9199999570846558
+        ],
+        [
+          2.2200000286102295,
+          2.819999933242798,
+          1.9199999570846558
+        ]
+      ],
+      "checks": 408,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.27,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 37,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42,
+        "independent-open-window-sill-slot": 50
+      },
+      "sampleChecksSHA256": "64f3a49fa58ee975394438cebf0cb37b85c9f41a3cd72061bd2d13e044e25dc3"
+    },
+    {
+      "file": "complete-commercial-scale-arbitration-and-record-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.8200000524520874
+        ],
+        [
+          2.2200000286102295,
+          2.9200000762939453,
+          1.8200000524520874
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": -0.15,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "e9a135420c1dd9e40f553c0d27f66743d9d1d5b813abc5e599084c1e7900144c"
+    }
+  ]
+}

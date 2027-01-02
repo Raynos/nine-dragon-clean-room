@@ -1,0 +1,11 @@
+# Four complete local craft and commercial room interiors
+
+Four independent, complete static interior model designs in metres, standard embedded-PBR GLB:
+- Ticketed-suit and tailoring stock room: hanging garments, bolt shelf, iron treadle and sewing machine, pinned patterns, wardrobe, coat form, aged timber and plaster.
+- Traditional apothecary and medicine-drawer room: a full ten-by-ten individually relieved cabinet, compact drawer demonstration, stocked open display counter, vessels, paper scroll and a true window aperture.
+- Private tea sampling room: independently arranged sample chests, actual hollow ceramic tasting vessels, brass urn, wooden settle, shelves and a complete room shell.
+- Commercial weighing and records room: suspended scale demonstration with open bowls, wood pigeonholes, filing cabinets, bench, record board, telephone, fluorescent fitting and tile floor.
+
+Generate deterministically with python create_models.py; python verify_models.py verifies the actual standard glTF/GLB buffer, finite attributes, nondegenerate UVs, outward normals, geometric edge parity, internal texture seams and local bounds. python verify_routes.py independently reads the actual binary and tests the conservative clear doorway, entry lane, true window slots where present, closed exterior wall/roof and continuous local floor/ceiling. python verify_supports.py checks real zero-height supports and positive wall/ceiling mount witnesses, plus topmost chest-lid samples with no tied visible face. Meshes are closed assembly solids; individual components may meet/overlap intentionally at connections, not a claim of global nonintersecting manifold.
+
+These are source-neutral independent visual catalog models in conventional local units, not game runtime replacements. Geometry is bundled by PBR material; split by generic role before integration. The illustrative compact drawer bank, tasting vessels and scale are static demonstrations, not interactive/gameplay equipment. A game should retain its own interactive parts and collision. Lighting/rendering is independent and must not be mistaken for a gameplay capture. No original code/media, original IDs, original world coordinates, source binding receipt or gameplay assets are included.
