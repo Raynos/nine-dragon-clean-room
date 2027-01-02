@@ -1,0 +1,104 @@
+{
+  "file": "complete-open-curved-cane-and-emissive-paper-canopy.glb",
+  "sha256": "7a67b2a540be9fc477932de385f3378f8d529e524e06a6fcaf0aef6af9d9f861",
+  "bytes": 3013484,
+  "triangles": 20660,
+  "nodes": 2,
+  "materials": 6,
+  "images": 20,
+  "sourceBufferChunksExactlyConcatenated": true,
+  "noVertexOrIndexReencode": true,
+  "noTransformsChanged": true,
+  "components": [
+    {
+      "component": "long-open-curved-cane-lantern-architectural-frame.glb",
+      "sourceSHA256": "7652f9903226922aed77d0f57f5eaf8ab9d36e42a26b2989ee7fcf38f687d204",
+      "componentNode": "Cane structure",
+      "triangles": 13280,
+      "bufferChunkSHA256": "cf54e194c152625ac8a4bb693117d599cadb5be8dd0395d8c22af59c24a0caab",
+      "entireBufferChunkByteIdentical": true,
+      "allBufferViewsAccessorsImagesTexturesMaterialSemanticsExact": true,
+      "primitiveSemanticsExact": true,
+      "identityTransform": true,
+      "primitives": [
+        {
+          "triangles": 640,
+          "indicesSHA256": "3745246319946d02cec3f81f162091947ea5b76a0695f5761e973d6a999a93bb",
+          "attributeViewSHA256": {
+            "POSITION": "ba1e44676267b6689a2bea1256ba1b7b020d0833972952c7869bf786c2b2cdb0",
+            "NORMAL": "c66f7ddc010162ef5e5e96e8fbd1cc29467057bfa5c4095ae56f274485cba911",
+            "TEXCOORD_0": "9f5d9957c0eef17b0c615e35ccb02e53b8c318901a595562ce6e1333f64ba456"
+          },
+          "materialSemanticallyExact": true
+        },
+        {
+          "triangles": 6624,
+          "indicesSHA256": "d64af48e5ca39f798b9ed7c6f24616095bad0571586df494f66ffb0b318f42d6",
+          "attributeViewSHA256": {
+            "POSITION": "02d03e2c4fd5dfeda7bc98ff6eefd3ecb9f5f90e15ac4fafba72f00141997e94",
+            "NORMAL": "d339c29d23add1851082d4fd6d7e0e4ef34c48831228bb5d62d48c9f43704f8f",
+            "TEXCOORD_0": "11c7419ce6864c59a89dc666fb7ee6af515da340f45ab76c407480fc22ac6d35"
+          },
+          "materialSemanticallyExact": true
+        },
+        {
+          "triangles": 3520,
+          "indicesSHA256": "846ae4044000883bd68b21174c21e213489f40a818a57b38eaec33e51d360dae",
+          "attributeViewSHA256": {
+            "POSITION": "4a9c5a987e60df765c157a6882bb97aa29f6959c27e0eceaa2aac349ae4d6dcb",
+            "NORMAL": "ae53c182025c20f13144970c3e11c8f60b7be4bd56d11665836d125ccac5c416",
+            "TEXCOORD_0": "7e6186b884f0522f9c61750b501a20a73d018b3542b738d1822dd7eabb5dc83a"
+          },
+          "materialSemanticallyExact": true
+        },
+        {
+          "triangles": 2496,
+          "indicesSHA256": "d3eaec68777e9d53ddfdaad6f7cadd21e70b1850b254e5285ae94469ade22b6d",
+          "attributeViewSHA256": {
+            "POSITION": "0182b21d7c5563c26c1f06130de8dd68650bcb98dbcd73c7d67095c6121e91c7",
+            "NORMAL": "8b7d4ec5fa50ad1ec20b4fc65dbfa22961da667faffcb3fb2a637a38169a131f",
+            "TEXCOORD_0": "7a0304091c826e83ce866c9bbc173a939ed0f3971150451d554440c20804415f"
+          },
+          "materialSemanticallyExact": true
+        }
+      ],
+      "materialCount": 4,
+      "imageCount": 12
+    },
+    {
+      "component": "partially-covered-large-curved-warm-emissive-paper-canopy.glb",
+      "sourceSHA256": "e73dd69844f18d5e21bdf615a37865d49b9d8b114205ecaa68c744e2f8530fbd",
+      "componentNode": "Warm paper panels",
+      "triangles": 7380,
+      "bufferChunkSHA256": "571d71822dcea8978c08e43d13d82b05decf0691fbc2b5924b23cc7041cf57b8",
+      "entireBufferChunkByteIdentical": true,
+      "allBufferViewsAccessorsImagesTexturesMaterialSemanticsExact": true,
+      "primitiveSemanticsExact": true,
+      "identityTransform": true,
+      "primitives": [
+        {
+          "triangles": 5166,
+          "indicesSHA256": "fc5d49015e11665d2e6f3130164ab512e82e1d71a4e14ade53c75e1321c09eea",
+          "attributeViewSHA256": {
+            "POSITION": "5868d8f92d01585a71c421bb6043974435adac2d04603097f21205dd287c6147",
+            "NORMAL": "1b6ec059928aceb6da0780ff4896e6566180f4db1b8b74fb58a41c66bf6704b6",
+            "TEXCOORD_0": "a3c0f1d74d2093ef2716a674a8c8ee9e8a686412d999658b6b888d0ca5ee2e26"
+          },
+          "materialSemanticallyExact": true
+        },
+        {
+          "triangles": 2214,
+          "indicesSHA256": "b6c8095990ca01eb7c5ce5a0253150932d731accbdecd3b82300d854f679e74f",
+          "attributeViewSHA256": {
+            "POSITION": "dcfb603b5db9e7305104dac7b37ef28efb7ae3e1e4ac2c9a8071bf692e745e71",
+            "NORMAL": "30183bf4fb87ce21a8075582e427a5c122dce574ea4f9470aa4e49e8aa6e32b4",
+            "TEXCOORD_0": "41ee3e92f41c9af52df5904644f7ca17f72b665c38da0a663a3451ee781f79cd"
+          },
+          "materialSemanticallyExact": true
+        }
+      ],
+      "materialCount": 2,
+      "imageCount": 8
+    }
+  ]
+}

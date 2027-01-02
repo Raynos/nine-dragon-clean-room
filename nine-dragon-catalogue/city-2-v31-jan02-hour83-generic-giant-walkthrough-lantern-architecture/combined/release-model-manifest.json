@@ -1,0 +1,21 @@
+{
+  "scope": "Two distinct architecture designs, two GLB paths; independent components nested as canopy nodes. No native integration.",
+  "models": [
+    {
+      "file": "combined/models/complete-open-curved-cane-and-emissive-paper-canopy.glb",
+      "designFamily": "Open curved cane and warm emissive paper canopy",
+      "triangles": 20660,
+      "bytes": 3013484,
+      "sha256": "7a67b2a540be9fc477932de385f3378f8d529e524e06a6fcaf0aef6af9d9f861",
+      "independentMeshNodeCount": 2
+    },
+    {
+      "file": "v2/models/full-timber-walkthrough-deck-and-cross-trestles.glb",
+      "designFamily": "Timber through-walk deck and cross trestles",
+      "triangles": 728,
+      "bytes": 675500,
+      "sha256": "4eac1b8c72131e6d7a01a32b9f12fb25e88adfa7a7155c152778bd6d8d159a98",
+      "independentMeshNodeCount": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "file": "complete-open-curved-cane-and-emissive-paper-canopy.glb",
+  "sha256": "7a67b2a540be9fc477932de385f3378f8d529e524e06a6fcaf0aef6af9d9f861",
+  "componentMeshesImported": [
+    {
+      "node": "Cane structure",
+      "triangles": 13280,
+      "materialSlots": 4
+    },
+    {
+      "node": "Warm paper panels",
+      "triangles": 7380,
+      "materialSlots": 2
+    }
+  ],
+  "nodeCount": 2,
+  "triangles": 20660,
+  "importSucceeded": true
+}

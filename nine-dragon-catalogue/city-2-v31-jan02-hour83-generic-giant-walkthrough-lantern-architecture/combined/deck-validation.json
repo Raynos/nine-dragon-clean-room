@@ -1,0 +1,22 @@
+{
+  "geometry": {
+    "file": "full-timber-walkthrough-deck-and-cross-trestles.glb",
+    "triangles": 728,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 0.7650031641513323,
+    "sha256": "4eac1b8c72131e6d7a01a32b9f12fb25e88adfa7a7155c152778bd6d8d159a98",
+    "embeddedMaterialCount": 5
+  },
+  "blender": {
+    "file": "full-timber-walkthrough-deck-and-cross-trestles.glb",
+    "blenderTriangleCount": 728,
+    "sha256": "4eac1b8c72131e6d7a01a32b9f12fb25e88adfa7a7155c152778bd6d8d159a98",
+    "importSucceeded": true
+  },
+  "deterministic": {
+    "file": "full-timber-walkthrough-deck-and-cross-trestles.glb",
+    "sha256": "4eac1b8c72131e6d7a01a32b9f12fb25e88adfa7a7155c152778bd6d8d159a98",
+    "independentRebuildByteIdentical": true
+  }
+}
