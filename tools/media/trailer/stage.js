@@ -14,7 +14,7 @@
     on(fn) { const f0 = H.frame, e = { fn: () => fn((H.frame - f0) / 60) }; each.add(e); return () => each.delete(e); },
     /** [[seconds, fn], ...]: each once, in its frame */
     play(list) { let i = 0; const l = [...list].sort((a, b) => a[0] - b[0]); return S.on((t) => { while (i < l.length && l[i][0] <= t + 1e-6) l[i++][1](); return i < l.length; }); },
-    clear() { each.clear(); hands = null; S.pace = 1; },
+    clear() { each.clear(); hands = null; S.pace = 1; S._near = 0; },
 
     // ------------------------------------------------------- the lens
     ease: (k) => { const v = Math.min(1, Math.max(0, k)); return v * v * (3 - 2 * v); },
@@ -68,6 +68,15 @@
     inside(r, p) { if (!r) return p; const s = Math.sin(r.face), c = Math.cos(r.face), x = p[0] - r.at[0], z = p[2] - r.at[1], lim = (v, [a, b]) => Math.min(b, Math.max(a, v)), f = lim(x * s + z * c, r.ahead), l = lim(x * c - z * s, r.aside); return [r.at[0] + s * f + c * l, p[1], r.at[1] + c * f - s * l]; },
     /** as far from `at` towards `pos` as nothing is in the way, less a hand's breadth */
     clearOf(at, pos, off = 0.25) { const d = pos.map((v, i) => v - at[i]), l = Math.hypot(...d), hit = A.g.hero.place.phys.cast(at[0], at[1], at[2], d[0] / l, d[1] / l, d[2] / l, l + off); if (!hit) return pos; const k = Math.max(0.4, hit.t - off) / l; return at.map((v, i) => v + d[i] * k); },
+
+    /** nobody of the street nearer to the lens than that (m), nor right before him: whoever comes so near is left out of the picture. 0: everybody again */
+    alone(near) {
+      const g = A.g; S._near = near; A._clear = near > 0; if (g.__alone) return; g.__alone = true; const draw = g.draw.bind(g);
+      g.draw = (...a) => {
+        if (S._near > 0) { const c = g.camera.position, h = g.hero.pos; for (const o of g.scene.children) if (o.isGroup) for (const b of o.children) if (b.isGroup && b.visible && b.position.lengthSq() > 1 && Math.hypot(b.position.x - h.x, b.position.y - h.y, b.position.z - h.z) > 0.3 && Math.hypot(b.position.x - c.x, b.position.z - c.z) < S._near && c.y - b.position.y > -0.5 && c.y - b.position.y < 2.6) b.visible = false; }
+        return draw(...a);
+      };
+    },
 
     // ------------------------------------------------------- his hands
     /** how far the stick is pushed: 1 he runs, about 0.35 he walks */ pace: 1,
