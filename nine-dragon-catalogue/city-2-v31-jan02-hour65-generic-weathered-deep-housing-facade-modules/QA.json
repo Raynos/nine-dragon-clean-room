@@ -1,0 +1,158 @@
+{
+  "scope": "Five original independently authored generic repeatable architectural fa\u00e7ade modules. Source-neutral local geometry only; not game-integrated or source-fitted.",
+  "totals": {
+    "modelCount": 5,
+    "triangleCount": 9548,
+    "closedComponentCount": 793,
+    "clearApertureGuards": 90,
+    "fileBytes": 17510800,
+    "actualModelViewCount": 10
+  },
+  "models": [
+    {
+      "file": "01-rising-mineral-dado-and-offset-window-stratum.glb",
+      "name": "Rising mineral dado and offset window stratum",
+      "design": "Five large connected masonry levels with diagonally rising brick/plaster material boundary, alternately offset true openings, thick sill and ceramic drip courses.",
+      "sha256": "f08815dd7c4203e7b713f415beca9f3ed72d9951d808d3cb403c0c9f26394116",
+      "fileBytes": 2656492,
+      "actualTriangles": 1704,
+      "actualClosedComponents": 142,
+      "localClearApertureGuards": 20,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -9.100000381469727,
+          -0.574999988079071,
+          0.0
+        ],
+        [
+          9.100000381469727,
+          0.5849999785423279,
+          14.515000343322754
+        ]
+      ],
+      "actualMaterialCount": 6,
+      "allEmbeddedPBRMapSize": 384,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "02-deep-canted-splayed-shadow-bay-assembly.glb",
+      "name": "Deep canted splayed shadow bay assembly",
+      "design": "Four-tier four-bay double-depth masonry wall, alternating massive oblique buttress fins and deep inward splayed reveal opening; architectural shadow rhythm rather than a flat screen.",
+      "sha256": "8a533a838917b09f759e172ad5a0dd24c94ca9bae99791cb3612ded021cb8ae6",
+      "fileBytes": 3090032,
+      "actualTriangles": 1896,
+      "actualClosedComponents": 158,
+      "localClearApertureGuards": 16,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -8.649999618530273,
+          -1.3350000381469727,
+          0.0
+        ],
+        [
+          8.649999618530273,
+          0.6000000238418579,
+          14.0
+        ]
+      ],
+      "actualMaterialCount": 7,
+      "allEmbeddedPBRMapSize": 384,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "03-double-tier-ceramic-wet-service-spine.glb",
+      "name": "Double-tier ceramic wet service spine",
+      "design": "Tall mostly opaque service-wall spine with broad dark wet brick fields, deep paired ventilation slits, teal glazed drainage apron and connected rainwater risers; no invented tiny windows.",
+      "sha256": "18a8fb4d32137bf1a5b47dffb38abf53a9ec3c4cc385bb771bec608b75139994",
+      "fileBytes": 3854640,
+      "actualTriangles": 1592,
+      "actualClosedComponents": 122,
+      "localClearApertureGuards": 12,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -6.320000171661377,
+          -0.7900000214576721,
+          0.0
+        ],
+        [
+          6.320000171661377,
+          0.5600000023841858,
+          15.829999923706055
+        ]
+      ],
+      "actualMaterialCount": 9,
+      "allEmbeddedPBRMapSize": 384,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "04-staggered-double-height-split-spandrel-skin.glb",
+      "name": "Staggered double-height split spandrel skin",
+      "design": "Three true vertically offset pairs of masonry floor apertures separated by substantial staggered horizontal ceramic/brick spandrels and deep projecting structural bearings.",
+      "sha256": "1e596b744c3166af963e8285f2e64e0a2faa1edbe132efd8dd7e0c389dadce88",
+      "fileBytes": 3947660,
+      "actualTriangles": 1956,
+      "actualClosedComponents": 163,
+      "localClearApertureGuards": 18,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -9.149999618530273,
+          -0.8450000286102295,
+          0.0
+        ],
+        [
+          9.149999618530273,
+          0.550000011920929,
+          14.944999694824219
+        ]
+      ],
+      "actualMaterialCount": 9,
+      "allEmbeddedPBRMapSize": 384,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "05-deep-timber-weatherhood-terracotta-return.glb",
+      "name": "Deep timber weatherhood terracotta return",
+      "design": "Two orthogonal masonry external faces with deep paired floor-scale timber weatherhoods, genuine window and passage clearances, terracotta walls and broad dark-brown corner returns.",
+      "sha256": "fae5b6aed7fb0b0317169329914b1cc7097b506c55c1a0c0eba4fd7370d6b18c",
+      "fileBytes": 3961976,
+      "actualTriangles": 2400,
+      "actualClosedComponents": 208,
+      "localClearApertureGuards": 24,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -7.900000095367432,
+          -1.4700000286102295,
+          0.0
+        ],
+        [
+          6.84499979019165,
+          6.639999866485596,
+          12.279999732971191
+        ]
+      ],
+      "actualMaterialCount": 9,
+      "allEmbeddedPBRMapSize": 384,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    }
+  ]
+}
