@@ -1,0 +1,164 @@
+[
+  {
+    "file": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+    "sha256": "b0857e94186d8393e9a793c98ce81c5b2e0d3c55e394207d690af65e3f8a7dff",
+    "components": 168,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4144,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -8.9,
+        0.0,
+        -8.9
+      ],
+      [
+        8.9,
+        27.529999999999998,
+        8.9
+      ]
+    ],
+    "bytes": 550740,
+    "roles": {
+      "continuous local rooftop structural mounting slab": 1,
+      "deep existing-role foot shoe": 4,
+      "large tapered lookout stationary primary leg": 4,
+      "individual bronze lower leg junction seat": 4,
+      "large exterior wind bracing diagonal on fixed leg assembly": 16,
+      "bronze weathered horizontal structural cross tie": 16,
+      "closed continuous open-center steel and timber bearing deck": 2,
+      "deep ring edge fascia beneath platform": 2,
+      "balcony upper handrail": 8,
+      "balcony lower rail": 8,
+      "balcony baluster": 86,
+      "balcony newel": 16,
+      "fixed upper structural squared bearing head without rotor": 1
+    }
+  },
+  {
+    "file": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+    "sha256": "c651699ba41151049d36af514924457fcdb8a7cb41569be58252aa2e6a64d490",
+    "components": 67,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1868,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -15.4,
+        0.0,
+        -5.4
+      ],
+      [
+        20.0,
+        20.154999999999998,
+        8.0
+      ]
+    ],
+    "bytes": 450396,
+    "roles": {
+      "continuous ring edge local mounting slab": 1,
+      "continuous closed nonfenestrated occupied house backside body": 3,
+      "continuous raised mineral construction storey belt": 24,
+      "broad continuous vertical weathered structural pier return": 18,
+      "deep contrasting mineral foot band": 6,
+      "wide tiled corbel underside and top weather band": 6,
+      "whole continuous closed structural roof cap": 3,
+      "broad weathered opaque roof lip": 6
+    }
+  },
+  {
+    "file": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+    "sha256": "0ae031d2073fe9b454a3d815d1d16a55075ccba56d70d17d2f73e46712bb0efd",
+    "components": 351,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5092,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -9.510000000000002,
+        0.0,
+        -5.325
+      ],
+      [
+        9.510000000000002,
+        13.245,
+        5.325
+      ]
+    ],
+    "bytes": 869692,
+    "roles": {
+      "continuous street granite bearing base": 1,
+      "actual full-depth bearing foot brick mass": 2,
+      "actual projecting heavy red entrance pillar": 2,
+      "actual projecting heavy rear red entrance pillar": 2,
+      "opaque weathered stone base cladding": 4,
+      "closed independent through-portal bearing lintel and whole upper floor": 1,
+      "large attached brass distinction lower transfer beam": 2,
+      "actual full occupied upper cut window wall": 76,
+      "separate solid matte occupied recessed window": 168,
+      "full architectural storey belt above passage": 4,
+      "full exposed upper end side with isolated recesses": 28,
+      "separate side recessed windows": 56,
+      "whole closed upper flat structural roof": 1,
+      "whole colored outer roof lip": 2,
+      "return roof lip": 2
+    }
+  },
+  {
+    "file": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+    "sha256": "4c18fc71b3809e66608ae00c7e8835ff024cee542aa28f7f99a7ba498de045e9",
+    "components": 147,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4116,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -13.889999999999999,
+        0.0,
+        -12.44
+      ],
+      [
+        13.889999999999999,
+        16.09,
+        12.44
+      ]
+    ],
+    "bytes": 626648,
+    "roles": {
+      "broad independent foundation or mounting transfer plate": 1,
+      "completely opaque generic load transfer podium core mass": 1,
+      "actual broad set-back opaque mineral spandrel panel": 60,
+      "continuous thick bronze and mineral load tie fascia": 12,
+      "deep actual raised load-bearing vertical pilaster": 72,
+      "full independent continuous upper bearing platform cap": 1
+    }
+  },
+  {
+    "file": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+    "sha256": "e01cfbb5e7c1716fda0832e52dc3bf5077586d98c6f2038505bb6be8f90f6d7b",
+    "components": 77,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3456,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -15.56,
+        0.0,
+        -15.56
+      ],
+      [
+        15.56,
+        13.475,
+        15.56
+      ]
+    ],
+    "bytes": 491312,
+    "roles": {
+      "deep continuous full annular lower mounting plate": 1,
+      "actual thick annular opaque structural neck course": 4,
+      "actual attached thick metallic lower collar": 4,
+      "actual wide closed upper stone step lip": 4,
+      "actual integral projecting opaque stepped load rib": 64
+    }
+  }
+]

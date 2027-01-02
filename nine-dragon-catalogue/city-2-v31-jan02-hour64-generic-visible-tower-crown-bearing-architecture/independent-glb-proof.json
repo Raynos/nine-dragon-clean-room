@@ -1,0 +1,122 @@
+[
+  {
+    "file": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+    "sha256": "b0857e94186d8393e9a793c98ce81c5b2e0d3c55e394207d690af65e3f8a7dff",
+    "triangles": 4144,
+    "bytes": 550740,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.899999618530273,
+        0.0,
+        -8.899999618530273
+      ],
+      [
+        8.899999618530273,
+        27.530000686645508,
+        8.899999618530273
+      ]
+    ]
+  },
+  {
+    "file": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+    "sha256": "c651699ba41151049d36af514924457fcdb8a7cb41569be58252aa2e6a64d490",
+    "triangles": 1868,
+    "bytes": 450396,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.399999618530273,
+        0.0,
+        -5.400000095367432
+      ],
+      [
+        20.0,
+        20.155000686645508,
+        8.0
+      ]
+    ]
+  },
+  {
+    "file": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+    "sha256": "0ae031d2073fe9b454a3d815d1d16a55075ccba56d70d17d2f73e46712bb0efd",
+    "triangles": 5092,
+    "bytes": 869692,
+    "materialPrimitives": 14,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.510000228881836,
+        0.0,
+        -5.324999809265137
+      ],
+      [
+        9.510000228881836,
+        13.244999885559082,
+        5.324999809265137
+      ]
+    ]
+  },
+  {
+    "file": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+    "sha256": "4c18fc71b3809e66608ae00c7e8835ff024cee542aa28f7f99a7ba498de045e9",
+    "triangles": 4116,
+    "bytes": 626648,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.890000343322754,
+        0.0,
+        -12.4399995803833
+      ],
+      [
+        13.890000343322754,
+        16.09000015258789,
+        12.4399995803833
+      ]
+    ]
+  },
+  {
+    "file": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+    "sha256": "e01cfbb5e7c1716fda0832e52dc3bf5077586d98c6f2038505bb6be8f90f6d7b",
+    "triangles": 3456,
+    "bytes": 491312,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.5600004196167,
+        0.0,
+        -15.5600004196167
+      ],
+      [
+        15.5600004196167,
+        13.475000381469727,
+        15.5600004196167
+      ]
+    ]
+  }
+]

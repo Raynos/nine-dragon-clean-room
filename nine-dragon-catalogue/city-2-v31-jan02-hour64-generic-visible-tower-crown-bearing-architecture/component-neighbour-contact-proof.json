@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate. Actual conservative test threshold .0005m; report legacy field name retained for continuity.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+      "actualSHA256": "b0857e94186d8393e9a793c98ce81c5b2e0d3c55e394207d690af65e3f8a7dff",
+      "positionWeldedActualMeshComponentCount": 168,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+      "actualSHA256": "c651699ba41151049d36af514924457fcdb8a7cb41569be58252aa2e6a64d490",
+      "positionWeldedActualMeshComponentCount": 67,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+      "actualSHA256": "0ae031d2073fe9b454a3d815d1d16a55075ccba56d70d17d2f73e46712bb0efd",
+      "positionWeldedActualMeshComponentCount": 251,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+      "actualSHA256": "4c18fc71b3809e66608ae00c7e8835ff024cee542aa28f7f99a7ba498de045e9",
+      "positionWeldedActualMeshComponentCount": 147,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+      "actualSHA256": "e01cfbb5e7c1716fda0832e52dc3bf5077586d98c6f2038505bb6be8f90f6d7b",
+      "positionWeldedActualMeshComponentCount": 77,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

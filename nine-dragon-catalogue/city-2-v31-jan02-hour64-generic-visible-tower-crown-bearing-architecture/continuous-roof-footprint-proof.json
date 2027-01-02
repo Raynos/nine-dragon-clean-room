@@ -1,0 +1,1542 @@
+{
+  "scope": "Exact actual exported GLB projected upward triangle union within predeclared independent interior rectangular footprints. Open-center roof terraces and annular collar sectors tested only on solid cap interior, central intentional holes excluded and independently verified. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, not source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+      "actualSHA256": "b0857e94186d8393e9a793c98ce81c5b2e0d3c55e394207d690af65e3f8a7dff",
+      "roofFootprintTests": [
+        {
+          "label": "closed local mounting roof plate",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.5,
+            17.5
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.72,
+          "mode": "flat",
+          "expectedAreaM2": 306.25,
+          "actualUnionCoverageM2": 306.25,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            4.65,
+            0.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.6879999999999997,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.12,
+          "mode": "flat",
+          "expectedAreaM2": 16.77312,
+          "actualUnionCoverageM2": 16.77312,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            2.8473038080175964e-16,
+            4.65
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            2.6879999999999997,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.12,
+          "mode": "flat",
+          "expectedAreaM2": 16.77312,
+          "actualUnionCoverageM2": 16.77312,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            -4.65,
+            5.694607616035193e-16
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            2.6879999999999997,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.12,
+          "mode": "flat",
+          "expectedAreaM2": 16.77312,
+          "actualUnionCoverageM2": 16.77311999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            -8.541911424052789e-16,
+            -4.65
+          ],
+          "localAngleRad": 4.71238898038469,
+          "closedInteriorFootprint": [
+            2.6879999999999997,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.12,
+          "mode": "flat",
+          "expectedAreaM2": 16.77312,
+          "actualUnionCoverageM2": 16.773119999999995,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            3.5,
+            0.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.4,
+            4.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.2,
+          "mode": "flat",
+          "expectedAreaM2": 10.368,
+          "actualUnionCoverageM2": 10.367999999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            2.143131898507868e-16,
+            3.5
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            2.4,
+            4.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.2,
+          "mode": "flat",
+          "expectedAreaM2": 10.368,
+          "actualUnionCoverageM2": 10.367999999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            -3.5,
+            4.286263797015736e-16
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            2.4,
+            4.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.2,
+          "mode": "flat",
+          "expectedAreaM2": 10.368,
+          "actualUnionCoverageM2": 10.368,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual open-center deck exterior wide strip",
+          "localCenter": [
+            -6.429395695523604e-16,
+            -3.5
+          ],
+          "localAngleRad": 4.71238898038469,
+          "closedInteriorFootprint": [
+            2.4,
+            4.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.2,
+          "mode": "flat",
+          "expectedAreaM2": 10.368,
+          "actualUnionCoverageM2": 10.367999999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual whole static upper bearing head cap",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.8,
+            4.8
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.53,
+          "mode": "flat",
+          "expectedAreaM2": 23.04,
+          "actualUnionCoverageM2": 23.03999999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+      "actualSHA256": "c651699ba41151049d36af514924457fcdb8a7cb41569be58252aa2e6a64d490",
+      "roofFootprintTests": [
+        {
+          "label": "actual fully closed projected structural roof cap",
+          "localCenter": [
+            -8.0,
+            -0.08
+          ],
+          "localAngleRad": -0.32,
+          "closedInteriorFootprint": [
+            10.271999999999998,
+            5.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.34,
+          "mode": "flat",
+          "expectedAreaM2": 59.16671999999999,
+          "actualUnionCoverageM2": 59.16671999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual fully closed projected structural roof cap",
+          "localCenter": [
+            3.9,
+            0.23
+          ],
+          "localAngleRad": 0.055,
+          "closedInteriorFootprint": [
+            10.368,
+            6.624
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.74,
+          "mode": "flat",
+          "expectedAreaM2": 68.677632,
+          "actualUnionCoverageM2": 68.67763199999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "actual fully closed projected structural roof cap",
+          "localCenter": [
+            14.4,
+            2.15
+          ],
+          "localAngleRad": 0.43,
+          "closedInteriorFootprint": [
+            7.536,
+            5.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.790000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 43.40736,
+          "actualUnionCoverageM2": 43.40735999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+      "actualSHA256": "0ae031d2073fe9b454a3d815d1d16a55075ccba56d70d17d2f73e46712bb0efd",
+      "roofFootprintTests": [
+        {
+          "label": "actual complete opaque occupied house top roof slab",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.228,
+            9.212
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.915,
+          "mode": "flat",
+          "expectedAreaM2": 167.916336,
+          "actualUnionCoverageM2": 167.91633599999983,
+          "uncoveredAreaM2": 1.7053025658242404e-13,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+      "actualSHA256": "4c18fc71b3809e66608ae00c7e8835ff024cee542aa28f7f99a7ba498de045e9",
+      "roofFootprintTests": [
+        {
+          "label": "whole structural podium upper cap",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            25.872,
+            23.03
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.09,
+          "mode": "flat",
+          "expectedAreaM2": 595.83216,
+          "actualUnionCoverageM2": 595.8321599999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+      "actualSHA256": "e01cfbb5e7c1716fda0832e52dc3bf5077586d98c6f2038505bb6be8f90f6d7b",
+      "roofFootprintTests": [
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            7.060637884316423,
+            1.4044481967798794
+          ],
+          "localAngleRad": 0.19634954084936207,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.985719771271052,
+            3.9995300837345087
+          ],
+          "localAngleRad": 0.5890486225480862,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.5926232960498785,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            3.9995300837345096,
+            5.985719771271052
+          ],
+          "localAngleRad": 0.9817477042468103,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.4044481967798799,
+            7.060637884316423
+          ],
+          "localAngleRad": 1.3744467859455345,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.404448196779879,
+            7.060637884316423
+          ],
+          "localAngleRad": 1.7671458676442586,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -3.999530083734507,
+            5.985719771271054
+          ],
+          "localAngleRad": 2.1598449493429825,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049877,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.985719771271053,
+            3.9995300837345087
+          ],
+          "localAngleRad": 2.552544031041707,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -7.060637884316423,
+            1.4044481967798819
+          ],
+          "localAngleRad": 2.945243112740431,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.5926232960498785,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -7.060637884316423,
+            -1.40444819677988
+          ],
+          "localAngleRad": 3.3379421944391554,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049876,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.985719771271054,
+            -3.999530083734507
+          ],
+          "localAngleRad": 3.730641276137879,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049877,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -3.9995300837345087,
+            -5.985719771271052
+          ],
+          "localAngleRad": 4.123340357836604,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049879,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.4044481967798823,
+            -7.060637884316422
+          ],
+          "localAngleRad": 4.516039439535327,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.4044481967798796,
+            -7.060637884316423
+          ],
+          "localAngleRad": 4.908738521234052,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049875,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            3.999530083734506,
+            -5.985719771271054
+          ],
+          "localAngleRad": 5.301437602932776,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049876,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.985719771271052,
+            -3.9995300837345087
+          ],
+          "localAngleRad": 5.6941366846315,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049879,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            7.060637884316422,
+            -1.4044481967798828
+          ],
+          "localAngleRad": 6.086835766330224,
+          "closedInteriorFootprint": [
+            3.9137255829210513,
+            1.6844878764160576
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 3.875,
+          "mode": "flat",
+          "expectedAreaM2": 6.5926232960498785,
+          "actualUnionCoverageM2": 6.592623296049878,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            8.212560754407557,
+            1.633579901908477
+          ],
+          "localAngleRad": 0.19634954084936207,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            6.962272826597631,
+            4.652041974098552
+          ],
+          "localAngleRad": 0.5890486225480862,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            4.652041974098553,
+            6.962272826597631
+          ],
+          "localAngleRad": 0.9817477042468103,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.90958925291829,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.6335799019084776,
+            8.212560754407557
+          ],
+          "localAngleRad": 1.3744467859455345,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918291,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.6335799019084765,
+            8.212560754407557
+          ],
+          "localAngleRad": 1.7671458676442586,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -4.65204197409855,
+            6.962272826597633
+          ],
+          "localAngleRad": 2.1598449493429825,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -6.962272826597632,
+            4.652041974098552
+          ],
+          "localAngleRad": 2.552544031041707,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.90958925291829,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -8.212560754407557,
+            1.63357990190848
+          ],
+          "localAngleRad": 2.945243112740431,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.90958925291829,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -8.212560754407557,
+            -1.6335799019084778
+          ],
+          "localAngleRad": 3.3379421944391554,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918291,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -6.962272826597633,
+            -4.65204197409855
+          ],
+          "localAngleRad": 3.730641276137879,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -4.652041974098552,
+            -6.962272826597631
+          ],
+          "localAngleRad": 4.123340357836604,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.6335799019084805,
+            -8.212560754407555
+          ],
+          "localAngleRad": 4.516039439535327,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.90958925291829,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.6335799019084773,
+            -8.212560754407557
+          ],
+          "localAngleRad": 4.908738521234052,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918291,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            4.652041974098549,
+            -6.962272826597633
+          ],
+          "localAngleRad": 5.301437602932776,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            6.962272826597631,
+            -4.652041974098552
+          ],
+          "localAngleRad": 5.6941366846315,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            8.212560754407555,
+            -1.633579901908481
+          ],
+          "localAngleRad": 6.086835766330224,
+          "closedInteriorFootprint": [
+            5.7735887101496965,
+            1.7163656350334933
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 7.035,
+          "mode": "flat",
+          "expectedAreaM2": 9.909589252918291,
+          "actualUnionCoverageM2": 9.909589252918288,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            9.099950188778386,
+            1.8100926350868742
+          ],
+          "localAngleRad": 0.19634954084936207,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372201,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            7.714565263790756,
+            5.154707710099244
+          ],
+          "localAngleRad": 0.5890486225480862,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372201,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.1547077100992444,
+            7.714565263790756
+          ],
+          "localAngleRad": 0.9817477042468103,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.8100926350868751,
+            9.099950188778386
+          ],
+          "localAngleRad": 1.3744467859455345,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.5341016393722,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.8100926350868738,
+            9.099950188778386
+          ],
+          "localAngleRad": 1.7671458676442586,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.154707710099242,
+            7.714565263790758
+          ],
+          "localAngleRad": 2.1598449493429825,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372201,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -7.714565263790757,
+            5.154707710099244
+          ],
+          "localAngleRad": 2.552544031041707,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -9.099950188778386,
+            1.8100926350868776
+          ],
+          "localAngleRad": 2.945243112740431,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.5341016393722,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -9.099950188778386,
+            -1.8100926350868753
+          ],
+          "localAngleRad": 3.3379421944391554,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -7.714565263790758,
+            -5.154707710099242
+          ],
+          "localAngleRad": 3.730641276137879,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372201,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.154707710099244,
+            -7.714565263790756
+          ],
+          "localAngleRad": 4.123340357836604,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.8100926350868782,
+            -9.099950188778385
+          ],
+          "localAngleRad": 4.516039439535327,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.810092635086875,
+            -9.099950188778386
+          ],
+          "localAngleRad": 4.908738521234052,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.5341016393722,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.154707710099241,
+            -7.714565263790758
+          ],
+          "localAngleRad": 5.301437602932776,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.5341016393722,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            7.714565263790756,
+            -5.154707710099244
+          ],
+          "localAngleRad": 5.6941366846315,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            9.099950188778385,
+            -1.8100926350868787
+          ],
+          "localAngleRad": 6.086835766330224,
+          "closedInteriorFootprint": [
+            7.169540399747615,
+            1.7482433936509285
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.215,
+          "mode": "flat",
+          "expectedAreaM2": 12.534101639372205,
+          "actualUnionCoverageM2": 12.534101639372203,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            10.035436611461998,
+            1.9961724540743992
+          ],
+          "localAngleRad": 0.19634954084936207,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            8.507632358826328,
+            5.684618201438727
+          ],
+          "localAngleRad": 0.5890486225480862,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450536,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.684618201438728,
+            8.507632358826328
+          ],
+          "localAngleRad": 0.9817477042468103,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450534,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.9961724540744001,
+            10.035436611461998
+          ],
+          "localAngleRad": 1.3744467859455345,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450536,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.9961724540743986,
+            10.035436611461998
+          ],
+          "localAngleRad": 1.7671458676442586,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450536,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.684618201438725,
+            8.50763235882633
+          ],
+          "localAngleRad": 2.1598449493429825,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450534,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -8.507632358826328,
+            5.684618201438727
+          ],
+          "localAngleRad": 2.552544031041707,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -10.035436611461998,
+            1.9961724540744028
+          ],
+          "localAngleRad": 2.945243112740431,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -10.035436611461998,
+            -1.9961724540744004
+          ],
+          "localAngleRad": 3.3379421944391554,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -8.50763235882633,
+            -5.684618201438725
+          ],
+          "localAngleRad": 3.730641276137879,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450534,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -5.684618201438727,
+            -8.507632358826328
+          ],
+          "localAngleRad": 4.123340357836604,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            -1.9961724540744035,
+            -10.035436611461998
+          ],
+          "localAngleRad": 4.516039439535327,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450536,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            1.9961724540743997,
+            -10.035436611461998
+          ],
+          "localAngleRad": 4.908738521234052,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.39776247745054,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            5.684618201438724,
+            -8.50763235882633
+          ],
+          "localAngleRad": 5.301437602932776,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            8.507632358826328,
+            -5.684618201438727
+          ],
+          "localAngleRad": 5.6941366846315,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual distinct closed annular step cap interior sector",
+          "localCenter": [
+            10.035436611461998,
+            -1.996172454074404
+          ],
+          "localAngleRad": 6.086835766330224,
+          "closedInteriorFootprint": [
+            8.649839623460212,
+            1.7801211522683638
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 13.475,
+          "mode": "flat",
+          "expectedAreaM2": 15.397762477450541,
+          "actualUnionCoverageM2": 15.397762477450538,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

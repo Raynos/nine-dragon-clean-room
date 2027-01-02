@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -8.9,
+          0.0,
+          -8.9
+        ],
+        [
+          8.9,
+          27.529999999999998,
+          8.9
+        ]
+      ]
+    },
+    {
+      "file": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -15.4,
+          0.0,
+          -5.4
+        ],
+        [
+          20.0,
+          20.154999999999998,
+          8.0
+        ]
+      ]
+    },
+    {
+      "file": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -9.510000000000002,
+          0.0,
+          -5.325
+        ],
+        [
+          9.510000000000002,
+          13.245,
+          5.325
+        ]
+      ]
+    },
+    {
+      "file": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -13.889999999999999,
+          0.0,
+          -12.44
+        ],
+        [
+          13.889999999999999,
+          16.09,
+          12.44
+        ]
+      ]
+    },
+    {
+      "file": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -15.56,
+          0.0,
+          -15.56
+        ],
+        [
+          15.56,
+          13.475,
+          15.56
+        ]
+      ]
+    }
+  ]
+}
