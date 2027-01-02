@@ -1,0 +1,466 @@
+[
+  {
+    "model": "three-track-pressed-seam-industrial-front-jade.glb",
+    "sha256": "dabef36da3199a14fcd0c84d677ed5659dc9c90124bf1934e74c91318f84dff8",
+    "allTriangles": 9112,
+    "explicitFrontTriangles": 4528,
+    "independentClosedPanels": [
+      {
+        "panel": 0,
+        "triangles": 268,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.1679999828338623,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 1,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104146659374237,
+        "bounds": [
+          [
+            0.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            3.3499999046325684,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 2,
+        "triangles": 2764,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 3.2279155254364014,
+        "bounds": [
+          [
+            3.3499999046325684,
+            0.0,
+            0.0
+          ],
+          [
+            8.75,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 3,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104168713092804,
+        "bounds": [
+          [
+            8.75,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            11.850000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 4,
+        "triangles": 2764,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 3.2279176712036133,
+        "bounds": [
+          [
+            11.850000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            17.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 5,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104180335998535,
+        "bounds": [
+          [
+            17.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            20.350000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 6,
+        "triangles": 460,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.5040040016174316,
+        "bounds": [
+          [
+            20.350000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            21.100000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      }
+    ],
+    "threeClearApertures": {
+      "eachWidthM": 3.1,
+      "heightM": 3.35
+    },
+    "completeBounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        21.100000381469727,
+        4.199999809265137,
+        0.1599999964237213
+      ]
+    ],
+    "embeddedMaps": [
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "f884495ef62786104f7d739b8bbaa5cef0ef9b7be4ea38d240d9986d882d71d0",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "70933981ca3a21f56dffdf5c35bffdca6d861b6ac4ea86e6f816da0ec42cee10",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "4fad80f98bf2e3924710f07bd53011db9251d20de4c5294586f1f2cf5872f05c",
+        "mime": "image/png"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "09ec1245f56f44206f3153c6a67ff6b7d1400ea52a18e004a875d9a6a87e400e",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "3936ec6e97753a2efea9e2577e336a6e32d9dcfaf599e75f70ce78bc89a4843e",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "a4f4dad40cd6ea786981cea1e73f9593c18da51bf4674bcb69a3ac7015921d8f",
+        "mime": "image/png"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "1126bd82edb03eea8b4fdf193bb32aa88d895762dccfbd51b97438310d68ce82",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "21a74671673b1ae715da041655d42d7a265179a780effcb0c538b7defd4fb82d",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "1a3fe2b9758cb93be375e4d16ab9065b0a6b8b17bd87f0f222f9c01c6d4d62c7",
+        "mime": "image/png"
+      }
+    ],
+    "sourceNeutralMetadata": true
+  },
+  {
+    "model": "three-track-pressed-seam-industrial-front-oxide.glb",
+    "sha256": "3e40dea2d5b9631cdba4640da95278fd1d8871c371927dda64f7fd5fae4060a2",
+    "allTriangles": 9112,
+    "explicitFrontTriangles": 4528,
+    "independentClosedPanels": [
+      {
+        "panel": 0,
+        "triangles": 268,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.1679999828338623,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 1,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104146659374237,
+        "bounds": [
+          [
+            0.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            3.3499999046325684,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 2,
+        "triangles": 2764,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 3.2279155254364014,
+        "bounds": [
+          [
+            3.3499999046325684,
+            0.0,
+            0.0
+          ],
+          [
+            8.75,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 3,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104168713092804,
+        "bounds": [
+          [
+            8.75,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            11.850000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 4,
+        "triangles": 2764,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 3.2279176712036133,
+        "bounds": [
+          [
+            11.850000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            17.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 5,
+        "triangles": 952,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.4104180335998535,
+        "bounds": [
+          [
+            17.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            20.350000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      },
+      {
+        "panel": 6,
+        "triangles": 460,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "positiveVolumeM3": 0.5040040016174316,
+        "bounds": [
+          [
+            20.350000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            21.100000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ]
+      }
+    ],
+    "threeClearApertures": {
+      "eachWidthM": 3.1,
+      "heightM": 3.35
+    },
+    "completeBounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        21.100000381469727,
+        4.199999809265137,
+        0.1599999964237213
+      ]
+    ],
+    "embeddedMaps": [
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "f5446f40617e9959632246be0861ded0fb7f14f7075229752064a1aa8e2338ed",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "4cdbc2b4351cec95f740b4e58874695f21720a9c6ddfbff311a2e9ec2b71d1dc",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "485420d720300f6357ad37e29f9614350cf3f3f53001ec3f7f9dde9bd6acfcef",
+        "mime": "image/png"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "3ecf6310ebbc16555a5e05d64b3f63a2ae97b3ca3a896360ec94f725badf27f0",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "50df063774d10058bce2fb91cbd5034be2cb81869044542d685edc8bd313390e",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "5af6ddcce7c55c5551bcefe19739896020dd81adcfc2b8d13144974fa9737c52",
+        "mime": "image/png"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "85c404a72a4480884a7b76de279d48f6829869e49e4fb578890cd1f29b8ad3aa",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "92263597cb8a7bf3924e280867de8d1c6d8cdf73d63d78b2348b7a437456627b",
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [
+          384,
+          384
+        ],
+        "sha256": "9ac3f7311a4248658c10277ec409ff2bf3682451f51adf0b9ee14961c97934ee",
+        "mime": "image/png"
+      }
+    ],
+    "sourceNeutralMetadata": true
+  }
+]

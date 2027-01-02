@@ -1,0 +1,6 @@
+# Industrial triple-track pressed-seam frontage
+One complete original structural architectural design, seven closed prefabricated components, three clear openings each 3.1m wide and 3.35m tall. Whole model width 21.1m, height 4.2m, thickness 0.16m. There are two color variants: aged oxide and weathered jade. Both have the same authored geometry. **One design family**, not two. Large standing seams and horizontal pressed reinforcement are real inward folds at most 0.037m, with a continuous thin rolled front border and flat edge/contact zone. Nine embedded 384x384 procedural PBR maps across three material classes, no external dependencies.
+- Main local dimensions: x width, y height, z thickness; front outward normal -z.
+- Each primitive identifies panelIndex (seven numbered from left to right) and partRole front/closure.
+- Full standalone GLB includes all seven closed components, including original-compatible top/back/sides. Existing host source integration must use the explicit front primitives only, to avoid duplicate closure geometry; preserve existing original collision, openings and actual fittings separately.
+- No original source identifiers, coordinates, original source scans or source-dependent files embedded. Deterministic source-neutral generator and independent QA included.

@@ -1,0 +1,302 @@
+[
+  {
+    "name": "three-track-pressed-seam-industrial-front-oxide.glb",
+    "sha256": "3e40dea2d5b9631cdba4640da95278fd1d8871c371927dda64f7fd5fae4060a2",
+    "bytes": 1364184,
+    "triangles": 9112,
+    "frontTriangles": 4528,
+    "completeSevenIndependentClosedPanels": [
+      {
+        "panel": 0,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.1679999828338623,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 268
+      },
+      {
+        "panel": 1,
+        "bounds": [
+          [
+            0.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            3.3499999046325684,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.410414457321167,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 2,
+        "bounds": [
+          [
+            3.3499999046325684,
+            0.0,
+            0.0
+          ],
+          [
+            8.75,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 3.2279157638549805,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 2764
+      },
+      {
+        "panel": 3,
+        "bounds": [
+          [
+            8.75,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            11.850000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.41041693091392517,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 4,
+        "bounds": [
+          [
+            11.850000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            17.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 3.2279183864593506,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 2764
+      },
+      {
+        "panel": 5,
+        "bounds": [
+          [
+            17.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            20.350000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.4104180335998535,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 6,
+        "bounds": [
+          [
+            20.350000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            21.100000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.5040042996406555,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 460
+      }
+    ],
+    "threeClearOpeningWidthsM": 3.1,
+    "clearOpeningHeightM": 3.35,
+    "maxInwardReliefM": 0.037,
+    "originalStandaloneEnvelopeM": [
+      21.1,
+      4.2,
+      0.16
+    ]
+  },
+  {
+    "name": "three-track-pressed-seam-industrial-front-jade.glb",
+    "sha256": "dabef36da3199a14fcd0c84d677ed5659dc9c90124bf1934e74c91318f84dff8",
+    "bytes": 1366580,
+    "triangles": 9112,
+    "frontTriangles": 4528,
+    "completeSevenIndependentClosedPanels": [
+      {
+        "panel": 0,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.1679999828338623,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 268
+      },
+      {
+        "panel": 1,
+        "bounds": [
+          [
+            0.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            3.3499999046325684,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.410414457321167,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 2,
+        "bounds": [
+          [
+            3.3499999046325684,
+            0.0,
+            0.0
+          ],
+          [
+            8.75,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 3.2279157638549805,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 2764
+      },
+      {
+        "panel": 3,
+        "bounds": [
+          [
+            8.75,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            11.850000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.41041693091392517,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 4,
+        "bounds": [
+          [
+            11.850000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            17.25,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 3.2279183864593506,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 2764
+      },
+      {
+        "panel": 5,
+        "bounds": [
+          [
+            17.25,
+            3.3499999046325684,
+            0.0
+          ],
+          [
+            20.350000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.4104180335998535,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 952
+      },
+      {
+        "panel": 6,
+        "bounds": [
+          [
+            20.350000381469727,
+            0.0,
+            0.0
+          ],
+          [
+            21.100000381469727,
+            4.199999809265137,
+            0.1599999964237213
+          ]
+        ],
+        "volumeM3": 0.5040042996406555,
+        "boundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "triangles": 460
+      }
+    ],
+    "threeClearOpeningWidthsM": 3.1,
+    "clearOpeningHeightM": 3.35,
+    "maxInwardReliefM": 0.037,
+    "originalStandaloneEnvelopeM": [
+      21.1,
+      4.2,
+      0.16
+    ]
+  }
+]

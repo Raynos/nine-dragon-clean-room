@@ -1,0 +1,12 @@
+{
+  "distinctDesignFamilies": 1,
+  "canonical": "three-track-pressed-seam-industrial-front-oxide.glb",
+  "sameDesignPaletteVariant": "three-track-pressed-seam-industrial-front-jade.glb",
+  "sameFamilyPaletteVariantNotCountedAsNewDesign": true,
+  "freshIndependentDeterministicRebuildExact": {
+    "three-track-pressed-seam-industrial-front-jade.glb": true,
+    "three-track-pressed-seam-industrial-front-oxide.glb": true
+  },
+  "completeStandaloneAssembly": true,
+  "frontRolePrimitiveOnlyForExistingCladdingReplacement": true
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "model": "three-track-pressed-seam-industrial-front-jade.glb",
+    "meshCount": 1,
+    "triangles": 9112,
+    "materials": 3,
+    "dimensions": [
+      21.100000381469727,
+      0.1599999964237213,
+      4.199999809265137
+    ],
+    "version": "4.3.2"
+  },
+  {
+    "model": "three-track-pressed-seam-industrial-front-oxide.glb",
+    "meshCount": 1,
+    "triangles": 9112,
+    "materials": 3,
+    "dimensions": [
+      21.100000381469727,
+      0.1599999964237213,
+      4.199999809265137
+    ],
+    "version": "4.3.2"
+  }
+]
