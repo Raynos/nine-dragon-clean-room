@@ -1,0 +1,125 @@
+{
+  "scope": "Four source-neutral independently modeled housing-envelope examples, no copied source position/window geometry or claim of source fit/integration.",
+  "totals": {
+    "modelCount": 4,
+    "triangleCount": 9964,
+    "closedPositiveVolumeComponents": 829,
+    "actualRotatedLocalClearAperturePrisms": 95,
+    "glbBytes": 8855528,
+    "actualImportedModelViewCount": 8
+  },
+  "models": [
+    {
+      "file": "01-opposed-blind-court-walls-and-deep-short-end-entry-shell.glb",
+      "name": "Opposed blind court walls and deep short-end entry shell",
+      "independentDesign": "Long central rectangular occupied shell facing open courts. Opposed broad blind lower masonry faces remain uninterrupted, plain upper openings have no balconies or signs, while two narrow occupied ends carry real ground entry and upper stair-window depth. Complete four-face shell with distinctive massive lower band, restrained plain upper tiers and authentic roof-edge coping.",
+      "sha256": "6236ca04bbde418ef7dd3464378fc0adbe0162e0837d5f6cb5ef3b4f44eae54d",
+      "bytes": 1893040,
+      "triangles": 2112,
+      "closedComponents": 176,
+      "locallyClearActualRotatedAperturePrisms": 22,
+      "localGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "independentLocalBoundsMetersXYZ": [
+        [
+          -5.635000228881836,
+          -3.140000104904175,
+          0.0
+        ],
+        [
+          5.635000228881836,
+          3.140000104904175,
+          16.329999923706055
+        ]
+      ],
+      "embeddedPBRMapSize": 256,
+      "exactBinaryGeometryPBRAndRotatedPrismQA": "PASS",
+      "actualTwoSidedVisualQA": "PASS"
+    },
+    {
+      "file": "02-four-front-island-wrap-with-asymmetric-gallery-corners.glb",
+      "name": "Four-front island wrap with asymmetric gallery corners",
+      "independentDesign": "Complete four-sided yard-facing housing island shell with independent real shop/home openings, five occupied levels, two genuine asymmetrical wrap gallery decks, continuous floor plates, and low closed roof-edge parapets. Broad aged mineral, terracotta and ceramic faces, not a repetitive front card.",
+      "sha256": "58f56230fd87e2686d600856e7accdaad5fbb3a22e1a971da3d779a2772df9dc",
+      "bytes": 2598172,
+      "triangles": 3540,
+      "closedComponents": 295,
+      "locallyClearActualRotatedAperturePrisms": 38,
+      "localGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "independentLocalBoundsMetersXYZ": [
+        [
+          -4.78000020980835,
+          -4.074999809265137,
+          0.0
+        ],
+        [
+          4.78000020980835,
+          4.074999809265137,
+          15.4399995803833
+        ]
+      ],
+      "embeddedPBRMapSize": 256,
+      "exactBinaryGeometryPBRAndRotatedPrismQA": "PASS",
+      "actualTwoSidedVisualQA": "PASS"
+    },
+    {
+      "file": "03-three-sided-yard-house-and-blind-ground-return.glb",
+      "name": "Three-sided yard house and blind ground return",
+      "independentDesign": "Three genuine courtyard-facing exterior wings of a small shop/home shell; two active lower facades and one explicitly blind ground return, independently varied upper windows and supported wrap awning. Fourth face intentionally omitted as an attachment edge, not a fictional entry or standalone complete building.",
+      "sha256": "19eaba16c9014aad0cd4e06957230644fc7cb316af6b4426984097081aa0134c",
+      "bytes": 2223776,
+      "triangles": 1588,
+      "closedComponents": 134,
+      "locallyClearActualRotatedAperturePrisms": 15,
+      "localGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "independentLocalBoundsMetersXYZ": [
+        [
+          -4.690000057220459,
+          -4.184999942779541,
+          0.0
+        ],
+        [
+          5.230000019073486,
+          3.7899999618530273,
+          8.774999618530273
+        ]
+      ],
+      "embeddedPBRMapSize": 256,
+      "exactBinaryGeometryPBRAndRotatedPrismQA": "PASS",
+      "actualTwoSidedVisualQA": "PASS"
+    },
+    {
+      "file": "04-tall-chamfered-yard-corner-wrap-and-setback-crown.glb",
+      "name": "Tall chamfered yard corner wrap and setback crown",
+      "independentDesign": "Tall existing corner-role partial housing exterior with two real unequal facade planes and an actual diagonal blank structural chamfer, five substantial lower tiers and two setback upper tiers, genuine continuous polygonal floor plates and supported terrace/coping. Not a full standalone tower.",
+      "sha256": "29535034280da630df3ec7fd9bb77bcef3f8ac38277065b2763f24fa8cdea13a",
+      "bytes": 2140540,
+      "triangles": 2724,
+      "closedComponents": 224,
+      "locallyClearActualRotatedAperturePrisms": 20,
+      "localGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "independentLocalBoundsMetersXYZ": [
+        [
+          -4.054999828338623,
+          -3.1050000190734863,
+          0.0
+        ],
+        [
+          3.880000114440918,
+          2.7899999618530273,
+          21.03499984741211
+        ]
+      ],
+      "embeddedPBRMapSize": 256,
+      "exactBinaryGeometryPBRAndRotatedPrismQA": "PASS",
+      "actualTwoSidedVisualQA": "PASS"
+    }
+  ]
+}
