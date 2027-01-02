@@ -1,0 +1,10 @@
+[
+  {
+    "file": "complete-paired-ivory-stone-jade-bronze-bridge-side-span-and-pilaster-bank.glb",
+    "sha256": "a00a63683f40ee505e9d871c3fe2b0375d7f13538eee74cac43b4a4d5d4c0489",
+    "exactConnectedWeldedClosedComponents": 190,
+    "minimumPositiveVolumeM3": 9.246428496726593e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

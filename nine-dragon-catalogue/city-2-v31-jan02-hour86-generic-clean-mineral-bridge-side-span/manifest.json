@@ -1,0 +1,28 @@
+{
+  "scope": "Independent static local metre architectural ornamental bridge side lining and pilaster bank. No engineering claim, moving asset, collision, deck path, lamps, rail or signage.",
+  "distinctDesignFamilies": 1,
+  "models": [
+    {
+      "file": "complete-paired-ivory-stone-jade-bronze-bridge-side-span-and-pilaster-bank.glb",
+      "sha256": "a00a63683f40ee505e9d871c3fe2b0375d7f13538eee74cac43b4a4d5d4c0489",
+      "triangles": 3008,
+      "bytes": 556308,
+      "localBounds": [
+        [
+          -0.13699999451637268,
+          -4.998000144958496,
+          -0.1379999965429306
+        ],
+        [
+          24.87700080871582,
+          0.017000000923871994,
+          8.137999534606934
+        ]
+      ],
+      "materials": 9,
+      "role": "span"
+    }
+  ],
+  "triangles": 3008,
+  "bytes": 556308
+}
