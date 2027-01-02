@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independently authored model GLB geometry verification. No source identities, cameras or original placement data.",
+  "models": [
+    {
+      "model": "aged-radio-workbench-with-formed-drawer-bank.glb",
+      "designFamily": "aged-radio-workbench-with-formed-drawer-bank",
+      "geometrySHA256": "13ead5571765efc2f2412dd87a5d65fbdd31e839c33f7ea9f5cae3157a0eac77",
+      "actualLocalBounds": [
+        [
+          -1.3600000143051147,
+          0.0,
+          -0.35899999737739563
+        ],
+        [
+          1.3600000143051147,
+          0.9580000042915344,
+          0.35899999737739563
+        ]
+      ],
+      "triangles": 5536,
+      "materials": 11,
+      "embeddedImages": 22,
+      "minNormalFaceDot": 0.7927899158060788,
+      "minimumTriangleAreaM2": 8.874846241788125e-08,
+      "maximumUnitNormalError": 2.894342132631067e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "306983793032857f921c4890894a1519f2cc96c4cf63659bcc11056f7de52e3c"
+    },
+    {
+      "model": "mortised-walnut-writing-desk.glb",
+      "designFamily": "mortised-walnut-writing-desk",
+      "geometrySHA256": "340fc406024f1e7c7b5c01e6706160f7dbc7123778cab0a1b5d26457a674070b",
+      "actualLocalBounds": [
+        [
+          -0.609000027179718,
+          0.0,
+          -0.335999995470047
+        ],
+        [
+          0.609000027179718,
+          0.8119999766349792,
+          0.335999995470047
+        ]
+      ],
+      "triangles": 4976,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.6263911378226706,
+      "minimumTriangleAreaM2": 1.2778710008149264e-07,
+      "maximumUnitNormalError": 3.639210433004081e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "48ec58c3ac15009f7fca003093736ebb5a5cdf1022e43a3f4d6f059bd3b0061f"
+    },
+    {
+      "model": "cushioned-iron-bunk-with-folded-ticking-and-blanket.glb",
+      "designFamily": "cushioned-iron-bunk-with-folded-ticking-and-blanket",
+      "geometrySHA256": "c2da4fbeaca2615cf3c4f39e3b868e99e38cbdfc22ae8345dc291318a0ec7e76",
+      "actualLocalBounds": [
+        [
+          -0.9269999861717224,
+          0.0,
+          -0.3919999897480011
+        ],
+        [
+          0.9269999861717224,
+          0.6150000095367432,
+          0.3919999897480011
+        ]
+      ],
+      "triangles": 13376,
+      "materials": 9,
+      "embeddedImages": 18,
+      "minNormalFaceDot": 0.6037090418354143,
+      "minimumTriangleAreaM2": 1.3646192350481559e-05,
+      "maximumUnitNormalError": 3.476940402258322e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "7d0531e58003158ffa0ea32af094fa5de9c8486b9ad35bced3b680efcd27d715"
+    }
+  ]
+}

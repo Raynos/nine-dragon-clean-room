@@ -1,0 +1,26 @@
+[
+  {
+    "file": "aged-radio-workbench-with-formed-drawer-bank.glb",
+    "sha256": "306983793032857f921c4890894a1519f2cc96c4cf63659bcc11056f7de52e3c",
+    "exactConnectedWeldedClosedComponents": 82,
+    "minimumPositiveVolumeM3": 8.367981524985427e-08,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "mortised-walnut-writing-desk.glb",
+    "sha256": "48ec58c3ac15009f7fca003093736ebb5a5cdf1022e43a3f4d6f059bd3b0061f",
+    "exactConnectedWeldedClosedComponents": 34,
+    "minimumPositiveVolumeM3": 3.7721437617459744e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "cushioned-iron-bunk-with-folded-ticking-and-blanket.glb",
+    "sha256": "7d0531e58003158ffa0ea32af094fa5de9c8486b9ad35bced3b680efcd27d715",
+    "exactConnectedWeldedClosedComponents": 35,
+    "minimumPositiveVolumeM3": 7.030246027003779e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

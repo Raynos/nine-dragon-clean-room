@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent generic historic workshop/home furniture designs; no source fit or room geometry.",
+  "models": [
+    {
+      "file": "aged-radio-workbench-with-formed-drawer-bank.glb",
+      "sha256": "306983793032857f921c4890894a1519f2cc96c4cf63659bcc11056f7de52e3c",
+      "triangles": 5536,
+      "materials": 11,
+      "localBounds": [
+        [
+          -1.3600000143051147,
+          0.0,
+          -0.35899999737739563
+        ],
+        [
+          1.3600000143051147,
+          0.9580000042915344,
+          0.35899999737739563
+        ]
+      ],
+      "bytes": 1579624,
+      "designFamily": "aged-radio-workbench-with-formed-drawer-bank"
+    },
+    {
+      "file": "mortised-walnut-writing-desk.glb",
+      "sha256": "48ec58c3ac15009f7fca003093736ebb5a5cdf1022e43a3f4d6f059bd3b0061f",
+      "triangles": 4976,
+      "materials": 6,
+      "localBounds": [
+        [
+          -0.609000027179718,
+          0.0,
+          -0.335999995470047
+        ],
+        [
+          0.609000027179718,
+          0.8119999766349792,
+          0.335999995470047
+        ]
+      ],
+      "bytes": 1166412,
+      "designFamily": "mortised-walnut-writing-desk"
+    },
+    {
+      "file": "cushioned-iron-bunk-with-folded-ticking-and-blanket.glb",
+      "sha256": "7d0531e58003158ffa0ea32af094fa5de9c8486b9ad35bced3b680efcd27d715",
+      "triangles": 13376,
+      "materials": 9,
+      "localBounds": [
+        [
+          -0.9269999861717224,
+          0.0,
+          -0.3919999897480011
+        ],
+        [
+          0.9269999861717224,
+          0.6150000095367432,
+          0.3919999897480011
+        ]
+      ],
+      "bytes": 1556100,
+      "designFamily": "cushioned-iron-bunk-with-folded-ticking-and-blanket"
+    }
+  ]
+}
