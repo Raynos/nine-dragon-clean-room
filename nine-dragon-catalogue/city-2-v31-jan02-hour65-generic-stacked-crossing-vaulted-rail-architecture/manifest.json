@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static generic major architectural route assemblies, no original source fit, no functioning infrastructure.",
+  "distinctDesignFamilies": 3,
+  "triangles": 43568,
+  "bytes": 4557412,
+  "models": [
+    {
+      "file": "three-staggered-independent-cross-gorge-bridge-spans.glb",
+      "sha256": "08fb7860563444b8093d940ee75eb53b0c37112170c7fb0f7f73e9a50ad9593a",
+      "triangles": 25152,
+      "bytes": 2098344,
+      "localBounds": [
+        [
+          -29.350000381469727,
+          -0.30000001192092896,
+          -10.739999771118164
+        ],
+        [
+          29.350000381469727,
+          32.584999084472656,
+          11.9399995803833
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "vaulted-underground-platform-and-departure-stair-hall.glb",
+      "sha256": "0cabe412d0c8c0aacaf83af735c9bbb64f57eea86f1d9b488e15e93b053724cf",
+      "triangles": 9788,
+      "bytes": 1212004,
+      "localBounds": [
+        [
+          -8.609999656677246,
+          -0.30000001192092896,
+          -17.200000762939453
+        ],
+        [
+          8.609999656677246,
+          11.484999656677246,
+          20.5
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "sha256": "fc4abd0d48742f5ee29b58b3377e574dd9a7309a635049d4a0a3e145fec97447",
+      "triangles": 8628,
+      "bytes": 1247064,
+      "localBounds": [
+        [
+          -5.208186149597168,
+          -0.3100000023841858,
+          -18.00056266784668
+        ],
+        [
+          10.154009819030762,
+          8.334110260009766,
+          19.42620277404785
+        ]
+      ],
+      "materials": 7
+    }
+  ]
+}

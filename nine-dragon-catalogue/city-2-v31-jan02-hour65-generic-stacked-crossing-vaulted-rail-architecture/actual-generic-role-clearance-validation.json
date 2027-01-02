@@ -1,0 +1,37 @@
+{
+  "scope": "Independently authored actual GLB route physical surfaces, bearing, geometric local clearances and actual solid contact only. No source fit, navigation/rail/functional engineering or gameplay.",
+  "models": [
+    {
+      "file": "three-staggered-independent-cross-gorge-bridge-spans.glb",
+      "bearingTests": 18,
+      "roleTests": 1062,
+      "closedVolumeContactTests": 372,
+      "exposedPlaneTests": 333,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "vaulted-underground-platform-and-departure-stair-hall.glb",
+      "bearingTests": 16,
+      "roleTests": 394,
+      "closedVolumeContactTests": 21,
+      "exposedPlaneTests": 162,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "bearingTests": 93,
+      "roleTests": 626,
+      "closedVolumeContactTests": 128,
+      "exposedPlaneTests": 93,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 127,
+  "roleTests": 2082,
+  "closedVolumeContactTests": 521,
+  "exposedPlaneTests": 588,
+  "failureCount": 0
+}

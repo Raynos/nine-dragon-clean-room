@@ -1,0 +1,78 @@
+{
+  "scope": "Three independent generic static visual architecture designs, no original data, placement, photos or game installation.",
+  "distinctNewFamilies": 3,
+  "canonicalTriangleTotal": 43568,
+  "canonicalGLBByteTotal": 4557412,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2071,
+      "sha256": "45ccdd1a2de3ddbdce6569590c85fcd54cca40a2bf21c20bc43a32fa1bc1e4d9"
+    },
+    {
+      "path": "actual-generic-role-clearance-validation.json",
+      "bytes": 1127,
+      "sha256": "2a518ec50bd4e0876a95576cbb905fa72c229d9435ee441f0f818b89c48b23a8"
+    },
+    {
+      "path": "actual-route-plane-overlap-validation.json",
+      "bytes": 970,
+      "sha256": "4d0f7bcfc75f70d85de6edc9b0712df177b8d75276703673ffbaee907fe7d72a"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 6074,
+      "sha256": "4f4d70db115b6cfe50a4c6135f57ae4f7cdceebd97ae8f4dd320a07530864a20"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 59500,
+      "sha256": "71f68ec18af6eb90722186f9a715d7ecf0fac0e397aea9f7320f4a077a31aa6c"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1722,
+      "sha256": "28a02534e7e467ab09d902c292192d57edaf3ab6501da4454532bfbf1cc71b25"
+    },
+    {
+      "path": "models/curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "bytes": 1247064,
+      "sha256": "fc4abd0d48742f5ee29b58b3377e574dd9a7309a635049d4a0a3e145fec97447"
+    },
+    {
+      "path": "models/three-staggered-independent-cross-gorge-bridge-spans.glb",
+      "bytes": 2098344,
+      "sha256": "08fb7860563444b8093d940ee75eb53b0c37112170c7fb0f7f73e9a50ad9593a"
+    },
+    {
+      "path": "models/vaulted-underground-platform-and-departure-stair-hall.glb",
+      "bytes": 1212004,
+      "sha256": "0cabe412d0c8c0aacaf83af735c9bbb64f57eea86f1d9b488e15e93b053724cf"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 7111,
+      "sha256": "528baaad5b94f6b5d2e66d77b531af15d444fa1a42ac49cdeed1c9ba743d7b08"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 35863,
+      "sha256": "1d6a4241d8ae37728a97ab6bddbff4a8b9dd75392ca92962da4b395c3b529100"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 16862,
+      "sha256": "4fdddc9d11e2ff0ba39a425171a6502469c6d456d14a854561281772626bbb74"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    },
+    {
+      "path": "verify_route_planes.py",
+      "bytes": 3287,
+      "sha256": "4956815efd2f53d493f878571ed5954c30449d05a76937ce689c05466d3fa297"
+    }
+  ]
+}

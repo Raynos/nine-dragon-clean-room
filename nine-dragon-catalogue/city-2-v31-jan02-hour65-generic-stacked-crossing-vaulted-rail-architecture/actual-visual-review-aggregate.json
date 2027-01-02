@@ -1,0 +1,249 @@
+{
+  "scope": "Fifteen actual generic GLB views; exact unchanged two binary source hashes verified and earlier actual view tiles reused; changed third model rendered in five actual new views. No original game source or placement.",
+  "models": [
+    {
+      "file": "three-staggered-independent-cross-gorge-bridge-spans.glb",
+      "sha256": "08fb7860563444b8093d940ee75eb53b0c37112170c7fb0f7f73e9a50ad9593a",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 78217,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 11908,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 87817,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 60706,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 88159,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "vaulted-underground-platform-and-departure-stair-hall.glb",
+      "sha256": "0cabe412d0c8c0aacaf83af735c9bbb64f57eea86f1d9b488e15e93b053724cf",
+      "views": [
+        {
+          "view": "OPEN END NEAR",
+          "visiblePixels": 129141,
+          "cameraLook": [
+            0.2,
+            0.1,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 19730,
+          "cameraLook": [
+            0.2,
+            0.1,
+            -1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR / OTHER END",
+          "visiblePixels": 129577,
+          "cameraLook": [
+            -0.42,
+            0.18,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 82003,
+          "cameraLook": [
+            0.22,
+            1,
+            0.18
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "LOW OPEN-END APPROACH",
+          "visiblePixels": 143877,
+          "cameraLook": [
+            0.16,
+            -0.12,
+            -1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "sha256": "fc4abd0d48742f5ee29b58b3377e574dd9a7309a635049d4a0a3e145fec97447",
+      "views": [
+        {
+          "view": "OPEN END NEAR",
+          "visiblePixels": 123231,
+          "cameraLook": [
+            0.2,
+            0.1,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 18820,
+          "cameraLook": [
+            0.2,
+            0.1,
+            -1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR / OTHER END",
+          "visiblePixels": 101955,
+          "cameraLook": [
+            -0.42,
+            0.18,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 58525,
+          "cameraLook": [
+            0.22,
+            1,
+            0.18
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "LOW OPEN-END APPROACH",
+          "visiblePixels": 135180,
+          "cameraLook": [
+            0.16,
+            -0.12,
+            -1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "interiorPerspectiveViews": [
+    {
+      "file": "vaulted-underground-platform-and-departure-stair-hall.glb",
+      "sha256": "0cabe412d0c8c0aacaf83af735c9bbb64f57eea86f1d9b488e15e93b053724cf",
+      "view": "TERMINUS PLATFORM INSIDE",
+      "eye": [
+        3.1,
+        2.4,
+        -15.4
+      ],
+      "aim": [
+        4.1,
+        2.9,
+        11.8
+      ],
+      "fov": 77,
+      "actualVisiblePixels": 511157
+    },
+    {
+      "file": "vaulted-underground-platform-and-departure-stair-hall.glb",
+      "sha256": "0cabe412d0c8c0aacaf83af735c9bbb64f57eea86f1d9b488e15e93b053724cf",
+      "view": "TERMINUS DEPARTURE STAIR VIEW",
+      "eye": [
+        3.3,
+        2.45,
+        4.0
+      ],
+      "aim": [
+        6.65,
+        3.05,
+        15.4
+      ],
+      "fov": 72,
+      "actualVisiblePixels": 393203
+    },
+    {
+      "file": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "sha256": "fc4abd0d48742f5ee29b58b3377e574dd9a7309a635049d4a0a3e145fec97447",
+      "view": "CURVED HEWN TUNNEL INSIDE",
+      "eye": [
+        0.07,
+        2.2,
+        -16.6
+      ],
+      "aim": [
+        1.4,
+        2.85,
+        2.0
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 524573
+    },
+    {
+      "file": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets.glb",
+      "sha256": "fc4abd0d48742f5ee29b58b3377e574dd9a7309a635049d4a0a3e145fec97447",
+      "view": "CURVED TUNNEL REVERSE INTERIOR",
+      "eye": [
+        4.9,
+        2.4,
+        16.0
+      ],
+      "aim": [
+        1.0,
+        2.7,
+        -5.0
+      ],
+      "fov": 79,
+      "actualVisiblePixels": 524266
+    }
+  ],
+  "visualReview": "PASS",
+  "observations": [
+    "Three independent facade-to-facade structural crossing grades, different deep lattice styles, separate cast mineral piers and actual clear under-span voids.",
+    "Wide continuous brick and stone platform vault, complete longitudinal clear lane, tiled wall finish, column/bearing seats and true external departure stair.",
+    "Full curved rough-hewn shell with a truly open interior through route, continuous weathered rock, true steel I-section flange web, fixed conduit run and actual supports."
+  ]
+}
