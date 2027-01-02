@@ -1,0 +1,58 @@
+{
+  "scope": "Source-neutral original generic structural architecture only, no original source address, geometry, placement, collision, gameplay or structural certification. Three earlier authored whole-wall materials reused within original new 3D form, not additional material-family counts.",
+  "canonicalStructuralDesigns": 1,
+  "reusedExistingMaterialFamilies": 3,
+  "model": {
+    "file": "01-tall-thin-occupied-chevron-fold-wall-with-integral-rain-ribs.glb",
+    "sha256": "1eb41425c0f2ccf291e916d4b0b77ba73a39b03888b1058cd2a365ea2c84f073",
+    "bytes": 8622664,
+    "actualTriangleCount": 42968,
+    "geometryNormalizedByTranslationSHA256": "eb746fcf4b1a3f71edc3b9c8642cbcb5de92a379aa2f2a05741a5f087f43e4a4",
+    "actualClosedPositiveVolumeComponents": 3582,
+    "nonmanifoldComponentEdges": 0,
+    "invalidNormals": 0,
+    "maxUnitNormalError": 3.722584518417449e-08,
+    "localApertureGuards": 249,
+    "guardViolations": [],
+    "localBoundsXYZ": [
+      [
+        -8.925000190734863,
+        -3.0999999046325684,
+        0.0
+      ],
+      [
+        8.925000190734863,
+        2.444999933242798,
+        60.63999938964844
+      ]
+    ],
+    "status": "PASS"
+  },
+  "localIndependentBearing": {
+    "status": "PASS",
+    "counts": {
+      "actualDeckSectors": 144,
+      "positiveFrontContactSectors": 144,
+      "positiveRearContactSectors": 144,
+      "positiveRibContactSectors": 144,
+      "actualDeckRibPositiveFootprintContacts": 144,
+      "independentConvexClipChecks": 1194
+    },
+    "minimumAnyPositiveFootprintContactM2": {
+      "front": 0.001123497997329359,
+      "rear": 0.6693749999999996,
+      "ribs": 0.06482280219780101
+    },
+    "minimumAcrossSectorsOfStrongestActualContactM2": {
+      "front": 0.5489231000867378,
+      "rear": 0.6693749999999996,
+      "ribs": 0.06482280219780101
+    },
+    "exactReusedGenericMapFamilies": [
+      "aged terra and peeling ochre limewash 6m by 3m",
+      "deep jade service tile and indigo mineral 6m by 3m",
+      "ochre umber split ashlar damp wall 6m by 3m"
+    ],
+    "sourceActualActivation": false
+  }
+}
