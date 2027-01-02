@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1154,
-  "optionalSameFamilyVariants": 163,
-  "standardGLBFilesInThisDeliveryIndex": 1317,
+  "canonicalDesignFamilies": 1155,
+  "optionalSameFamilyVariants": 164,
+  "standardGLBFilesInThisDeliveryIndex": 1319,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2087805732,
-  "totalCanonicalSceneInstanceTriangles": 19874062,
+  "totalCanonicalBytes": 2089169916,
+  "totalCanonicalSceneInstanceTriangles": 19883174,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -15166,6 +15166,28 @@
       "firstPublishedCommit": "531e1dabfdc278993c318d8fb059c76af47dae1b",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour72-generic-three-occupied-housing-silhouette-systems/README.md"
+    },
+    {
+      "name": "three-track-pressed-seam-industrial-front-oxide",
+      "category": "three-track-pressed-seam-freight-front",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour97-generic-three-track-pressed-seam-freight-front/models/three-track-pressed-seam-industrial-front-oxide.glb",
+      "gitBlobSHA": "38e3f6075ab9b32e0bd116258884599a732fef17",
+      "bytes": 1364184,
+      "indexedMeshTriangles": 9112,
+      "sceneInstanceTriangles": 9112,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "37baa8d91b992de385d50cdf30215cea1b6ab8e7",
+      "variants": [
+        {
+          "kind": "palette alternative",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour97-generic-three-track-pressed-seam-freight-front/models/three-track-pressed-seam-industrial-front-jade.glb",
+          "gitBlobSHA": "27cdc50d58554604cf71ca3791bfc10b1a177002",
+          "bytes": 1366580,
+          "firstPublishedCommit": "37baa8d91b992de385d50cdf30215cea1b6ab8e7"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour97-generic-three-track-pressed-seam-freight-front/README.md"
     },
     {
       "name": "three-sided-aged-painted-timber-craft-hall-lining",
