@@ -1,0 +1,21 @@
+[
+  {
+    "file": "tall-ochre-and-mineral-banded-blind-lift-well-wall.glb",
+    "sha256": "e8b8ed67c17ee50e98fde32130766e7c55b3ebb50a0a931c75051b97fd4dbf05",
+    "triangles": 1608,
+    "bytes": 594820,
+    "localBounds": [
+      [
+        0.0,
+        0.0,
+        -2.5
+      ],
+      [
+        0.4000000059604645,
+        12.579999923706055,
+        2.5
+      ]
+    ],
+    "materials": 5
+  }
+]
