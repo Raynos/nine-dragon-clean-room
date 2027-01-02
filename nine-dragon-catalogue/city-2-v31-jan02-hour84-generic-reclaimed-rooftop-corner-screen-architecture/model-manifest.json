@@ -1,0 +1,15 @@
+[
+  {
+    "file": "reclaimed-metal-and-timber-rooftop-corner-screen.glb",
+    "bytes": 1605448,
+    "triangles": 7774,
+    "sha256": "adeb1d807ea308168b92821e088c8a2b90ce9ba96184682dffe29c7436e51c5e",
+    "materials": [
+      "gray-sage-corrugated-metal",
+      "oxidized-russet-corrugated-metal",
+      "silvered-timber",
+      "verdigris-painted-sheet",
+      "warm-weathered-cedar"
+    ]
+  }
+]
