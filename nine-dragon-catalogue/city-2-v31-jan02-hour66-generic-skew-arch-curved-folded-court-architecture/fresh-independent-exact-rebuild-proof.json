@@ -1,0 +1,26 @@
+{
+  "scope": "A fresh independent generator process in a separate empty model folder, exact full actual binary bytes, exact generated generic role data, same independent local source-neutral generator.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+      "exactActualBinarySHA256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+      "bytes": 1050728,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+      "exactActualBinarySHA256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+      "bytes": 2765232,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+      "exactActualBinarySHA256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+      "bytes": 2062368,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

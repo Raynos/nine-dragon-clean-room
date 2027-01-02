@@ -1,0 +1,53 @@
+{
+  "scope": "Exact generic local model-metre AABBs; no world mapping, source collision, orientation advice or placement.",
+  "models": [
+    {
+      "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+      "actualSHA256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+      "localBoundsMetres": [
+        [
+          -18.190148492425102,
+          0.0,
+          -21.595
+        ],
+        [
+          17.7870846120571,
+          28.5,
+          21.795
+        ]
+      ]
+    },
+    {
+      "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+      "actualSHA256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+      "localBoundsMetres": [
+        [
+          -24.95110473430612,
+          0.0,
+          -13.707188631921309
+        ],
+        [
+          27.026811495377867,
+          35.095,
+          8.515192006421316
+        ]
+      ]
+    },
+    {
+      "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+      "actualSHA256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+      "localBoundsMetres": [
+        [
+          -14.435,
+          0.0,
+          -8.655
+        ],
+        [
+          17.457043729404788,
+          33.995,
+          9.463
+        ]
+      ]
+    }
+  ]
+}

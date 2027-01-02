@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal 1440x1200, including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+      "actualSHA256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 495173,
+          "internalRasterBoundsXY": [
+            178,
+            108,
+            1261,
+            1088
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 768688,
+          "internalRasterBoundsXY": [
+            181,
+            108,
+            1296,
+            1086
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 659522,
+          "internalRasterBoundsXY": [
+            140,
+            176,
+            1309,
+            1021
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 759020,
+          "internalRasterBoundsXY": [
+            146,
+            130,
+            1309,
+            1069
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 444559,
+          "internalRasterBoundsXY": [
+            330,
+            108,
+            1136,
+            1081
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 690874,
+          "internalRasterBoundsXY": [
+            207,
+            108,
+            1267,
+            1065
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+      "actualSHA256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 809503,
+          "internalRasterBoundsXY": [
+            130,
+            182,
+            1309,
+            1021
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 797908,
+          "internalRasterBoundsXY": [
+            175,
+            108,
+            1210,
+            1087
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 462063,
+          "internalRasterBoundsXY": [
+            448,
+            135,
+            1047,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 784723,
+          "internalRasterBoundsXY": [
+            158,
+            180,
+            1233,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 612533,
+          "internalRasterBoundsXY": [
+            240,
+            108,
+            1148,
+            1088
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 708146,
+          "internalRasterBoundsXY": [
+            202,
+            175,
+            1184,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+      "actualSHA256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 776178,
+          "internalRasterBoundsXY": [
+            278,
+            129,
+            1161,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 706065,
+          "internalRasterBoundsXY": [
+            300,
+            116,
+            1131,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 506652,
+          "internalRasterBoundsXY": [
+            426,
+            108,
+            1008,
+            1088
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 638997,
+          "internalRasterBoundsXY": [
+            415,
+            147,
+            1175,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 505508,
+          "internalRasterBoundsXY": [
+            343,
+            108,
+            1087,
+            1023
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 556602,
+          "internalRasterBoundsXY": [
+            347,
+            227,
+            1084,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

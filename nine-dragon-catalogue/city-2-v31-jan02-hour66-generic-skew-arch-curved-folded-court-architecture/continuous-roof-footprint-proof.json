@@ -1,0 +1,1058 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+      "actualSHA256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+      "roofFootprintTests": [
+        {
+          "label": "whole broad convex weathered bridge terrace bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -16.042499999999997,
+              -20.531499999999998
+            ],
+            [
+              15.1575,
+              -20.531499999999998
+            ],
+            [
+              16.8855,
+              -9.779499999999999
+            ],
+            [
+              16.4055,
+              10.6685
+            ],
+            [
+              13.429499999999999,
+              20.7485
+            ],
+            [
+              -13.642499999999998,
+              20.7485
+            ],
+            [
+              -17.002499999999998,
+              10.5725
+            ],
+            [
+              -17.290499999999998,
+              -9.3955
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 27.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 1346.8999679999997,
+          "actualUnionCoverageM2": 1346.8999679999997,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous whole upper worn paving terrace whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.853139999999998,
+              -20.281372
+            ],
+            [
+              14.97246,
+              -20.281372
+            ],
+            [
+              16.679724,
+              -9.658395999999998
+            ],
+            [
+              16.205484000000002,
+              10.544227999999999
+            ],
+            [
+              13.265196,
+              20.503268000000002
+            ],
+            [
+              -13.481939999999998,
+              20.503268000000002
+            ],
+            [
+              -16.801619999999996,
+              10.44938
+            ],
+            [
+              -17.086164,
+              -9.279004
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 27.26,
+          "mode": "flat-convex",
+          "expectedAreaM2": 1314.7683223633921,
+          "actualUnionCoverageM2": 1314.7683223633915,
+          "uncoveredAreaM2": 6.821210263296962e-13,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+      "actualSHA256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+      "roofFootprintTests": [
+        {
+          "label": "complete curved broad continuous street foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -14.985804855669162,
+              -11.81380083108116
+            ],
+            [
+              -9.264322717361818,
+              -8.993337321725727
+            ],
+            [
+              -14.455330733222581,
+              5.870275017785464
+            ],
+            [
+              -23.613893716520423,
+              1.3554671291835438
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 9,
+          "planeHeightOrSlopeMinimum": 1.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 129.62433745364245,
+          "actualUnionCoverageM2": 129.62433745364234,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "complete curved broad continuous street foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -8.940453616480719,
+              -8.88022840443418
+            ],
+            [
+              -2.7070605493066413,
+              -7.525539090723585
+            ],
+            [
+              -4.153466136535361,
+              8.151879283397632
+            ],
+            [
+              -14.131461632341484,
+              5.983383935077013
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 8,
+          "planeHeightOrSlopeMinimum": 1.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 129.6243374536424,
+          "actualUnionCoverageM2": 129.6243374536422,
+          "uncoveredAreaM2": 1.9895196601282805e-13,
+          "passed": true
+        },
+        {
+          "label": "complete curved broad continuous street foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.3654591083523213,
+              -7.4940227899519405
+            ],
+            [
+              4.010571154798713,
+              -7.685361102784706
+            ],
+            [
+              6.394454809902484,
+              7.8771141090487
+            ],
+            [
+              -3.8118646955810385,
+              8.183395584169276
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 1.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 129.62433745364243,
+          "actualUnionCoverageM2": 129.6243374536422,
+          "uncoveredAreaM2": 2.2737367544323206e-13,
+          "passed": true
+        },
+        {
+          "label": "complete curved broad continuous street foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.34966805393828,
+              -7.737304482250495
+            ],
+            [
+              10.490611780434826,
+              -9.463335308909814
+            ],
+            [
+              16.563560531309417,
+              5.062256915479899
+            ],
+            [
+              6.733551709042052,
+              7.825170729582911
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 129.62433745364245,
+          "actualUnionCoverageM2": 129.62433745364237,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "complete curved broad continuous street foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              10.807115627953316,
+              -9.595661180085449
+            ],
+            [
+              16.349175895491307,
+              -12.754132370005067
+            ],
+            [
+              25.75142092430081,
+              -0.1259367578747641
+            ],
+            [
+              16.880064378827907,
+              4.929931044304263
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.08,
+          "mode": "flat-convex",
+          "expectedAreaM2": 129.62433745364245,
+          "actualUnionCoverageM2": 129.62433745364243,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "true whole closed inhabited base floor and open arcade walkway whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.301905511937498,
+              -11.331108072870899
+            ],
+            [
+              -9.454676513447573,
+              -8.448656354518645
+            ],
+            [
+              -14.28168091844005,
+              5.372690485575599
+            ],
+            [
+              -23.324975946570525,
+              0.9147051218874385
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 9,
+          "planeHeightOrSlopeMinimum": 12.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 120.61970966612824,
+          "actualUnionCoverageM2": 120.61970966612809,
+          "uncoveredAreaM2": 1.5631940186722204e-13,
+          "passed": true
+        },
+        {
+          "label": "true whole closed inhabited base floor and open arcade walkway whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.130579335734868,
+              -8.33546778305999
+            ],
+            [
+              -2.7601886187327906,
+              -6.951005077839274
+            ],
+            [
+              -4.105169423930226,
+              7.627082129803929
+            ],
+            [
+              -13.957583740727348,
+              5.485879057034253
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 8,
+          "planeHeightOrSlopeMinimum": 12.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 120.61970966612819,
+          "actualUnionCoverageM2": 120.619709666128,
+          "uncoveredAreaM2": 1.8474111129762605e-13,
+          "passed": true
+        },
+        {
+          "label": "true whole closed inhabited base floor and open arcade walkway whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.4183466133834317,
+              -6.919466582489621
+            ],
+            [
+              4.097816183023668,
+              -7.11501013296706
+            ],
+            [
+              6.3145372647512605,
+              7.356193951207292
+            ],
+            [
+              -3.763327418580867,
+              7.658620625153582
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 12.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 120.61970966612822,
+          "actualUnionCoverageM2": 120.61970966612803,
+          "uncoveredAreaM2": 1.8474111129762605e-13,
+          "passed": true
+        },
+        {
+          "label": "true whole closed inhabited base floor and open arcade walkway whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.437151882796433,
+              -7.166990092277542
+            ],
+            [
+              10.713061405479715,
+              -8.930955662379926
+            ],
+            [
+              16.36016314028688,
+              4.5760736926166015
+            ],
+            [
+              6.653872964524025,
+              7.304213991896808
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 120.61970966612823,
+          "actualUnionCoverageM2": 120.61970966612814,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "true whole closed inhabited base floor and open arcade walkway whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              11.029788143031666,
+              -9.063374720788783
+            ],
+            [
+              16.693651932933133,
+              -12.291262859937405
+            ],
+            [
+              25.43659319447855,
+              -0.5485809645113569
+            ],
+            [
+              16.676889877838832,
+              4.443654634207745
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 120.61970966612824,
+          "actualUnionCoverageM2": 120.61970966612824,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "first intermediate complete curved floor plate with clear exterior gallery whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.755676074502917,
+              -10.635200472653398
+            ],
+            [
+              -9.730305690754339,
+              -7.664932124888977
+            ],
+            [
+              -14.256611460681711,
+              5.29541278090431
+            ],
+            [
+              -23.278948678781756,
+              0.8477587853822848
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 8,
+          "planeHeightOrSlopeMinimum": 22.23,
+          "mode": "flat-convex",
+          "expectedAreaM2": 114.29963263238818,
+          "actualUnionCoverageM2": 114.29963263238801,
+          "uncoveredAreaM2": 1.7053025658242404e-13,
+          "passed": true
+        },
+        {
+          "label": "first intermediate complete curved floor plate with clear exterior gallery whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.40278736056754,
+              -7.5505487409237215
+            ],
+            [
+              -2.838316639642459,
+              -6.123907064397001
+            ],
+            [
+              -4.099511755335791,
+              7.546037005720886
+            ],
+            [
+              -13.92909313049491,
+              5.409796164869565
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 7,
+          "planeHeightOrSlopeMinimum": 22.23,
+          "mode": "flat-convex",
+          "expectedAreaM2": 114.29963263238812,
+          "actualUnionCoverageM2": 114.29963263238798,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        },
+        {
+          "label": "first intermediate complete curved floor plate with clear exterior gallery whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.4928661683675255,
+              -6.092035650377225
+            ],
+            [
+              4.221817716819002,
+              -6.293536620851287
+            ],
+            [
+              6.300447977061923,
+              7.276182618735153
+            ],
+            [
+              -3.754061284060859,
+              7.5779084197406625
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 22.23,
+          "mode": "flat-convex",
+          "expectedAreaM2": 114.29963263238815,
+          "actualUnionCoverageM2": 114.29963263238805,
+          "uncoveredAreaM2": 9.947598300641403e-14,
+          "passed": true
+        },
+        {
+          "label": "first intermediate complete curved floor plate with clear exterior gallery whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.56473542608972,
+              -6.346065277832183
+            ],
+            [
+              11.03184649337088,
+              -8.163771734478901
+            ],
+            [
+              16.32716156273104,
+              4.501836119714563
+            ],
+            [
+              6.643365686332642,
+              7.223653961754256
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 22.23,
+          "mode": "flat-convex",
+          "expectedAreaM2": 114.29963263238817,
+          "actualUnionCoverageM2": 114.29963263238812,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "first intermediate complete curved floor plate with clear exterior gallery whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              11.351916581424788,
+              -8.297588601386092
+            ],
+            [
+              17.188335361341174,
+              -11.623817418609136
+            ],
+            [
+              25.38663438036409,
+              -0.612646854373573
+            ],
+            [
+              16.647231650784946,
+              4.36801925280737
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 22.23,
+          "mode": "flat-convex",
+          "expectedAreaM2": 114.29963263238822,
+          "actualUnionCoverageM2": 114.29963263238812,
+          "uncoveredAreaM2": 9.947598300641403e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous occupied upper roof bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.862213276395607,
+              -10.471928828292342
+            ],
+            [
+              -9.79492727258617,
+              -7.480997744195647
+            ],
+            [
+              -14.242101822759569,
+              5.252767705202658
+            ],
+            [
+              -23.253960135844398,
+              0.810279393763699
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 8,
+          "planeHeightOrSlopeMinimum": 32.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 112.53600023277525,
+          "actualUnionCoverageM2": 112.53600023277515,
+          "uncoveredAreaM2": 9.947598300641403e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous occupied upper roof bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.46672471190455,
+              -7.366375397729072
+            ],
+            [
+              -2.856588107703468,
+              -5.9298092573656405
+            ],
+            [
+              -4.095734357737827,
+              7.5011497765613795
+            ],
+            [
+              -13.913899262077948,
+              5.367390051669233
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 7,
+          "planeHeightOrSlopeMinimum": 32.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 112.53600023277522,
+          "actualUnionCoverageM2": 112.53600023277517,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous occupied upper roof bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.510415943243421,
+              -5.89787125961184
+            ],
+            [
+              4.250978786361795,
+              -6.100773975967462
+            ],
+            [
+              6.293269356740331,
+              7.231712409780058
+            ],
+            [
+              -3.7495621932777796,
+              7.53308777431518
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 32.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 112.53600023277522,
+          "actualUnionCoverageM2": 112.53600023277512,
+          "uncoveredAreaM2": 9.947598300641403e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous occupied upper roof bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.5946128975321034,
+              -6.15341237248244
+            ],
+            [
+              11.106712563542176,
+              -7.98376374361018
+            ],
+            [
+              16.30945219462681,
+              4.460417399845634
+            ],
+            [
+              6.636903467910639,
+              7.17907401326508
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 32.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 112.53600023277525,
+          "actualUnionCoverageM2": 112.53600023277512,
+          "uncoveredAreaM2": 1.2789769243681803e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous occupied upper roof bearing deck whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              11.427451321696475,
+              -8.11786017221704
+            ],
+            [
+              17.304471275734016,
+              -11.467227972516417
+            ],
+            [
+              25.359443388829963,
+              -0.6485603901730759
+            ],
+            [
+              16.63019095278111,
+              4.326320971238776
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 32.05,
+          "mode": "flat-convex",
+          "expectedAreaM2": 112.53600023277524,
+          "actualUnionCoverageM2": 112.53600023277525,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire sloping radial roof rain sheet complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.740770722475744,
+              -10.657510053252729
+            ],
+            [
+              -9.721687681736295,
+              -7.690341115938149
+            ],
+            [
+              -14.298637432306213,
+              5.415014641947937
+            ],
+            [
+              -23.348219803445815,
+              0.9539298678099297
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 32.15,
+          "mode": "slope-convex",
+          "expectedAreaM2": 115.7394824955155,
+          "actualUnionCoverageM2": 115.73948249551547,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "entire sloping radial roof rain sheet complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.393713197886283,
+              -7.57579842363868
+            ],
+            [
+              -2.8360923594526026,
+              -6.150645416687462
+            ],
+            [
+              -4.1113987491676784,
+              7.672249076592588
+            ],
+            [
+              -13.970662948456201,
+              5.529557334247405
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 32.15,
+          "mode": "slope-convex",
+          "expectedAreaM2": 115.73948249551549,
+          "actualUnionCoverageM2": 115.73948249551549,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire sloping radial roof rain sheet complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.490160759387593,
+              -6.11872961351167
+            ],
+            [
+              4.217516499136132,
+              -6.320020322103503
+            ],
+            [
+              6.319404160892262,
+              7.4015279439398505
+            ],
+            [
+              -3.765467149102669,
+              7.70416487976838
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 32.15,
+          "mode": "slope-convex",
+          "expectedAreaM2": 115.73948249551549,
+          "actualUnionCoverageM2": 115.73948249551546,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "entire sloping radial roof rain sheet complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              4.560911809673243,
+              -6.372622138773788
+            ],
+            [
+              11.021274587145067,
+              -8.188431858248352
+            ],
+            [
+              16.375837937001567,
+              4.618889090817207
+            ],
+            [
+              6.6627994714293735,
+              7.348926127269566
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 32.15,
+          "mode": "slope-convex",
+          "expectedAreaM2": 115.73948249551546,
+          "actualUnionCoverageM2": 115.73948249551545,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "entire sloping radial roof rain sheet complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              11.341790455265901,
+              -8.322435099621988
+            ],
+            [
+              17.172119059064112,
+              -11.64519306938358
+            ],
+            [
+              25.462147297880296,
+              -0.5108205967369805
+            ],
+            [
+              16.6963538051224,
+              4.484885849443572
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 32.15,
+          "mode": "slope-convex",
+          "expectedAreaM2": 115.73948249551555,
+          "actualUnionCoverageM2": 115.73948249551553,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+      "actualSHA256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+      "roofFootprintTests": [
+        {
+          "label": "upper wing fully pitched deep glazed ceramic weather canopy exact full sloping weather roof projected inset",
+          "localCenter": [
+            -5.8,
+            -0.3
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            15.110000000000001,
+            14.620000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 31.39,
+          "mode": "slope",
+          "expectedAreaM2": 220.90820000000002,
+          "actualUnionCoverageM2": 220.9082,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "whole thick contiguous concave angular L foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.303999999999997,
+              -7.824
+            ],
+            [
+              13.576,
+              -7.824
+            ],
+            [
+              16.456,
+              -3.984
+            ],
+            [
+              13.576,
+              0.8159999999999994
+            ],
+            [
+              -13.303999999999997,
+              0.8159999999999994
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 1.16,
+          "mode": "flat-convex",
+          "expectedAreaM2": 244.68479999999997,
+          "actualUnionCoverageM2": 244.68479999999983,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        },
+        {
+          "label": "whole thick contiguous concave angular L foundation whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.656,
+              1.1600000000000001
+            ],
+            [
+              5.543999999999999,
+              1.1600000000000001
+            ],
+            [
+              5.543999999999999,
+              8.84
+            ],
+            [
+              -10.776,
+              8.84
+            ],
+            [
+              -13.656,
+              5.0
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 1.16,
+          "mode": "flat-convex",
+          "expectedAreaM2": 141.9264,
+          "actualUnionCoverageM2": 141.92639999999992,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "whole closed actual concave lower roof and upper return floor whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.303999999999997,
+              -7.824
+            ],
+            [
+              13.576,
+              -7.824
+            ],
+            [
+              16.456,
+              -3.984
+            ],
+            [
+              13.576,
+              0.8159999999999994
+            ],
+            [
+              -13.303999999999997,
+              0.8159999999999994
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 20.72,
+          "mode": "flat-convex",
+          "expectedAreaM2": 244.68479999999997,
+          "actualUnionCoverageM2": 244.68479999999983,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        },
+        {
+          "label": "whole closed actual concave lower roof and upper return floor whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.656,
+              1.1600000000000001
+            ],
+            [
+              5.543999999999999,
+              1.1600000000000001
+            ],
+            [
+              5.543999999999999,
+              8.84
+            ],
+            [
+              -10.776,
+              8.84
+            ],
+            [
+              -13.656,
+              5.0
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 20.72,
+          "mode": "flat-convex",
+          "expectedAreaM2": 141.9264,
+          "actualUnionCoverageM2": 141.92639999999992,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "whole clipped high wing occupied roof bearing slab whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.427679999999999,
+              -7.195199999999998
+            ],
+            [
+              1.5099200000000002,
+              -7.195199999999998
+            ],
+            [
+              1.5099200000000002,
+              8.2128
+            ],
+            [
+              -10.624479999999998,
+              8.2128
+            ],
+            [
+              -13.427679999999999,
+              4.5648
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 31.68,
+          "mode": "flat-convex",
+          "expectedAreaM2": 225.04550399999994,
+          "actualUnionCoverageM2": 225.0455039999998,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        },
+        {
+          "label": "whole clipped asymmetrical shorter wing upper bearing roof floor whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.4983200000000005,
+              -7.42096
+            ],
+            [
+              13.49352,
+              -7.42096
+            ],
+            [
+              16.24872,
+              -3.98416
+            ],
+            [
+              13.55112,
+              0.40303999999999984
+            ],
+            [
+              4.4983200000000005,
+              0.40303999999999984
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 28.83,
+          "mode": "flat-convex",
+          "expectedAreaM2": 81.28313856,
+          "actualUnionCoverageM2": 81.28313855999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "full clipped lower wing standing seam rain roof complete sloped footprint",
+          "actualInsetPolygonFootprint": [
+            [
+              4.36720704,
+              -7.5049331200000005
+            ],
+            [
+              13.56030144,
+              -7.5049331200000005
+            ],
+            [
+              16.376115839999997,
+              -3.99252352
+            ],
+            [
+              13.619168639999998,
+              0.491194880000001
+            ],
+            [
+              4.36720704,
+              0.491194880000001
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 29.05,
+          "mode": "slope-convex",
+          "expectedAreaM2": 84.89893769570304,
+          "actualUnionCoverageM2": 84.898937695703,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

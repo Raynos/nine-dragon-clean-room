@@ -1,0 +1,139 @@
+[
+  {
+    "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+    "sha256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+    "components": 611,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10708,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -18.190148492425102,
+        0.0,
+        -21.595
+      ],
+      [
+        17.7870846120571,
+        28.5,
+        21.795
+      ]
+    ],
+    "bytes": 1050728,
+    "roles": {
+      "wide tapered gorge masonry bearing foot": 10,
+      "heavy old masonry pier shaft": 10,
+      "thick actual lower banded masonry pier course": 10,
+      "heavy weathered pier abacus below arch": 10,
+      "genuine vertical cut-stone pier external stiffener": 20,
+      "full independent load-bearing radial arch ring": 100,
+      "deep exposed darker cut stone arch exterior archivolt": 200,
+      "closed broad full masonry spandrel bearing panel": 100,
+      "entire heavy top arch-to-deck transfer cap": 5,
+      "integral masonry coping arch head": 10,
+      "whole broad convex weathered bridge terrace bearing deck": 1,
+      "continuous whole upper worn paving terrace": 1,
+      "actual worn central stone crossing weathered paving strip": 1,
+      "narrow weathered mineral movement paving boundary strip": 2,
+      "complete deep exterior terrace mineral weather fascia": 8,
+      "whole narrow contrasting oxidized coping band": 8,
+      "balcony upper handrail": 8,
+      "balcony lower rail": 8,
+      "balcony baluster": 83,
+      "balcony newel": 16
+    }
+  },
+  {
+    "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+    "sha256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+    "components": 2009,
+    "componentClosedPositiveVolume": true,
+    "triangles": 31972,
+    "materialPrimitives": 19,
+    "bounds": [
+      [
+        -24.95110473430612,
+        0.0,
+        -13.707188631921309
+      ],
+      [
+        27.026811495377867,
+        35.095,
+        8.515192006421316
+      ]
+    ],
+    "bytes": 2765232,
+    "roles": {
+      "complete curved broad continuous street foundation": 1,
+      "actual lower heavy pier footing": 12,
+      "actual tall lower paired stone supporting pier": 12,
+      "genuine thick upper lower-pier capital": 12,
+      "true actual radial lower underdeck cross girder": 6,
+      "continuous joined faceted lower longitudinal steel tie": 10,
+      "true whole closed inhabited base floor and open arcade walkway": 1,
+      "actual facet masonry wall with separate aperture closure": 504,
+      "true exterior opaque room window casing": 1008,
+      "broad weathered occupied story band": 48,
+      "genuine rotated masonry structural seam pier": 24,
+      "first intermediate complete curved floor plate with clear exterior gallery": 1,
+      "complete continuous occupied upper roof bearing deck": 1,
+      "complete individual upper radial open arch arcade bay": 140,
+      "genuine short arched-gallery lower stone pilaster": 20,
+      "visible ceramic gallery arch lower capital": 20,
+      "real high tie at top of individual gallery arch": 10,
+      "solid radial corner load-bearing arcade upright": 12,
+      "balcony upper handrail": 10,
+      "balcony lower rail": 10,
+      "balcony baluster": 110,
+      "balcony newel": 20,
+      "entire sloping radial roof rain sheet": 5,
+      "true closed radial sloped roof edge wall cheek": 2,
+      "actual deep continuous outer sloped roof edge gutter": 5,
+      "rain roof ridge-side fitted metal fascia": 5
+    }
+  },
+  {
+    "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+    "sha256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+    "components": 1488,
+    "componentClosedPositiveVolume": true,
+    "triangles": 21636,
+    "materialPrimitives": 21,
+    "bounds": [
+      [
+        -14.435,
+        0.0,
+        -8.655
+      ],
+      [
+        17.457043729404788,
+        33.995,
+        9.463
+      ]
+    ],
+    "bytes": 2062368,
+    "roles": {
+      "whole thick contiguous concave angular L foundation": 1,
+      "actual facet masonry wall with separate aperture closure": 460,
+      "true blank wall broad weathered mineral drip band": 11,
+      "true exterior opaque room window casing": 903,
+      "broad weathered occupied story band": 33,
+      "thick physical masonry facet corner closing pier": 18,
+      "whole closed actual concave lower roof and upper return floor": 1,
+      "whole clipped high wing occupied roof bearing slab": 1,
+      "upper wing fully pitched deep glazed ceramic weather canopy whole ceramic slope": 2,
+      "upper wing fully pitched deep glazed ceramic weather canopy exterior weathered soffit eave": 2,
+      "upper wing fully pitched deep glazed ceramic weather canopy closed triangular gable end cheek": 2,
+      "upper wing fully pitched deep glazed ceramic weather canopy long fitted ceramic ridge seam": 1,
+      "whole clipped asymmetrical shorter wing upper bearing roof floor": 1,
+      "full clipped lower wing standing seam rain roof": 1,
+      "true upper asymmetrical roof cheek edge infill": 5,
+      "true deep courtyard external floor balcony": 3,
+      "actual courtyard balcony exterior diagonal metal bracket": 6,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 21,
+      "balcony newel": 6,
+      "massive blank exterior wall weathered structural rib": 4
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "five-skewed-segmental-masonry-arch-ribs-under-broad-faceted-gorge-crossing-and-bearing-terrace.glb",
+    "sha256": "1c6a3aabfe4b9897a49ca906fcc003029bf708af3e367ddbca922f2d65380dae",
+    "triangles": 10708,
+    "bytes": 1050728,
+    "materialPrimitives": 9,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -18.190149307250977,
+        0.0,
+        -21.594999313354492
+      ],
+      [
+        17.787084579467773,
+        28.5,
+        21.795000076293945
+      ]
+    ]
+  },
+  {
+    "file": "continuous-faceted-curved-inhabited-double-arch-gallery-over-high-paired-mineral-piers-and-segmented-roof.glb",
+    "sha256": "ea7452bbb60fc5a0581e60eb44f32b174f7fa344529a6fb20a43597f2713b827",
+    "triangles": 31972,
+    "bytes": 2765232,
+    "materialPrimitives": 19,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -24.95110511779785,
+        0.0,
+        -13.707188606262207
+      ],
+      [
+        27.026811599731445,
+        35.095001220703125,
+        8.515192031860352
+      ]
+    ]
+  },
+  {
+    "file": "deep-concave-folded-l-plan-occupied-corner-with-real-angular-open-inner-court-and-two-distinct-roof-wings.glb",
+    "sha256": "c1764ec3f6ef0ca61e0020861bb18b5917e94e55e4ff3e04b4bb6b43c38f5443",
+    "triangles": 21636,
+    "bytes": 2062368,
+    "materialPrimitives": 21,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.4350004196167,
+        0.0,
+        -8.654999732971191
+      ],
+      [
+        17.45704460144043,
+        33.994998931884766,
+        9.463000297546387
+      ]
+    ]
+  }
+]
