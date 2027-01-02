@@ -1,0 +1,55 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source identities, camera, placement or fit data.",
+  "models": [
+    {
+      "model": "oval-staved-wooden-bathing-tub-with-patinated-hoops-and-water.glb",
+      "designFamily": "oval-staved-wooden-bathing-tub-with-patinated-hoops-and-water",
+      "geometrySHA256": "aa6dee349383efee546ff37deb3fb0add54f3acb5a59339e14b76503978541ce",
+      "actualLocalBounds": [
+        [
+          -0.5029959678649902,
+          0.0,
+          -0.8413893580436707
+        ],
+        [
+          0.5029959678649902,
+          0.6200000047683716,
+          0.8413893580436707
+        ]
+      ],
+      "triangles": 3080,
+      "materials": 8,
+      "embeddedImages": 16,
+      "minNormalFaceDot": 0.9999999710482751,
+      "minimumTriangleAreaM2": 0.0001606780234022844,
+      "maximumUnitNormalError": 3.604948983770839e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "6987ef09b746793a764340ce7c3b71e981e0ca42d98ff8c88038e49417b69282"
+    },
+    {
+      "model": "upright-coopered-water-vat-with-aged-wood-and-iron-hoops.glb",
+      "designFamily": "upright-coopered-water-vat-with-aged-wood-and-iron-hoops",
+      "geometrySHA256": "30879c61214786c862c755431e63b73be7839056fa22cab7f235f6231b38d69f",
+      "actualLocalBounds": [
+        [
+          -0.4401180148124695,
+          0.0,
+          -0.43835586309432983
+        ],
+        [
+          0.4409964680671692,
+          1.0057566165924072,
+          0.43835586309432983
+        ]
+      ],
+      "triangles": 3460,
+      "materials": 7,
+      "embeddedImages": 14,
+      "minNormalFaceDot": 0.9999999647416828,
+      "minimumTriangleAreaM2": 2.755297588528719e-05,
+      "maximumUnitNormalError": 3.525818104144207e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "1c41307f6b07b3fcd7a5e630270b0a349a30813a186ccc81c1c89f4b96de94b6"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "oval-staved-wooden-bathing-tub-with-patinated-hoops-and-water.glb",
+    "sha256": "6987ef09b746793a764340ce7c3b71e981e0ca42d98ff8c88038e49417b69282",
+    "exactConnectedWeldedClosedComponents": 44,
+    "minimumPositiveVolumeM3": 0.0010068035763215655,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "upright-coopered-water-vat-with-aged-wood-and-iron-hoops.glb",
+    "sha256": "1c41307f6b07b3fcd7a5e630270b0a349a30813a186ccc81c1c89f4b96de94b6",
+    "exactConnectedWeldedClosedComponents": 35,
+    "minimumPositiveVolumeM3": 0.00012928966680988735,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

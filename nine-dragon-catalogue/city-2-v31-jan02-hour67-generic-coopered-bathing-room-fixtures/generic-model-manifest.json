@@ -1,0 +1,45 @@
+{
+  "scope": "Two independently authored source-neutral period domestic bathing scenery fixtures, no original source geometry or placement.",
+  "models": [
+    {
+      "file": "oval-staved-wooden-bathing-tub-with-patinated-hoops-and-water.glb",
+      "sha256": "6987ef09b746793a764340ce7c3b71e981e0ca42d98ff8c88038e49417b69282",
+      "triangles": 3080,
+      "materials": 8,
+      "localBounds": [
+        [
+          -0.5029959678649902,
+          0.0,
+          -0.8413893580436707
+        ],
+        [
+          0.5029959678649902,
+          0.6200000047683716,
+          0.8413893580436707
+        ]
+      ],
+      "bytes": 651960,
+      "designFamily": "oval-staved-wooden-bathing-tub-with-patinated-hoops-and-water"
+    },
+    {
+      "file": "upright-coopered-water-vat-with-aged-wood-and-iron-hoops.glb",
+      "sha256": "1c41307f6b07b3fcd7a5e630270b0a349a30813a186ccc81c1c89f4b96de94b6",
+      "triangles": 3460,
+      "materials": 7,
+      "localBounds": [
+        [
+          -0.4401180148124695,
+          0.0,
+          -0.43835586309432983
+        ],
+        [
+          0.4409964680671692,
+          1.0057566165924072,
+          0.43835586309432983
+        ]
+      ],
+      "bytes": 590200,
+      "designFamily": "upright-coopered-water-vat-with-aged-wood-and-iron-hoops"
+    }
+  ]
+}
