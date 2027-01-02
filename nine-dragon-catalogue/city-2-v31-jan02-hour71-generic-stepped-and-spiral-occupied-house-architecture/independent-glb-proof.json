@@ -1,0 +1,74 @@
+[
+  {
+    "file": "three-stepped-existing-style-occupied-narrow-cliff-housing-shells-with-tiered-sills-and-offset-roof-return.glb",
+    "sha256": "8ae3ae86f001eb8e13f5bc21ed2aa29297f7b64ab56808bca3f96c180eefe8b6",
+    "triangles": 6112,
+    "bytes": 698652,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -2.700000047683716,
+        0.0,
+        -1.899999976158142
+      ],
+      [
+        2.944999933242798,
+        13.1274995803833,
+        1.850000023841858
+      ]
+    ]
+  },
+  {
+    "file": "low-shuttered-textile-house-and-setback-high-residential-return-with-real-roof-terrace.glb",
+    "sha256": "f6c4fce2279f53509d8a54baddfc3457734371f13906649f92e46582e8bb42f0",
+    "triangles": 5680,
+    "bytes": 807856,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.505000114440918,
+        0.0,
+        -4.284999847412109
+      ],
+      [
+        3.505000114440918,
+        16.934999465942383,
+        2.3550000190734863
+      ]
+    ]
+  },
+  {
+    "file": "angled-tall-electronics-house-and-open-pier-workroom-with-occupied-upper-return-and-clear-doorway.glb",
+    "sha256": "62bca6d670c540bdbbf6f7a7cda5cbf1bf12f0135c415b56ec31fcaa4ad531f7",
+    "triangles": 7336,
+    "bytes": 925856,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -6.753486156463623,
+        0.0,
+        -2.8464319705963135
+      ],
+      [
+        6.808371543884277,
+        16.725000381469727,
+        2.5277886390686035
+      ]
+    ]
+  }
+]

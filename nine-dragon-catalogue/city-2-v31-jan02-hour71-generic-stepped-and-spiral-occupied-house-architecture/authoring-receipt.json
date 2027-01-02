@@ -1,0 +1,134 @@
+[
+  {
+    "file": "three-stepped-existing-style-occupied-narrow-cliff-housing-shells-with-tiered-sills-and-offset-roof-return.glb",
+    "sha256": "8ae3ae86f001eb8e13f5bc21ed2aa29297f7b64ab56808bca3f96c180eefe8b6",
+    "components": 280,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6112,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -2.6999999999999997,
+        0.0,
+        -1.9000000000000004
+      ],
+      [
+        2.945,
+        13.1275,
+        1.85
+      ]
+    ],
+    "bytes": 698652,
+    "roles": {
+      "continuous load bearing floor": 3,
+      "physical masonry divided around real reveal": 108,
+      "recessed fixed pane or standing closed leaf": 16,
+      "jamb narrow trim": 32,
+      "head and sill narrow trim": 32,
+      "paired window central mullion": 16,
+      "stone sill projecting rain nose": 16,
+      "lip over independent rain shed window": 10,
+      "broad relief dark footing strip": 12,
+      "upper level belt runoff fascia": 12,
+      "upper raised cornice metallic bead": 9,
+      "continuous independent level crown": 3,
+      "interlevel bearing load slab": 3,
+      "continuous upper roof long parapet": 2,
+      "continuous upper roof short parapet": 2,
+      "long coping": 2,
+      "short coping": 2
+    }
+  },
+  {
+    "file": "low-shuttered-textile-house-and-setback-high-residential-return-with-real-roof-terrace.glb",
+    "sha256": "f6c4fce2279f53509d8a54baddfc3457734371f13906649f92e46582e8bb42f0",
+    "components": 276,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5680,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -3.5049999999999994,
+        0.0,
+        -4.285
+      ],
+      [
+        3.5049999999999994,
+        16.935,
+        2.355
+      ]
+    ],
+    "bytes": 807856,
+    "roles": {
+      "lower house stone foundation": 1,
+      "physical masonry divided around real reveal": 128,
+      "recessed fixed pane or standing closed leaf": 14,
+      "jamb narrow trim": 28,
+      "head and sill narrow trim": 28,
+      "authored standing shutter recessed ribs": 11,
+      "lower threshold strip": 1,
+      "paired window central mullion": 13,
+      "stone sill projecting rain nose": 13,
+      "lip over independent rain shed window": 6,
+      "proper lower wall plinth ceramic datum": 4,
+      "projected brick house cross cornice": 4,
+      "actual separate roof terrace slab": 1,
+      "roof terrace stone end parapet": 2,
+      "roof terrace end coping": 2,
+      "roof terrace street-facing parapet": 1,
+      "roof terrace front coping": 1,
+      "grounded rear structural masonry lower mass": 1,
+      "rear grounded bearing narrow stone return stripe": 6,
+      "rear grounded lower mass rain drip belt": 3,
+      "setback upper return bearing base": 1,
+      "upper return full deep roof": 1,
+      "return visible ceramic sill band": 4,
+      "tall drain outside return broad pier": 2
+    }
+  },
+  {
+    "file": "angled-tall-electronics-house-and-open-pier-workroom-with-occupied-upper-return-and-clear-doorway.glb",
+    "sha256": "62bca6d670c540bdbbf6f7a7cda5cbf1bf12f0135c415b56ec31fcaa4ad531f7",
+    "components": 362,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7336,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -6.7534859812134025,
+        0.0,
+        -2.846432056266851
+      ],
+      [
+        6.808371759874462,
+        16.725,
+        2.527788543175856
+      ]
+    ],
+    "bytes": 925856,
+    "roles": {
+      "separate load-bearing house foundation": 2,
+      "physical masonry divided around real reveal": 175,
+      "recessed fixed pane or standing closed leaf": 20,
+      "jamb narrow trim": 40,
+      "head and sill narrow trim": 40,
+      "authored standing shutter recessed ribs": 9,
+      "lower threshold strip": 1,
+      "paired window central mullion": 19,
+      "stone sill projecting rain nose": 19,
+      "lip over independent rain shed window": 9,
+      "separate full upper roof cap": 2,
+      "front upper ceramic coping": 2,
+      "warm tiled low datum not covering openings": 2,
+      "finned occupied upper facade floor band": 4,
+      "projecting narrow full-height drain return": 4,
+      "large deep mineral front post": 2,
+      "open room inner finish band": 2,
+      "deep spanning workshop lintel": 1,
+      "static recessed lower open room rear lining": 1,
+      "open room boarded visible interior ceiling": 1,
+      "ceiling transverse joinery carrier": 3,
+      "continuous upper spandrel ledge": 4
+    }
+  }
+]

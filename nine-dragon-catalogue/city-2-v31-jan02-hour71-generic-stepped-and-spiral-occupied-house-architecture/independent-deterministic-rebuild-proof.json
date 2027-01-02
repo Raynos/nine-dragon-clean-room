@@ -1,0 +1,23 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "three-stepped-existing-style-occupied-narrow-cliff-housing-shells-with-tiered-sills-and-offset-roof-return.glb",
+      "sha256": "8ae3ae86f001eb8e13f5bc21ed2aa29297f7b64ab56808bca3f96c180eefe8b6",
+      "bytes": 698652,
+      "deterministicExact": true
+    },
+    {
+      "file": "low-shuttered-textile-house-and-setback-high-residential-return-with-real-roof-terrace.glb",
+      "sha256": "f6c4fce2279f53509d8a54baddfc3457734371f13906649f92e46582e8bb42f0",
+      "bytes": 807856,
+      "deterministicExact": true
+    },
+    {
+      "file": "angled-tall-electronics-house-and-open-pier-workroom-with-occupied-upper-return-and-clear-doorway.glb",
+      "sha256": "62bca6d670c540bdbbf6f7a7cda5cbf1bf12f0135c415b56ec31fcaa4ad531f7",
+      "bytes": 925856,
+      "deterministicExact": true
+    }
+  ]
+}

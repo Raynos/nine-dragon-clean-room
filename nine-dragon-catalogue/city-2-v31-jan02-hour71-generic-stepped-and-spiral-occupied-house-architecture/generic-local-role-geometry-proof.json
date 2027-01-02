@@ -1,0 +1,1553 @@
+{
+  "scope": "Independent exact exported GLB triangle ray probes for local occupied window closures, stone wall, actual roof terrace exposed, real clear lower workroom, fixed header and upper separate roofs. Local generic model only, not source fit or gameplay.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "three-stepped-existing-style-occupied-narrow-cliff-housing-shells-with-tiered-sills-and-offset-roof-return.glb",
+      "actualSHA256": "8ae3ae86f001eb8e13f5bc21ed2aa29297f7b64ab56808bca3f96c180eefe8b6",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            -1.2375,
+            1.32,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "charcoal-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            1.2375,
+            1.32,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "charcoal-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "masonry pier separating paired windows",
+          "origin": [
+            0.0,
+            1.32,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "ochre-mineral-render",
+          "hits": 2,
+          "materials": [
+            "ochre-mineral-render"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            -1.2375,
+            4.27,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "charcoal-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            1.2375,
+            4.27,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "charcoal-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "masonry pier separating paired windows",
+          "origin": [
+            0.0,
+            4.27,
+            2.425
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "ochre-mineral-render",
+          "hits": 2,
+          "materials": [
+            "ochre-mineral-render"
+          ],
+          "pass": true
+        },
+        {
+          "case": "unperforated rear wall only",
+          "origin": [
+            0.0,
+            1.9,
+            -2.325
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.5,
+          "first": "ochre-mineral-render",
+          "hits": 2,
+          "materials": [
+            "ochre-mineral-render"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            -1.15,
+            7.53,
+            2.42
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            1.4300000000000002,
+            7.53,
+            2.42
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "masonry pier separating paired windows",
+          "origin": [
+            0.14,
+            7.53,
+            2.42
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "aged-cool-lime",
+          "hits": 2,
+          "materials": [
+            "aged-cool-lime"
+          ],
+          "pass": true
+        },
+        {
+          "case": "unperforated rear wall only",
+          "origin": [
+            0.14,
+            8.11,
+            -2.48
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.5,
+          "first": "aged-cool-lime",
+          "hits": 2,
+          "materials": [
+            "aged-cool-lime"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            -1.2125000000000001,
+            10.75,
+            2.08
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "recessed real solid pane",
+          "origin": [
+            1.1125,
+            10.75,
+            2.08
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "masonry pier separating paired windows",
+          "origin": [
+            -0.05,
+            10.75,
+            2.08
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.9,
+          "first": "plaster-terracotta",
+          "hits": 2,
+          "materials": [
+            "plaster-terracotta"
+          ],
+          "pass": true
+        },
+        {
+          "case": "unperforated rear wall only",
+          "origin": [
+            -0.05,
+            11.33,
+            -2.42
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.5,
+          "first": "plaster-terracotta",
+          "hits": 2,
+          "materials": [
+            "plaster-terracotta"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            -1.8,
+            14.0,
+            -1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            -1.8,
+            14.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            -1.8,
+            14.0,
+            0.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            0.0,
+            14.0,
+            -1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            0.0,
+            14.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            0.0,
+            14.0,
+            0.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            1.8,
+            14.0,
+            -1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            1.8,
+            14.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous upper roof plane",
+          "origin": [
+            1.8,
+            14.0,
+            0.8
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.1,
+          "first": "tea-cream-ceramic",
+          "hits": 4,
+          "materials": [
+            "deep-cement",
+            "tea-cream-ceramic"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "low-shuttered-textile-house-and-setback-high-residential-return-with-real-roof-terrace.glb",
+      "actualSHA256": "f6c4fce2279f53509d8a54baddfc3457734371f13906649f92e46582e8bb42f0",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "actual fixed closed shutter",
+          "origin": [
+            -2.1,
+            1.45,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.6,
+          "first": "green-folding-steel",
+          "hits": 2,
+          "materials": [
+            "green-folding-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual fixed closed shutter",
+          "origin": [
+            -1.4,
+            1.45,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.6,
+          "first": "copper-worn-zinc",
+          "hits": 4,
+          "materials": [
+            "copper-worn-zinc",
+            "green-folding-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual fixed closed shutter",
+          "origin": [
+            -0.78,
+            1.45,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.6,
+          "first": "copper-worn-zinc",
+          "hits": 4,
+          "materials": [
+            "copper-worn-zinc",
+            "green-folding-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual lower occupied pane",
+          "origin": [
+            1.0,
+            1.63,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.6,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "materials": [
+            "charcoal-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual lower occupied pane",
+          "origin": [
+            1.7,
+            1.63,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.6,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "materials": [
+            "charcoal-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            -2.0,
+            7.3,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            -2.0,
+            8.1,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            -2.0,
+            7.3,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            -2.0,
+            8.1,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            0.0,
+            7.3,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            0.0,
+            8.1,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            0.0,
+            7.3,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            0.0,
+            8.1,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            2.0,
+            7.3,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            2.0,
+            8.1,
+            0.2
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "exposed roof terrace actual clearance overhead",
+          "origin": [
+            2.0,
+            7.3,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 4.5,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual lower roof terrace surface below",
+          "origin": [
+            2.0,
+            8.1,
+            1.18
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            -1.35,
+            9.0,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            1.35,
+            9.0,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            -1.35,
+            11.8,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            1.35,
+            11.8,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            -1.35,
+            14.7,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "setback upper return occupied aperture",
+          "origin": [
+            1.35,
+            14.7,
+            -0.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.2,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "cool-reflected-glazing",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "grounded distinct rear return lower mass body",
+          "origin": [
+            0.0,
+            1.9,
+            -4.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.3,
+          "first": "deep-cement",
+          "hits": 1,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "grounded distinct rear return lower mass body",
+          "origin": [
+            0.0,
+            4.8,
+            -4.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.3,
+          "first": "deep-cement",
+          "hits": 1,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "grounded distinct rear return lower mass body",
+          "origin": [
+            0.0,
+            6.2,
+            -4.8
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 1.3,
+          "first": "deep-cement",
+          "hits": 1,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "angled-tall-electronics-house-and-open-pier-workroom-with-occupied-upper-return-and-clear-doorway.glb",
+      "actualSHA256": "62bca6d670c540bdbbf6f7a7cda5cbf1bf12f0135c415b56ec31fcaa4ad531f7",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            1.7415092837303419,
+            0.65,
+            2.318175896090088
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            1.7415092837303419,
+            1.8,
+            2.318175896090088
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            1.7415092837303419,
+            3.4,
+            2.318175896090088
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            2.9792792789961378,
+            0.65,
+            2.4926047893953838
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            2.9792792789961378,
+            1.8,
+            2.4926047893953838
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            2.9792792789961378,
+            3.4,
+            2.4926047893953838
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            4.217049274261934,
+            0.65,
+            2.667033682700679
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            4.217049274261934,
+            1.8,
+            2.667033682700679
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open room clear front access prism",
+          "origin": [
+            4.217049274261934,
+            3.4,
+            2.667033682700679
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 3.0,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "deep spanning opening header",
+          "origin": [
+            1.3949336850559184,
+            4.56,
+            2.269335805964605
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.4,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "aged-cool-lime",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep spanning opening header",
+          "origin": [
+            2.9792792789961378,
+            4.56,
+            2.4926047893953838
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.4,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "aged-cool-lime",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep spanning opening header",
+          "origin": [
+            4.563624872936358,
+            4.56,
+            2.715873772826162
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.4,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "aged-cool-lime",
+            "deep-worn-bronze"
+          ],
+          "pass": true
+        },
+        {
+          "case": "substantial open room stone side posts",
+          "origin": [
+            0.553250088275177,
+            2.1,
+            2.1507241585170043
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.4,
+          "first": "green-ceramic-oxide",
+          "hits": 4,
+          "materials": [
+            "aged-cool-lime",
+            "green-ceramic-oxide"
+          ],
+          "pass": true
+        },
+        {
+          "case": "substantial open room stone side posts",
+          "origin": [
+            5.4053084697171,
+            2.1,
+            2.834485420273763
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.4,
+          "first": "green-ceramic-oxide",
+          "hits": 4,
+          "materials": [
+            "aged-cool-lime",
+            "green-ceramic-oxide"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            1.6285333726446538,
+            5.55,
+            2.403243184246928
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            4.3021165624187745,
+            5.55,
+            2.7800095937863665
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            1.6285333726446538,
+            8.24,
+            2.403243184246928
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            4.3021165624187745,
+            8.24,
+            2.7800095937863665
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            1.6285333726446538,
+            10.85,
+            2.403243184246928
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "upper return enclosed occupied windows",
+          "origin": [
+            4.3021165624187745,
+            10.85,
+            2.7800095937863665
+          ],
+          "direction": [
+            0.1395431146442365,
+            0.0,
+            -0.9902159962126371
+          ],
+          "length": 1.5,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "materials": [
+            "deep-worn-bronze",
+            "smoked-blue-glazing"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            -4.05,
+            15.65,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            -3.35,
+            15.65,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 4,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            -2.6500000000000004,
+            15.65,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            2.67,
+            17.5,
+            -0.28
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            3.37,
+            17.5,
+            -0.28
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 4,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual separate closed upper roof cap",
+          "origin": [
+            4.07,
+            17.5,
+            -0.28
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.4,
+          "first": "deep-cement",
+          "hits": 2,
+          "materials": [
+            "deep-cement"
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

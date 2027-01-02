@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "angled-tall-electronics-house-and-open-pier-workroom-with-occupied-upper-return-and-clear-doorway.glb",
+      "actualSHA256": "62bca6d670c540bdbbf6f7a7cda5cbf1bf12f0135c415b56ec31fcaa4ad531f7",
+      "exactCandidatePairChecks": 2739,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "low-shuttered-textile-house-and-setback-high-residential-return-with-real-roof-terrace.glb",
+      "actualSHA256": "f6c4fce2279f53509d8a54baddfc3457734371f13906649f92e46582e8bb42f0",
+      "exactCandidatePairChecks": 1722,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-stepped-existing-style-occupied-narrow-cliff-housing-shells-with-tiered-sills-and-offset-roof-return.glb",
+      "actualSHA256": "8ae3ae86f001eb8e13f5bc21ed2aa29297f7b64ab56808bca3f96c180eefe8b6",
+      "exactCandidatePairChecks": 1912,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}
