@@ -1,0 +1,112 @@
+{
+  "scope": "Existing original adjacent roof slab top planes only; candidate contains identical original triangle/normal geometry. No new overlaps; original positive-area seam overlap explicitly not certified/removed in material-only revision.",
+  "actualRoofSlabComponents": 20,
+  "inheritedCoplanarOverlapPairs": 16,
+  "inheritedHorizontalOverlapAreaM2": 5.455998003482819,
+  "newOverlapPairs": 0,
+  "pairs": [
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 40,
+      "b": 57,
+      "horizontalAreaM2": 0.49319955706596375
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 57,
+      "b": 74,
+      "horizontalAreaM2": 0.49320003390312195
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 74,
+      "b": 91,
+      "horizontalAreaM2": 0.49320003390312195
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 91,
+      "b": 108,
+      "horizontalAreaM2": 0.49319955706596375
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 166,
+      "b": 183,
+      "horizontalAreaM2": 0.49319955706596375
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 183,
+      "b": 200,
+      "horizontalAreaM2": 0.49320003390312195
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 200,
+      "b": 217,
+      "horizontalAreaM2": 0.49320003390312195
+    },
+    {
+      "role": "full sloped metal workshop roof panel",
+      "a": 217,
+      "b": 234,
+      "horizontalAreaM2": 0.49319955706596375
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 277,
+      "b": 305,
+      "horizontalAreaM2": 0.18879981338977814
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 291,
+      "b": 319,
+      "horizontalAreaM2": 0.18879981338977814
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 305,
+      "b": 333,
+      "horizontalAreaM2": 0.18880009651184082
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 319,
+      "b": 347,
+      "horizontalAreaM2": 0.18880009651184082
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 333,
+      "b": 361,
+      "horizontalAreaM2": 0.18880009651184082
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 347,
+      "b": 375,
+      "horizontalAreaM2": 0.18880009651184082
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 361,
+      "b": 389,
+      "horizontalAreaM2": 0.18879981338977814
+    },
+    {
+      "role": "high shared pitched canopy",
+      "a": 375,
+      "b": 403,
+      "horizontalAreaM2": 0.18879981338977814
+    }
+  ],
+  "previousOriginalClosedPositiveComponents": 420,
+  "previousOriginalLocalGuards": 11,
+  "previousGuardTriangleCrossings": 0,
+  "previousGuardCenterContainment": 0,
+  "originalPriorGuardProofSHA256": "baaa1f5e5528d16efdc2c4ab195005a387fe8fcb9e0240f0b33bdbda3468b0bd",
+  "candidateAllOriginalGeometryByteExact": true,
+  "geometryRepairStatus": "HOLD: existing roof seam overlap unchanged, not repaired. Material-only alternative not geometry replacement."
+}

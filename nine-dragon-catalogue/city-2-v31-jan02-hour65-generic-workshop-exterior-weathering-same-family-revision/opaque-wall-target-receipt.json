@@ -1,0 +1,242 @@
+{
+  "scope": "Original generic exact binary opaque rear facing material only. No gameplay or source fit.",
+  "originalSHA256": "3a802075d648e951352053dd0aaf34f7e991d282267e688a2caf9599681a3f1a",
+  "candidateSHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "newDistinctDesignFamilies": 0,
+  "optionalSameFamilyRevision": 1,
+  "targetTriangles": 20,
+  "independentOpaquePanelTexturePairs": 10,
+  "targetAreaM2": 93.8757561931515,
+  "targets": [
+    {
+      "localBay": 2,
+      "originalMaterial": "jade-mineral",
+      "material": "opaque-aged-workshop-rear-bay-02",
+      "triangleKeys": [
+        "84f86431458ac3c6896750d4bd6825fceaacee15d2054f9c5dffe49ae9d092dc",
+        "99539a8cf1041f26bf4c2fab6815e71f024fd83b822b653e51a5ec31ab44b49c"
+      ],
+      "localBoundsM": [
+        [
+          -5.702000141143799,
+          0.257999986410141,
+          -5.730000019073486
+        ],
+        [
+          -2.138000011444092,
+          2.8919999599456787,
+          -5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "a1e0d7be7d0aa80f6264229acc78a22907d4fd70e74a79e92928679e89522f2a",
+      "generatedNormalSHA256": "31054e98fe23665ae4b2b24d498af4ae1f844af2dee2434590cfedc52d9af3c7"
+    },
+    {
+      "localBay": 5,
+      "originalMaterial": "jade-mineral",
+      "material": "opaque-aged-workshop-rear-bay-05",
+      "triangleKeys": [
+        "8611a1fcb46473f46837046d7bb3566df9b63418b0824134f2782d996a3679af",
+        "4f70cae3c71dccd45fe511d764b88ac9f62e71e3bb19ad65f3a33c2a0910aee6"
+      ],
+      "localBoundsM": [
+        [
+          6.058000087738037,
+          0.257999986410141,
+          -5.730000019073486
+        ],
+        [
+          9.621999740600586,
+          2.8919999599456787,
+          -5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "d870596ddcd46bd91d4c3144503fc331b16bc73cfe860587f809444c302e2ac0",
+      "generatedNormalSHA256": "62fb476b2f1ca47be233c09d867748eac2363b92bb219b73520118a32194fd1c"
+    },
+    {
+      "localBay": 7,
+      "originalMaterial": "jade-mineral",
+      "material": "opaque-aged-workshop-rear-bay-07",
+      "triangleKeys": [
+        "d8f5976f26643d3f4662bd97637e4a09d8e99a7ed26279f2536ba92571a627b3",
+        "30a098bd948020da6b7cd74b51229dccbc6de7945fbed6f42393f86200eaad45"
+      ],
+      "localBoundsM": [
+        [
+          -5.702000141143799,
+          0.257999986410141,
+          5.730000019073486
+        ],
+        [
+          -2.138000011444092,
+          2.8919999599456787,
+          5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "7b4d355b82aa2465b9b9260d0f2ad9c76be52c420628d51d4ba169b5b1e344a1",
+      "generatedNormalSHA256": "4fa2a15db59b146989c6849d98486d17df5c9b8473d57c2dc3afeb6d109c3c52"
+    },
+    {
+      "localBay": 10,
+      "originalMaterial": "jade-mineral",
+      "material": "opaque-aged-workshop-rear-bay-10",
+      "triangleKeys": [
+        "0b0bb17cecd0137d0793d5da2d3b5f652a2d6448f88f614d1b65b9f6992bee84",
+        "ec52a1652c22e939080e3322dc94b7b8dc6cd6a924622e812e5772a75e96174e"
+      ],
+      "localBoundsM": [
+        [
+          6.058000087738037,
+          0.257999986410141,
+          5.730000019073486
+        ],
+        [
+          9.621999740600586,
+          2.8919999599456787,
+          5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "c84d8eadd7ffe1ad9b00c9051e5e921074398801e69cc3ea6055c7878d2ed113",
+      "generatedNormalSHA256": "de452907428f6e874cffdb9ee4f56c68ae42b5b14bbbbae302a576cf1d79d3ea"
+    },
+    {
+      "localBay": 1,
+      "originalMaterial": "ochre-damp-render",
+      "material": "opaque-aged-workshop-rear-bay-01",
+      "triangleKeys": [
+        "6c4c691a84542a1a8f2416c4348005fd94fb8819a585d3d36afa197bfaab7ce5",
+        "72a1abd3f8d9f97d07bc0ef64deddee78608f23b824fd1d4a99eb796382832c0"
+      ],
+      "localBoundsM": [
+        [
+          -9.621999740600586,
+          0.257999986410141,
+          -5.730000019073486
+        ],
+        [
+          -6.058000087738037,
+          2.8919999599456787,
+          -5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "b98590abdee32d362b7571ccc904861dd87543c5109815af50701bc3137f31b8",
+      "generatedNormalSHA256": "79745786c641a150760d9f9f8d80a7cb0cfa4ef39114be28607442233d39e9e7"
+    },
+    {
+      "localBay": 4,
+      "originalMaterial": "ochre-damp-render",
+      "material": "opaque-aged-workshop-rear-bay-04",
+      "triangleKeys": [
+        "84ef82efa4af4e2d39e39833c4bea2a98c490e85e1430736235a6068fe449f34",
+        "d9cfc9dd99e4f8502625d7021a4b1fed53b6fd0610595494b1202ffa6638e34b"
+      ],
+      "localBoundsM": [
+        [
+          2.138000011444092,
+          0.257999986410141,
+          -5.730000019073486
+        ],
+        [
+          5.702000141143799,
+          2.8919999599456787,
+          -5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "f115e1bff7aa35ee4e1a1311a0bc65df670652266c0ab6696b5951409ad51961",
+      "generatedNormalSHA256": "69f5347665479b81d18d2f3e6602a8a48533df528b479760b6dfce32e78ec2bf"
+    },
+    {
+      "localBay": 6,
+      "originalMaterial": "ochre-damp-render",
+      "material": "opaque-aged-workshop-rear-bay-06",
+      "triangleKeys": [
+        "64187d9008a7b774caa68e959c6a41e3a1c4ea163132fe715019aeefff2a4549",
+        "8604ea9b8fd197b7b3ae5485486348bf7dac3f6831ecce066c4bb9bf8ad5cf3d"
+      ],
+      "localBoundsM": [
+        [
+          -9.621999740600586,
+          0.257999986410141,
+          5.730000019073486
+        ],
+        [
+          -6.058000087738037,
+          2.8919999599456787,
+          5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "65c5e758a7e716bef203d282e6055db8adc626f70a5d6bad98e3b8faa3ce2f54",
+      "generatedNormalSHA256": "cb853bee6085ec49dea1f4eb0fa687fe3277dbe2efdbb539e18d4b56d264d734"
+    },
+    {
+      "localBay": 9,
+      "originalMaterial": "ochre-damp-render",
+      "material": "opaque-aged-workshop-rear-bay-09",
+      "triangleKeys": [
+        "4975645c0aee9ab2177e1ee36965e9aa349b4d9aeb35d8ca9a61d7edad3f719d",
+        "1010bc6010e98a9c29704af4dba301e8b09d7104800ce7808b9a32026fd99166"
+      ],
+      "localBoundsM": [
+        [
+          2.138000011444092,
+          0.257999986410141,
+          5.730000019073486
+        ],
+        [
+          5.702000141143799,
+          2.8919999599456787,
+          5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "aeab21cab9d4383d323b43b282c6b2a6bc0c1397be0cac85c30579c7ba5d4f7f",
+      "generatedNormalSHA256": "68c72e4ae91bd52ed4a7dff81603991da18699c3b79269d20a0b70c25b0940fb"
+    },
+    {
+      "localBay": 3,
+      "originalMaterial": "salmon-wash",
+      "material": "opaque-aged-workshop-rear-bay-03",
+      "triangleKeys": [
+        "25316049c3d26beef4ac08afa02fbaece669a9c2613919572653fcbfe045e54c",
+        "92eb835e1bf2827ffa274c139ea91be582d3c4c0e96317420cc90090a0ba738b"
+      ],
+      "localBoundsM": [
+        [
+          -1.781999945640564,
+          0.257999986410141,
+          -5.730000019073486
+        ],
+        [
+          1.781999945640564,
+          2.8919999599456787,
+          -5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "e05b5d46dd73017a06b4a8a16c3839c41de99d190e6e82a48529c3e1fea801a5",
+      "generatedNormalSHA256": "115f9ecf36899e05627be51dfbda7ae9c80567e9625332fd46243686af0beda2"
+    },
+    {
+      "localBay": 8,
+      "originalMaterial": "salmon-wash",
+      "material": "opaque-aged-workshop-rear-bay-08",
+      "triangleKeys": [
+        "8151dcf7fdcff595f78ee4c0ea185b9f08ed4d7994846df7971458a392ffcf57",
+        "6a36d12b4d0d29eb38c933ef9b03a045a17b45fd3124bd173d9b830c924e5826"
+      ],
+      "localBoundsM": [
+        [
+          -1.781999945640564,
+          0.257999986410141,
+          5.730000019073486
+        ],
+        [
+          1.781999945640564,
+          2.8919999599456787,
+          5.730000019073486
+        ]
+      ],
+      "generatedAlbedoSHA256": "218e7c38c45d4efc7c690cf0ead5324b5d98223fe04eb604c01a0262f467c467",
+      "generatedNormalSHA256": "693cbcdb9230ea547002a0b17348540b4402f47d28536203f7fc2c7ddf74bb1b"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Exact decoded generic old/new triangle positions and normal bytes; only 20 outward blind panel triangles material/UV changed. No geometry/source/gameplay claim.",
+  "status": "PASS",
+  "originalSHA256": "3a802075d648e951352053dd0aaf34f7e991d282267e688a2caf9599681a3f1a",
+  "candidateSHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "originalTriangles": 7728,
+  "candidateTriangles": 7728,
+  "allOrderedPositionsAndNormalsByteExactPerTriangle": true,
+  "unchangedOtherTriangleUVAndMaterialIdentities": 7708,
+  "allOriginalPBRMaterialAndTextureBytesExact": true,
+  "unchangedOriginalTextureCount": 24,
+  "newIndependentEmbeddedTextureCount": 20,
+  "boundsExact": true,
+  "localBoundsM": [
+    [
+      -10.199999809265137,
+      0.0,
+      -6.114999771118164
+    ],
+    [
+      10.199999809265137,
+      5.445000171661377,
+      6.114999771118164
+    ]
+  ],
+  "roofAndUpperTrianglesExact": 2928,
+  "localOriginalAllGuardAndComponentGeometryInheritedExactly": true,
+  "roofPlaneFootprintAndOpeningsUnchangedByIdenticalWholeGeometry": true,
+  "targetTriangles": 20
+}

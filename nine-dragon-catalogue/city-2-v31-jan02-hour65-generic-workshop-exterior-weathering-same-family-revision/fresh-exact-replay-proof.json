@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "candidateSHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "freshIndependentSameInputOutputSHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "byteExact": true,
+  "receiptByteExact": true
+}

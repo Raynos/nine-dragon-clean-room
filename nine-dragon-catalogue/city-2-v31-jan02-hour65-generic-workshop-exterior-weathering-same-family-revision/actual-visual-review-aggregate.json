@@ -1,0 +1,72 @@
+{
+  "scope": "Five matched actual decoded GLB CPU before/after cases; not gameplay. Only target outward opaque original wall triangles modified. Protected aisle no pixel changes.",
+  "candidateSHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "viewCount": 5,
+  "visualInspectionCompleted": true,
+  "changedRGB8AcrossIndependentViews": 101448,
+  "significantRGB8AcrossIndependentViews": 85339,
+  "offTargetExactFirstHitRGB8AcrossIndependentViews": 0,
+  "protectedAisleExactRGB8": true,
+  "views": [
+    {
+      "view": "near north rear wall",
+      "oldNewActualTargetFirstHitPixels": 38182,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 38182,
+      "significantlyChangedRGB8": 35329,
+      "maxDelta": 95,
+      "meanMaxDelta": 3.686906604747162,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "near south rear wall",
+      "oldNewActualTargetFirstHitPixels": 39245,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 39245,
+      "significantlyChangedRGB8": 27887,
+      "maxDelta": 42,
+      "meanMaxDelta": 1.6378663570691434,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "roof / upper wall",
+      "oldNewActualTargetFirstHitPixels": 12063,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 12063,
+      "significantlyChangedRGB8": 11074,
+      "maxDelta": 96,
+      "meanMaxDelta": 1.1874303405572755,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "far-scale north rear",
+      "oldNewActualTargetFirstHitPixels": 11958,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 11958,
+      "significantlyChangedRGB8": 11049,
+      "maxDelta": 95,
+      "meanMaxDelta": 1.1527760577915376,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "protected open central aisle",
+      "oldNewActualTargetFirstHitPixels": 0,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 0,
+      "significantlyChangedRGB8": 0,
+      "maxDelta": 0,
+      "meanMaxDelta": 0.0,
+      "width": 760,
+      "height": 510
+    }
+  ]
+}
