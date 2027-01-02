@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1121,
+  "canonicalDesignFamilies": 1127,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1283,
+  "standardGLBFilesInThisDeliveryIndex": 1289,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2063228056,
-  "totalCanonicalSceneInstanceTriangles": 19735852,
+  "totalCanonicalBytes": 2068732568,
+  "totalCanonicalSceneInstanceTriangles": 19766150,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -3997,6 +3997,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-fixed-lift-landing-brass-header/README.md"
     },
     {
+      "name": "weathered-fixed-cantilever-lifting-crane-structural-frame",
+      "category": "fixed-rooftop-crane-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-fixed-rooftop-crane-architecture/models/weathered-fixed-cantilever-lifting-crane-structural-frame.glb",
+      "gitBlobSHA": "2a69346ba9e8f789f874da7dc12643e963dff550",
+      "bytes": 1188008,
+      "indexedMeshTriangles": 5786,
+      "sceneInstanceTriangles": 5786,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "f6ef4b46d23a5e76e88e14b15463cab2a6573c7e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-fixed-rooftop-crane-architecture/README.md"
+    },
+    {
       "name": "monumental-fluted-mineral-structural-core",
       "category": "fluted-mineral-upper-core",
       "assetKind": "structural",
@@ -4670,6 +4684,34 @@
       "firstPublishedCommit": "948b94fc553a42193153f1085db4dafdd21018c8",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour66-generic-geologic-cliff-canal-shaft-infrastructure/README.md"
+    },
+    {
+      "name": "complete-open-curved-cane-and-emissive-paper-canopy",
+      "category": "giant-walkthrough-lantern-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-giant-walkthrough-lantern-architecture/combined/models/complete-open-curved-cane-and-emissive-paper-canopy.glb",
+      "gitBlobSHA": "b38c98b0b2d6ca4acee1e4966f089a6c46b52335",
+      "bytes": 3013484,
+      "indexedMeshTriangles": 20660,
+      "sceneInstanceTriangles": 20660,
+      "embeddedImageCount": 20,
+      "firstPublishedCommit": "1503015c5228a9a73a5df42021b2708b5db1981e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-giant-walkthrough-lantern-architecture/README.md"
+    },
+    {
+      "name": "full-timber-walkthrough-deck-and-cross-trestles",
+      "category": "giant-walkthrough-lantern-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-giant-walkthrough-lantern-architecture/v2/models/full-timber-walkthrough-deck-and-cross-trestles.glb",
+      "gitBlobSHA": "ab0b1726fc478dc9ae883f22f1ab4a35d59ca4bc",
+      "bytes": 675500,
+      "indexedMeshTriangles": 728,
+      "sceneInstanceTriangles": 728,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "1503015c5228a9a73a5df42021b2708b5db1981e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-giant-walkthrough-lantern-architecture/README.md"
     },
     {
       "name": "full-gilded-lacquer-and-jade-dining-gallery",
@@ -11912,6 +11954,48 @@
       "firstPublishedCommit": "b19d97b642492435702818d3b4e2128fb8af990f",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour37-generic-public-landmark-workcourts/README.md"
+    },
+    {
+      "name": "period-capped-warm-mineral-utility-house-upper-facade-lining",
+      "category": "pumphouse-facade-and-service-fence-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/models/period-capped-warm-mineral-utility-house-upper-facade-lining.glb",
+      "gitBlobSHA": "ce14651e7de8f74dcbc0f130684b75e6ee3e6154",
+      "bytes": 59192,
+      "indexedMeshTriangles": 132,
+      "sceneInstanceTriangles": 132,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "f6ef4b46d23a5e76e88e14b15463cab2a6573c7e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/README.md"
+    },
+    {
+      "name": "period-nine-metre-reclaimed-painted-timber-boundary-screen",
+      "category": "pumphouse-facade-and-service-fence-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/models/period-nine-metre-reclaimed-painted-timber-boundary-screen.glb",
+      "gitBlobSHA": "e2abee7f98158ae153b6e8d72758ffa4a1f10e1f",
+      "bytes": 420268,
+      "indexedMeshTriangles": 2880,
+      "sceneInstanceTriangles": 2880,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "f6ef4b46d23a5e76e88e14b15463cab2a6573c7e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/README.md"
+    },
+    {
+      "name": "period-weathered-jade-ceramic-and-mineral-industrial-facade-dado",
+      "category": "pumphouse-facade-and-service-fence-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/models/period-weathered-jade-ceramic-and-mineral-industrial-facade-dado.glb",
+      "gitBlobSHA": "fb15b2be0e8d7e095d99133a70b97956ec71ee6c",
+      "bytes": 148060,
+      "indexedMeshTriangles": 112,
+      "sceneInstanceTriangles": 112,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "f6ef4b46d23a5e76e88e14b15463cab2a6573c7e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour83-generic-pumphouse-facade-and-service-fence-architecture/README.md"
     },
     {
       "name": "extensive-aged-stone-and-algae-market-quay-edges",
