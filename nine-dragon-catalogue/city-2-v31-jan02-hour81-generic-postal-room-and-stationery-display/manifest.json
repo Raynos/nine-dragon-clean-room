@@ -1,0 +1,68 @@
+{
+  "scope": "Independent generic period postal and stationery static fixtures, local metres; no original source stock, dynamic sorting UI, actor, labels or gameplay. Source fit separately held.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "period-golden-limewash-and-jade-dado-tapered-postal-room-lining.glb",
+      "sha256": "faab919793424427fa9e682ce8909977fbaaf6e4d3bac1c3493f6b8ff1febca7",
+      "triangles": 120,
+      "bytes": 96240,
+      "localBounds": [
+        [
+          -2.5239906311035156,
+          0.02199999988079071,
+          -4.578000068664551
+        ],
+        [
+          2.5239906311035156,
+          4.5329999923706055,
+          -0.5799999833106995
+        ]
+      ],
+      "materials": 4,
+      "role": "wall-lining"
+    },
+    {
+      "file": "period-hardwood-postal-service-counter-and-low-cabinet-panels.glb",
+      "sha256": "bd6f6e0e38e3af0ffa842a1d24f8a4a8a38eb934dad019effad9917ab33aa3c7",
+      "triangles": 392,
+      "bytes": 134052,
+      "localBounds": [
+        [
+          -2.3414299488067627,
+          0.013000000268220901,
+          -4.554999828338623
+        ],
+        [
+          2.0739998817443848,
+          0.9850000143051147,
+          -1.937000036239624
+        ]
+      ],
+      "materials": 7,
+      "role": "post-casework"
+    },
+    {
+      "file": "period-stationery-counter-with-four-tier-paper-roll-display-bank.glb",
+      "sha256": "41a6b554fbaf67eaf7ebb468855c958348f2feed4546f5130e2a4de2791c940e",
+      "triangles": 352,
+      "bytes": 128508,
+      "localBounds": [
+        [
+          -2.4570000171661377,
+          0.013000000268220901,
+          -1.8869999647140503
+        ],
+        [
+          2.4570000171661377,
+          2.8440001010894775,
+          -0.25699999928474426
+        ]
+      ],
+      "materials": 7,
+      "role": "paper-showroom"
+    }
+  ],
+  "triangles": 864,
+  "bytes": 358800
+}

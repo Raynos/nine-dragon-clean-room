@@ -1,0 +1,26 @@
+[
+  {
+    "file": "period-golden-limewash-and-jade-dado-tapered-postal-room-lining.glb",
+    "sha256": "faab919793424427fa9e682ce8909977fbaaf6e4d3bac1c3493f6b8ff1febca7",
+    "exactConnectedWeldedClosedComponents": 10,
+    "minimumPositiveVolumeM3": 0.00011350759267298447,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-hardwood-postal-service-counter-and-low-cabinet-panels.glb",
+    "sha256": "bd6f6e0e38e3af0ffa842a1d24f8a4a8a38eb934dad019effad9917ab33aa3c7",
+    "exactConnectedWeldedClosedComponents": 24,
+    "minimumPositiveVolumeM3": 0.002048980943309573,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-stationery-counter-with-four-tier-paper-roll-display-bank.glb",
+    "sha256": "41a6b554fbaf67eaf7ebb468855c958348f2feed4546f5130e2a4de2791c940e",
+    "exactConnectedWeldedClosedComponents": 25,
+    "minimumPositiveVolumeM3": 0.0015428582243839529,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]
