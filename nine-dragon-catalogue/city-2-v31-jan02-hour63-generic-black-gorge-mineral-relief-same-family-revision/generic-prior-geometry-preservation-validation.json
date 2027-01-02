@@ -1,0 +1,10 @@
+{
+  "scope": "Exact original generic mesh triangle POSITION/NORMAL/TEXCOORD_0/COLOR_0 oriented float bytes and material identity, all old primitives. New materials only add independent structural face relief; some original named PBR textures refined. No original project source or source geometry.",
+  "oldGenericSHA256": "a9af745aec521255b5e03b8d44eed7cfc5d6333459b62f9215a402694ffd4b9e",
+  "newGenericSHA256": "548162d7e1d011146b78b353af56e386f9b6fd4fdaf26521c33a011fe1d5756e",
+  "oldExactGeometricTriangles": 13852,
+  "unchangedOldMaterialNames": 13,
+  "newReliefTriangles": 2184,
+  "oldGeometricTriangleMultisetExact": true,
+  "oldMaterialsChangedGeometry": []
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Actual prior independent GLB embedded PBR image byte comparisons, no project source data. Only listed old materials changed embedded maps; new face relief materials separate.",
+  "priorMaterialCount": 13,
+  "oldTextureChannelsChanged": {
+    "gorge_mineral_upper": [
+      "base",
+      "orm"
+    ],
+    "gorge_banded_brown": [
+      "base"
+    ],
+    "gorge_mineral_wet": [
+      "base",
+      "orm"
+    ]
+  },
+  "oldMaterialMapsUnchanged": 34,
+  "newReliefMaterialNames": [
+    "gorge_pier_cool_face",
+    "gorge_pier_damp_patch",
+    "gorge_pier_shadow_joint",
+    "gorge_pier_warm_patch"
+  ]
+}

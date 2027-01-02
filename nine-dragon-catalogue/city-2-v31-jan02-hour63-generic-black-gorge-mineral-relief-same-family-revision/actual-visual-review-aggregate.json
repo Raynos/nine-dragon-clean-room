@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic previous model and optional same-family revision, matched near/far/rear camera and CPU PBR lighting. No photos, source placement or gameplay included.",
+  "priorSHA256": "a9af745aec521255b5e03b8d44eed7cfc5d6333459b62f9215a402694ffd4b9e",
+  "revisedSHA256": "548162d7e1d011146b78b353af56e386f9b6fd4fdaf26521c33a011fe1d5756e",
+  "sixActualBinaryViews": [
+    {
+      "view": "NEAR FRONT",
+      "version": "PRIOR",
+      "actualVisiblePixels": 232258,
+      "cameraLook": [
+        0.46,
+        0.22,
+        -1
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "NEAR FRONT",
+      "version": "REVISED",
+      "actualVisiblePixels": 232496,
+      "cameraLook": [
+        0.46,
+        0.22,
+        -1
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "FAR FRONT",
+      "version": "PRIOR",
+      "actualVisiblePixels": 35541,
+      "cameraLook": [
+        0.46,
+        0.22,
+        -1
+      ],
+      "fit": 0.34
+    },
+    {
+      "view": "FAR FRONT",
+      "version": "REVISED",
+      "actualVisiblePixels": 35589,
+      "cameraLook": [
+        0.46,
+        0.22,
+        -1
+      ],
+      "fit": 0.34
+    },
+    {
+      "view": "REAR OBLIQUE",
+      "version": "PRIOR",
+      "actualVisiblePixels": 195648,
+      "cameraLook": [
+        0.6,
+        0.42,
+        1
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "REAR OBLIQUE",
+      "version": "REVISED",
+      "actualVisiblePixels": 195869,
+      "cameraLook": [
+        0.6,
+        0.42,
+        1
+      ],
+      "fit": 0.87
+    }
+  ],
+  "viewsReviewed": 6,
+  "visualReview": "PASS_VISIBLE_SAME_FAMILY_RELIEF_IMPROVEMENT",
+  "visibleImprovement": "Previously uniform large pier cheeks now have actual connected vertical mineral pilaster relief, bonded mineral panel courses and restrained cool/warm wet patina. Both front and previously particularly blank rear upper walls now have real attached masonry/pilaster rhythm. Three original arch voids, two original terrace ledges, top coping and all old geometry remain intact. Near and rear conspicuously more constructed, far modest."
+}

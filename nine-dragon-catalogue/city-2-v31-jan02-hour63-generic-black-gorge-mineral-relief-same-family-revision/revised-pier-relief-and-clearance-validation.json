@@ -1,0 +1,8 @@
+{
+  "scope": "Independent revised generic visual pier relief and old protected arch volume. Actual GLB triangle tests only, no source gameplay or engineering.",
+  "bearingTests": 12,
+  "roleTests": 337,
+  "actualClosedMaterialContactTests": 106,
+  "failureCount": 0,
+  "failures": []
+}

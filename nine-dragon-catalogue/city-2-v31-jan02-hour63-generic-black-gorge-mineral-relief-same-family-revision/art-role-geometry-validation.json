@@ -1,0 +1,291 @@
+{
+  "scope": "Actual generic exported standard GLB local structural visual opening/deck/headroom/material/physical support checks. No source collision, gameplay, placement, engineering or machine simulation.",
+  "models": [
+    {
+      "file": "deep-multilevel-river-gorge-arch-bearing-bank.glb",
+      "actualSHA256": "548162d7e1d011146b78b353af56e386f9b6fd4fdaf26521c33a011fe1d5756e",
+      "actualEmbeddedImageEdgesByteExact": 51,
+      "roleTests": {
+        "actualTwelveDeepOpenRiverArchPassRays": [
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          }
+        ],
+        "actualSolidAboveArchStructureControls": 2296,
+        "unexpectedThroughHoleAboveOriginalGenericArches": [],
+        "actualTwoClearLayeredUpperWalkLedges": [
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -17.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -17.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -11.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -11.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -5.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -5.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                0.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                0.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                5.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                5.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                11.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                11.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                17.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                17.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualBroadMineralLoadBearingGeometryTriangles": 4268
+      },
+      "status": "PASS"
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}
