@@ -1,0 +1,21 @@
+[
+  {
+    "file": "circular-rosewood-and-aged-buff-panel-hall-lower-lining.glb",
+    "sha256": "f7d01ead01c7ffa187bbcbc8365a6cdc77cb165026869e850c3327167243e8de",
+    "triangles": 2160,
+    "bytes": 633024,
+    "localBounds": [
+      [
+        -4.690208911895752,
+        0.0,
+        -4.758469581604004
+      ],
+      [
+        4.690208911895752,
+        2.740000009536743,
+        4.758469581604004
+      ]
+    ],
+    "materials": 5
+  }
+]
