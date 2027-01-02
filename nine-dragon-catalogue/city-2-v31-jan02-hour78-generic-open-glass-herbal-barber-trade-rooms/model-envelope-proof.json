@@ -1,0 +1,85 @@
+{
+  "scope": "Generic local model envelope proof derived from independent binary rays; original private source actors/collision not public.",
+  "models": [
+    {
+      "model": "complete-open-glass-tube-bending-workroom.glb",
+      "sha256": "184edc2572b714fc3573566cf98ebc91fef32762b83c3aecb0fc0ec7f81e3b2c",
+      "openFrontWidthTestedMetres": 4.18,
+      "localDepthMetres": 5.7,
+      "frontWidthMetres": 4.2220658977055825,
+      "backWidthMetres": 5.722904370201896,
+      "clearHeightMetres": 4.375,
+      "envelopeChecks": {
+        "local-static-clear-route": 30,
+        "original-ceiling-exterior": 24,
+        "original-floor-top": 24,
+        "original-open-mouth-4.18m": 92,
+        "rear-original-solid-wall": 55,
+        "solid-wall-behind-source-decorative-window": 25,
+        "trapezoid-existing-side-plane": 80
+      },
+      "strictEnvelopeChecksFailed": 0,
+      "rearWindowPhysicallyClosed": true
+    },
+    {
+      "model": "complete-open-herbal-air-drying-workroom.glb",
+      "sha256": "27bf6c950d23aed2ece84c6484e2c89b7ae394ee2080a51af664887d7cfa4267",
+      "openFrontWidthTestedMetres": 4.18,
+      "localDepthMetres": 5.7,
+      "frontWidthMetres": 4.2220658977055825,
+      "backWidthMetres": 5.722904370201896,
+      "clearHeightMetres": 4.375,
+      "envelopeChecks": {
+        "local-static-clear-route": 30,
+        "original-ceiling-exterior": 24,
+        "original-floor-top": 24,
+        "original-open-mouth-4.18m": 92,
+        "rear-original-solid-wall": 55,
+        "solid-wall-behind-source-decorative-window": 25,
+        "trapezoid-existing-side-plane": 80
+      },
+      "strictEnvelopeChecksFailed": 0,
+      "rearWindowPhysicallyClosed": true
+    },
+    {
+      "model": "complete-open-charcoal-herbal-boiling-workroom.glb",
+      "sha256": "a39aa068342ff258a4a84c85edfa4a96d5a9888e2dbe9d63a670225e89565beb",
+      "openFrontWidthTestedMetres": 4.18,
+      "localDepthMetres": 5.7,
+      "frontWidthMetres": 4.2220658977055825,
+      "backWidthMetres": 5.722904370201896,
+      "clearHeightMetres": 4.375,
+      "envelopeChecks": {
+        "local-static-clear-route": 30,
+        "original-ceiling-exterior": 24,
+        "original-floor-top": 24,
+        "original-open-mouth-4.18m": 92,
+        "rear-original-solid-wall": 55,
+        "solid-wall-behind-source-decorative-window": 25,
+        "trapezoid-existing-side-plane": 80
+      },
+      "strictEnvelopeChecksFailed": 0,
+      "rearWindowPhysicallyClosed": true
+    },
+    {
+      "model": "complete-open-two-station-period-barber-room.glb",
+      "sha256": "9b2ded91dcd856e4eeb604ae43dc46c51b9f948d3e0c1383a628e2dfce0694c9",
+      "openFrontWidthTestedMetres": 4.18,
+      "localDepthMetres": 5.7,
+      "frontWidthMetres": 4.2220658977055825,
+      "backWidthMetres": 5.722904370201896,
+      "clearHeightMetres": 4.375,
+      "envelopeChecks": {
+        "local-static-clear-route": 30,
+        "original-ceiling-exterior": 24,
+        "original-floor-top": 24,
+        "original-open-mouth-4.18m": 92,
+        "rear-original-solid-wall": 55,
+        "solid-wall-behind-source-decorative-window": 25,
+        "trapezoid-existing-side-plane": 80
+      },
+      "strictEnvelopeChecksFailed": 0,
+      "rearWindowPhysicallyClosed": true
+    }
+  ]
+}

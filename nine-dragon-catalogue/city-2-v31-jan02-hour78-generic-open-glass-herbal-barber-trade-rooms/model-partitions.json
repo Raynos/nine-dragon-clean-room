@@ -1,0 +1,370 @@
+{
+  "scope": "Public generic model material partitions. Include all primitives for complete independent room, or omit optional shell-prefixed primitives when preserving another existing shell. No source identifiers or runtime references.",
+  "models": [
+    {
+      "model": "complete-open-glass-tube-bending-workroom.glb",
+      "sha256": "184edc2572b714fc3573566cf98ebc91fef32762b83c3aecb0fc0ec7f81e3b2c",
+      "optionalShellPrimitiveRows": [
+        {
+          "primitiveIndex": 0,
+          "material": "shell_indigo_mosaic",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 1,
+          "material": "shell_aged_celadon",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 2,
+          "material": "shell_eggplant_dado",
+          "indexedTriangles": 44
+        },
+        {
+          "primitiveIndex": 3,
+          "material": "shell_iron",
+          "indexedTriangles": 284
+        },
+        {
+          "primitiveIndex": 4,
+          "material": "shell_indigo_tile",
+          "indexedTriangles": 56
+        }
+      ],
+      "fixedFixturePrimitiveRows": [
+        {
+          "primitiveIndex": 5,
+          "material": "worn_worktop",
+          "indexedTriangles": 12
+        },
+        {
+          "primitiveIndex": 6,
+          "material": "iron",
+          "indexedTriangles": 132
+        },
+        {
+          "primitiveIndex": 7,
+          "material": "bronze",
+          "indexedTriangles": 1144
+        },
+        {
+          "primitiveIndex": 8,
+          "material": "brass",
+          "indexedTriangles": 36
+        },
+        {
+          "primitiveIndex": 9,
+          "material": "amber_bulb",
+          "indexedTriangles": 1336
+        },
+        {
+          "primitiveIndex": 10,
+          "material": "cool_cyan",
+          "indexedTriangles": 1212
+        },
+        {
+          "primitiveIndex": 11,
+          "material": "copper",
+          "indexedTriangles": 96
+        },
+        {
+          "primitiveIndex": 12,
+          "material": "light_glass",
+          "indexedTriangles": 480
+        },
+        {
+          "primitiveIndex": 13,
+          "material": "safelight_glass",
+          "indexedTriangles": 700
+        },
+        {
+          "primitiveIndex": 14,
+          "material": "violet_light",
+          "indexedTriangles": 672
+        },
+        {
+          "primitiveIndex": 15,
+          "material": "stage_lantern",
+          "indexedTriangles": 672
+        }
+      ],
+      "optionalShellIndexedTriangles": 416,
+      "fixedFixtureIndexedTriangles": 6492
+    },
+    {
+      "model": "complete-open-herbal-air-drying-workroom.glb",
+      "sha256": "27bf6c950d23aed2ece84c6484e2c89b7ae394ee2080a51af664887d7cfa4267",
+      "optionalShellPrimitiveRows": [
+        {
+          "primitiveIndex": 0,
+          "material": "shell_floor_board",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 1,
+          "material": "shell_roof_board",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 2,
+          "material": "shell_wall_dark_board",
+          "indexedTriangles": 44
+        },
+        {
+          "primitiveIndex": 3,
+          "material": "shell_dark_timber",
+          "indexedTriangles": 236
+        },
+        {
+          "primitiveIndex": 4,
+          "material": "shell_wall_warm_board",
+          "indexedTriangles": 56
+        },
+        {
+          "primitiveIndex": 5,
+          "material": "shell_iron",
+          "indexedTriangles": 48
+        }
+      ],
+      "fixedFixturePrimitiveRows": [
+        {
+          "primitiveIndex": 6,
+          "material": "warm_timber",
+          "indexedTriangles": 3088
+        },
+        {
+          "primitiveIndex": 7,
+          "material": "dry_olive",
+          "indexedTriangles": 4704
+        },
+        {
+          "primitiveIndex": 8,
+          "material": "dry_gold",
+          "indexedTriangles": 4032
+        },
+        {
+          "primitiveIndex": 9,
+          "material": "dry_red",
+          "indexedTriangles": 4704
+        },
+        {
+          "primitiveIndex": 10,
+          "material": "dry_sage",
+          "indexedTriangles": 4032
+        },
+        {
+          "primitiveIndex": 11,
+          "material": "iron",
+          "indexedTriangles": 256
+        },
+        {
+          "primitiveIndex": 12,
+          "material": "dark_timber",
+          "indexedTriangles": 96
+        },
+        {
+          "primitiveIndex": 13,
+          "material": "amber_bulb",
+          "indexedTriangles": 96
+        }
+      ],
+      "optionalShellIndexedTriangles": 416,
+      "fixedFixtureIndexedTriangles": 21008
+    },
+    {
+      "model": "complete-open-charcoal-herbal-boiling-workroom.glb",
+      "sha256": "a39aa068342ff258a4a84c85edfa4a96d5a9888e2dbe9d63a670225e89565beb",
+      "optionalShellPrimitiveRows": [
+        {
+          "primitiveIndex": 0,
+          "material": "shell_floor_board",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 1,
+          "material": "shell_roof_board",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 2,
+          "material": "shell_wall_dark_board",
+          "indexedTriangles": 44
+        },
+        {
+          "primitiveIndex": 3,
+          "material": "shell_bronze",
+          "indexedTriangles": 236
+        },
+        {
+          "primitiveIndex": 4,
+          "material": "shell_wall_warm_board",
+          "indexedTriangles": 56
+        },
+        {
+          "primitiveIndex": 5,
+          "material": "shell_iron",
+          "indexedTriangles": 48
+        }
+      ],
+      "fixedFixturePrimitiveRows": [
+        {
+          "primitiveIndex": 6,
+          "material": "dark_timber",
+          "indexedTriangles": 3516
+        },
+        {
+          "primitiveIndex": 7,
+          "material": "warm_timber",
+          "indexedTriangles": 120
+        },
+        {
+          "primitiveIndex": 8,
+          "material": "bronze",
+          "indexedTriangles": 512
+        },
+        {
+          "primitiveIndex": 9,
+          "material": "dark_charcoal",
+          "indexedTriangles": 12
+        },
+        {
+          "primitiveIndex": 10,
+          "material": "iron",
+          "indexedTriangles": 528
+        },
+        {
+          "primitiveIndex": 11,
+          "material": "stove_embers",
+          "indexedTriangles": 280
+        },
+        {
+          "primitiveIndex": 12,
+          "material": "red_clay",
+          "indexedTriangles": 6064
+        },
+        {
+          "primitiveIndex": 13,
+          "material": "paper_stock",
+          "indexedTriangles": 176
+        },
+        {
+          "primitiveIndex": 14,
+          "material": "brass",
+          "indexedTriangles": 296
+        },
+        {
+          "primitiveIndex": 15,
+          "material": "jade_ceramic",
+          "indexedTriangles": 480
+        },
+        {
+          "primitiveIndex": 16,
+          "material": "cream_ceramic",
+          "indexedTriangles": 480
+        },
+        {
+          "primitiveIndex": 17,
+          "material": "amber_bulb",
+          "indexedTriangles": 96
+        }
+      ],
+      "optionalShellIndexedTriangles": 416,
+      "fixedFixtureIndexedTriangles": 12560
+    },
+    {
+      "model": "complete-open-two-station-period-barber-room.glb",
+      "sha256": "9b2ded91dcd856e4eeb604ae43dc46c51b9f948d3e0c1383a628e2dfce0694c9",
+      "optionalShellPrimitiveRows": [
+        {
+          "primitiveIndex": 0,
+          "material": "shell_blush_mosaic",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 1,
+          "material": "shell_aged_celadon",
+          "indexedTriangles": 16
+        },
+        {
+          "primitiveIndex": 2,
+          "material": "shell_old_rose",
+          "indexedTriangles": 44
+        },
+        {
+          "primitiveIndex": 3,
+          "material": "shell_bronze",
+          "indexedTriangles": 236
+        },
+        {
+          "primitiveIndex": 4,
+          "material": "shell_ivory_tile",
+          "indexedTriangles": 56
+        },
+        {
+          "primitiveIndex": 5,
+          "material": "shell_iron",
+          "indexedTriangles": 48
+        }
+      ],
+      "fixedFixturePrimitiveRows": [
+        {
+          "primitiveIndex": 6,
+          "material": "dark_timber",
+          "indexedTriangles": 84
+        },
+        {
+          "primitiveIndex": 7,
+          "material": "mirror",
+          "indexedTriangles": 24
+        },
+        {
+          "primitiveIndex": 8,
+          "material": "bronze",
+          "indexedTriangles": 3716
+        },
+        {
+          "primitiveIndex": 9,
+          "material": "amber_bulb",
+          "indexedTriangles": 1008
+        },
+        {
+          "primitiveIndex": 10,
+          "material": "steel",
+          "indexedTriangles": 400
+        },
+        {
+          "primitiveIndex": 11,
+          "material": "iron",
+          "indexedTriangles": 176
+        },
+        {
+          "primitiveIndex": 12,
+          "material": "deep_wine",
+          "indexedTriangles": 2160
+        },
+        {
+          "primitiveIndex": 13,
+          "material": "jade_ceramic",
+          "indexedTriangles": 1488
+        },
+        {
+          "primitiveIndex": 14,
+          "material": "cream_ceramic",
+          "indexedTriangles": 1632
+        },
+        {
+          "primitiveIndex": 15,
+          "material": "warm_timber",
+          "indexedTriangles": 36
+        },
+        {
+          "primitiveIndex": 16,
+          "material": "petrol_leather",
+          "indexedTriangles": 912
+        }
+      ],
+      "optionalShellIndexedTriangles": 416,
+      "fixedFixtureIndexedTriangles": 11636
+    }
+  ]
+}
