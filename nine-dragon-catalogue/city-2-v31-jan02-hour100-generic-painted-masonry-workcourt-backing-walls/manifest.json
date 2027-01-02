@@ -1,0 +1,18 @@
+{
+  "file": "three-painted-masonry-kite-workcourt-backing-wall-modules.glb",
+  "sha256": "b1087c867201b5b4554914f5336a07edea2c0490983b0769b08a42031a2d961f",
+  "bytes": 245444,
+  "triangles": 420,
+  "closedPositiveComponents": 35,
+  "materials": [
+    "aged-teal-limewash",
+    "faded-ochre-limewash",
+    "faded-indigo-limewash",
+    "old-fired-brick",
+    "aged-cast-plinth",
+    "deep-jade-glaze",
+    "weathered-cedar"
+  ],
+  "sourceNeutral": true,
+  "distinctDesignFamilies": 1
+}
