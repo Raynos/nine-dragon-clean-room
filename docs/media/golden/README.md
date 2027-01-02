@@ -8,14 +8,14 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 - [The whole cube](#the-whole-cube)
 - [Over Dragon Gate Square](#over-dragon-gate-square)
-- [The square from above](#the-square-from-above)
+- [The square in the rain](#the-square-in-the-rain)
 - [Under the wheels](#under-the-wheels)
 - [The far side of the dam](#the-far-side-of-the-dam)
 - [The city from the dam](#the-city-from-the-dam)
-- [Mills over the towers](#mills-over-the-towers)
+- [The roof over the towers](#the-roof-over-the-towers)
 - [The round gate](#the-round-gate)
-- [Tea in the evening](#tea-in-the-evening)
-- [A phoenix and a fish](#a-phoenix-and-a-fish)
+- [Tea for a whole hill](#tea-for-a-whole-hill)
+- [Where the kites come down](#where-the-kites-come-down)
 - [Under the Golden Carp](#under-the-golden-carp)
 - [The Golden Carp](#the-golden-carp)
 - [Bridges in the gorge](#bridges-in-the-gorge)
@@ -27,8 +27,14 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - [Under the coils](#under-the-coils)
 - [Arches on the quay](#arches-on-the-quay)
 - [White curtains](#white-curtains)
-- [Neon over black water](#neon-over-black-water)
+- [The noodle bar](#the-noodle-bar)
 - [One long table](#one-long-table)
+- [Rain on Kitchen Line](#rain-on-kitchen-line)
+- [Boats under the bridge](#boats-under-the-bridge)
+- [Gold rain](#gold-rain)
+- [The street over the water](#the-street-over-the-water)
+- [Where he begins](#where-he-begins)
+- [The lane at night](#the-lane-at-night)
 
 ## The whole cube
 
@@ -46,18 +52,18 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He stands on the tiled roof beside the red temple; under him the square with its stalls and lanterns, and behind it the arch of the high bridge.
+- **What:** From the eaves of the temple over its bamboo roof into the well of the square: lanterns in rows, a paper carp in the air, stalls round the edge, and the bridges behind.
 - **Where:** The temple's lower roof on Dragon Gate Square, 256 m up.
-- **Why:** The view that the title page shows.
+- **Why:** The square is a ring round a hole: from up here one sees both at once.
 
-## The square from above
+## The square in the rain
 
-<a href="square-from-above-p.jpg"><img src="square-from-above-p.jpg" height="180" alt="The square from above, portrait 402x874"></a> <a href="square-from-above-l.jpg"><img src="square-from-above-l.jpg" height="180" alt="The square from above, landscape 874x402"></a> <a href="square-from-above-d.jpg"><img src="square-from-above-d.jpg" height="180" alt="The square from above, desktop 1440x900"></a>
+<a href="square-from-above-p.jpg"><img src="square-from-above-p.jpg" height="180" alt="The square in the rain, portrait 402x874"></a> <a href="square-from-above-l.jpg"><img src="square-from-above-l.jpg" height="180" alt="The square in the rain, landscape 874x402"></a> <a href="square-from-above-d.jpg"><img src="square-from-above-d.jpg" height="180" alt="The square in the rain, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Dragon Gate Square as a lit floor among dark roofs, the gate in front, the temple behind, and the round tower beside it.
-- **Where:** From the air, 30 m over the square.
+- **What:** The square in the rain from over its gate: the temple with red lanterns, the round mosaic, stalls and an orange tree, and the paper dragon on its way round behind the roofs.
+- **Where:** From the air, 26 m over the square.
 - **Why:** One sees that the square is a deck on beams, with the city going on under it.
 
 ## Under the wheels
@@ -66,7 +72,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The iron legs and blades of a wind engine at the end of the street, and its red engine houses under a row of lanterns.
+- **What:** The iron legs of a wind engine stand over a timber walk, red cabins and lanterns on one side, gas bottles and stools on the other.
 - **Where:** Engine Row, 450 m up.
 - **Why:** The city's air and light are made on this street.
 
@@ -76,7 +82,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He walks along the parapet of the dam: a wall of lit windows on one side, the bay and the pink sky on the other.
+- **What:** A broad walk ends at a parapet: on the one side a wall of lit windows as high as one can see, on the other the evening sky, the far shore and the mountains.
 - **Where:** The dam on the north road, 250 m up.
 - **Why:** On one side of this road lies the whole city, and on the other nothing at all.
 
@@ -90,15 +96,15 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **Where:** The dam on the north road, looking in.
 - **Why:** People come here to look for their own window from outside.
 
-## Mills over the towers
+## The roof over the towers
 
-<a href="mills-p.jpg"><img src="mills-p.jpg" height="180" alt="Mills over the towers, portrait 402x874"></a> <a href="mills-l.jpg"><img src="mills-l.jpg" height="180" alt="Mills over the towers, landscape 874x402"></a> <a href="mills-d.jpg"><img src="mills-d.jpg" height="180" alt="Mills over the towers, desktop 1440x900"></a>
+<a href="mills-p.jpg"><img src="mills-p.jpg" height="180" alt="The roof over the towers, portrait 402x874"></a> <a href="mills-l.jpg"><img src="mills-l.jpg" height="180" alt="The roof over the towers, landscape 874x402"></a> <a href="mills-d.jpg"><img src="mills-d.jpg" height="180" alt="The roof over the towers, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A wooden mill wheel like an open fan behind him, the red legs of a mill tower, and the bay far below.
-- **Where:** The Four Towers' roofs, 466 m up.
-- **Why:** Whoever lives up here sees the whole city from the door.
+- **What:** A terrace on a roof: he stands at a brass viewer under a line of paper lanterns, an old woman on a bench behind him, and the next towers lie lower with all their windows lit.
+- **Where:** The Four Towers' roofs, 454 m up.
+- **Why:** The top of the city is where people come to sit and look down on it.
 
 ## The round gate
 
@@ -110,25 +116,25 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **Where:** Cloud Gardens, 412 m up.
 - **Why:** The way from the red bridge into the quietest place of the city.
 
-## Tea in the evening
+## Tea for a whole hill
 
-<a href="tea-hill-p.jpg"><img src="tea-hill-p.jpg" height="180" alt="Tea in the evening, portrait 402x874"></a> <a href="tea-hill-l.jpg"><img src="tea-hill-l.jpg" height="180" alt="Tea in the evening, landscape 874x402"></a> <a href="tea-hill-d.jpg"><img src="tea-hill-d.jpg" height="180" alt="Tea in the evening, desktop 1440x900"></a>
+<a href="tea-hill-p.jpg"><img src="tea-hill-p.jpg" height="180" alt="Tea for a whole hill, portrait 402x874"></a> <a href="tea-hill-l.jpg"><img src="tea-hill-l.jpg" height="180" alt="Tea for a whole hill, landscape 874x402"></a> <a href="tea-hill-d.jpg"><img src="tea-hill-d.jpg" height="180" alt="Tea for a whole hill, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A clipped hedge of tea along the balustrade, a pink sky behind the far towers, and the mast of a cable car.
+- **What:** A copper teapot as large as a hut pours without end into the hedges of the tea garden, with pines, old people at their work and the mountains behind.
 - **Where:** The Tea Terraces, 422 m up.
-- **Why:** The whole hill looks into the sun.
+- **Why:** The gardeners built their fountain in the shape of what they sell.
 
-## A phoenix and a fish
+## Where the kites come down
 
-<a href="kites-p.jpg"><img src="kites-p.jpg" height="180" alt="A phoenix and a fish, portrait 402x874"></a> <a href="kites-l.jpg"><img src="kites-l.jpg" height="180" alt="A phoenix and a fish, landscape 874x402"></a> <a href="kites-d.jpg"><img src="kites-d.jpg" height="180" alt="A phoenix and a fish, desktop 1440x900"></a>
+<a href="kites-p.jpg"><img src="kites-p.jpg" height="180" alt="Where the kites come down, portrait 402x874"></a> <a href="kites-l.jpg"><img src="kites-l.jpg" height="180" alt="Where the kites come down, landscape 874x402"></a> <a href="kites-d.jpg"><img src="kites-d.jpg" height="180" alt="Where the kites come down, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Two paper kites on poles over an empty street in the evening, a food stall lit behind them.
-- **Where:** Kite Roofs, 395 m up.
-- **Why:** The district flies what it makes: the kites show where the air rises.
+- **What:** Goldfish, hawks, bats and butterflies on lines across a yard, and two kite makers who bend over their tables in the last sun.
+- **Where:** Under Kite Roofs, 330 m up.
+- **Why:** What the wind takes from the roofs lands in this yard, and is mended here.
 
 ## Under the Golden Carp
 
@@ -156,7 +162,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Three bridges one over another in the violet haze of the gorge, and a wall of lit windows close beside them.
+- **What:** Three bridges one under the other in the violet haze of the gorge, and lit windows up both of its walls.
 - **Where:** In the western gorge, 150 m up.
 - **Why:** The districts are one place: he can walk from any of them into the next.
 
@@ -216,7 +222,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He walks under coils of incense that hang from the rock's roof, red at their ends, past little altars.
+- **What:** Coils of incense glow under the roof of the rock, and below them a tea shop with its door open lights the pillars, the shrines and a clay horse.
 - **Where:** Temple Street, 110 m up.
 - **Why:** From over the gorge this street is a slit of embers.
 
@@ -240,13 +246,13 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **Where:** The Noodle Yard at Riverside.
 - **Why:** The way to the makers leads between them.
 
-## Neon over black water
+## The noodle bar
 
-<a href="neon-in-the-water-p.jpg"><img src="neon-in-the-water-p.jpg" height="180" alt="Neon over black water, portrait 402x874"></a> <a href="neon-in-the-water-l.jpg"><img src="neon-in-the-water-l.jpg" height="180" alt="Neon over black water, landscape 874x402"></a> <a href="neon-in-the-water-d.jpg"><img src="neon-in-the-water-d.jpg" height="180" alt="Neon over black water, desktop 1440x900"></a>
+<a href="neon-in-the-water-p.jpg"><img src="neon-in-the-water-p.jpg" height="180" alt="The noodle bar, portrait 402x874"></a> <a href="neon-in-the-water-l.jpg"><img src="neon-in-the-water-l.jpg" height="180" alt="The noodle bar, landscape 874x402"></a> <a href="neon-in-the-water-d.jpg"><img src="neon-in-the-water-d.jpg" height="180" alt="The noodle bar, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He stands in the flooded hall between a concrete stair and a pier; a red fish, a yellow bowl and a white word for ice burn on the far side.
+- **What:** A white-tiled bar stands in black water, a red fish and a green word for noodles over it, tanks of fish behind, and a guest bent over his bowl.
 - **Where:** The Drowned Market, in the flooded round tower.
 - **Why:** The hall is nearly dark, and its few signs are what one steers by.
 
@@ -259,3 +265,63 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **What:** A long table under green shades and amber bulbs, a whole shift at its supper, their coats and helmets on the wall.
 - **Where:** First Station, under the river.
 - **Why:** Whoever kept the river's machines running eats here: the old power station became their dining room.
+
+## Rain on Kitchen Line
+
+<a href="wet-kitchens-p.jpg"><img src="wet-kitchens-p.jpg" height="180" alt="Rain on Kitchen Line, portrait 402x874"></a> <a href="wet-kitchens-l.jpg"><img src="wet-kitchens-l.jpg" height="180" alt="Rain on Kitchen Line, landscape 874x402"></a> <a href="wet-kitchens-d.jpg"><img src="wet-kitchens-d.jpg" height="180" alt="Rain on Kitchen Line, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A shower over the cooks' yard: signs in orange, blue and green, washing nobody took in, and lamplight in the wet stone.
+- **Where:** Kitchen Line, 250 m up.
+- **Why:** When it rains the paving shines, puddles take rings, and the stalls stay open.
+
+## Boats under the bridge
+
+<a href="pink-bridge-p.jpg"><img src="pink-bridge-p.jpg" height="180" alt="Boats under the bridge, portrait 402x874"></a> <a href="pink-bridge-l.jpg"><img src="pink-bridge-l.jpg" height="180" alt="Boats under the bridge, landscape 874x402"></a> <a href="pink-bridge-d.jpg"><img src="pink-bridge-d.jpg" height="180" alt="Boats under the bridge, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A covered bridge with a row of lit windows over black water, pink light on its arch, moored boats, lanterns on a line, and him up to the waist in the river.
+- **Where:** The river at Riverside, 64 m up.
+- **Why:** The river is the lowest street of the city, and it has traffic too.
+
+## Gold rain
+
+<a href="training-yard-p.jpg"><img src="training-yard-p.jpg" height="180" alt="Gold rain, portrait 402x874"></a> <a href="training-yard-l.jpg"><img src="training-yard-l.jpg" height="180" alt="Gold rain, landscape 874x402"></a> <a href="training-yard-d.jpg"><img src="training-yard-d.jpg" height="180" alt="Gold rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain falls gold through the lamps on a bare stone yard at the foot of the tower, with lanterns over the rail and a paper dragon behind the arches.
+- **Where:** The yard at the foot of the tower stair.
+- **Why:** The yard is for training, and nobody trains in this: for once he has it almost to himself.
+
+## The street over the water
+
+<a href="ring-street-p.jpg"><img src="ring-street-p.jpg" height="180" alt="The street over the water, portrait 402x874"></a> <a href="ring-street-l.jpg"><img src="ring-street-l.jpg" height="180" alt="The street over the water, landscape 874x402"></a> <a href="ring-street-d.jpg"><img src="ring-street-d.jpg" height="180" alt="The street over the water, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A green sign for tea, a pink one for wine, cooks at their windows, and both colours again on the worn paving.
+- **Where:** The ring street of the Drowned Market.
+- **Why:** The market drowned and the street round it stayed open.
+
+## Where he begins
+
+<a href="first-street-p.jpg"><img src="first-street-p.jpg" height="180" alt="Where he begins, portrait 402x874"></a> <a href="first-street-l.jpg"><img src="first-street-l.jpg" height="180" alt="Where he begins, landscape 874x402"></a> <a href="first-street-d.jpg"><img src="first-street-d.jpg" height="180" alt="Where he begins, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain on the market street at the edge of the well: awnings and fruit on the left, lanterns over the gap, the brass viewer on the rail, and paper carp in the air. On the desktop take the dragon dancers come past him.
+- **Where:** Dragon Gate Square, where the game sets him down.
+- **Why:** The first picture of the game has all of it in one street: trade, weather, a feast, and the drop beside it.
+
+## The lane at night
+
+<a href="night-market-p.jpg"><img src="night-market-p.jpg" height="180" alt="The lane at night, portrait 402x874"></a> <a href="night-market-l.jpg"><img src="night-market-l.jpg" height="180" alt="The lane at night, landscape 874x402"></a> <a href="night-market-d.jpg"><img src="night-market-d.jpg" height="180" alt="The lane at night, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A full lane under strings of bulbs: fish and fruit on both sides, a porter with his cart, and green, pink and amber from the signs in the wet paving.
+- **Where:** The Night Market, 226 m up.
+- **Why:** It is the busiest lane of the city, and he has to thread through it.
