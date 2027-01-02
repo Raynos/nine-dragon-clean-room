@@ -1,0 +1,192 @@
+[
+  {
+    "file": "three-grade-deep-quad-bay-cast-mineral-shear-cell-bearing-bank-with-full-roof-decks.glb",
+    "sha256": "e72ae33502b4fadf915c498e2c3f7609f68040a598b7a855eb0e56b2596ead38",
+    "components": 259,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7252,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -20.0,
+        0.0,
+        -10.679999999999998
+      ],
+      [
+        20.0,
+        37.989999999999995,
+        10.679999999999998
+      ]
+    ],
+    "bytes": 720640,
+    "roles": {
+      "common solid stone footing and true base floor slab": 1,
+      "complete massive parallel cast shear cell full-depth structural wall": 15,
+      "separate full height dark weather-resistant load-bearing outer wall edge": 30,
+      "large seated steel bearing splice and cast stone curb at exterior cell footing": 30,
+      "heavy upper steel slab seat node at exposed shear wall end": 30,
+      "broad integral mineral shear wall formwork rib": 120,
+      "actual full horizontal massive concrete cell deck and roof cap": 3,
+      "deep projecting mineral roof-deck fascia band": 6,
+      "short integrated steel underside rib above actual open clear bay": 24
+    }
+  },
+  {
+    "file": "long-four-grade-deep-shear-bearing-wing-with-recessed-occupied-room-bay-and-exterior-steel-deck-ties.glb",
+    "sha256": "22e35c47aa8aea39df99594aee437b01996f00c0dfb8dfe1234757b5a7db2334",
+    "components": 1221,
+    "componentClosedPositiveVolume": true,
+    "triangles": 19212,
+    "materialPrimitives": 21,
+    "bounds": [
+      [
+        -19.9,
+        0.0,
+        -8.615
+      ],
+      [
+        19.9,
+        49.25000000000001,
+        8.615
+      ]
+    ],
+    "bytes": 1748492,
+    "roles": {
+      "continuous heavy broad footing floor": 1,
+      "actual long deep vertical supporting perimeter shear wall bank": 16,
+      "weathered deep cast exterior support-wall end pier": 32,
+      "broad rusted fixed splice plate seated in mineral end": 32,
+      "full continuous deep bearing slab across all independent support walls": 4,
+      "full length old red steel exterior floor bearing web": 8,
+      "continuous heavy weathered longitudinal steel flange": 8,
+      "continuous heavy opaque wall foot substrate": 8,
+      "genuine recessed rectilinear occupied front and rear wall ports": 224,
+      "actual framed deeply inset opaque window closure": 448,
+      "genuine closed side room walls with actual opening recesses": 128,
+      "separate opaque room-side glazing and sill": 224,
+      "broad weathered floor separation spandrel": 16,
+      "complete continuous closed upper occupied floor plate": 8,
+      "long roof weather coping": 16,
+      "side roof weather coping": 16,
+      "short heavy exterior steel web stiffener": 24,
+      "actual open bay lateral bearing brace carried by shear bank": 8
+    }
+  },
+  {
+    "file": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
+    "sha256": "3764e34400014467ab6a854818d8c6d07926375ab69f9cd8d1dd81f16f207e71",
+    "components": 1330,
+    "componentClosedPositiveVolume": true,
+    "triangles": 19128,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -19.5,
+        0.0,
+        -8.15
+      ],
+      [
+        19.5,
+        37.17999999999999,
+        8.15
+      ]
+    ],
+    "bytes": 1761792,
+    "roles": {
+      "continuous deep mineral site-neutral podium foundation": 1,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 230,
+      "actual framed deeply inset opaque window closure": 476,
+      "genuine closed side room walls with actual opening recesses": 182,
+      "separate opaque room-side glazing and sill": 364,
+      "broad weathered floor separation spandrel": 10,
+      "complete continuous closed upper occupied floor plate": 4,
+      "long roof weather coping": 8,
+      "side roof weather coping": 8,
+      "actual tall deep roof-terrace separating structural mineral partition": 4,
+      "tall mineral exposed exterior partition weathering rib": 8,
+      "deep integral upper wing seat atop common podium": 3,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 24,
+      "balcony newel": 2
+    }
+  },
+  {
+    "file": "paired-opposed-lower-occupied-envelopes-with-shared-wide-upper-cross-room-over-true-passage.glb",
+    "sha256": "28fcad5c8b96468f2a1f63d126f5f80f01e53af5e0dbc17d5600d1d5f30e35dd",
+    "components": 616,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8800,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -13.8,
+        0.0,
+        -5.3
+      ],
+      [
+        13.8,
+        19.729999999999997,
+        5.3
+      ]
+    ],
+    "bytes": 988068,
+    "roles": {
+      "complete common foundation and exterior through-passage apron": 1,
+      "continuous heavy opaque wall foot substrate": 3,
+      "genuine recessed rectilinear occupied front and rear wall ports": 108,
+      "actual framed deeply inset opaque window closure": 224,
+      "genuine closed side room walls with actual opening recesses": 84,
+      "separate opaque room-side glazing and sill": 168,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 3,
+      "actual deep span longitudinal twin rusty steel transfer web": 2,
+      "actual broad lower transfer flange": 2,
+      "actual connected steel web stiffener at span support": 10,
+      "entire true full upper occupied room transfer deck": 1,
+      "long roof weather coping": 2,
+      "side roof weather coping": 2
+    }
+  },
+  {
+    "file": "wide-multi-grade-occupied-room-cassette-and-open-steel-bearing-frame-bank-with-stepped-shared-wall.glb",
+    "sha256": "78def6d9083f82e5db2a907c8cae26c1e4b7e20ac6987373ec8079693dcf7cdb",
+    "components": 880,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13216,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -16.6,
+        0.0,
+        -5.85
+      ],
+      [
+        16.6,
+        27.550000000000004,
+        5.85
+      ]
+    ],
+    "bytes": 1313732,
+    "roles": {
+      "complete support slab at local mounting datum": 1,
+      "massive existing-role generic closed rear wall core in colored structural course": 3,
+      "broad true open ledge cast bearing internal support": 3,
+      "tangible deep outer vertical iron cage bearing post": 18,
+      "actual inclined support between upper cage ledge and rear core": 18,
+      "large exposed transverse cassette upper bearer": 9,
+      "real fixed steel horizontal deep roof side-beam": 9,
+      "continuous heavy opaque wall foot substrate": 6,
+      "genuine recessed rectilinear occupied front and rear wall ports": 168,
+      "actual framed deeply inset opaque window closure": 336,
+      "genuine closed side room walls with actual opening recesses": 96,
+      "separate opaque room-side glazing and sill": 168,
+      "broad weathered floor separation spandrel": 12,
+      "complete continuous closed upper occupied floor plate": 6,
+      "long roof weather coping": 12,
+      "side roof weather coping": 12,
+      "continuous full broad cassette grade roof and floor plate": 3
+    }
+  }
+]

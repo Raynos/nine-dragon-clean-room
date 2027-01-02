@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "three-grade-deep-quad-bay-cast-mineral-shear-cell-bearing-bank-with-full-roof-decks.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -20.0,
+          0.0,
+          -10.679999999999998
+        ],
+        [
+          20.0,
+          37.989999999999995,
+          10.679999999999998
+        ]
+      ]
+    },
+    {
+      "file": "long-four-grade-deep-shear-bearing-wing-with-recessed-occupied-room-bay-and-exterior-steel-deck-ties.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -19.9,
+          0.0,
+          -8.615
+        ],
+        [
+          19.9,
+          49.25000000000001,
+          8.615
+        ]
+      ]
+    },
+    {
+      "file": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -19.5,
+          0.0,
+          -8.15
+        ],
+        [
+          19.5,
+          37.17999999999999,
+          8.15
+        ]
+      ]
+    },
+    {
+      "file": "paired-opposed-lower-occupied-envelopes-with-shared-wide-upper-cross-room-over-true-passage.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -13.8,
+          0.0,
+          -5.3
+        ],
+        [
+          13.8,
+          19.729999999999997,
+          5.3
+        ]
+      ]
+    },
+    {
+      "file": "wide-multi-grade-occupied-room-cassette-and-open-steel-bearing-frame-bank-with-stepped-shared-wall.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -16.6,
+          0.0,
+          -5.85
+        ],
+        [
+          16.6,
+          27.550000000000004,
+          5.85
+        ]
+      ]
+    }
+  ]
+}

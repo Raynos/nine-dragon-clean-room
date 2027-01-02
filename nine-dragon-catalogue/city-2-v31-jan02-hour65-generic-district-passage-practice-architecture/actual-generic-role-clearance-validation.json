@@ -1,0 +1,46 @@
+{
+  "scope": "Independent actual source-neutral model physical bearing, true volume contact, actual roof/route planes and protected local circulation. No source fit or actual city navigation/runtime claim.",
+  "models": [
+    {
+      "file": "tall-fixed-helical-tin-receiving-hall-and-mineral-pier.glb",
+      "bearingTests": 9,
+      "roleTests": 342,
+      "closedVolumeContactTests": 39,
+      "exposedPlaneTests": 184,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "complete-water-style-cut-practice-room-shell-and-clear-lane.glb",
+      "bearingTests": 9,
+      "roleTests": 194,
+      "closedVolumeContactTests": 2,
+      "exposedPlaneTests": 109,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "four-roofed-open-through-court-passage-cells.glb",
+      "bearingTests": 12,
+      "roleTests": 345,
+      "closedVolumeContactTests": 32,
+      "exposedPlaneTests": 169,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "paired-angled-industrial-through-cut-underpass-chambers.glb",
+      "bearingTests": 6,
+      "roleTests": 282,
+      "closedVolumeContactTests": 24,
+      "exposedPlaneTests": 154,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 36,
+  "roleTests": 1163,
+  "closedVolumeContactTests": 97,
+  "exposedPlaneTests": 616,
+  "failureCount": 0
+}

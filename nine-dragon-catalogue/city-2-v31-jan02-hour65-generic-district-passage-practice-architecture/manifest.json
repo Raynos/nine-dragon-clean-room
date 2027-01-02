@@ -1,0 +1,84 @@
+{
+  "scope": "Four independently authored static generic district-scale architecture assemblies, no original source fit, no functioning infrastructure.",
+  "distinctDesignFamilies": 4,
+  "triangles": 13268,
+  "bytes": 2839584,
+  "models": [
+    {
+      "file": "tall-fixed-helical-tin-receiving-hall-and-mineral-pier.glb",
+      "sha256": "f8723365993f75925fa6e4d93c275c38d5a008f4018a8e593c8b3510406a1275",
+      "triangles": 9596,
+      "bytes": 1207036,
+      "localBounds": [
+        [
+          -7.159999847412109,
+          -0.30000001192092896,
+          -6.260000228881836
+        ],
+        [
+          7.159999847412109,
+          19.0049991607666,
+          6.260000228881836
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "complete-water-style-cut-practice-room-shell-and-clear-lane.glb",
+      "sha256": "b173a4df450cc81bf0208f45c6d2c5a9509ee61387f10fde47ddd38805bfdda0",
+      "triangles": 732,
+      "bytes": 489172,
+      "localBounds": [
+        [
+          -4.050000190734863,
+          -0.30000001192092896,
+          -3.5799999237060547
+        ],
+        [
+          4.050000190734863,
+          3.869999885559082,
+          3.8399999141693115
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "four-roofed-open-through-court-passage-cells.glb",
+      "sha256": "7d9225d2ae518e22bd74ff456ff5bbe9d94c8651d8fdc2131f9eab9a26af2523",
+      "triangles": 1356,
+      "bytes": 541772,
+      "localBounds": [
+        [
+          -9.600000381469727,
+          -0.30000001192092896,
+          -8.300000190734863
+        ],
+        [
+          9.600000381469727,
+          4.949999809265137,
+          9.100000381469727
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "paired-angled-industrial-through-cut-underpass-chambers.glb",
+      "sha256": "0a0b5ed1c09d15cc3cdff3abb88a8ce2ec23994e0d2536905955a5ce305fc128",
+      "triangles": 1584,
+      "bytes": 601604,
+      "localBounds": [
+        [
+          -10.600000381469727,
+          -0.30000001192092896,
+          -6.5
+        ],
+        [
+          10.600000381469727,
+          4.199999809265137,
+          6.5
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}

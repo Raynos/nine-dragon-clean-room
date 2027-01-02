@@ -1,0 +1,46 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
+      "actualSHA256": "3764e34400014467ab6a854818d8c6d07926375ab69f9cd8d1dd81f16f207e71",
+      "exactCandidatePairChecks": 8204,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "long-four-grade-deep-shear-bearing-wing-with-recessed-occupied-room-bay-and-exterior-steel-deck-ties.glb",
+      "actualSHA256": "22e35c47aa8aea39df99594aee437b01996f00c0dfb8dfe1234757b5a7db2334",
+      "exactCandidatePairChecks": 9342,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "paired-opposed-lower-occupied-envelopes-with-shared-wide-upper-cross-room-over-true-passage.glb",
+      "actualSHA256": "28fcad5c8b96468f2a1f63d126f5f80f01e53af5e0dbc17d5600d1d5f30e35dd",
+      "exactCandidatePairChecks": 3896,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-grade-deep-quad-bay-cast-mineral-shear-cell-bearing-bank-with-full-roof-decks.glb",
+      "actualSHA256": "e72ae33502b4fadf915c498e2c3f7609f68040a598b7a855eb0e56b2596ead38",
+      "exactCandidatePairChecks": 4114,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "wide-multi-grade-occupied-room-cassette-and-open-steel-bearing-frame-bank-with-stepped-shared-wall.glb",
+      "actualSHA256": "78def6d9083f82e5db2a907c8cae26c1e4b7e20ac6987373ec8079693dcf7cdb",
+      "exactCandidatePairChecks": 6280,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "Four independent generic static visual architecture shells; no source data, original placement, photos or game installation. Two refined same families compared with prior held model version; total four designs only.",
+  "distinctNewFamilies": 4,
+  "canonicalTriangleTotal": 13268,
+  "canonicalGLBByteTotal": 2839584,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2509,
+      "sha256": "3305c0b2fa6a71909493a1c891acb260a835ac70e1fcbe443fd35ccae1f7dfa8"
+    },
+    {
+      "path": "actual-generic-role-clearance-validation.json",
+      "bytes": 1365,
+      "sha256": "dfb469dd6bebf462465685c359215a9f8923f44e94c402b1f371ad8d23ef6091"
+    },
+    {
+      "path": "actual-route-plane-overlap-validation.json",
+      "bytes": 1208,
+      "sha256": "426ddbd6e34a41f958f4545b92427da53317cd2f6bff0a33adafadbd0feeb6b9"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 8175,
+      "sha256": "15e473c4228526e8333697e7fb19adf3cbc9e7541083da38d2b185fec4a5fb41"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 61945,
+      "sha256": "5c913f6b25ea179a54bc044b39a032091f2cbaa1c2a8355ddbbfa5fe337fe626"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2187,
+      "sha256": "609bd7e8403a34317674b6ce58bbf9a97f56f068ec8770ef68015673490a9030"
+    },
+    {
+      "path": "models/complete-water-style-cut-practice-room-shell-and-clear-lane.glb",
+      "bytes": 489172,
+      "sha256": "b173a4df450cc81bf0208f45c6d2c5a9509ee61387f10fde47ddd38805bfdda0"
+    },
+    {
+      "path": "models/four-roofed-open-through-court-passage-cells.glb",
+      "bytes": 541772,
+      "sha256": "7d9225d2ae518e22bd74ff456ff5bbe9d94c8651d8fdc2131f9eab9a26af2523"
+    },
+    {
+      "path": "models/paired-angled-industrial-through-cut-underpass-chambers.glb",
+      "bytes": 601604,
+      "sha256": "0a0b5ed1c09d15cc3cdff3abb88a8ce2ec23994e0d2536905955a5ce305fc128"
+    },
+    {
+      "path": "models/tall-fixed-helical-tin-receiving-hall-and-mineral-pier.glb",
+      "bytes": 1207036,
+      "sha256": "f8723365993f75925fa6e4d93c275c38d5a008f4018a8e593c8b3510406a1275"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 10082,
+      "sha256": "5add9d3dda099790a098e18718cd7c6182de4967754a26fc6732f9d98e14a380"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 50659,
+      "sha256": "cd639168abe16eba2a03c5efff5b26f5fb7b931a6b8977e9f042bdc6f9f5d37d"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 18281,
+      "sha256": "3ee1ae085c379753ce50e4840736e6a1bfef8b1d1d913502ac0e032d16713831"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    },
+    {
+      "path": "verify_route_planes.py",
+      "bytes": 3386,
+      "sha256": "5c66a942e79668b3348fec9a1e0ed8dfab9397ae2db6d2312a7c8127253fde10"
+    }
+  ]
+}

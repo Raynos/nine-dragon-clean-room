@@ -1,0 +1,86 @@
+{
+  "scope": "Three independently authored complete static rooftop compound architecture systems. Original local design and procedural materials; exact actual binary and local guard proof, no source-world placement, no load engineering, collision/gameplay or integration claim.",
+  "newDesignFamilies": 3,
+  "triangleTotal": 45148,
+  "closedPositiveConstructionComponents": 2727,
+  "localOpeningAndRouteChecks": 64,
+  "actual3DBearingContactChecks": 236,
+  "totalGLBBytes": 5483436,
+  "models": [
+    {
+      "file": "01-vine-arbour-and-paired-low-water-reservoir-roof-court.glb",
+      "sha256": "55021bb7f9b0045f979fea893e84a5717f5a7a46a3e32952095469863c1314fe",
+      "bytes": 3607060,
+      "triangles": 32584,
+      "closedPositiveConstructionComponents": 1904,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "genericActual3DGeometricContactChecks": 47,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 26,
+      "localBoundsM": [
+        [
+          -8.673088073730469,
+          0.0,
+          -5.659999847412109
+        ],
+        [
+          8.5600004196167,
+          4.5234246253967285,
+          5.659999847412109
+        ]
+      ],
+      "actualBlenderIndependentFreshImportTriangleCount": 32584,
+      "actualExactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-four-occupied-roof-houses-stacked-with-central-stair-emergence.glb",
+      "sha256": "4b8103738d5231b847fa2a5b9bbea6b795e98714b68b5662bc3efe79091b8d78",
+      "bytes": 1277776,
+      "triangles": 10188,
+      "closedPositiveConstructionComponents": 689,
+      "genericLocalOpeningAndRouteChecks": 56,
+      "genericActual3DGeometricContactChecks": 138,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -10.859999656677246,
+          -1.8200000524520874,
+          -8.3100004196167
+        ],
+        [
+          10.859999656677246,
+          7.749860763549805,
+          8.3100004196167
+        ]
+      ],
+      "actualBlenderIndependentFreshImportTriangleCount": 10188,
+      "actualExactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-raised-hipped-roof-skylight-and-deep-ceramic-ritual-alcove.glb",
+      "sha256": "700328230fae8b65901a6a5a0787aec92fd1a18f5bbafe14af17e9e801d3667c",
+      "bytes": 598600,
+      "triangles": 2376,
+      "closedPositiveConstructionComponents": 134,
+      "genericLocalOpeningAndRouteChecks": 5,
+      "genericActual3DGeometricContactChecks": 51,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 24,
+      "localBoundsM": [
+        [
+          -8.15999984741211,
+          0.0,
+          -5.860000133514404
+        ],
+        [
+          8.15999984741211,
+          4.945950984954834,
+          5.860000133514404
+        ]
+      ],
+      "actualBlenderIndependentFreshImportTriangleCount": 2376,
+      "actualExactDuplicateCompleteComponents": 0
+    }
+  ]
+}

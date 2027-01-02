@@ -1,0 +1,122 @@
+[
+  {
+    "file": "three-grade-deep-quad-bay-cast-mineral-shear-cell-bearing-bank-with-full-roof-decks.glb",
+    "sha256": "e72ae33502b4fadf915c498e2c3f7609f68040a598b7a855eb0e56b2596ead38",
+    "triangles": 7252,
+    "bytes": 720640,
+    "materialPrimitives": 8,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.0,
+        0.0,
+        -10.680000305175781
+      ],
+      [
+        20.0,
+        37.9900016784668,
+        10.680000305175781
+      ]
+    ]
+  },
+  {
+    "file": "long-four-grade-deep-shear-bearing-wing-with-recessed-occupied-room-bay-and-exterior-steel-deck-ties.glb",
+    "sha256": "22e35c47aa8aea39df99594aee437b01996f00c0dfb8dfe1234757b5a7db2334",
+    "triangles": 19212,
+    "bytes": 1748492,
+    "materialPrimitives": 21,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.899999618530273,
+        0.0,
+        -8.614999771118164
+      ],
+      [
+        19.899999618530273,
+        49.25,
+        8.614999771118164
+      ]
+    ]
+  },
+  {
+    "file": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
+    "sha256": "3764e34400014467ab6a854818d8c6d07926375ab69f9cd8d1dd81f16f207e71",
+    "triangles": 19128,
+    "bytes": 1761792,
+    "materialPrimitives": 17,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.5,
+        0.0,
+        -8.149999618530273
+      ],
+      [
+        19.5,
+        37.18000030517578,
+        8.149999618530273
+      ]
+    ]
+  },
+  {
+    "file": "paired-opposed-lower-occupied-envelopes-with-shared-wide-upper-cross-room-over-true-passage.glb",
+    "sha256": "28fcad5c8b96468f2a1f63d126f5f80f01e53af5e0dbc17d5600d1d5f30e35dd",
+    "triangles": 8800,
+    "bytes": 988068,
+    "materialPrimitives": 17,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.800000190734863,
+        0.0,
+        -5.300000190734863
+      ],
+      [
+        13.800000190734863,
+        19.729999542236328,
+        5.300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "wide-multi-grade-occupied-room-cassette-and-open-steel-bearing-frame-bank-with-stepped-shared-wall.glb",
+    "sha256": "78def6d9083f82e5db2a907c8cae26c1e4b7e20ac6987373ec8079693dcf7cdb",
+    "triangles": 13216,
+    "bytes": 1313732,
+    "materialPrimitives": 20,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -16.600000381469727,
+        0.0,
+        -5.849999904632568
+      ],
+      [
+        16.600000381469727,
+        27.549999237060547,
+        5.849999904632568
+      ]
+    ]
+  }
+]

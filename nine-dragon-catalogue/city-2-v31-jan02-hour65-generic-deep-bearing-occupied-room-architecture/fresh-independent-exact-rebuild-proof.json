@@ -1,0 +1,42 @@
+{
+  "scope": "Actual independent all five fresh whole-file exact GLB proofs. Four V3 files are byte-identical V4 with one C witness-only addition freshly verified, and final V4 staggered fifth freshly reproduced. Original source data absent.",
+  "allFiveExact": true,
+  "totalGLBBytes": 6532724,
+  "models": [
+    {
+      "file": "three-grade-deep-quad-bay-cast-mineral-shear-cell-bearing-bank-with-full-roof-decks.glb",
+      "canonicalSHA256": "e72ae33502b4fadf915c498e2c3f7609f68040a598b7a855eb0e56b2596ead38",
+      "independentFreshSHA256": "e72ae33502b4fadf915c498e2c3f7609f68040a598b7a855eb0e56b2596ead38",
+      "bytes": 720640,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-four-grade-deep-shear-bearing-wing-with-recessed-occupied-room-bay-and-exterior-steel-deck-ties.glb",
+      "canonicalSHA256": "22e35c47aa8aea39df99594aee437b01996f00c0dfb8dfe1234757b5a7db2334",
+      "independentFreshSHA256": "22e35c47aa8aea39df99594aee437b01996f00c0dfb8dfe1234757b5a7db2334",
+      "bytes": 1748492,
+      "bitwiseExact": true
+    },
+    {
+      "file": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
+      "canonicalSHA256": "3764e34400014467ab6a854818d8c6d07926375ab69f9cd8d1dd81f16f207e71",
+      "independentFreshSHA256": "3764e34400014467ab6a854818d8c6d07926375ab69f9cd8d1dd81f16f207e71",
+      "bytes": 1761792,
+      "bitwiseExact": true
+    },
+    {
+      "file": "paired-opposed-lower-occupied-envelopes-with-shared-wide-upper-cross-room-over-true-passage.glb",
+      "canonicalSHA256": "28fcad5c8b96468f2a1f63d126f5f80f01e53af5e0dbc17d5600d1d5f30e35dd",
+      "independentFreshSHA256": "28fcad5c8b96468f2a1f63d126f5f80f01e53af5e0dbc17d5600d1d5f30e35dd",
+      "bytes": 988068,
+      "bitwiseExact": true
+    },
+    {
+      "file": "wide-multi-grade-occupied-room-cassette-and-open-steel-bearing-frame-bank-with-stepped-shared-wall.glb",
+      "canonicalSHA256": "78def6d9083f82e5db2a907c8cae26c1e4b7e20ac6987373ec8079693dcf7cdb",
+      "independentFreshSHA256": "78def6d9083f82e5db2a907c8cae26c1e4b7e20ac6987373ec8079693dcf7cdb",
+      "bytes": 1313732,
+      "bitwiseExact": true
+    }
+  ]
+}

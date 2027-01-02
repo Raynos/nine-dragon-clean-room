@@ -1,0 +1,7 @@
+# Five deep bearing and occupied architectural assemblies
+
+Five independent source-neutral modular GLBs: a three-grade deep four-bay open mineral shear-cell bank; a four-grade long bearing wing with staggered inset occupied room shells and iron deck ties; a broad occupied podium with stepped upper wings separated by deep bearing walls; two opposed occupied lower envelopes carrying a shared upper room cross-body over a genuine clear passage; and a wide three-grade staggered occupied room module bank with exposed steel front supports and solid colored rear core.
+
+These independent local designs use metre dimensions, Y up, and self-contained procedural embedded textures. Occupied room apertures use actual opaque, nonemissive generic inset closures. Opaque structural walls intentionally remain solid; no windows are invented on such surfaces.
+
+The receipts cover actual exported triangle apertures, true clear local slots and bearing witnesses, conservative connected-component nearest bounds, complete roof inset areas, every-orientation and upper-facing coplanarity, embedded material maps, and independent deterministic whole-file reproduction. Actual CPU isolated renders include five angles and 100/300m equivalent projected sizes. Upper framing verified actual first-hit geometry entirely within the image. No source geometry, source camera/scope identifiers, original layout, collision bindings or installation is included. Local checks are not game visibility, runtime-performance, source-world placement or structural engineering certification.

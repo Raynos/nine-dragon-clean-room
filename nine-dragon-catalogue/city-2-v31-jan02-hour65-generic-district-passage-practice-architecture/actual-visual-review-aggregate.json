@@ -1,0 +1,318 @@
+{
+  "scope": "Actual generic exported GLB approximate CPU embedded PBR and local geometric visibility, not native runtime or placement. Both image sets were inspected at actual model geometry. Photos not included in public payload.",
+  "orthographicViewCount": 20,
+  "perspectiveViewCount": 4,
+  "allCanonicalHashesMatch": true,
+  "visualJudgment": {
+    "helix": "Clean continuous sheet, rusted underslung bearing frames, real top receiver opening and broad lower approach. Outer support columns and roof remain complete from rear and underside. No mechanical operation modeled.",
+    "practice": "Coherent warm stone block and paneled side facing, contrasting teal relief rails, oxblood fixed cushions, clear tiled floor and enclosed rear. Complete static architecture shell, not furnished.",
+    "court": "Four colored sloping weather roofs with real open through sides, post/girder hierarchy and unobstructed central route.",
+    "cut": "Two complete angled opaque passage chambers with genuine two-end openings, terracotta dado visible on the actual inner wall face, teal capping, fixed bronze handrails and clear floor guides. Complete static architecture shell, not furnished."
+  },
+  "orthographic": [
+    {
+      "file": "tall-fixed-helical-tin-receiving-hall-and-mineral-pier.glb",
+      "sha256": "f8723365993f75925fa6e4d93c275c38d5a008f4018a8e593c8b3510406a1275",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 73232,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 11268,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 72651,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 73139,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 72509,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "complete-water-style-cut-practice-room-shell-and-clear-lane.glb",
+      "sha256": "b173a4df450cc81bf0208f45c6d2c5a9509ee61387f10fde47ddd38805bfdda0",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 137388,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 20920,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 132739,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 79121,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 142703,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "four-roofed-open-through-court-passage-cells.glb",
+      "sha256": "7d9225d2ae518e22bd74ff456ff5bbe9d94c8651d8fdc2131f9eab9a26af2523",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 49425,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 7522,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 50291,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 79464,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 52305,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "paired-angled-industrial-through-cut-underpass-chambers.glb",
+      "sha256": "0a0b5ed1c09d15cc3cdff3abb88a8ce2ec23994e0d2536905955a5ce305fc128",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 44242,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 6752,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 48682,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 73066,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 44546,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "interior": [
+    {
+      "file": "tall-fixed-helical-tin-receiving-hall-and-mineral-pier.glb",
+      "sha256": "f8723365993f75925fa6e4d93c275c38d5a008f4018a8e593c8b3510406a1275",
+      "view": "HELICAL RECEIVING HALL FROM LOWER WALK",
+      "eye": [
+        -5.5,
+        2.25,
+        4.9
+      ],
+      "aim": [
+        0,
+        8.9,
+        0
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 202513
+    },
+    {
+      "file": "complete-water-style-cut-practice-room-shell-and-clear-lane.glb",
+      "sha256": "b173a4df450cc81bf0208f45c6d2c5a9509ee61387f10fde47ddd38805bfdda0",
+      "view": "COMPLETE CUT PRACTICE ROOM FROM ENTRY",
+      "eye": [
+        0,
+        1.68,
+        3.5
+      ],
+      "aim": [
+        0,
+        1.42,
+        -2.0
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 529200
+    },
+    {
+      "file": "four-roofed-open-through-court-passage-cells.glb",
+      "sha256": "7d9225d2ae518e22bd74ff456ff5bbe9d94c8651d8fdc2131f9eab9a26af2523",
+      "view": "OPEN ROOFTOP COURT PASSAGE",
+      "eye": [
+        -5.0,
+        1.55,
+        -6.15
+      ],
+      "aim": [
+        -5.0,
+        1.58,
+        -1.6
+      ],
+      "fov": 81,
+      "actualVisiblePixels": 381153
+    },
+    {
+      "file": "paired-angled-industrial-through-cut-underpass-chambers.glb",
+      "sha256": "0a0b5ed1c09d15cc3cdff3abb88a8ce2ec23994e0d2536905955a5ce305fc128",
+      "view": "FULL INDUSTRIAL THROUGH-CUT FROM FRONT",
+      "eye": [
+        -5.08,
+        1.7,
+        3.15
+      ],
+      "aim": [
+        -5.8,
+        1.6,
+        -3.0
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 516197
+    }
+  ],
+  "exactPreviousGenericGeometryComparison": {
+    "unchangedTwoGLBHashes": true,
+    "practiceOldOrientedTrianglePositionAndMaterialRecordsRetained": 612,
+    "practiceAddedTriangles": 120,
+    "cutOldOrientedTrianglePositionAndMaterialRecordsRetained": 1296,
+    "cutOldMissingOnlySideTileVolumeTriangles": 48,
+    "cutNewTriangles": 288,
+    "zeroOtherOriginalGeometryMissing": true,
+    "scope": "Exact independently authored earlier generic geometry comparison, normalized signed zero only; not any game original geometry claim."
+  }
+}
