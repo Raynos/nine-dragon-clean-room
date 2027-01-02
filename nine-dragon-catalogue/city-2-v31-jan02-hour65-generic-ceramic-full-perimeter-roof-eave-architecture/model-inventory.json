@@ -1,0 +1,39 @@
+{
+  "scope": "One independent original source-neutral static architectural complete four-sided ceramic roof-eave system. Actual local binary geometry and local clearance and geometric contact checks only, no source placement, gameplay, or engineering claims.",
+  "newDesignFamilies": 1,
+  "triangleTotal": 21592,
+  "closedPositiveConstructionComponents": 1154,
+  "localOpeningAndRouteChecks": 5,
+  "actual3DBearingContactChecks": 554,
+  "totalGLBBytes": 2270272,
+  "models": [
+    {
+      "file": "01-complete-ceramic-roof-eave-ring-gilt-upturned-corners-and-bracketed-soffit.glb",
+      "sha256": "77e7c691213d90d92443bcf6404ed63b6f4d9358cf4e699d10d5b17285582d64",
+      "bytes": 2270272,
+      "triangles": 21592,
+      "closedPositiveConstructionComponents": 1154,
+      "genericLocalOpeningAndRouteChecks": 5,
+      "genericActual3DGeometricContactChecks": 554,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -12.271860122680664,
+          0.5199999809265137,
+          -15.869999885559082
+        ],
+        [
+          12.271860122680664,
+          3.7899999618530273,
+          15.869999885559082
+        ]
+      ],
+      "actualGeometryDigest": "d1d1eb7ad6930bbfae1e8645a5ba30ac34bc0dd4114d7530eeef312393e63338",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneFourAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

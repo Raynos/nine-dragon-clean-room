@@ -1,0 +1,5 @@
+# Complete glazed ceramic roof-eave perimeter
+
+One standalone, independently authored architectural component: four mitred jade-green glazed ceramic roof skirts with 396 individual formed tile strips, raised rolled ceramic seams, four restrained gilt corner returns, a continuous deep lacquer-red soffit and fascia, and 46 separate timber bracket groups. The central space remains physically open for a host roof. No building, moving machinery, existing design or source placement is implied.
+
+Actual binary geometry and Blender import verified: 21,592 triangles, 1,154 positive closed components, five clear local volumes and 554 tested positive geometric contact pairs. All exposed roof-like positive coplanar overlaps eliminated; six same-material sampled hidden intersections remain, not exposed roof cap conflicts. Twenty independently procedural self-contained PBR maps. No source data, world coordinates, source textures or external URI. Physical contacts are static visual geometry, not structural engineering.
