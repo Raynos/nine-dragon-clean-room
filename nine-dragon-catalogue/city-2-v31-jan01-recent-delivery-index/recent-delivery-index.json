@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1006,
+  "canonicalDesignFamilies": 1026,
   "optionalSameFamilyVariants": 161,
-  "standardGLBFilesInThisDeliveryIndex": 1167,
+  "standardGLBFilesInThisDeliveryIndex": 1187,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 1933619824,
-  "totalCanonicalSceneInstanceTriangles": 18741072,
+  "totalCanonicalBytes": 1979311552,
+  "totalCanonicalSceneInstanceTriangles": 19178064,
   "models": [
     {
       "name": "aged-vertical-cast-pier-relief-facing",
@@ -1824,6 +1824,34 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour65-generic-commercial-cellar-corner-merchant-housing-architecture/README.md"
     },
     {
+      "name": "complete-traditional-pressed-cake-mould-workroom",
+      "category": "complete-family-cake-mould-workroom",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-complete-family-cake-mould-workroom/models/complete-traditional-pressed-cake-mould-workroom.glb",
+      "gitBlobSHA": "101ff06f453eb68c624025e03defb207a608cc56",
+      "bytes": 3783712,
+      "indexedMeshTriangles": 26848,
+      "sceneInstanceTriangles": 26848,
+      "embeddedImageCount": 78,
+      "firstPublishedCommit": "3d8ecd965146f5fc1a97d537fe8501c57f021d3d",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-complete-family-cake-mould-workroom/README.md"
+    },
+    {
+      "name": "complete-open-crossing-vented-rooftop-keeper-workroom",
+      "category": "complete-roof-keeper-workroom",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-complete-roof-keeper-workroom/models/complete-open-crossing-vented-rooftop-keeper-workroom.glb",
+      "gitBlobSHA": "7f8908858f882feed4ece44bb2a95ab7467410af",
+      "bytes": 738292,
+      "indexedMeshTriangles": 4636,
+      "sceneInstanceTriangles": 4636,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-complete-roof-keeper-workroom/README.md"
+    },
+    {
       "name": "01-asymmetric-sheltered-cultivated-roof-terrace",
       "category": "compound-rooftop-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour60-generic-compound-rooftop-architecture/01-asymmetric-sheltered-cultivated-roof-terrace.glb",
@@ -2539,6 +2567,34 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour65-generic-dark-housing-backwall-crown-endwall-architecture/README.md"
     },
     {
+      "name": "complete-domestic-shadow-puppet-theatre-room",
+      "category": "darkroom-and-domestic-shadow-theatre-complete-rooms",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-darkroom-and-domestic-shadow-theatre-complete-rooms/models/complete-domestic-shadow-puppet-theatre-room.glb",
+      "gitBlobSHA": "bf403f1c74b24d2b427b5a83531043cb90b9a972",
+      "bytes": 1042804,
+      "indexedMeshTriangles": 6372,
+      "sceneInstanceTriangles": 6372,
+      "embeddedImageCount": 42,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-darkroom-and-domestic-shadow-theatre-complete-rooms/README.md"
+    },
+    {
+      "name": "complete-red-safelight-photographic-workroom",
+      "category": "darkroom-and-domestic-shadow-theatre-complete-rooms",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-darkroom-and-domestic-shadow-theatre-complete-rooms/models/complete-red-safelight-photographic-workroom.glb",
+      "gitBlobSHA": "aa54d091114bd25dd8261dafc6b091725562ce8a",
+      "bytes": 2102128,
+      "indexedMeshTriangles": 14448,
+      "sceneInstanceTriangles": 14448,
+      "embeddedImageCount": 69,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-darkroom-and-domestic-shadow-theatre-complete-rooms/README.md"
+    },
+    {
       "name": "continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls",
       "category": "deep-bearing-occupied-room-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour65-generic-deep-bearing-occupied-room-architecture/models/continuous-deep-mineral-occupied-estate-podium-with-three-stepped-upper-wings-and-parallel-bearing-walls.glb",
@@ -2954,6 +3010,20 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour37-generic-district-route-envelope-architecture/README.md"
+    },
+    {
+      "name": "complete-painted-division-timber-home-interior-with-upright-and-made-bed",
+      "category": "divided-story-home-complete-interior",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-divided-story-home-complete-interior/models/complete-painted-division-timber-home-interior-with-upright-and-made-bed.glb",
+      "gitBlobSHA": "919755c1f9735fe9b62b57813fe3862d76281b61",
+      "bytes": 2096664,
+      "indexedMeshTriangles": 17632,
+      "sceneInstanceTriangles": 17632,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "3d8ecd965146f5fc1a97d537fe8501c57f021d3d",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-divided-story-home-complete-interior/README.md"
     },
     {
       "name": "complete-rope-chandler-workshop-and-shopfront",
@@ -3543,6 +3613,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour71-generic-fluted-mineral-upper-core/README.md"
     },
     {
+      "name": "complete-four-aisle-triple-tier-cubby-residence-and-rear-tiled-wash-suite",
+      "category": "four-aisle-bunk-residence-and-wash-suite",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-four-aisle-bunk-residence-and-wash-suite/models/complete-four-aisle-triple-tier-cubby-residence-and-rear-tiled-wash-suite.glb",
+      "gitBlobSHA": "4fafb8f16064779c57427f0f73f088283d3e5b2f",
+      "bytes": 2803532,
+      "indexedMeshTriangles": 21628,
+      "sceneInstanceTriangles": 21628,
+      "embeddedImageCount": 60,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-four-aisle-bunk-residence-and-wash-suite/README.md"
+    },
+    {
       "name": "monumental-four-face-station-clock-pole-and-case",
       "category": "four-face-historic-clock-landmark-housing",
       "assetKind": "structural",
@@ -3555,6 +3639,20 @@
       "firstPublishedCommit": "9d667946ebcab564c9a972be652b4b1b2a3599c7",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour70-generic-four-face-historic-clock-landmark-housing/README.md"
+    },
+    {
+      "name": "four-bearing-pier-open-pedestrian-hall-and-four-sided-occupied-upper-residence",
+      "category": "four-pier-open-hall-and-upper-residence",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-four-pier-open-hall-and-upper-residence/models/four-bearing-pier-open-pedestrian-hall-and-four-sided-occupied-upper-residence.glb",
+      "gitBlobSHA": "b7b59913c246dfbda1f4e769a59f4ef0adca6133",
+      "bytes": 2184332,
+      "indexedMeshTriangles": 15064,
+      "sceneInstanceTriangles": 15064,
+      "embeddedImageCount": 60,
+      "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-four-pier-open-hall-and-upper-residence/README.md"
     },
     {
       "name": "four-sided-heavily-weathered-occupied-corner-housing-with-true-recesses-and-layered-roof-silhouettes",
@@ -9132,6 +9230,48 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
     },
     {
+      "name": "curved-jade-market-fishing-vessel-with-woven-hoop-canopy-and-open-deck",
+      "category": "market-vessel-salvage-lookout-and-railway-coach",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/models/curved-jade-market-fishing-vessel-with-woven-hoop-canopy-and-open-deck.glb",
+      "gitBlobSHA": "9a8f3f8d30fa5a81e70ab82c8da6822654ef9e2a",
+      "bytes": 2113584,
+      "indexedMeshTriangles": 30848,
+      "sceneInstanceTriangles": 30848,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/README.md"
+    },
+    {
+      "name": "eighteen-metre-green-steel-intercity-railway-coach-with-flat-service-roof",
+      "category": "market-vessel-salvage-lookout-and-railway-coach",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/models/eighteen-metre-green-steel-intercity-railway-coach-with-flat-service-roof.glb",
+      "gitBlobSHA": "9ea2099f29ee78925af7a87ac6a00dfb7b1a1a49",
+      "bytes": 2885480,
+      "indexedMeshTriangles": 38488,
+      "sceneInstanceTriangles": 38488,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/README.md"
+    },
+    {
+      "name": "eleven-step-salvage-hill-and-six-spoke-cast-flywheel-lookout",
+      "category": "market-vessel-salvage-lookout-and-railway-coach",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/models/eleven-step-salvage-hill-and-six-spoke-cast-flywheel-lookout.glb",
+      "gitBlobSHA": "0b05a54e552117c0180cdc9618dba8151e73c6f1",
+      "bytes": 5106196,
+      "indexedMeshTriangles": 80804,
+      "sceneInstanceTriangles": 80804,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-market-vessel-salvage-lookout-and-railway-coach/README.md"
+    },
+    {
       "name": "long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays",
       "category": "market-yard-boundary-workshop-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour50-generic-market-yard-boundary-workshop-architecture/models/long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb",
@@ -9338,6 +9478,34 @@
       "firstPublishedCommit": "66d7fad9acc105722432c654ce74db3e79518c47",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour58-generic-mineral-civic-edge-and-rim-architecture/README.md"
+    },
+    {
+      "name": "occupied-old-house-solid-endwall-facing",
+      "category": "mineral-endwall-and-opaque-arcade-strip",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/models/occupied-old-house-solid-endwall-facing.glb",
+      "gitBlobSHA": "194bda6a4aa6666adbe155b85c343e2e01eb773a",
+      "bytes": 482532,
+      "indexedMeshTriangles": 1676,
+      "sceneInstanceTriangles": 1676,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/README.md"
+    },
+    {
+      "name": "old-arcade-opaque-vertical-wall-strip",
+      "category": "mineral-endwall-and-opaque-arcade-strip",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/models/old-arcade-opaque-vertical-wall-strip.glb",
+      "gitBlobSHA": "666f64bf7a56316948b5be1ae66046062a19127a",
+      "bytes": 567520,
+      "indexedMeshTriangles": 1508,
+      "sceneInstanceTriangles": 1508,
+      "embeddedImageCount": 10,
+      "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/README.md"
     },
     {
       "name": "monumental-moulded-stone-roof-ledge-fascia",
@@ -9578,6 +9746,20 @@
       "firstPublishedCommit": "717b703abdc42b52a1d4de51f618f5bad1ad6854",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour71-generic-narrow-masonry-weather-loggias/README.md"
+    },
+    {
+      "name": "nine-level-alternating-open-steel-gallery-stack-with-recessed-courts-and-occupied-wing-envelope",
+      "category": "nine-tier-open-steel-gallery-stack",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-nine-tier-open-steel-gallery-stack/models/nine-level-alternating-open-steel-gallery-stack-with-recessed-courts-and-occupied-wing-envelope.glb",
+      "gitBlobSHA": "33de417f0aaa5b4bc1895bc7ec5381dd4c10a6dd",
+      "bytes": 4442984,
+      "indexedMeshTriangles": 56620,
+      "sceneInstanceTriangles": 56620,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-nine-tier-open-steel-gallery-stack/README.md"
     },
     {
       "name": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments",
@@ -10490,6 +10672,34 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour66-generic-period-tea-service-furniture-room-kit/README.md"
     },
     {
+      "name": "deep-industrial-gate-hall-with-six-column-lattice-and-open-damaged-roof-panels",
+      "category": "pillared-dye-hall-and-industrial-gate-hall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-pillared-dye-hall-and-industrial-gate-hall/models/deep-industrial-gate-hall-with-six-column-lattice-and-open-damaged-roof-panels.glb",
+      "gitBlobSHA": "8744306d80e7febf858da778fe69f5cc3697476d",
+      "bytes": 747272,
+      "indexedMeshTriangles": 5184,
+      "sceneInstanceTriangles": 5184,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-pillared-dye-hall-and-industrial-gate-hall/README.md"
+    },
+    {
+      "name": "monumental-pillared-dye-hall-with-open-southern-lightwell-and-long-suspended-cloth-galleries",
+      "category": "pillared-dye-hall-and-industrial-gate-hall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-pillared-dye-hall-and-industrial-gate-hall/models/monumental-pillared-dye-hall-with-open-southern-lightwell-and-long-suspended-cloth-galleries.glb",
+      "gitBlobSHA": "f089173be82a7c1d317bd09444fb0f5e16641119",
+      "bytes": 2274552,
+      "indexedMeshTriangles": 25280,
+      "sceneInstanceTriangles": 25280,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-pillared-dye-hall-and-industrial-gate-hall/README.md"
+    },
+    {
       "name": "deep-pillared-mineral-bearing-hall-with-protected-arch-access",
       "category": "pillared-hall-grillage-offset-flight",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour67-generic-pillared-hall-grillage-offset-flight/models/deep-pillared-mineral-bearing-hall-with-protected-arch-access.glb",
@@ -11175,6 +11385,20 @@
       "firstPublishedCommit": "f7a00354c66ca8a3febd516e2570d502c9da4ba1",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour70-generic-rain-tea-civic-landmark-architecture/README.md"
+    },
+    {
+      "name": "closed-shallow-cliffside-dwelling-row-with-backed-timber-fronts-and-real-supports",
+      "category": "raised-shallow-cliffside-dwelling-row",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-raised-shallow-cliffside-dwelling-row/models/closed-shallow-cliffside-dwelling-row-with-backed-timber-fronts-and-real-supports.glb",
+      "gitBlobSHA": "6ca9eb4a1edefdfcfa8081be7480f38a8a6f6d3c",
+      "bytes": 1512748,
+      "indexedMeshTriangles": 8040,
+      "sceneInstanceTriangles": 8040,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-raised-shallow-cliffside-dwelling-row/README.md"
     },
     {
       "name": "double-pedestal-wooden-office-desk-with-six-letter-cubbies",
@@ -13667,6 +13891,48 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour67-generic-treadle-textile-hall-furnishings/README.md"
     },
     {
+      "name": "01-twin-deep-vertical-occupied-slab-banks-with-central-tier-service-court-and-asymmetric-ribbed-roof-crowns",
+      "category": "twin-slab-nested-radial-and-bracketed-timber-housing",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/01-twin-deep-vertical-occupied-slab-banks-with-central-tier-service-court-and-asymmetric-ribbed-roof-crowns.glb",
+      "gitBlobSHA": "00b201f86ed86c057f79ecb931d871fdcbd0d485",
+      "bytes": 5066044,
+      "indexedMeshTriangles": 42988,
+      "sceneInstanceTriangles": 42988,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/README.md"
+    },
+    {
+      "name": "02-nested-double-radial-occupied-banks-with-stepped-roof-and-outer-weather-galleries",
+      "category": "twin-slab-nested-radial-and-bracketed-timber-housing",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/02-nested-double-radial-occupied-banks-with-stepped-roof-and-outer-weather-galleries.glb",
+      "gitBlobSHA": "3979cb862b6a1429c0c3ff2c9857ccfe68086411",
+      "bytes": 2408368,
+      "indexedMeshTriangles": 15228,
+      "sceneInstanceTriangles": 15228,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/README.md"
+    },
+    {
+      "name": "03-three-adjacent-bracket-mounted-timber-room-stacks-and-irregular-ribbed-metal-crowns",
+      "category": "twin-slab-nested-radial-and-bracketed-timber-housing",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/03-three-adjacent-bracket-mounted-timber-room-stacks-and-irregular-ribbed-metal-crowns.glb",
+      "gitBlobSHA": "11b4ec290bad876a823a4c5612cf214d31bd33c2",
+      "bytes": 1375808,
+      "indexedMeshTriangles": 7780,
+      "sceneInstanceTriangles": 7780,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-twin-slab-nested-radial-and-bracketed-timber-housing/README.md"
+    },
+    {
       "name": "linked-floating-market-pontoon-shelter-arcade",
       "category": "urban-architecture-assemblies",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-urban-architecture-assemblies/models/linked-floating-market-pontoon-shelter-arcade.glb",
@@ -14353,6 +14619,20 @@
       "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-wet-stone-platform-rock-cut-shaft/README.md"
+    },
+    {
+      "name": "complete-windowless-red-timber-recreation-salon-with-clear-center-and-perimeter-pool-tables",
+      "category": "windowless-red-timber-recreation-salon",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-windowless-red-timber-recreation-salon/models/complete-windowless-red-timber-recreation-salon-with-clear-center-and-perimeter-pool-tables.glb",
+      "gitBlobSHA": "784e539cfe01fddc12bab1d18a76a0de1042f727",
+      "bytes": 1957176,
+      "indexedMeshTriangles": 15920,
+      "sceneInstanceTriangles": 15920,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "2fe79a15c94e1214ba9c93eda134a0c31a811287",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-windowless-red-timber-recreation-salon/README.md"
     },
     {
       "name": "deep-multi-tier-caged-service-ledge-and-open-apertures",
