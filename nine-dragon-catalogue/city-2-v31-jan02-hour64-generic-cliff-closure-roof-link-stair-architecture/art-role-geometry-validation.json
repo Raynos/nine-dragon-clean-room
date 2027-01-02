@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual local GLB architecture roles, bearing, opaque screen, routes, roof planes, and true dual material volumes. No source fit or functional engineering claim.",
+  "models": [
+    {
+      "file": "monumental-ribbed-iron-arch-end-closure.glb",
+      "bearingTests": 9,
+      "roleTests": 393,
+      "closedVolumeContactTests": 10,
+      "exposedPlaneTests": 0,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "rigid-ascending-roof-link-with-splayed-bearing-struts.glb",
+      "bearingTests": 12,
+      "roleTests": 264,
+      "closedVolumeContactTests": 10,
+      "exposedPlaneTests": 134,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "tall-alternating-cliff-stair-and-bearing-landings.glb",
+      "bearingTests": 15,
+      "roleTests": 942,
+      "closedVolumeContactTests": 63,
+      "exposedPlaneTests": 444,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 36,
+  "roleTests": 1599,
+  "failureCount": 0,
+  "closedVolumeContactTests": 83,
+  "exposedPlaneTests": 578
+}

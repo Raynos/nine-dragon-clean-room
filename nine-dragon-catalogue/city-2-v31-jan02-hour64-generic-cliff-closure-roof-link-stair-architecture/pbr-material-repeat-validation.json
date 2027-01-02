@@ -1,0 +1,437 @@
+{
+  "scope": "Independent embedded periodic PBR maps.",
+  "materials": {
+    "end_arch_wet": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_arch_mineral": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_arch_lime": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_sheet_green": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_sheet_rust": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_sheet_blue": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_ribs": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "end_rivet": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_base": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_cast": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_platform": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_tread": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_worn": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_iron_oxide": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_timber": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rise_iron_green": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_wet_foot": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_timber_dark": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_strap": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_ground": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_floor_pale": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_oxide": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_iron_green": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "stair_tread_gold": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    }
+  }
+}

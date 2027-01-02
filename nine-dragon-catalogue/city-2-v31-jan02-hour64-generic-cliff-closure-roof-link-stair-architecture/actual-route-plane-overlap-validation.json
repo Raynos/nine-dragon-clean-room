@@ -1,0 +1,20 @@
+{
+  "scope": "Actual local top walk/landing surface horizontal triangle pair clipping. Distinct from approximate projected bounding boxes, rejects any positive coplanar overlap >2mm2.",
+  "models": [
+    {
+      "file": "rigid-ascending-roof-link-with-splayed-bearing-struts.glb",
+      "actualHorizontalSurfaceTriangles": 136,
+      "actualCandidatePairIntersections": 68,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    },
+    {
+      "file": "tall-alternating-cliff-stair-and-bearing-landings.glb",
+      "actualHorizontalSurfaceTriangles": 292,
+      "actualCandidatePairIntersections": 146,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    }
+  ],
+  "failureCount": 0
+}

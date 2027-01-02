@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static generic architectural support assemblies, no source fit, no dynamic machinery or navigation guarantee.",
+  "distinctDesignFamilies": 3,
+  "triangles": 31640,
+  "bytes": 3566192,
+  "models": [
+    {
+      "file": "monumental-ribbed-iron-arch-end-closure.glb",
+      "sha256": "70f036a3c551e09ceaeb8cbb23743e36b95b65ffa774afd01e3334920a5ec1a1",
+      "triangles": 5644,
+      "bytes": 841516,
+      "localBounds": [
+        [
+          -15.600000381469727,
+          -0.30000001192092896,
+          -2.549999952316284
+        ],
+        [
+          15.600000381469727,
+          31.399999618530273,
+          2.549999952316284
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "rigid-ascending-roof-link-with-splayed-bearing-struts.glb",
+      "sha256": "6a67241f403974ebc3da81d1e482197c36e068527ac1ccb04f78f95b3c1aebf0",
+      "triangles": 4960,
+      "bytes": 769040,
+      "localBounds": [
+        [
+          -16.68000030517578,
+          -0.30000001192092896,
+          -2.75
+        ],
+        [
+          16.68000030517578,
+          13.373466491699219,
+          2.75
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "tall-alternating-cliff-stair-and-bearing-landings.glb",
+      "sha256": "12e3282de5c5f96a4baa95bb1c2ca2536f9446199452569310e58d5b023c574d",
+      "triangles": 21036,
+      "bytes": 1955636,
+      "localBounds": [
+        [
+          -5.150000095367432,
+          -0.30000001192092896,
+          -4.860000133514404
+        ],
+        [
+          4.949999809265137,
+          26.45061683654785,
+          4.099999904632568
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

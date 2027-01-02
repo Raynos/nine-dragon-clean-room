@@ -1,0 +1,179 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "monumental-ribbed-iron-arch-end-closure.glb",
+      "sha256": "70f036a3c551e09ceaeb8cbb23743e36b95b65ffa774afd01e3334920a5ec1a1",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 136213,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 20773,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 127829,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 53910,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 129682,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "rigid-ascending-roof-link-with-splayed-bearing-struts.glb",
+      "sha256": "6a67241f403974ebc3da81d1e482197c36e068527ac1ccb04f78f95b3c1aebf0",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 47328,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 7239,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 53574,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 37892,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 54583,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "tall-alternating-cliff-stair-and-bearing-landings.glb",
+      "sha256": "12e3282de5c5f96a4baa95bb1c2ca2536f9446199452569310e58d5b023c574d",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 55969,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 8568,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 56182,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 67050,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 57054,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "visualReview": "PASS",
+  "actualReviewObservations": [
+    "Closed monumental mineral arch + aged teal and rust-height sheet closure with actual deep side and rear bearing ribs.",
+    "Long rigid rising red/stringer timber route visibly rests on two end masses and two splayed bearing pairs; exposed full steps and top plates are complete.",
+    "Tall timber and red-oxide staggered alternating flights, complete supports, open routes and rear mineral blade articulated with grounded coping and broad relief. No bare flat test backside."
+  ]
+}
