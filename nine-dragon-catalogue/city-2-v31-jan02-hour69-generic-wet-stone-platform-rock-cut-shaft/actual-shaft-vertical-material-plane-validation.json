@@ -1,0 +1,7 @@
+{
+  "scope": "Actual full shaft binary vertical same-plane clipping for distinct bearing/ledge cap/floor material pairs; zero positive overlap above 2mm\u00b2.",
+  "verticalSurfaceTriangles": 200,
+  "verticalCandidatePairClips": 0,
+  "failureCount": 0,
+  "failures": []
+}

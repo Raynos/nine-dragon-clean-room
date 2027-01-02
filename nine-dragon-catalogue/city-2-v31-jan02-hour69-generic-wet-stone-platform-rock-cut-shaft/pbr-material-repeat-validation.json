@@ -1,0 +1,344 @@
+{
+  "yard_foundation": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_core": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_mortar": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_paver_slate": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_paver_warm": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_paver_buff": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_paver_pale": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_edge": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_ceramic": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_coping": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "yard_iron": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_cast": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_wet": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_stone": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_rock": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_wall": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_tile": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_yoke": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain_iron": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  }
+}

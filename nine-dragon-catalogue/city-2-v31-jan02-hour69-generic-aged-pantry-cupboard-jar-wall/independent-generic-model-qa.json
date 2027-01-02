@@ -1,0 +1,30 @@
+{
+  "scope": "Generic independent local GLB geometry verification, no source placement/data.",
+  "models": [
+    {
+      "model": "full-red-wood-pantry-cabinet-and-four-open-wall-shelves.glb",
+      "designFamily": "full-red-wood-pantry-cabinet-and-four-open-wall-shelves",
+      "geometrySHA256": "858faef2b51a1895963ae3d0bc3c62a51f920b3f67e329d24b7f3998a8fba2a0",
+      "actualLocalBounds": [
+        [
+          -1.1449999809265137,
+          0.0,
+          -0.33500000834465027
+        ],
+        [
+          1.1449999809265137,
+          2.390000104904175,
+          0.33500000834465027
+        ]
+      ],
+      "triangles": 4416,
+      "materials": 8,
+      "embeddedImages": 16,
+      "minNormalFaceDot": 0.9999999808192586,
+      "minimumTriangleAreaM2": 6.600630001178296e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "eb5654d03116c7cbd425dec500d9bce07d2549de705ee67d77c7010eb28eed26"
+    }
+  ]
+}

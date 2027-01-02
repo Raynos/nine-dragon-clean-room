@@ -1,0 +1,7 @@
+{
+  "scope": "Actual full platform binary vertical same-plane clipping for distinct bearing/foundation material pairs; zero positive overlap above 2mm\u00b2.",
+  "verticalSurfaceTriangles": 104,
+  "verticalCandidatePairClips": 0,
+  "failureCount": 0,
+  "failures": []
+}

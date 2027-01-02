@@ -1,0 +1,177 @@
+{
+  "scope": "Actual exported independent model CPU visual review; no source placement or engine screenshot.",
+  "exterior": {
+    "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+    "models": [
+      {
+        "file": "long-irregular-wet-stone-civic-platform-and-bearing-edge.glb",
+        "sha256": "1e55f24685edd43fdec44734300e7e82e8e6e6bdf2964e3d80325608ae443f50",
+        "views": [
+          {
+            "view": "FRONT NEAR",
+            "visiblePixels": 63411,
+            "cameraLook": [
+              0.3,
+              0.16,
+              1
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "SAME ANGLE FAR",
+            "visiblePixels": 9681,
+            "cameraLook": [
+              0.3,
+              0.16,
+              1
+            ],
+            "fit": 0.34
+          },
+          {
+            "view": "REAR",
+            "visiblePixels": 52914,
+            "cameraLook": [
+              0.48,
+              0.21,
+              -1
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "EXPOSED TOP",
+            "visiblePixels": 72960,
+            "cameraLook": [
+              0.22,
+              1,
+              0.19
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "ACTUAL LOWER APPROACH",
+            "visiblePixels": 74287,
+            "cameraLook": [
+              0.22,
+              -0.15,
+              1
+            ],
+            "fit": 0.87
+          }
+        ]
+      },
+      {
+        "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+        "sha256": "dab22d4a5a84d94071a8fb9dd427ce2ba20c878f21fb09dc8c0e6179245e8308",
+        "views": [
+          {
+            "view": "FRONT NEAR",
+            "visiblePixels": 69170,
+            "cameraLook": [
+              0.3,
+              0.16,
+              1
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "SAME ANGLE FAR",
+            "visiblePixels": 10513,
+            "cameraLook": [
+              0.3,
+              0.16,
+              1
+            ],
+            "fit": 0.34
+          },
+          {
+            "view": "REAR",
+            "visiblePixels": 71719,
+            "cameraLook": [
+              0.48,
+              0.21,
+              -1
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "EXPOSED TOP",
+            "visiblePixels": 72182,
+            "cameraLook": [
+              0.22,
+              1,
+              0.19
+            ],
+            "fit": 0.87
+          },
+          {
+            "view": "ACTUAL LOWER APPROACH",
+            "visiblePixels": 67540,
+            "cameraLook": [
+              0.22,
+              -0.15,
+              1
+            ],
+            "fit": 0.87
+          }
+        ]
+      }
+    ]
+  },
+  "completeShaftPerspective": {
+    "scope": "Actual complete exported generic GLB local perspective views; near plane clipping only; no source placement.",
+    "views": [
+      {
+        "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+        "sha256": "dab22d4a5a84d94071a8fb9dd427ce2ba20c878f21fb09dc8c0e6179245e8308",
+        "view": "ACTUAL SHAFT UPPER HEAD",
+        "eye": [
+          -0.4,
+          26.6,
+          -3.18
+        ],
+        "aim": [
+          -2.2,
+          8.0,
+          2.0
+        ],
+        "fov": 91,
+        "actualVisiblePixels": 379850
+      },
+      {
+        "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+        "sha256": "dab22d4a5a84d94071a8fb9dd427ce2ba20c878f21fb09dc8c0e6179245e8308",
+        "view": "ACTUAL LOW FOOT AND ASCENT",
+        "eye": [
+          1.8,
+          2.35,
+          3.3
+        ],
+        "aim": [
+          -3.7,
+          16.8,
+          0.0
+        ],
+        "fov": 91,
+        "actualVisiblePixels": 372248
+      },
+      {
+        "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+        "sha256": "dab22d4a5a84d94071a8fb9dd427ce2ba20c878f21fb09dc8c0e6179245e8308",
+        "view": "ACTUAL MID LEDGE AND LADDER",
+        "eye": [
+          0.85,
+          12.7,
+          2.7
+        ],
+        "aim": [
+          -3.75,
+          11.5,
+          0.1
+        ],
+        "fov": 89,
+        "actualVisiblePixels": 379850
+      }
+    ]
+  },
+  "visualReview": "Both models personally inspected across five actual exterior views each and three true full-geometry interior views of the shaft. Prior repetitive paving and rock bands were corrected, and actual cap/bearing sideface overlaps eliminated. The shaft external cut form is not a building or exposed city silhouette; interior view is the relevant architecture. No source fit, game placement, playability or engineering certification."
+}

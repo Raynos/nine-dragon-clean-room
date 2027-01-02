@@ -1,0 +1,2 @@
+# Period full pantry furniture
+One independently authored source-neutral static visual fixture family: a broad four-door red-wood cupboard with continuous countertop and four empty open wall shelves, including restrained aged brass handles and real wood joinery. Geometry is in metres, with independently authored material maps and closed independent components. No original source item, jar, contents, text, prop, room, material, source data, source placement, collision, or game script is included. No game activation or physical functionality.

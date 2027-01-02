@@ -1,0 +1,122 @@
+{
+  "scope": "Four independent original source-neutral complete local architectural mass systems. Actual binary independent positive closed components / aperture guard SAT, local floor unions, local supporting contacts and separation checks. Not engineering or actual source fit, collision, gameplay, or installation.",
+  "textureScope": "Original 192\u00d7192 embedded PNG albedo, tangent normal and ORM for each separately authored material. Architectural meter-scale local repeats, aged rust/clay and ochre, slate-blue wet mineral, muted jade repair and dark steel.",
+  "models": [
+    {
+      "file": "01-paired-deep-wing-and-slim-tall-masonry-volume.glb",
+      "sha256": "6a0161252663240588dc52649642c0272dd9d8a174d5a4493fbc5eca7789d90c",
+      "bytes": 2060364,
+      "actualTriangleCount": 7100,
+      "geometryNormalizedByTranslationSHA256": "a149984f8004b2b1d6413632683f3115e2e72c36050a3c454cc107ed1106b8b0",
+      "actualClosedPositiveVolumeComponents": 591,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.9343400154147048e-08,
+      "localApertureGuards": 80,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -10.020000457763672,
+          -11.40999984741211,
+          0.0
+        ],
+        [
+          11.270000457763672,
+          14.819999694824219,
+          32.150001525878906
+        ]
+      ],
+      "status": "PASS",
+      "actualGalleryDoorFloorUnionAndBearingChecks": 8,
+      "actualUpperVolumeOrButtedFloorPartitionChecks": 1,
+      "actualOpenCourtRoofOrRecessedTerraceFloorChecks": 1
+    },
+    {
+      "file": "02-long-deep-occupied-slab-and-two-receding-roof-wings.glb",
+      "sha256": "e563092301602906f551ef2fe4cf9168ee9fb597daacdba06605c90b6ea1e8c0",
+      "bytes": 2016760,
+      "actualTriangleCount": 7692,
+      "geometryNormalizedByTranslationSHA256": "7b2eba852699cfb273ef037f3b1a729c4df474bfbfeb2c515f162f93366f36a4",
+      "actualClosedPositiveVolumeComponents": 641,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.976614627530182e-08,
+      "localApertureGuards": 95,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -20.440000534057617,
+          -6.699999809265137,
+          0.0
+        ],
+        [
+          20.440000534057617,
+          5.739999771118164,
+          26.190000534057617
+        ]
+      ],
+      "status": "PASS",
+      "actualGalleryDoorFloorUnionAndBearingChecks": 6,
+      "actualUpperVolumeOrButtedFloorPartitionChecks": 2,
+      "actualOpenCourtRoofOrRecessedTerraceFloorChecks": 1
+    },
+    {
+      "file": "03-tall-deep-terraced-inset-arcade-and-heavy-mineral-side.glb",
+      "sha256": "2e4c593a0bf2eca9e200b07403cdb641a9a2f5e6aa0277e1e0bcc5ce8726410f",
+      "bytes": 1460768,
+      "actualTriangleCount": 3960,
+      "geometryNormalizedByTranslationSHA256": "632eb6585fa719e0a73298bf17640f6e6d545e596e4c97b7f1e7461232f4acf3",
+      "actualClosedPositiveVolumeComponents": 330,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 41,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -4.840000152587891,
+          -5.980000019073486,
+          0.0
+        ],
+        [
+          5.079999923706055,
+          5.980000019073486,
+          29.290000915527344
+        ]
+      ],
+      "status": "PASS",
+      "actualGalleryDoorFloorUnionAndBearingChecks": 0,
+      "actualUpperVolumeOrButtedFloorPartitionChecks": 0,
+      "actualOpenCourtRoofOrRecessedTerraceFloorChecks": 8
+    },
+    {
+      "file": "04-open-vertical-court-and-two-unequal-occupied-wings.glb",
+      "sha256": "34fac81babc862cb01eda6fd247cbde23f049c06bfe9f960dd6b2c93f6b0176f",
+      "bytes": 1662064,
+      "actualTriangleCount": 5084,
+      "geometryNormalizedByTranslationSHA256": "7f27af35023126707f5c44f1956afeacd784cbb99b7c989af448a254ea090f42",
+      "actualClosedPositiveVolumeComponents": 423,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 47,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -6.150000095367432,
+          -6.429999828338623,
+          0.0
+        ],
+        [
+          6.150000095367432,
+          6.349999904632568,
+          19.81999969482422
+        ]
+      ],
+      "status": "PASS",
+      "actualGalleryDoorFloorUnionAndBearingChecks": 0,
+      "actualUpperVolumeOrButtedFloorPartitionChecks": 8,
+      "actualOpenCourtRoofOrRecessedTerraceFloorChecks": 1
+    }
+  ]
+}

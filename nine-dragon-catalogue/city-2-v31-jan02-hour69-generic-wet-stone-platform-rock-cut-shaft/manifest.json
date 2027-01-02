@@ -1,0 +1,46 @@
+{
+  "scope": "Two original source-neutral local static civil architectural studies in freely chosen metres; no source geometry, placement, engineering certification or function.",
+  "distinctDesignFamilies": 2,
+  "triangles": 19232,
+  "bytes": 2606504,
+  "models": [
+    {
+      "file": "long-irregular-wet-stone-civic-platform-and-bearing-edge.glb",
+      "sha256": "1e55f24685edd43fdec44734300e7e82e8e6e6bdf2964e3d80325608ae443f50",
+      "triangles": 10320,
+      "bytes": 1525344,
+      "localBounds": [
+        [
+          -8.450064659118652,
+          -0.30000001192092896,
+          -19.5
+        ],
+        [
+          8.50316047668457,
+          1.8200000524520874,
+          19.5
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+      "sha256": "dab22d4a5a84d94071a8fb9dd427ce2ba20c878f21fb09dc8c0e6179245e8308",
+      "triangles": 8912,
+      "bytes": 1081160,
+      "localBounds": [
+        [
+          -7.1543145179748535,
+          -0.30000001192092896,
+          -7.2323408126831055
+        ],
+        [
+          7.152067184448242,
+          30.93000030517578,
+          7.240207672119141
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

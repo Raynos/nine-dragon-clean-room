@@ -1,0 +1,28 @@
+{
+  "scope": "Actual local static geometry: full paved circulation, true material bearing contact, shaft clear vertical volume, actual four ledges and lower/upper complete portal routes. No source fit, gameplay or engineering certification.",
+  "models": [
+    {
+      "file": "long-irregular-wet-stone-civic-platform-and-bearing-edge.glb",
+      "bearingTests": 65,
+      "roleTests": 803,
+      "closedVolumeContactTests": 39,
+      "exposedPlaneTests": 377,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+      "bearingTests": 99,
+      "roleTests": 307,
+      "closedVolumeContactTests": 8,
+      "exposedPlaneTests": 81,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 164,
+  "roleTests": 1110,
+  "closedVolumeContactTests": 47,
+  "exposedPlaneTests": 458,
+  "failureCount": 0
+}
