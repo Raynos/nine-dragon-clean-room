@@ -1,0 +1,98 @@
+{
+  "scope": "Independent ray checks through actual local binary, independent generic models not registered source placement. Contact between component bodies may overlap intentionally where fixed Joinery applies.",
+  "models": [
+    {
+      "file": "tall-four-reversing-curved-flight-mineral-treads-with-tile-caps-and-undertread-bearers.glb",
+      "sha256": "a91789294f756a13d07fe46bd84f2bcaf2acff84ae070f6b314841bed8d55626",
+      "checks": {
+        "full closed ceramic tread cap": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 264
+        },
+        "actual paired undertread iron bearer": {
+          "clear": 0,
+          "blocked": 176,
+          "surfaceHit": 0
+        },
+        "no new obstruction above tread": {
+          "clear": 88,
+          "blocked": 0,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    },
+    {
+      "file": "eight-unequal-flat-weathered-roof-caps-and-diagonal-gapped-plank-link.glb",
+      "sha256": "6801daca644e49d4f7dc2deb1ae24f6cba15747847747dc1c262db3f0675c2a6",
+      "checks": {
+        "flat closed roof cap top": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 72
+        },
+        "clear walking roof top": {
+          "clear": 8,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "preserved missing north courtyard": {
+          "clear": 12,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "individual gapped plank top": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 36
+        },
+        "clear central plank-link walk route": {
+          "clear": 1,
+          "blocked": 0,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    },
+    {
+      "file": "paired-stepped-ridge-catch-net-structure-and-northern-return-with-six-approach-gaps.glb",
+      "sha256": "1e4ba986694fd1e9b731c6b6a135478ebdcb6a17148b5c1371ec2d958ef42923",
+      "checks": {
+        "clear original-role gangway interruption": {
+          "clear": 72,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "real transverse lattice rope": {
+          "clear": 0,
+          "blocked": 20,
+          "surfaceHit": 0
+        },
+        "actual open lattice interstice": {
+          "clear": 20,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "continuous bearing arm below net": {
+          "clear": 0,
+          "blocked": 56,
+          "surfaceHit": 0
+        },
+        "north return longitudinal weave": {
+          "clear": 0,
+          "blocked": 1,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    }
+  ],
+  "passed": true
+}

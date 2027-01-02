@@ -1,0 +1,5 @@
+# Original urban room envelope and circulation models
+
+Three independently exported GLBs: two related complete room-envelope designs (a smaller mineral-faced trade envelope and larger glazed tile apartment envelope with different portal dimensions) and one perforated U-return stairway family. All are representative generic local-metre designs, +Y up. Two genuinely open entry portals, closed rear vent housing, actual geometric roof seams, embedded weathered PBR and a complete two-flight stair with 20 real tread surfaces, open lattice screen and landing. Models have no private scene source data, no runtime logic or fixture geometry, and are **not installed game assets**. The enclosed room designs are empty architecture shells for separate furniture and dressing work.
+
+Run `python build.py`, followed by `python verify.py` with NumPy and Pillow. This verifies closed oriented edge components, direct ray clearances/hits, PBR textures, valid indices and finite geometry. Asset verification does not establish gameplay traversal, collision fit, integration or in-game image quality. No production-ready claim.

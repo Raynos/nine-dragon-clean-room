@@ -1,0 +1,23 @@
+{
+  "scope": "Independent deterministic regenerate source-neutral GLB payloads. All raw binaries identical.",
+  "models": [
+    {
+      "file": "old-glazed-tile-demo-apartment-open-envelope.glb",
+      "sha256": "0cf1cb29c37b0c029cf6a81e4d7ec7ff2d7215017cce3c5ade78c67a1ab75394",
+      "bytes": 976548,
+      "byteIdenticalRebuild": true
+    },
+    {
+      "file": "old-mineral-hardware-workshop-open-envelope.glb",
+      "sha256": "9a22dea7bdf774e742513f74d377f7ad66212a94a7e8f56cd923f6dc447dc3ef",
+      "bytes": 790960,
+      "byteIdenticalRebuild": true
+    },
+    {
+      "file": "perforated-two-flight-urban-transfer-stair.glb",
+      "sha256": "116b245496bc3cf75ec10c98ca1b73bcf8a7f8f8f007b782d5b3f6290d0b4746",
+      "bytes": 1104416,
+      "byteIdenticalRebuild": true
+    }
+  ]
+}

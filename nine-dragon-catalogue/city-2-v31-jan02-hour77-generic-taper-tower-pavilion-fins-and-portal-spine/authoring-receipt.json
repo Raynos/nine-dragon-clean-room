@@ -1,0 +1,151 @@
+[
+  {
+    "file": "twin-stepped-tapered-mineral-transfer-tower-and-double-crossheads.glb",
+    "sha256": "81c6cf50db46605267d05653a0f1219216b200f0747b7894474d012e01656a71",
+    "components": 212,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5936,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -6.5,
+        0.0,
+        -2.68
+      ],
+      [
+        6.5,
+        53.94,
+        2.68
+      ]
+    ],
+    "bytes": 582652,
+    "roles": {
+      "mineral footing": 6,
+      "dark waterline ceramic collar": 6,
+      "continuous broad bearing pier": 6,
+      "stepped bearing head": 6,
+      "corner mineral pilaster": 24,
+      "casting joint shallow belt": 32,
+      "casting joint side belt": 32,
+      "solid monumental paired-pier crosshead": 2,
+      "crosshead ochre edge fascia": 4,
+      "cast crosshead seam plate": 12,
+      "deep riveted bearing shoe": 16,
+      "dark bolted shoe head": 64,
+      "upper isolated support saddle": 2
+    }
+  },
+  {
+    "file": "raised-four-sided-service-pavilion-with-deep-steel-bearing-plinth-and-ceramic-crown.glb",
+    "sha256": "1a5c179d82f16b33a4ec6e55486855521b9cf2ed28438dd9f2e4e4afe97002f6",
+    "components": 137,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3836,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -4.775,
+        0.0,
+        -4.105
+      ],
+      [
+        4.775,
+        8.285,
+        4.105
+      ]
+    ],
+    "bytes": 477776,
+    "roles": {
+      "opaque stepped cast foundation": 1,
+      "deep raised oxidized steel plinth": 1,
+      "bearing block front face band": 2,
+      "vertical stiffener on raised plinth": 10,
+      "bearing block return band": 2,
+      "thick weathered sill wall": 4,
+      "deep mineral upper lintel": 4,
+      "solid window jamb": 10,
+      "fully closed recessed smoke glazing": 10,
+      "deep patinated mullion": 30,
+      "anchored recessed window rail": 30,
+      "projecting wet ceramic sill": 10,
+      "closed shallow warm blind": 6,
+      "last solid bearing jamb": 4,
+      "aged ceramic lower plinth strip": 4,
+      "deep upper copper drip line": 4,
+      "closed upper mineral roof slab": 1,
+      "roof edge oxidized flashing": 2,
+      "roof side flashing": 2
+    }
+  },
+  {
+    "file": "three-storey-deep-buttress-fin-bank-and-inward-offset-bearing-returns.glb",
+    "sha256": "487add01f94fff3d326384b279c0f0f1495b2e13e949bd31bead3734fa720503",
+    "components": 100,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2672,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -4.45,
+        -0.9,
+        -9.465
+      ],
+      [
+        11.8,
+        49.4,
+        9.465
+      ]
+    ],
+    "bytes": 334444,
+    "roles": {
+      "deep mineral compression fin": 12,
+      "vertical fin edge dark mineral batten": 24,
+      "weathered course collar": 24,
+      "separate offset fin-side structural return": 12,
+      "caps to broad fin": 4,
+      "large weathered steel transfer cap": 12,
+      "footing beam tie": 4,
+      "steel inclined fin bearing strut": 4,
+      "steel return secondary tie": 4
+    }
+  },
+  {
+    "file": "four-level-stepped-mineral-sidewall-and-open-column-portal-spine.glb",
+    "sha256": "94a2685f4f2f56cf92da1446dbf4891bf54cb4e5f775fc479333e20e42153a52",
+    "components": 152,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4256,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -8.85,
+        0.0,
+        -3.405
+      ],
+      [
+        6.99,
+        61.019999999999996,
+        3.245
+      ]
+    ],
+    "bytes": 409008,
+    "roles": {
+      "mineral footing": 4,
+      "dark waterline ceramic collar": 4,
+      "continuous broad bearing pier": 4,
+      "stepped bearing head": 4,
+      "corner mineral pilaster": 16,
+      "casting joint shallow belt": 18,
+      "casting joint side belt": 18,
+      "enclosing deep shear wall": 4,
+      "narrow perpendicular wall return": 4,
+      "overhead clear portal lintel": 4,
+      "wide damp lower wall plinth": 8,
+      "upper wall rim stripe": 8,
+      "tall mineral wall rib": 36,
+      "asymmetric deep bearing slab": 4,
+      "exterior edge band": 4,
+      "separate edge shoe underside": 12
+    }
+  }
+]

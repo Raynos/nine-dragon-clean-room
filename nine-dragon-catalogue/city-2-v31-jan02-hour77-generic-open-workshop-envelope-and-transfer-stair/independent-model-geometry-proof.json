@@ -1,0 +1,203 @@
+[
+  {
+    "file": "old-mineral-hardware-workshop-open-envelope.glb",
+    "sha256": "9a22dea7bdf774e742513f74d377f7ad66212a94a7e8f56cd923f6dc447dc3ef",
+    "triangles": 4672,
+    "closedOrientedComponents": 73,
+    "positiveVolumeMinimumM3": 6.350018074072161e-05,
+    "minTriangleAreaM2": 9.716346103989929e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "actualClearOpeningProbes": 775,
+    "actualSolidHitProbes": 122,
+    "embeddedMaterials": [
+      {
+        "name": "mottled_old_limestone",
+        "roughness": 0.93,
+        "metallic": 0,
+        "mapSHA256": [
+          "a8b3ab8af977da85cdf574a47fac112c7c9e401009256793ae5950a388100c5a",
+          "f7e2420cfe5f29e53691ec19fd9c21196dd22b10efade93459402fd48e40ef4c"
+        ]
+      },
+      {
+        "name": "oxidised_green_corrugated_sheet",
+        "roughness": 0.82,
+        "metallic": 0.39,
+        "mapSHA256": [
+          "dc00208b1cf64e91868c82f9d9205fe3b136611558f7ff60f7110608bcae717c",
+          "0031709be6c6e6416bb3226fac1db8b8d050a9e898e2160cfe286372bbfa97da"
+        ]
+      },
+      {
+        "name": "worn_dark_steel_floor",
+        "roughness": 0.88,
+        "metallic": 0.49,
+        "mapSHA256": [
+          "ba05ef25473ee8a361e7c4ed9ca401dbc4bda3931b294396ffed9d85d94b85e1",
+          "aea588470cae29a8cef14beac1a970622bd71c77b84485a1ad1fcc48970a56b3"
+        ]
+      },
+      {
+        "name": "old_iron_vent_louvers",
+        "roughness": 0.79,
+        "metallic": 0.45,
+        "mapSHA256": [
+          "11af3a7daaceadc19d0342c9e7ffab62975acc7bc6a406ec771ff3d60240cd08",
+          "45924a5a5619331be9a099722fa3cc1ec567f2a330506c38914924fdcdc0f0e6"
+        ]
+      },
+      {
+        "name": "sage_glazed_iron_trim",
+        "roughness": 0.75,
+        "metallic": 0.3,
+        "mapSHA256": [
+          "e0a54bf6a2cfbf053dd935e6a914e8c190e02c1ec08e14ac3dcc0d5f26392bdc",
+          "93816fdc104b7dbed7158d91e4be54d447376e4c209be005d2f49830f3b7c858"
+        ]
+      },
+      {
+        "name": "hot_cast_steel_edge",
+        "roughness": 0.69,
+        "metallic": 0.58,
+        "mapSHA256": [
+          "6cbb632df595c6fadd9ad6e72925c0bd06121035f59fa83259542bdb84856840",
+          "78fb397c4e1765338a5cf8baf570ab9c1173e93f42cbb0a7f46ae6fad4bfc552"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "old-glazed-tile-demo-apartment-open-envelope.glb",
+    "sha256": "0cf1cb29c37b0c029cf6a81e4d7ec7ff2d7215017cce3c5ade78c67a1ab75394",
+    "triangles": 5760,
+    "closedOrientedComponents": 90,
+    "positiveVolumeMinimumM3": 6.35001807407216e-05,
+    "minTriangleAreaM2": 9.715601204431561e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "actualClearOpeningProbes": 775,
+    "actualSolidHitProbes": 140,
+    "embeddedMaterials": [
+      {
+        "name": "weathered_cream_tile",
+        "roughness": 0.86,
+        "metallic": 0,
+        "mapSHA256": [
+          "dcb6ae6903f0c005c3176f8fdc93e98f6e8d23b5aa42c664123f9f47e749f288",
+          "56273fb9350d76147ccec46e35250edff8a8993689a4ebca21c6a8553ac8d477"
+        ]
+      },
+      {
+        "name": "oxidised_green_corrugated_sheet",
+        "roughness": 0.82,
+        "metallic": 0.39,
+        "mapSHA256": [
+          "dc00208b1cf64e91868c82f9d9205fe3b136611558f7ff60f7110608bcae717c",
+          "0031709be6c6e6416bb3226fac1db8b8d050a9e898e2160cfe286372bbfa97da"
+        ]
+      },
+      {
+        "name": "worn_dark_steel_floor",
+        "roughness": 0.88,
+        "metallic": 0.49,
+        "mapSHA256": [
+          "ba05ef25473ee8a361e7c4ed9ca401dbc4bda3931b294396ffed9d85d94b85e1",
+          "aea588470cae29a8cef14beac1a970622bd71c77b84485a1ad1fcc48970a56b3"
+        ]
+      },
+      {
+        "name": "old_iron_vent_louvers",
+        "roughness": 0.79,
+        "metallic": 0.45,
+        "mapSHA256": [
+          "11af3a7daaceadc19d0342c9e7ffab62975acc7bc6a406ec771ff3d60240cd08",
+          "45924a5a5619331be9a099722fa3cc1ec567f2a330506c38914924fdcdc0f0e6"
+        ]
+      },
+      {
+        "name": "mottled_old_limestone",
+        "roughness": 0.93,
+        "metallic": 0,
+        "mapSHA256": [
+          "a8b3ab8af977da85cdf574a47fac112c7c9e401009256793ae5950a388100c5a",
+          "f7e2420cfe5f29e53691ec19fd9c21196dd22b10efade93459402fd48e40ef4c"
+        ]
+      },
+      {
+        "name": "warm_ochre_door_trim",
+        "roughness": 0.75,
+        "metallic": 0.28,
+        "mapSHA256": [
+          "a9a7a084b8b7df70e4c8e981610e74376a3acafaf7cf458c1b01a7372090785f",
+          "6e1733fca44ca9bc57a3e1bca29b47a12bf0b5bbbf900d3e7614d800b2bc30b2"
+        ]
+      },
+      {
+        "name": "hot_cast_steel_edge",
+        "roughness": 0.69,
+        "metallic": 0.58,
+        "mapSHA256": [
+          "6cbb632df595c6fadd9ad6e72925c0bd06121035f59fa83259542bdb84856840",
+          "78fb397c4e1765338a5cf8baf570ab9c1173e93f42cbb0a7f46ae6fad4bfc552"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "perforated-two-flight-urban-transfer-stair.glb",
+    "sha256": "116b245496bc3cf75ec10c98ca1b73bcf8a7f8f8f007b782d5b3f6290d0b4746",
+    "triangles": 9312,
+    "closedOrientedComponents": 151,
+    "positiveVolumeMinimumM3": 0.0004863776176449548,
+    "minTriangleAreaM2": 9.716539471635128e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "actualClearOpeningProbes": 200,
+    "actualSolidHitProbes": 261,
+    "embeddedMaterials": [
+      {
+        "name": "worn_dark_steel_floor",
+        "roughness": 0.88,
+        "metallic": 0.49,
+        "mapSHA256": [
+          "ba05ef25473ee8a361e7c4ed9ca401dbc4bda3931b294396ffed9d85d94b85e1",
+          "aea588470cae29a8cef14beac1a970622bd71c77b84485a1ad1fcc48970a56b3"
+        ]
+      },
+      {
+        "name": "moist_grey_stair_tread",
+        "roughness": 0.92,
+        "metallic": 0.0,
+        "mapSHA256": [
+          "f24793295cb1a691965fef70e084f119fd9353382f9106785b4a5ab4313c5bf5",
+          "85af222925dd3b410969c03131fba2c0f37c384c56fabd5240e200c3ccf6d830"
+        ]
+      },
+      {
+        "name": "hot_cast_steel_edge",
+        "roughness": 0.69,
+        "metallic": 0.58,
+        "mapSHA256": [
+          "6cbb632df595c6fadd9ad6e72925c0bd06121035f59fa83259542bdb84856840",
+          "78fb397c4e1765338a5cf8baf570ab9c1173e93f42cbb0a7f46ae6fad4bfc552"
+        ]
+      },
+      {
+        "name": "old_iron_vent_louvers",
+        "roughness": 0.79,
+        "metallic": 0.45,
+        "mapSHA256": [
+          "11af3a7daaceadc19d0342c9e7ffab62975acc7bc6a406ec771ff3d60240cd08",
+          "45924a5a5619331be9a099722fa3cc1ec567f2a330506c38914924fdcdc0f0e6"
+        ]
+      },
+      {
+        "name": "sage_glazed_iron_trim",
+        "roughness": 0.75,
+        "metallic": 0.3,
+        "mapSHA256": [
+          "e0a54bf6a2cfbf053dd935e6a914e8c190e02c1ec08e14ac3dcc0d5f26392bdc",
+          "93816fdc104b7dbed7158d91e4be54d447376e4c209be005d2f49830f3b7c858"
+        ]
+      }
+    ]
+  }
+]

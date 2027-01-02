@@ -1,0 +1,68 @@
+{
+  "scope": "Three representative source-neutral generic original GLB envelopes, embedded PBR materials, no source data or installations.",
+  "models": [
+    {
+      "file": "old-mineral-hardware-workshop-open-envelope.glb",
+      "sha256": "9a22dea7bdf774e742513f74d377f7ad66212a94a7e8f56cd923f6dc447dc3ef",
+      "triangles": 4672,
+      "materials": 6,
+      "localBounds": [
+        [
+          -1.7200000286102295,
+          -0.18000000715255737,
+          -3.700000047683716
+        ],
+        [
+          1.7200000286102295,
+          2.700000047683716,
+          0.1120000034570694
+        ]
+      ],
+      "bytes": 790960,
+      "role": "limestone-workshop",
+      "description": "Complete source-neutral open entrance envelope with real non-solid doorway, enclosed roof and floor, sheet-metal sides, opaque original-style vent, period weathered finish. No fixtures or source data."
+    },
+    {
+      "file": "old-glazed-tile-demo-apartment-open-envelope.glb",
+      "sha256": "0cf1cb29c37b0c029cf6a81e4d7ec7ff2d7215017cce3c5ade78c67a1ab75394",
+      "triangles": 5760,
+      "materials": 7,
+      "localBounds": [
+        [
+          -2.319999933242798,
+          -0.18000000715255737,
+          -4.599999904632568
+        ],
+        [
+          2.319999933242798,
+          2.8399999141693115,
+          0.1120000034570694
+        ]
+      ],
+      "bytes": 976548,
+      "role": "glazed-apartment",
+      "description": "Complete source-neutral open entrance envelope with real non-solid doorway, enclosed roof and floor, sheet-metal sides, opaque original-style vent, period weathered finish. No fixtures or source data."
+    },
+    {
+      "file": "perforated-two-flight-urban-transfer-stair.glb",
+      "sha256": "116b245496bc3cf75ec10c98ca1b73bcf8a7f8f8f007b782d5b3f6290d0b4746",
+      "triangles": 9312,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.75600004196167,
+          -0.04399999976158142,
+          -4.807000160217285
+        ],
+        [
+          1.75600004196167,
+          4.390166759490967,
+          0.01899999938905239
+        ]
+      ],
+      "bytes": 1104416,
+      "role": "transfer-stair",
+      "description": "Complete two-flight U-return open walkable stair, ten genuine treads in each flight, full-width turn landing and open perforated screens, no collision/runtime data."
+    }
+  ]
+}

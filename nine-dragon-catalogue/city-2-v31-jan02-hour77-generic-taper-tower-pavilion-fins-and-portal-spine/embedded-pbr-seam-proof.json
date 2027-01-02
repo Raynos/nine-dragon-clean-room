@@ -1,0 +1,1391 @@
+{
+  "scope": "Actual GLB embedded source-neutral 80\u00d780 generated maps; jump across repeat boundary vs interior mean neighbors, numeric tangent-space normal length and normalized material factors. Not a source material or rendering quality claim.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "twin-stepped-tapered-mineral-transfer-tower-and-double-crossheads.glb",
+      "actualSHA256": "81c6cf50db46605267d05653a0f1219216b200f0747b7894474d012e01656a71",
+      "allMaterialFactorsValid": true,
+      "maps": [
+        {
+          "embeddedImage": 0,
+          "mapSHA256": "5bcc9f23b715077e149e1debbc9ffa70868faccc6eeae182a6582ecac58d856c",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.03011437908496732,
+            0.01609477124183006
+          ],
+          "interiorNeighborMeanRGB": [
+            0.040933027219326554,
+            0.024851286506163646
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7356988019383233,
+            0.6476433820775522
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 1,
+          "mapSHA256": "0fb80513f8c6a0cd471a359f69a6d9ab447c141ab15f6c9ef27f4ee742336e66",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.01741830065359477,
+            0.012810457516339867
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02182096467278894,
+            0.015341275750806653
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7982369668246447,
+            0.8350320875802187
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003576840323106678,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 2,
+          "mapSHA256": "230d1b2a38ad0af9b14714cc9bb7137aa16d2aaf8b4f58b3e79d4cc8b54ba0fe",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.030049019607843133,
+            0.02452614379084967
+          ],
+          "interiorNeighborMeanRGB": [
+            0.0524801439563167,
+            0.030740258128567878
+          ],
+          "seamToInteriorMeanRatio": [
+            0.57257883348901,
+            0.7978509382800778
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 3,
+          "mapSHA256": "aa97240e6f1759543cc44aea1be7113debed0340ac5dee038273d542f0cccc01",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.04464052287581699,
+            0.029591503267973853
+          ],
+          "interiorNeighborMeanRGB": [
+            0.049355505915446345,
+            0.03796372135352031
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9044689553439721,
+            0.779467929195247
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 4,
+          "mapSHA256": "f571a07d504283343286783f59547071b42c68af5bce68ed8847633d50e1e5fa",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03390522875816993,
+            0.03351307189542483
+          ],
+          "interiorNeighborMeanRGB": [
+            0.03700070323488045,
+            0.036867502275171674
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9163401177253186,
+            0.9090138964470648
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 5,
+          "mapSHA256": "3db8f0603401e94a72726263a226926182bce594977849976fdcbc762241f51a",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.04888888888888888,
+            0.02908496732026144
+          ],
+          "interiorNeighborMeanRGB": [
+            0.05638868205510052,
+            0.04167121701001075
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8669982540311338,
+            0.6979629923761119
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 6,
+          "mapSHA256": "b556b62003e7a818fb774542a2263479120234dcda4ad06acafebf49243f9ff0",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.020751633986928104,
+            0.019052287581699346
+          ],
+          "interiorNeighborMeanRGB": [
+            0.028200132373624558,
+            0.021221974021676183
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7358700913878334,
+            0.8977622704767845
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 7,
+          "mapSHA256": "75cd5ee743cdcd451c1c8d3aafaccfa4e1d816768fd7abc48cf6f1e219983292",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.026584967320261433,
+            0.02741830065359476
+          ],
+          "interiorNeighborMeanRGB": [
+            0.029770207661123513,
+            0.030410358236121447
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8930057735196237,
+            0.90161057757706
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0036994239516665584,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 8,
+          "mapSHA256": "f7ef4970bbc2b8d03ac847acf4e3e1c05dbd8d1d359aad1f99146b4f3be8eeff",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.004150326797385617,
+            0.004754901960784314
+          ],
+          "interiorNeighborMeanRGB": [
+            0.006370894349300901,
+            0.00531376685695375
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6514512044672418,
+            0.8948269822116698
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 9,
+          "mapSHA256": "7ae2fb45449cc5836bb706edcfdcd278b5fe08a9202d48cfcf94472f9691ca3f",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.017957516339869282,
+            0.013267973856209148
+          ],
+          "interiorNeighborMeanRGB": [
+            0.022797426987672707,
+            0.018203028046661702
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7876992587619419,
+            0.7288882828833742
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 10,
+          "mapSHA256": "7c932dce9afac8ddfc5c30599a513d02d531d0a7054372eaf4372695b9145210",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03186274509803922,
+            0.029542483660130712
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036449904856457355,
+            0.03570902622652436
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8741516671584538,
+            0.827311377037406
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 11,
+          "mapSHA256": "9afefa2c967fccbf9d81f6e88ddcd6639fc04a5f03da18f335b6d214af998b84",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0017483660130718944,
+            0.000604575163398693
+          ],
+          "interiorNeighborMeanRGB": [
+            0.003133325059981796,
+            0.0025926615371887154
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4458333333333331,
+            0.15416666666666673
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 12,
+          "mapSHA256": "9f1a099b8e6a211da43abdab5ddafb0335069576f867ad9e86259bf0312907b2",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.027336601307189533,
+            0.018333333333333337
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036442665673864484,
+            0.02061719202448912
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7501262819748795,
+            0.8892255216693421
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 13,
+          "mapSHA256": "a35dc17ee9e2ffc45ee96797347f39ff5f6a588d165f6833515b5661043387fb",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.017875816993464046,
+            0.013594771241830063
+          ],
+          "interiorNeighborMeanRGB": [
+            0.023838421444527177,
+            0.015258128567882848
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7498741909174517,
+            0.8909854954588585
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003576840323106678,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 14,
+          "mapSHA256": "5d846ebd2c8d7aed6e1c0341b23d98319ecb7563a3d39e9b4b720c4c53464fae",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.028137254901960788,
+            0.01531045751633987
+          ],
+          "interiorNeighborMeanRGB": [
+            0.04274675270952263,
+            0.022540539422520062
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6582314004799877,
+            0.679240954679342
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 15,
+          "mapSHA256": "eaecb26fe56980439ae55cdeaedf1aac9c4c40d2acf49adb49d73d572c9176bf",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.012058823529411762,
+            0.010653594771241828
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02299950359890792,
+            0.03002730206006453
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5243079911509199,
+            0.3547969361326941
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 16,
+          "mapSHA256": "9e5e0033db4d6478bf71054647a6170bbc12cc16ff292b0fcb214f835e614bbe",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.007075163398692808,
+            0.006650326797385617
+          ],
+          "interiorNeighborMeanRGB": [
+            0.015219864317034827,
+            0.02009204103582361
+          ],
+          "seamToInteriorMeanRatio": [
+            0.46486376299517557,
+            0.3309930925150038
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0031476796588432165,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 17,
+          "mapSHA256": "3ee5cc5ded3d556fc6dea80d19f01c89585fd74036088b40d4c3f046bf3f54a6",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0048039215686274525,
+            0.0034477124183006527
+          ],
+          "interiorNeighborMeanRGB": [
+            0.009616530156366343,
+            0.0140148506660048
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4995483288166217,
+            0.24600422084151174
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        }
+      ]
+    },
+    {
+      "file": "raised-four-sided-service-pavilion-with-deep-steel-bearing-plinth-and-ceramic-crown.glb",
+      "actualSHA256": "1a5c179d82f16b33a4ec6e55486855521b9cf2ed28438dd9f2e4e4afe97002f6",
+      "allMaterialFactorsValid": true,
+      "maps": [
+        {
+          "embeddedImage": 0,
+          "mapSHA256": "f0a27e827645cc7a075e7e05899241a1e59237b4edf83fa8463c50324db80f66",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.0015359477124182984,
+            0.0005882352941176473
+          ],
+          "interiorNeighborMeanRGB": [
+            0.002745098039215687,
+            0.005639116406056094
+          ],
+          "seamToInteriorMeanRatio": [
+            0.3916666666666661,
+            0.10431338028169018
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 1,
+          "mapSHA256": "9daa19b2e301dfa477cce8dd9e18e575759e3b4dd41de7edc55a8cfe36594354",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.0006535947712418277,
+            0.00047385620915032514
+          ],
+          "interiorNeighborMeanRGB": [
+            0.0003772648299826246,
+            0.000408083064449407
+          ],
+          "seamToInteriorMeanRatio": [
+            0.16666666666666607,
+            0.12083333333333292
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 1.5378582249425676e-05,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 2,
+          "mapSHA256": "6c0c55600de81c99efa339678ed7ccec8dd5cb71e3f36bed2550cdc6ced4e284",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.007712418300653595,
+            0.010931372549019606
+          ],
+          "interiorNeighborMeanRGB": [
+            0.01344088690328452,
+            0.013753412757508066
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5738027822233166,
+            0.7948116399729301
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 3,
+          "mapSHA256": "5bcc9f23b715077e149e1debbc9ffa70868faccc6eeae182a6582ecac58d856c",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.03011437908496732,
+            0.01609477124183006
+          ],
+          "interiorNeighborMeanRGB": [
+            0.040933027219326554,
+            0.024851286506163646
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7356988019383233,
+            0.6476433820775522
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 4,
+          "mapSHA256": "0fb80513f8c6a0cd471a359f69a6d9ab447c141ab15f6c9ef27f4ee742336e66",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.01741830065359477,
+            0.012810457516339867
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02182096467278894,
+            0.015341275750806653
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7982369668246447,
+            0.8350320875802187
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003576840323106678,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 5,
+          "mapSHA256": "230d1b2a38ad0af9b14714cc9bb7137aa16d2aaf8b4f58b3e79d4cc8b54ba0fe",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.030049019607843133,
+            0.02452614379084967
+          ],
+          "interiorNeighborMeanRGB": [
+            0.0524801439563167,
+            0.030740258128567878
+          ],
+          "seamToInteriorMeanRatio": [
+            0.57257883348901,
+            0.7978509382800778
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 6,
+          "mapSHA256": "aa97240e6f1759543cc44aea1be7113debed0340ac5dee038273d542f0cccc01",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.04464052287581699,
+            0.029591503267973853
+          ],
+          "interiorNeighborMeanRGB": [
+            0.049355505915446345,
+            0.03796372135352031
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9044689553439721,
+            0.779467929195247
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 7,
+          "mapSHA256": "f571a07d504283343286783f59547071b42c68af5bce68ed8847633d50e1e5fa",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03390522875816993,
+            0.03351307189542483
+          ],
+          "interiorNeighborMeanRGB": [
+            0.03700070323488045,
+            0.036867502275171674
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9163401177253186,
+            0.9090138964470648
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 8,
+          "mapSHA256": "3db8f0603401e94a72726263a226926182bce594977849976fdcbc762241f51a",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.04888888888888888,
+            0.02908496732026144
+          ],
+          "interiorNeighborMeanRGB": [
+            0.05638868205510052,
+            0.04167121701001075
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8669982540311338,
+            0.6979629923761119
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 9,
+          "mapSHA256": "b556b62003e7a818fb774542a2263479120234dcda4ad06acafebf49243f9ff0",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.020751633986928104,
+            0.019052287581699346
+          ],
+          "interiorNeighborMeanRGB": [
+            0.028200132373624558,
+            0.021221974021676183
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7358700913878334,
+            0.8977622704767845
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 10,
+          "mapSHA256": "75cd5ee743cdcd451c1c8d3aafaccfa4e1d816768fd7abc48cf6f1e219983292",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.026584967320261433,
+            0.02741830065359476
+          ],
+          "interiorNeighborMeanRGB": [
+            0.029770207661123513,
+            0.030410358236121447
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8930057735196237,
+            0.90161057757706
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0036994239516665584,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 11,
+          "mapSHA256": "f7ef4970bbc2b8d03ac847acf4e3e1c05dbd8d1d359aad1f99146b4f3be8eeff",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.004150326797385617,
+            0.004754901960784314
+          ],
+          "interiorNeighborMeanRGB": [
+            0.006370894349300901,
+            0.00531376685695375
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6514512044672418,
+            0.8948269822116698
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 12,
+          "mapSHA256": "7ae2fb45449cc5836bb706edcfdcd278b5fe08a9202d48cfcf94472f9691ca3f",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.017957516339869282,
+            0.013267973856209148
+          ],
+          "interiorNeighborMeanRGB": [
+            0.022797426987672707,
+            0.018203028046661702
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7876992587619419,
+            0.7288882828833742
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 13,
+          "mapSHA256": "7c932dce9afac8ddfc5c30599a513d02d531d0a7054372eaf4372695b9145210",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03186274509803922,
+            0.029542483660130712
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036449904856457355,
+            0.03570902622652436
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8741516671584538,
+            0.827311377037406
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 14,
+          "mapSHA256": "9afefa2c967fccbf9d81f6e88ddcd6639fc04a5f03da18f335b6d214af998b84",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0017483660130718944,
+            0.000604575163398693
+          ],
+          "interiorNeighborMeanRGB": [
+            0.003133325059981796,
+            0.0025926615371887154
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4458333333333331,
+            0.15416666666666673
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 15,
+          "mapSHA256": "955cf2d3e0dddb4458a3f5ccded252166799190d5777311305da3d97a9029033",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.03269607843137255,
+            0.009477124183006535
+          ],
+          "interiorNeighborMeanRGB": [
+            0.06090531149168528,
+            0.010844709191693556
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5368345983393613,
+            0.8738938053097344
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 16,
+          "mapSHA256": "9ec35e9df6a2f009ae0017641a0ae96faf23339816f22aa1b7864763111109bb",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.01594771241830065,
+            0.008692810457516334
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02563084305452138,
+            0.009883759410937368
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6222078760490639,
+            0.8795044573724519
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003558812388263055,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 17,
+          "mapSHA256": "63d524fd85ccc3ee8e7dced8d5bd519cd1d78dc1fcf8132f4ea32f06b5528e5b",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.013611111111111112,
+            0.0015032679738562107
+          ],
+          "interiorNeighborMeanRGB": [
+            0.021717340944816744,
+            0.0014023330851327873
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6267393022790694,
+            0.38333333333333375
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 18,
+          "mapSHA256": "9f1a099b8e6a211da43abdab5ddafb0335069576f867ad9e86259bf0312907b2",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.027336601307189533,
+            0.018333333333333337
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036442665673864484,
+            0.02061719202448912
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7501262819748795,
+            0.8892255216693421
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 19,
+          "mapSHA256": "a35dc17ee9e2ffc45ee96797347f39ff5f6a588d165f6833515b5661043387fb",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.017875816993464046,
+            0.013594771241830063
+          ],
+          "interiorNeighborMeanRGB": [
+            0.023838421444527177,
+            0.015258128567882848
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7498741909174517,
+            0.8909854954588585
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003576840323106678,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 20,
+          "mapSHA256": "5d846ebd2c8d7aed6e1c0341b23d98319ecb7563a3d39e9b4b720c4c53464fae",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.028137254901960788,
+            0.01531045751633987
+          ],
+          "interiorNeighborMeanRGB": [
+            0.04274675270952263,
+            0.022540539422520062
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6582314004799877,
+            0.679240954679342
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 21,
+          "mapSHA256": "eaecb26fe56980439ae55cdeaedf1aac9c4c40d2acf49adb49d73d572c9176bf",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.012058823529411762,
+            0.010653594771241828
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02299950359890792,
+            0.03002730206006453
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5243079911509199,
+            0.3547969361326941
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 22,
+          "mapSHA256": "9e5e0033db4d6478bf71054647a6170bbc12cc16ff292b0fcb214f835e614bbe",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.007075163398692808,
+            0.006650326797385617
+          ],
+          "interiorNeighborMeanRGB": [
+            0.015219864317034827,
+            0.02009204103582361
+          ],
+          "seamToInteriorMeanRatio": [
+            0.46486376299517557,
+            0.3309930925150038
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0031476796588432165,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 23,
+          "mapSHA256": "3ee5cc5ded3d556fc6dea80d19f01c89585fd74036088b40d4c3f046bf3f54a6",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0048039215686274525,
+            0.0034477124183006527
+          ],
+          "interiorNeighborMeanRGB": [
+            0.009616530156366343,
+            0.0140148506660048
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4995483288166217,
+            0.24600422084151174
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        }
+      ]
+    },
+    {
+      "file": "three-storey-deep-buttress-fin-bank-and-inward-offset-bearing-returns.glb",
+      "actualSHA256": "487add01f94fff3d326384b279c0f0f1495b2e13e949bd31bead3734fa720503",
+      "allMaterialFactorsValid": true,
+      "maps": [
+        {
+          "embeddedImage": 0,
+          "mapSHA256": "aa97240e6f1759543cc44aea1be7113debed0340ac5dee038273d542f0cccc01",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.04464052287581699,
+            0.029591503267973853
+          ],
+          "interiorNeighborMeanRGB": [
+            0.049355505915446345,
+            0.03796372135352031
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9044689553439721,
+            0.779467929195247
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 1,
+          "mapSHA256": "f571a07d504283343286783f59547071b42c68af5bce68ed8847633d50e1e5fa",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03390522875816993,
+            0.03351307189542483
+          ],
+          "interiorNeighborMeanRGB": [
+            0.03700070323488045,
+            0.036867502275171674
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9163401177253186,
+            0.9090138964470648
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 2,
+          "mapSHA256": "3db8f0603401e94a72726263a226926182bce594977849976fdcbc762241f51a",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.04888888888888888,
+            0.02908496732026144
+          ],
+          "interiorNeighborMeanRGB": [
+            0.05638868205510052,
+            0.04167121701001075
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8669982540311338,
+            0.6979629923761119
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 3,
+          "mapSHA256": "5bcc9f23b715077e149e1debbc9ffa70868faccc6eeae182a6582ecac58d856c",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.03011437908496732,
+            0.01609477124183006
+          ],
+          "interiorNeighborMeanRGB": [
+            0.040933027219326554,
+            0.024851286506163646
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7356988019383233,
+            0.6476433820775522
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 4,
+          "mapSHA256": "0fb80513f8c6a0cd471a359f69a6d9ab447c141ab15f6c9ef27f4ee742336e66",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.01741830065359477,
+            0.012810457516339867
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02182096467278894,
+            0.015341275750806653
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7982369668246447,
+            0.8350320875802187
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.003576840323106678,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 5,
+          "mapSHA256": "230d1b2a38ad0af9b14714cc9bb7137aa16d2aaf8b4f58b3e79d4cc8b54ba0fe",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.030049019607843133,
+            0.02452614379084967
+          ],
+          "interiorNeighborMeanRGB": [
+            0.0524801439563167,
+            0.030740258128567878
+          ],
+          "seamToInteriorMeanRatio": [
+            0.57257883348901,
+            0.7978509382800778
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 6,
+          "mapSHA256": "b556b62003e7a818fb774542a2263479120234dcda4ad06acafebf49243f9ff0",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.020751633986928104,
+            0.019052287581699346
+          ],
+          "interiorNeighborMeanRGB": [
+            0.028200132373624558,
+            0.021221974021676183
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7358700913878334,
+            0.8977622704767845
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 7,
+          "mapSHA256": "75cd5ee743cdcd451c1c8d3aafaccfa4e1d816768fd7abc48cf6f1e219983292",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.026584967320261433,
+            0.02741830065359476
+          ],
+          "interiorNeighborMeanRGB": [
+            0.029770207661123513,
+            0.030410358236121447
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8930057735196237,
+            0.90161057757706
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0036994239516665584,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 8,
+          "mapSHA256": "f7ef4970bbc2b8d03ac847acf4e3e1c05dbd8d1d359aad1f99146b4f3be8eeff",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.004150326797385617,
+            0.004754901960784314
+          ],
+          "interiorNeighborMeanRGB": [
+            0.006370894349300901,
+            0.00531376685695375
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6514512044672418,
+            0.8948269822116698
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 9,
+          "mapSHA256": "7ae2fb45449cc5836bb706edcfdcd278b5fe08a9202d48cfcf94472f9691ca3f",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.017957516339869282,
+            0.013267973856209148
+          ],
+          "interiorNeighborMeanRGB": [
+            0.022797426987672707,
+            0.018203028046661702
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7876992587619419,
+            0.7288882828833742
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 10,
+          "mapSHA256": "7c932dce9afac8ddfc5c30599a513d02d531d0a7054372eaf4372695b9145210",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03186274509803922,
+            0.029542483660130712
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036449904856457355,
+            0.03570902622652436
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8741516671584538,
+            0.827311377037406
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 11,
+          "mapSHA256": "9afefa2c967fccbf9d81f6e88ddcd6639fc04a5f03da18f335b6d214af998b84",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0017483660130718944,
+            0.000604575163398693
+          ],
+          "interiorNeighborMeanRGB": [
+            0.003133325059981796,
+            0.0025926615371887154
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4458333333333331,
+            0.15416666666666673
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 12,
+          "mapSHA256": "eaecb26fe56980439ae55cdeaedf1aac9c4c40d2acf49adb49d73d572c9176bf",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.012058823529411762,
+            0.010653594771241828
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02299950359890792,
+            0.03002730206006453
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5243079911509199,
+            0.3547969361326941
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 13,
+          "mapSHA256": "9e5e0033db4d6478bf71054647a6170bbc12cc16ff292b0fcb214f835e614bbe",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.007075163398692808,
+            0.006650326797385617
+          ],
+          "interiorNeighborMeanRGB": [
+            0.015219864317034827,
+            0.02009204103582361
+          ],
+          "seamToInteriorMeanRatio": [
+            0.46486376299517557,
+            0.3309930925150038
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0031476796588432165,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 14,
+          "mapSHA256": "3ee5cc5ded3d556fc6dea80d19f01c89585fd74036088b40d4c3f046bf3f54a6",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0048039215686274525,
+            0.0034477124183006527
+          ],
+          "interiorNeighborMeanRGB": [
+            0.009616530156366343,
+            0.0140148506660048
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4995483288166217,
+            0.24600422084151174
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        }
+      ]
+    },
+    {
+      "file": "four-level-stepped-mineral-sidewall-and-open-column-portal-spine.glb",
+      "actualSHA256": "94a2685f4f2f56cf92da1446dbf4891bf54cb4e5f775fc479333e20e42153a52",
+      "allMaterialFactorsValid": true,
+      "maps": [
+        {
+          "embeddedImage": 0,
+          "mapSHA256": "aa97240e6f1759543cc44aea1be7113debed0340ac5dee038273d542f0cccc01",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.04464052287581699,
+            0.029591503267973853
+          ],
+          "interiorNeighborMeanRGB": [
+            0.049355505915446345,
+            0.03796372135352031
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9044689553439721,
+            0.779467929195247
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 1,
+          "mapSHA256": "f571a07d504283343286783f59547071b42c68af5bce68ed8847633d50e1e5fa",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03390522875816993,
+            0.03351307189542483
+          ],
+          "interiorNeighborMeanRGB": [
+            0.03700070323488045,
+            0.036867502275171674
+          ],
+          "seamToInteriorMeanRatio": [
+            0.9163401177253186,
+            0.9090138964470648
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 2,
+          "mapSHA256": "3db8f0603401e94a72726263a226926182bce594977849976fdcbc762241f51a",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.04888888888888888,
+            0.02908496732026144
+          ],
+          "interiorNeighborMeanRGB": [
+            0.05638868205510052,
+            0.04167121701001075
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8669982540311338,
+            0.6979629923761119
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 3,
+          "mapSHA256": "b556b62003e7a818fb774542a2263479120234dcda4ad06acafebf49243f9ff0",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.020751633986928104,
+            0.019052287581699346
+          ],
+          "interiorNeighborMeanRGB": [
+            0.028200132373624558,
+            0.021221974021676183
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7358700913878334,
+            0.8977622704767845
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 4,
+          "mapSHA256": "75cd5ee743cdcd451c1c8d3aafaccfa4e1d816768fd7abc48cf6f1e219983292",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.026584967320261433,
+            0.02741830065359476
+          ],
+          "interiorNeighborMeanRGB": [
+            0.029770207661123513,
+            0.030410358236121447
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8930057735196237,
+            0.90161057757706
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0036994239516665584,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 5,
+          "mapSHA256": "f7ef4970bbc2b8d03ac847acf4e3e1c05dbd8d1d359aad1f99146b4f3be8eeff",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.004150326797385617,
+            0.004754901960784314
+          ],
+          "interiorNeighborMeanRGB": [
+            0.006370894349300901,
+            0.00531376685695375
+          ],
+          "seamToInteriorMeanRatio": [
+            0.6514512044672418,
+            0.8948269822116698
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 6,
+          "mapSHA256": "7ae2fb45449cc5836bb706edcfdcd278b5fe08a9202d48cfcf94472f9691ca3f",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.017957516339869282,
+            0.013267973856209148
+          ],
+          "interiorNeighborMeanRGB": [
+            0.022797426987672707,
+            0.018203028046661702
+          ],
+          "seamToInteriorMeanRatio": [
+            0.7876992587619419,
+            0.7288882828833742
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 7,
+          "mapSHA256": "7c932dce9afac8ddfc5c30599a513d02d531d0a7054372eaf4372695b9145210",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.03186274509803922,
+            0.029542483660130712
+          ],
+          "interiorNeighborMeanRGB": [
+            0.036449904856457355,
+            0.03570902622652436
+          ],
+          "seamToInteriorMeanRatio": [
+            0.8741516671584538,
+            0.827311377037406
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0037440331134305227,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 8,
+          "mapSHA256": "9afefa2c967fccbf9d81f6e88ddcd6639fc04a5f03da18f335b6d214af998b84",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0017483660130718944,
+            0.000604575163398693
+          ],
+          "interiorNeighborMeanRGB": [
+            0.003133325059981796,
+            0.0025926615371887154
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4458333333333331,
+            0.15416666666666673
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 9,
+          "mapSHA256": "eaecb26fe56980439ae55cdeaedf1aac9c4c40d2acf49adb49d73d572c9176bf",
+          "channel": "baseColor",
+          "boundaryNeighborMeanRGB": [
+            0.012058823529411762,
+            0.010653594771241828
+          ],
+          "interiorNeighborMeanRGB": [
+            0.02299950359890792,
+            0.03002730206006453
+          ],
+          "seamToInteriorMeanRatio": [
+            0.5243079911509199,
+            0.3547969361326941
+          ],
+          "validFiniteNontrivialRGB": true,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 10,
+          "mapSHA256": "9e5e0033db4d6478bf71054647a6170bbc12cc16ff292b0fcb214f835e614bbe",
+          "channel": "normal",
+          "boundaryNeighborMeanRGB": [
+            0.007075163398692808,
+            0.006650326797385617
+          ],
+          "interiorNeighborMeanRGB": [
+            0.015219864317034827,
+            0.02009204103582361
+          ],
+          "seamToInteriorMeanRatio": [
+            0.46486376299517557,
+            0.3309930925150038
+          ],
+          "validFiniteNontrivialRGB": true,
+          "normalLengthP95Error": 0.0031476796588432165,
+          "seamCriterionPassed": true
+        },
+        {
+          "embeddedImage": 11,
+          "mapSHA256": "3ee5cc5ded3d556fc6dea80d19f01c89585fd74036088b40d4c3f046bf3f54a6",
+          "channel": "roughnessMetallic",
+          "boundaryNeighborMeanRGB": [
+            0.0048039215686274525,
+            0.0034477124183006527
+          ],
+          "interiorNeighborMeanRGB": [
+            0.009616530156366343,
+            0.0140148506660048
+          ],
+          "seamToInteriorMeanRatio": [
+            0.4995483288166217,
+            0.24600422084151174
+          ],
+          "validFiniteNontrivialRGB": true,
+          "originalGenericAOConstantOne": true,
+          "seamCriterionPassed": true
+        }
+      ]
+    }
+  ]
+}

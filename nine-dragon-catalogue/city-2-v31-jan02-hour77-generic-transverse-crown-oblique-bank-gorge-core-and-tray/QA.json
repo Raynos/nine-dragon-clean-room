@@ -1,0 +1,71 @@
+{
+  "scope": "Independent binary local model QA only, not source fit, placement, host attachment engineering, runtime gameplay or native scene guard certification.",
+  "familyCount": 4,
+  "localModelTriangleTotal": 43632,
+  "checks": [
+    "GLB header and indexed buffers parsed",
+    "finite indexed attributes and normals",
+    "positive signed volume and closed manifold constituent component edges",
+    "embedded original 128px RGB base color/normal/ORM maps decoded",
+    "local guard prisms independently checked with triangle-vs-box separating axes and potential solid containment",
+    "distinct translation-normalized actual triangle fingerprints"
+  ],
+  "models": [
+    {
+      "file": "01-long-transverse-timber-crown-on-open-twin-steel-wings.glb",
+      "title": "Transverse timber crown on open twin steel wings",
+      "sha256": "0002d1e57d51523736e7e50b5f68c7ef4b24550a4d481dad649c728fec941b65",
+      "bytes": 818236,
+      "triangles": 7452,
+      "closedComponents": 621,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "localGuards": 37,
+      "localGuardViolations": 0,
+      "actualGeometryFingerprint": "d9baa74e0f27493752a2acf23237a105b9d0b6ecd6cd048b19243ba59dcfaf78",
+      "status": "PASS"
+    },
+    {
+      "file": "02-seven-column-oblique-roof-bank-and-rear-occupied-service-cells.glb",
+      "title": "Seven-column oblique roof bank and rear occupied service cells",
+      "sha256": "3aa3d7cbf111de7e1134acbb4a22586780034332460b21c728b880b1e579bd43",
+      "bytes": 2226292,
+      "triangles": 26784,
+      "closedComponents": 2232,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "localGuards": 28,
+      "localGuardViolations": 0,
+      "actualGeometryFingerprint": "b8cf059b06fdb5b44d3bba38104e2953cff1d7e612508463b16b5d2228d0edd4",
+      "status": "PASS"
+    },
+    {
+      "file": "03-gorge-stepped-core-and-three-attached-cell-role-kit.glb",
+      "title": "Gorge stepped core and three side-cell role kit",
+      "sha256": "859c2a3829e2ebf3c382aa637187bb6165de3da6e8a65702b202d9ae731f1a71",
+      "bytes": 675124,
+      "triangles": 5952,
+      "closedComponents": 496,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "localGuards": 32,
+      "localGuardViolations": 0,
+      "actualGeometryFingerprint": "bbff1271ce7b66cdbb6741e37d077827a645d7d313c35de87141fca28dd5652f",
+      "status": "PASS"
+    },
+    {
+      "file": "04-shared-cantilever-tray-with-asymmetric-three-cell-housing.glb",
+      "title": "Shared cantilever tray with asymmetric three-cell housing",
+      "sha256": "22d13ddaa30fd0676fc6da33bfe277d498a393f0572a0755d0be67d15e166f5f",
+      "bytes": 464508,
+      "triangles": 3444,
+      "closedComponents": 287,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "localGuards": 2,
+      "localGuardViolations": 0,
+      "actualGeometryFingerprint": "eb74f9f11d86e371489dff42b560b80c1f1f14d9364f820b811807bc5026b6b6",
+      "status": "PASS"
+    }
+  ]
+}

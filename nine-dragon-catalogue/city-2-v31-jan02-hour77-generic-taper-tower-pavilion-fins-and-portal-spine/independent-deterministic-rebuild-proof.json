@@ -1,0 +1,26 @@
+[
+  {
+    "file": "four-level-stepped-mineral-sidewall-and-open-column-portal-spine.glb",
+    "canonicalSHA256": "94a2685f4f2f56cf92da1446dbf4891bf54cb4e5f775fc479333e20e42153a52",
+    "independentRebuildSHA256": "94a2685f4f2f56cf92da1446dbf4891bf54cb4e5f775fc479333e20e42153a52",
+    "exactByteEqual": true
+  },
+  {
+    "file": "raised-four-sided-service-pavilion-with-deep-steel-bearing-plinth-and-ceramic-crown.glb",
+    "canonicalSHA256": "1a5c179d82f16b33a4ec6e55486855521b9cf2ed28438dd9f2e4e4afe97002f6",
+    "independentRebuildSHA256": "1a5c179d82f16b33a4ec6e55486855521b9cf2ed28438dd9f2e4e4afe97002f6",
+    "exactByteEqual": true
+  },
+  {
+    "file": "three-storey-deep-buttress-fin-bank-and-inward-offset-bearing-returns.glb",
+    "canonicalSHA256": "487add01f94fff3d326384b279c0f0f1495b2e13e949bd31bead3734fa720503",
+    "independentRebuildSHA256": "487add01f94fff3d326384b279c0f0f1495b2e13e949bd31bead3734fa720503",
+    "exactByteEqual": true
+  },
+  {
+    "file": "twin-stepped-tapered-mineral-transfer-tower-and-double-crossheads.glb",
+    "canonicalSHA256": "81c6cf50db46605267d05653a0f1219216b200f0747b7894474d012e01656a71",
+    "independentRebuildSHA256": "81c6cf50db46605267d05653a0f1219216b200f0747b7894474d012e01656a71",
+    "exactByteEqual": true
+  }
+]

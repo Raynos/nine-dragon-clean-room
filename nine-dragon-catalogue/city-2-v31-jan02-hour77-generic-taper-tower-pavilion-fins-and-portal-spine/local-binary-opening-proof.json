@@ -1,0 +1,358 @@
+[
+  {
+    "file": "twin-stepped-tapered-mineral-transfer-tower-and-double-crossheads.glb",
+    "sha256": "81c6cf50db46605267d05653a0f1219216b200f0747b7894474d012e01656a71",
+    "results": [
+      {
+        "test": "clear main lower transfer gap",
+        "rayOrigin": [
+          0.27,
+          20.43,
+          -30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          1
+        ],
+        "expectedSolidContact": false,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "test": "clear upper gap",
+        "rayOrigin": [
+          0.27,
+          44.43,
+          -30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          1
+        ],
+        "expectedSolidContact": false,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "test": "solid lower crosshead",
+        "rayOrigin": [
+          0.27,
+          32.15,
+          -30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 28.25,
+          "material": "grey-olive-mineral",
+          "surface": [
+            0.27,
+            32.15,
+            -1.75
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "solid left column",
+        "rayOrigin": [
+          -4.59,
+          11.46,
+          -30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 28.5,
+          "material": "stained-buff-mineral",
+          "surface": [
+            -4.59,
+            11.46,
+            -1.5
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "allPassed": true
+  },
+  {
+    "file": "raised-four-sided-service-pavilion-with-deep-steel-bearing-plinth-and-ceramic-crown.glb",
+    "sha256": "1a5c179d82f16b33a4ec6e55486855521b9cf2ed28438dd9f2e4e4afe97002f6",
+    "results": [
+      {
+        "test": "solid glass front",
+        "rayOrigin": [
+          0.34,
+          4.7,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 26.490000009536743,
+          "material": "charcoal-glazing",
+          "surface": [
+            0.34,
+            4.7,
+            3.509999990463257
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "solid raised steel plinth",
+        "rayOrigin": [
+          0.17,
+          1.7,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 26.059999942779545,
+          "material": "deep-salmon-oxide",
+          "surface": [
+            0.17,
+            1.7,
+            3.9400000572204554
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "closed roof",
+        "rayOrigin": [
+          0.18,
+          20,
+          0.5
+        ],
+        "rayDirection": [
+          0,
+          -1,
+          0
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 11.899999618530272,
+          "material": "deep-umber-mineral",
+          "surface": [
+            0.18,
+            8.100000381469728,
+            0.5
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "closed side glazing",
+        "rayOrigin": [
+          30,
+          4.7,
+          0.6
+        ],
+        "rayDirection": [
+          -1,
+          0,
+          0
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 25.789999961853024,
+          "material": "charcoal-glazing",
+          "surface": [
+            4.210000038146976,
+            4.7,
+            0.6
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "allPassed": true
+  },
+  {
+    "file": "three-storey-deep-buttress-fin-bank-and-inward-offset-bearing-returns.glb",
+    "sha256": "487add01f94fff3d326384b279c0f0f1495b2e13e949bd31bead3734fa720503",
+    "results": [
+      {
+        "test": "clear between fin planes",
+        "rayOrigin": [
+          -30,
+          23.21,
+          0.15
+        ],
+        "rayDirection": [
+          1,
+          0,
+          0
+        ],
+        "expectedSolidContact": false,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "test": "deep broad fin solid",
+        "rayOrigin": [
+          -30,
+          23.21,
+          3.15
+        ],
+        "rayDirection": [
+          1,
+          0,
+          0
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 26.0,
+          "material": "grey-olive-mineral",
+          "surface": [
+            -4.0,
+            23.21,
+            3.15
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "deep return solid",
+        "rayOrigin": [
+          30,
+          23.21,
+          3.15
+        ],
+        "rayDirection": [
+          -1,
+          0,
+          0
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 20.875,
+          "material": "deep-umber-mineral",
+          "surface": [
+            9.125,
+            23.21,
+            3.15
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "allPassed": true
+  },
+  {
+    "file": "four-level-stepped-mineral-sidewall-and-open-column-portal-spine.glb",
+    "sha256": "94a2685f4f2f56cf92da1446dbf4891bf54cb4e5f775fc479333e20e42153a52",
+    "results": [
+      {
+        "test": "open lower-level portal",
+        "rayOrigin": [
+          2.25,
+          9.32,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": false,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "test": "solid upper lintel",
+        "rayOrigin": [
+          2.25,
+          16.15,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 27.34999990463257,
+          "material": "deep-umber-mineral",
+          "surface": [
+            2.25,
+            16.15,
+            2.6500000953674316
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "solid retaining wall",
+        "rayOrigin": [
+          -5.12,
+          10.27,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 27.400000095367425,
+          "material": "grey-olive-mineral",
+          "surface": [
+            -5.12,
+            10.27,
+            2.5999999046325755
+          ]
+        },
+        "pass": true
+      },
+      {
+        "test": "solid upper column",
+        "rayOrigin": [
+          5.37,
+          45.62,
+          30
+        ],
+        "rayDirection": [
+          0,
+          0,
+          -1
+        ],
+        "expectedSolidContact": true,
+        "actual": {
+          "distanceM": 30.310000002384186,
+          "material": "stained-buff-mineral",
+          "surface": [
+            5.37,
+            45.62,
+            -0.3100000023841858
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "allPassed": true
+  }
+]

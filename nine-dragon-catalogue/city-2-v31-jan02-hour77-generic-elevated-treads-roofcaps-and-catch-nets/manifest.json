@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent source-role static art modules in generic local metres. No source mesh or placement; host connections, existing roofs/route/collision and fixtures require fit approval. No moving parts or installed gameplay.",
+  "distinctDesignFamilies": 3,
+  "triangles": 43192,
+  "bytes": 4669524,
+  "models": [
+    {
+      "file": "tall-four-reversing-curved-flight-mineral-treads-with-tile-caps-and-undertread-bearers.glb",
+      "sha256": "a91789294f756a13d07fe46bd84f2bcaf2acff84ae070f6b314841bed8d55626",
+      "triangles": 24992,
+      "bytes": 2402924,
+      "localBounds": [
+        [
+          -0.866439163684845,
+          -0.4690000116825104,
+          -16.335186004638672
+        ],
+        [
+          18.211084365844727,
+          79.89900207519531,
+          1.2449289560317993
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "eight-unequal-flat-weathered-roof-caps-and-diagonal-gapped-plank-link.glb",
+      "sha256": "6801daca644e49d4f7dc2deb1ae24f6cba15747847747dc1c262db3f0675c2a6",
+      "triangles": 5560,
+      "bytes": 848860,
+      "localBounds": [
+        [
+          -16.049999237060547,
+          -0.16500000655651093,
+          -9.817999839782715
+        ],
+        [
+          16.049999237060547,
+          9.119000434875488,
+          9.817999839782715
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "paired-stepped-ridge-catch-net-structure-and-northern-return-with-six-approach-gaps.glb",
+      "sha256": "1e4ba986694fd1e9b731c6b6a135478ebdcb6a17148b5c1371ec2d958ef42923",
+      "triangles": 12640,
+      "bytes": 1417740,
+      "localBounds": [
+        [
+          -8.972999572753906,
+          -2.859999895095825,
+          -0.017000000923871994
+        ],
+        [
+          14.972999572753906,
+          0.018219854682683945,
+          49.53200149536133
+        ]
+      ],
+      "materials": 6
+    }
+  ]
+}
