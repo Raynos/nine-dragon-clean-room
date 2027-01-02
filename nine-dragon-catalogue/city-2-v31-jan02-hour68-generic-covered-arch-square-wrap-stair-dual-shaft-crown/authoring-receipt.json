@@ -1,0 +1,129 @@
+[
+  {
+    "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+    "sha256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+    "components": 169,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3540,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -19.05,
+        0.0,
+        -3.77
+      ],
+      [
+        19.05,
+        17.345000000000002,
+        3.77
+      ]
+    ],
+    "bytes": 710628,
+    "roles": {
+      "nested closed curved stone bearing arch": 24,
+      "complete broad stone arch bearing foundation": 2,
+      "actual deep damp stone arch springing wall": 2,
+      "actual exterior segmental arch spandrel load-bearing infill": 32,
+      "complete full-width mineral bridge corridor floor": 1,
+      "continuous thick weathered lower ceramic sill base": 2,
+      "deep weathered masonry solid side panel": 24,
+      "real lower water-stained tile panel knee": 24,
+      "vertical long panel sandstone reveal rib": 24,
+      "continuous closed upper timber and bronze lintel": 2,
+      "visible real timber roof bearing side bracket": 14,
+      "deep corner entry gate jamb": 4,
+      "complete broad ceramic weather roof corridor whole ceramic slope": 2,
+      "complete broad ceramic weather roof corridor exterior weathered soffit eave": 2,
+      "complete broad ceramic weather roof corridor closed triangular gable end cheek": 2,
+      "complete broad ceramic weather roof corridor long fitted ceramic ridge seam": 1,
+      "closed transverse visible underside roof tie": 7
+    }
+  },
+  {
+    "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+    "sha256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+    "components": 774,
+    "componentClosedPositiveVolume": true,
+    "triangles": 20504,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -8.325000000000001,
+        0.0,
+        -8.100000000000001
+      ],
+      [
+        7.0,
+        36.23,
+        7.0
+      ]
+    ],
+    "bytes": 1676608,
+    "roles": {
+      "whole solid square stair foundation": 1,
+      "deep corner mineral support pier": 4,
+      "lower damp stone pier shoe": 4,
+      "strapped upper iron bearing collar": 12,
+      "whole continuous independent square corner stair landing": 13,
+      "actual diagonal corner landing support seated on exterior pier": 13,
+      "balcony upper handrail": 26,
+      "balcony lower rail": 26,
+      "balcony baluster": 78,
+      "balcony newel": 52,
+      "actual complete individually raised mineral stair tread": 180,
+      "individual stair tread dark metal nosing": 180,
+      "full stair diagonal deep iron under-stringer": 24,
+      "continuous inclined outer stair handrail": 24,
+      "fixed stair rail upright bearing": 120,
+      "visible deep stair landing underbearing": 12,
+      "whole upper stairhead arrival landing": 1,
+      "upper portal raised mineral gate jamb": 2,
+      "upper portal bronze heavy cap": 1,
+      "complete portal crown weather cap": 1
+    }
+  },
+  {
+    "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+    "sha256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+    "components": 183,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4484,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -15.8,
+        0.0,
+        -2.825
+      ],
+      [
+        15.8,
+        57.985,
+        2.825
+      ]
+    ],
+    "bytes": 605912,
+    "roles": {
+      "complete broad foundation seat": 2,
+      "tapered monumental complete mineral shaft course": 6,
+      "period repair rib attached to full height shaft": 12,
+      "thin projecting aged tied mineral shaft weather band": 18,
+      "wide deep age-stained horizontal shaft joint collar": 4,
+      "actual massive bronze stone shaft head bearing": 2,
+      "actual concentrated tall steel crown bearing post": 8,
+      "actual upper steel crown shaft bearing plate": 2,
+      "actual massive continuous lower crown lattice chord": 2,
+      "actual continuous upper copper-rust crown chord": 2,
+      "actual individual upper crown lattice post": 24,
+      "full fixed diagonal steel crown lattice web": 22,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 42,
+      "balcony newel": 4,
+      "complete closed elevated structural upper crown service gallery": 1,
+      "fixed independent transverse crown support crossbeam": 9,
+      "upper transverse gallery deck bearing tie": 9,
+      "static shoulder shelter short post": 8,
+      "complete fixed roof over shoulder inspection platform": 2
+    }
+  }
+]

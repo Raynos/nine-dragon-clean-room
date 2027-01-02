@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+      "actualSHA256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 376994,
+          "internalRasterBoundsXY": [
+            130,
+            332,
+            1309,
+            877
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 446138,
+          "internalRasterBoundsXY": [
+            130,
+            235,
+            1309,
+            991
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 431470,
+          "internalRasterBoundsXY": [
+            399,
+            113,
+            1040,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 427023,
+          "internalRasterBoundsXY": [
+            130,
+            268,
+            1309,
+            952
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 401167,
+          "internalRasterBoundsXY": [
+            171,
+            126,
+            1268,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 460787,
+          "internalRasterBoundsXY": [
+            130,
+            213,
+            1309,
+            1019
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+      "actualSHA256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 135969,
+          "internalRasterBoundsXY": [
+            519,
+            110,
+            920,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 207812,
+          "internalRasterBoundsXY": [
+            494,
+            119,
+            958,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 192299,
+          "internalRasterBoundsXY": [
+            499,
+            115,
+            920,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 208672,
+          "internalRasterBoundsXY": [
+            464,
+            171,
+            975,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 258591,
+          "internalRasterBoundsXY": [
+            482,
+            140,
+            969,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 215724,
+          "internalRasterBoundsXY": [
+            490,
+            189,
+            962,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+      "actualSHA256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 130993,
+          "internalRasterBoundsXY": [
+            453,
+            110,
+            986,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 150692,
+          "internalRasterBoundsXY": [
+            482,
+            116,
+            957,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 112914,
+          "internalRasterBoundsXY": [
+            624,
+            112,
+            815,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 152501,
+          "internalRasterBoundsXY": [
+            473,
+            114,
+            966,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 158940,
+          "internalRasterBoundsXY": [
+            452,
+            134,
+            987,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 149487,
+          "internalRasterBoundsXY": [
+            485,
+            118,
+            954,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

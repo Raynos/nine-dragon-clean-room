@@ -1,0 +1,87 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m, 52 degree 600px reference scale and internal 2x rasterization. Not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+      "actualSHA256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 63418,
+          "pixelBoundsAtEquivalentViewportScale": [
+            223.0,
+            143.0
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 7046,
+          "pixelBoundsAtEquivalentViewportScale": [
+            74.0,
+            47.5
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+      "actualSHA256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 53877,
+          "pixelBoundsAtEquivalentViewportScale": [
+            118.5,
+            247.5
+          ],
+          "distinctVisibleActualMaterials": 9,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 5994,
+          "pixelBoundsAtEquivalentViewportScale": [
+            39.5,
+            82.0
+          ],
+          "distinctVisibleActualMaterials": 9,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+      "actualSHA256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 89616,
+          "pixelBoundsAtEquivalentViewportScale": [
+            183.0,
+            376.0
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 9954,
+          "pixelBoundsAtEquivalentViewportScale": [
+            61.0,
+            125.0
+          ],
+          "distinctVisibleActualMaterials": 9,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

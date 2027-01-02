@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "paired-lower-homes-with-open-alley-and-broad-upper-occupied-transfer-hall-and-setback-roof-house.glb",
+      "actualSHA256": "34aacb394624236daa35162028bd4d42ac11f83b421dcff2bc24ad9d709148aa",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 330149,
+          "internalRasterBoundsXY": [
+            511,
+            152,
+            928,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 466669,
+          "internalRasterBoundsXY": [
+            358,
+            214,
+            1081,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 671635,
+          "internalRasterBoundsXY": [
+            237,
+            139,
+            1202,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 476054,
+          "internalRasterBoundsXY": [
+            365,
+            181,
+            1074,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 351056,
+          "internalRasterBoundsXY": [
+            388,
+            210,
+            1051,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 442320,
+          "internalRasterBoundsXY": [
+            368,
+            212,
+            1071,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "three-stepped-height-occupied-wing-banks-with-alternating-separated-front-rooms-and-increasing-deep-floor-plates.glb",
+      "actualSHA256": "2eb3121d6e411ade57571aec7569c0b3d43defba5b3a42a079f096262f36f894",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 425811,
+          "internalRasterBoundsXY": [
+            411,
+            127,
+            1028,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 446326,
+          "internalRasterBoundsXY": [
+            395,
+            128,
+            1050,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 358989,
+          "internalRasterBoundsXY": [
+            476,
+            116,
+            966,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 471492,
+          "internalRasterBoundsXY": [
+            388,
+            129,
+            1056,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 394143,
+          "internalRasterBoundsXY": [
+            399,
+            124,
+            1047,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 410487,
+          "internalRasterBoundsXY": [
+            405,
+            197,
+            1041,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "paired-independent-deep-lattice-bridge-spans-with-common-central-mineral-bearing-seat.glb",
+      "actualSHA256": "4f65b0497a87586a311b820927dd4e3355bf166388079893329c70d6e01428a7",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 131916,
+          "internalRasterBoundsXY": [
+            130,
+            460,
+            1309,
+            742
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 235122,
+          "internalRasterBoundsXY": [
+            130,
+            359,
+            1309,
+            855
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 545946,
+          "internalRasterBoundsXY": [
+            223,
+            127,
+            1216,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 210714,
+          "internalRasterBoundsXY": [
+            130,
+            393,
+            1309,
+            817
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 287298,
+          "internalRasterBoundsXY": [
+            130,
+            200,
+            1309,
+            1042
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 243751,
+          "internalRasterBoundsXY": [
+            130,
+            332,
+            1309,
+            887
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

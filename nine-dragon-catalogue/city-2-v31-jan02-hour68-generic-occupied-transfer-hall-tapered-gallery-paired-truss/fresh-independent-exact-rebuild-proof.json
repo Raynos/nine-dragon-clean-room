@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "paired-lower-homes-with-open-alley-and-broad-upper-occupied-transfer-hall-and-setback-roof-house.glb",
+      "exactActualBinarySHA256": "34aacb394624236daa35162028bd4d42ac11f83b421dcff2bc24ad9d709148aa",
+      "bytes": 1713516,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "three-stepped-height-occupied-wing-banks-with-alternating-separated-front-rooms-and-increasing-deep-floor-plates.glb",
+      "exactActualBinarySHA256": "2eb3121d6e411ade57571aec7569c0b3d43defba5b3a42a079f096262f36f894",
+      "bytes": 2829152,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "paired-independent-deep-lattice-bridge-spans-with-common-central-mineral-bearing-seat.glb",
+      "exactActualBinarySHA256": "4f65b0497a87586a311b820927dd4e3355bf166388079893329c70d6e01428a7",
+      "bytes": 673852,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

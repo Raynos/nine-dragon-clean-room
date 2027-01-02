@@ -1,0 +1,9 @@
+# Terrace gallery, service slit and shutter frontage architecture
+
+Three independent original modular architectural GLBs for existing-city-style residential envelope art. These are **local attachment modules**, not full buildings, fitted replacements, source-placed assets or gameplay screenshots. Their exposed rear frames contain real supported slabs and bearing posts. Each structural component is individually closed and positive volume; the assembly intentionally has local clear openings and a rear attachment side.
+
+1. **Paired long terrace gallery:** broad low masonry attachment with distinct lower recessed façade, two genuine shared projecting decks of different edge types, four actual door-to-deck access corridors, warm oxide brick, dark aged tiled bands and mineral repairs.
+2. **Monumental slit service edge:** unusually slim tall partial-height service-side attachment, mostly opaque mineral substrate, staggered true narrow openings, selected open three-dimensional shutters and distinctive dark continuous edge rib. No balcony or standalone tower claim.
+3. **Broad shutter frontage:** varied wide deep physical openings and open louvre shutters, supported long sloping weather canopies with folded rain lips, alternating warm weathered mineral, brick and dark glazed ceramic fascia, actual rear structural attachment.
+
+All models use meter-scaled locally authored geometry and embedded original 192×192 PBR albedo, normal and ORM maps. No exterior game data is included. Views in local QA were actual imported GLB CPU renders. QA.json records independent binary geometry and local physical guard checks, including the real gallery deck footprint checks. Local guards do not establish original-source placement, route safety or collision compatibility. No global assembly watertightness claim is made.

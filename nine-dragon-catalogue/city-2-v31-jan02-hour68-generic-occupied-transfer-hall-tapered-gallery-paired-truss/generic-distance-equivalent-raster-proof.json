@@ -1,0 +1,87 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m, 52 degree 600px reference scale and internal 2x rasterization. Not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "paired-lower-homes-with-open-alley-and-broad-upper-occupied-transfer-hall-and-setback-roof-house.glb",
+      "actualSHA256": "34aacb394624236daa35162028bd4d42ac11f83b421dcff2bc24ad9d709148aa",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 65266,
+          "pixelBoundsAtEquivalentViewportScale": [
+            136.0,
+            164.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 7260,
+          "pixelBoundsAtEquivalentViewportScale": [
+            45.0,
+            54.5
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "three-stepped-height-occupied-wing-banks-with-alternating-separated-front-rooms-and-increasing-deep-floor-plates.glb",
+      "actualSHA256": "2eb3121d6e411ade57571aec7569c0b3d43defba5b3a42a079f096262f36f894",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 139216,
+          "pixelBoundsAtEquivalentViewportScale": [
+            183.5,
+            269.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 15474,
+          "pixelBoundsAtEquivalentViewportScale": [
+            61.5,
+            90.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "paired-independent-deep-lattice-bridge-spans-with-common-central-mineral-bearing-seat.glb",
+      "actualSHA256": "4f65b0497a87586a311b820927dd4e3355bf166388079893329c70d6e01428a7",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 114097,
+          "pixelBoundsAtEquivalentViewportScale": [
+            411.0,
+            173.0
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 12685,
+          "pixelBoundsAtEquivalentViewportScale": [
+            137.0,
+            57.5
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

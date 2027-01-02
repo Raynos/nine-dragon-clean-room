@@ -1,0 +1,227 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "four-span-mitered-mineral-crossing-and-stepped-pier-bearings.glb",
+      "sha256": "a9c30bb4df122507de7064106768a06779cf83cdd5a9c13cc2462809d53b109f",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 41257,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 6310,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 37557,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 26707,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 38855,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "six-progressive-cliff-root-shear-girders-and-open-bearing-wall.glb",
+      "sha256": "8e12ccabde1b83a63c041aa081a90ff2c35702518198bb128f3a60b9ef92fd04",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 104979,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 16030,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 116141,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 49516,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 101822,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "sha256": "1e5939b34de7bebb6f32872fbb522161c51bddc005caaeb890c343bb0d30c059",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 96808,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14795,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 85451,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 78986,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 100374,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "interiorViews": [
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "sha256": "1e5939b34de7bebb6f32872fbb522161c51bddc005caaeb890c343bb0d30c059",
+      "view": "ACTUAL ENTRANCE VIEW",
+      "eye": [
+        -0.1,
+        1.78,
+        -8.35
+      ],
+      "aim": [
+        0.4,
+        1.62,
+        4.8
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 377982
+    },
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "sha256": "1e5939b34de7bebb6f32872fbb522161c51bddc005caaeb890c343bb0d30c059",
+      "view": "ACTUAL REAR PASSAGE VIEW",
+      "eye": [
+        3.5,
+        1.82,
+        8.6
+      ],
+      "aim": [
+        -4.9,
+        1.8,
+        -3.5
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 377810
+    },
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "sha256": "1e5939b34de7bebb6f32872fbb522161c51bddc005caaeb890c343bb0d30c059",
+      "view": "ACTUAL TILED BASIN VIEW",
+      "eye": [
+        3.65,
+        1.56,
+        -4.2
+      ],
+      "aim": [
+        6.04,
+        1.38,
+        2.6
+      ],
+      "fov": 83,
+      "actualVisiblePixels": 376843
+    }
+  ],
+  "humanReview": "All fifteen actual near/far/rear/top/lower views plus three actual full-model wash-hall perspective views inspected. Mitered multi-segment deck and independent bearing piers read clearly; open progressive shear girder spans and massive cast rear supports visible; two genuinely hollow tiled basins and real passages confirmed. V4 visual rim coplanarity held; final V6 actual perspective verifies coherent crisp rim and body without earlier vertical stipple. Pictures retained privately."
+}

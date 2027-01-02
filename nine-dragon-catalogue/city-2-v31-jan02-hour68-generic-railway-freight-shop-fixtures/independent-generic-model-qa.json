@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source identities, camera, placement or fit data.",
+  "models": [
+    {
+      "model": "reclaimed-painted-door-and-four-open-crate-supports-desk.glb",
+      "designFamily": "reclaimed-painted-door-and-four-open-crate-supports-desk",
+      "geometrySHA256": "41fd80bc63f36306f1b7f0539c4c1253a36679187dc291ef34f47a03797ffc54",
+      "actualLocalBounds": [
+        [
+          -0.44999998807907104,
+          0.004999999888241291,
+          -0.25
+        ],
+        [
+          0.44999998807907104,
+          0.7724999785423279,
+          0.25
+        ]
+      ],
+      "triangles": 4192,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.9999999711345113,
+      "minimumTriangleAreaM2": 5.6799110229765125e-08,
+      "maximumUnitNormalError": 2.8842144672580616e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "e6a942622c54a89d643e8a1ab8bdd9fd3ead10bbe5e74924068794d0093e9e82"
+    },
+    {
+      "model": "five-level-rolled-angle-iron-open-storage-shelving.glb",
+      "designFamily": "five-level-rolled-angle-iron-open-storage-shelving",
+      "geometrySHA256": "5529800d9251080282252d2c0048115396c786012ab0fee49f5541cb92014566",
+      "actualLocalBounds": [
+        [
+          -0.5,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          0.5,
+          1.899999976158142,
+          0.20000000298023224
+        ]
+      ],
+      "triangles": 2368,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999828579731,
+      "minimumTriangleAreaM2": 2.2719255212550236e-07,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "2b692c898734a6bfe961c08e58106509d795a29ebc719fa82c777b0246faaf30"
+    },
+    {
+      "model": "six-compartment-vented-steel-lockers-with-ajar-door.glb",
+      "designFamily": "six-compartment-vented-steel-lockers-with-ajar-door",
+      "geometrySHA256": "84116d1a4b0ecb29ee6a026e2845aaabaaec48ca9781b8dcbdcfc59679baf801",
+      "actualLocalBounds": [
+        [
+          -0.5,
+          0.0,
+          -0.22499999403953552
+        ],
+        [
+          0.5,
+          1.7999999523162842,
+          0.2767961025238037
+        ]
+      ],
+      "triangles": 5120,
+      "materials": 7,
+      "embeddedImages": 14,
+      "minNormalFaceDot": 0.9999999710678511,
+      "minimumTriangleAreaM2": 3.194517953523316e-08,
+      "maximumUnitNormalError": 2.2096735330379147e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "4baeaf13f586b212e08251c3062f9402a0bd4890e2a4b1e3327502671fcfc81a"
+    }
+  ]
+}

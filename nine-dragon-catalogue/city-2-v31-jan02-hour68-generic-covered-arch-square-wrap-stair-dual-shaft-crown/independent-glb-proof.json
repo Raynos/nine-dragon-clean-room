@@ -1,0 +1,74 @@
+[
+  {
+    "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+    "sha256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+    "triangles": 3540,
+    "bytes": 710628,
+    "materialPrimitives": 16,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.049999237060547,
+        0.0,
+        -3.7699999809265137
+      ],
+      [
+        19.049999237060547,
+        17.344999313354492,
+        3.7699999809265137
+      ]
+    ]
+  },
+  {
+    "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+    "sha256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+    "triangles": 20504,
+    "bytes": 1676608,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.324999809265137,
+        0.0,
+        -8.100000381469727
+      ],
+      [
+        7.0,
+        36.22999954223633,
+        7.0
+      ]
+    ]
+  },
+  {
+    "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+    "sha256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+    "triangles": 4484,
+    "bytes": 605912,
+    "materialPrimitives": 10,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.800000190734863,
+        0.0,
+        -2.825000047683716
+      ],
+      [
+        15.800000190734863,
+        57.98500061035156,
+        2.825000047683716
+      ]
+    ]
+  }
+]

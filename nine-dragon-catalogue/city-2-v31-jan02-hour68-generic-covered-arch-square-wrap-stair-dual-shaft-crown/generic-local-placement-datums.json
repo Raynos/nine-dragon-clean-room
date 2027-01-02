@@ -1,0 +1,53 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+      "actualSHA256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+      "localBoundsMetres": [
+        [
+          -19.05,
+          0.0,
+          -3.77
+        ],
+        [
+          19.05,
+          17.345000000000002,
+          3.77
+        ]
+      ]
+    },
+    {
+      "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+      "actualSHA256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+      "localBoundsMetres": [
+        [
+          -8.325000000000001,
+          0.0,
+          -8.100000000000001
+        ],
+        [
+          7.0,
+          36.23,
+          7.0
+        ]
+      ]
+    },
+    {
+      "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+      "actualSHA256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+      "localBoundsMetres": [
+        [
+          -15.8,
+          0.0,
+          -2.825
+        ],
+        [
+          15.8,
+          57.985,
+          2.825
+        ]
+      ]
+    }
+  ]
+}

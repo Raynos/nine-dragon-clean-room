@@ -1,0 +1,11 @@
+# Three large exterior architectural systems
+
+Three independently authored source-neutral local-coordinate GLB models, without any original world placement or geometry extraction.
+
+1. **Occupied transfer hall and inset roof home.** Two independently articulated lower homes, with true open lateral circulation between their lower bodies and an entire upper occupied hall crossing the void. Deep transfer beams, layered weathered stonework, inset window closures on all sides, whole raised eaves and a small pitched roof home articulate the silhouette.
+2. **Stepped occupied gallery bank.** Three occupied wing columns with different heights and progressively extended deck plates. Alternating large rear rooms and independent narrower forward rooms create real open gallery slots; intervening levels are complete occupied bodies. Weathered clay, moss and blue plaster, ferric bearing supports, raised roof ends and completed roof weather surfaces create distinctly articulated occupied fronts and exposed backs.
+3. **Adjacent deep lattice bridge spans.** Two separately articulated open lattice spans at one grade, with a shared central cast bearing seat and independent outer bearing piers, real full deck closure, an expansion-interface tread and accessible open underside geometry. The larger shear-transfer cast piers have genuine splayed sides, aged mineral ribs and layered bearing interfaces. No operating transport, engineering approval or actual original support placement is asserted.
+
+All models use complete local mesh components and embedded independently authored repeated base colour, tangent-space normal and packed metallic/roughness/occlusion maps. These are generic original art prototypes, not world geometry, source-fit authority, a collision certificate, live gameplay or structural engineering approval.
+
+The accompanying proofs describe independent decoded GLB validation, local aperture and void witnesses, complete roof/deck projected footprint union, all-orientation positive coplanar checks, conservative component-neighbour AABB gap checks, embedded PBR seam criteria, fresh exact-byte regeneration, and actual isolated six-angle and 100m/300m distance-equivalent studio raster checks.

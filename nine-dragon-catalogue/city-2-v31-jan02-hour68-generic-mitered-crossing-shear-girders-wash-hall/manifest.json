@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architectures in freely chosen local dimensions; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 7076,
+  "bytes": 1761988,
+  "models": [
+    {
+      "file": "four-span-mitered-mineral-crossing-and-stepped-pier-bearings.glb",
+      "sha256": "a9c30bb4df122507de7064106768a06779cf83cdd5a9c13cc2462809d53b109f",
+      "triangles": 2504,
+      "bytes": 555664,
+      "localBounds": [
+        [
+          -23.049999237060547,
+          -0.30000001192092896,
+          -12.183720588684082
+        ],
+        [
+          23.049999237060547,
+          12.15999984741211,
+          8.457969665527344
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "six-progressive-cliff-root-shear-girders-and-open-bearing-wall.glb",
+      "sha256": "8e12ccabde1b83a63c041aa081a90ff2c35702518198bb128f3a60b9ef92fd04",
+      "triangles": 1836,
+      "bytes": 542048,
+      "localBounds": [
+        [
+          -12.710000038146973,
+          -0.30000001192092896,
+          -12.420000076293945
+        ],
+        [
+          11.859999656677246,
+          13.930000305175781,
+          12.420000076293945
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "sha256": "1e5939b34de7bebb6f32872fbb522161c51bddc005caaeb890c343bb0d30c059",
+      "triangles": 2736,
+      "bytes": 664276,
+      "localBounds": [
+        [
+          -8.289999961853027,
+          -0.30000001192092896,
+          -10.109999656677246
+        ],
+        [
+          8.289999961853027,
+          5.409999847412109,
+          12.75
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}

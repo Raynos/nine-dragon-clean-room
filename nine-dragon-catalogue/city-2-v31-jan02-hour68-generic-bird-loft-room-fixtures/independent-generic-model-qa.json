@@ -1,0 +1,105 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source identities, camera, placement or fit data.",
+  "models": [
+    {
+      "model": "aged-open-five-column-three-tiered-bird-loft-cubby-cabinet.glb",
+      "designFamily": "aged-open-three-tiered-bird-loft-cubby-cabinet",
+      "geometrySHA256": "cd07ea3b9abb7a177182537e826b432a92d776cf85a9ac6d9c8504cfa68b8968",
+      "actualLocalBounds": [
+        [
+          -1.0119999647140503,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          1.0119999647140503,
+          1.5,
+          0.1899999976158142
+        ]
+      ],
+      "triangles": 3264,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999712645335,
+      "minimumTriangleAreaM2": 2.933640562226585e-07,
+      "maximumUnitNormalError": 2.853428426874416e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "8d2978eff9ca948152ee651f32d3177ee994dc60f97e14da0c08d7f3d31ec8bc"
+    },
+    {
+      "model": "aged-open-four-column-three-tiered-bird-loft-cubby-cabinet.glb",
+      "designFamily": "aged-open-three-tiered-bird-loft-cubby-cabinet",
+      "geometrySHA256": "d353bf389128190f2887b9793418736549523fdb2641bc686c7b9e504bb2dcfc",
+      "actualLocalBounds": [
+        [
+          -0.8119999766349792,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          0.8119999766349792,
+          1.5,
+          0.1899999976158142
+        ]
+      ],
+      "triangles": 2752,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999712645335,
+      "minimumTriangleAreaM2": 2.933640562226585e-07,
+      "maximumUnitNormalError": 2.853428426874416e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "1d94b264aaa5f0514425796b6299a6ce8ec13229b9c6ddc22057a36b446dee47"
+    },
+    {
+      "model": "stacked-aged-woven-grain-feed-sacks.glb",
+      "designFamily": "stacked-aged-woven-grain-feed-sacks",
+      "geometrySHA256": "d3678b211538edb032fbf62182b83c1048f6fa2bb6e84fd82914c60fa7225645",
+      "actualLocalBounds": [
+        [
+          -0.44973859190940857,
+          0.0,
+          -0.3388897776603699
+        ],
+        [
+          0.44594088196754456,
+          0.8199999928474426,
+          0.3449999988079071
+        ]
+      ],
+      "triangles": 4096,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999592497507,
+      "minimumTriangleAreaM2": 1.4142072018996643e-06,
+      "maximumUnitNormalError": 4.139876264019904e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "8d1ae272e3dd83c33bc85beee27983917f661686e75a2a8f65342e5b6e67cdf9"
+    },
+    {
+      "model": "scuffed-blue-household-water-drum-with-inert-draped-hose.glb",
+      "designFamily": "scuffed-blue-household-water-drum-with-inert-draped-hose",
+      "geometrySHA256": "85d701db597a21fae5168d1a3753993e464cd4fd8a89da0fd7135663babda27d",
+      "actualLocalBounds": [
+        [
+          -0.28999999165534973,
+          0.0,
+          -0.28999999165534973
+        ],
+        [
+          0.28999999165534973,
+          0.9100000262260437,
+          0.29980775713920593
+        ]
+      ],
+      "triangles": 3952,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9969173048684441,
+      "minimumTriangleAreaM2": 1.8809080024162483e-05,
+      "maximumUnitNormalError": 3.8443179084524104e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "7a13c638a3d373cabeee816ff8f74f26e58f90c84e4bd89b38be806537063b66"
+    }
+  ]
+}

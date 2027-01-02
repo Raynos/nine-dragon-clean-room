@@ -1,0 +1,131 @@
+[
+  {
+    "file": "paired-lower-homes-with-open-alley-and-broad-upper-occupied-transfer-hall-and-setback-roof-house.glb",
+    "sha256": "34aacb394624236daa35162028bd4d42ac11f83b421dcff2bc24ad9d709148aa",
+    "components": 1142,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16288,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -5.55,
+        0.11499999999999999,
+        -12.0
+      ],
+      [
+        5.55,
+        24.275,
+        12.0
+      ]
+    ],
+    "bytes": 1713516,
+    "roles": {
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 168,
+      "actual framed deeply inset opaque window closure": 350,
+      "genuine closed side room walls with actual opening recesses": 180,
+      "separate opaque room-side glazing and sill": 378,
+      "broad weathered floor separation spandrel": 8,
+      "complete continuous closed upper occupied floor plate": 4,
+      "deep projecting weather eave with closed soffit": 2,
+      "short bearing iron bracket beneath hood": 4,
+      "distinct colored lintel hood edge": 2,
+      "entire closed upper shared load transfer slab": 1,
+      "deep longitudinal transfer girder bridging actual lower houses": 2,
+      "transverse iron underfloor tied girder": 5,
+      "full continuous flat exposed roof closure": 1,
+      "supported long roof weather parapet": 2,
+      "supported short roof weather parapet": 2,
+      "real layered upper building rain roof whole ceramic slope": 2,
+      "real layered upper building rain roof exterior weathered soffit eave": 2,
+      "real layered upper building rain roof closed triangular gable end cheek": 2,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 1,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 14,
+      "balcony newel": 4
+    }
+  },
+  {
+    "file": "three-stepped-height-occupied-wing-banks-with-alternating-separated-front-rooms-and-increasing-deep-floor-plates.glb",
+    "sha256": "2eb3121d6e411ade57571aec7569c0b3d43defba5b3a42a079f096262f36f894",
+    "components": 2190,
+    "componentClosedPositiveVolume": true,
+    "triangles": 31896,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -12.6,
+        0.0,
+        -8.0
+      ],
+      [
+        12.6,
+        38.775,
+        8.555399999999999
+      ]
+    ],
+    "bytes": 2829152,
+    "roles": {
+      "common broad stepped occupied structural bed": 1,
+      "continuous heavy opaque wall foot substrate": 26,
+      "genuine recessed rectilinear occupied front and rear wall ports": 310,
+      "actual framed deeply inset opaque window closure": 602,
+      "broad weathered floor separation spandrel": 52,
+      "genuine closed side room walls with actual opening recesses": 358,
+      "separate opaque room-side glazing and sill": 714,
+      "complete continuous closed upper occupied floor plate": 26,
+      "entire progressively extended occupied floor plate": 17,
+      "side projecting floor support with deep ferric diagonal": 34,
+      "short structural floor end seat": 34,
+      "whole cap-terrace weather gable whole ceramic slope": 4,
+      "whole cap-terrace weather gable exterior weathered soffit eave": 4,
+      "whole cap-terrace weather gable closed triangular gable end cheek": 4,
+      "whole cap-terrace weather gable long fitted ceramic ridge seam": 2,
+      "real roof terrace side coping": 2
+    }
+  },
+  {
+    "file": "paired-independent-deep-lattice-bridge-spans-with-common-central-mineral-bearing-seat.glb",
+    "sha256": "4f65b0497a87586a311b820927dd4e3355bf166388079893329c70d6e01428a7",
+    "components": 264,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6384,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -33.9,
+        0.0,
+        -6.75
+      ],
+      [
+        36.550000000000004,
+        15.809999999999999,
+        6.75
+      ]
+    ],
+    "bytes": 673852,
+    "roles": {
+      "heavy cast foundation toe": 6,
+      "true tapered cast structural pier with splayed deep side faces": 6,
+      "substantial mineral pier edge rib": 12,
+      "thick damp mineral pier foot collar": 6,
+      "independent bronze cast load seat": 6,
+      "continuous transverse bearing yoke": 3,
+      "deep mineral cast center bearing inspection platform": 1,
+      "full expansion steel interface tread": 1,
+      "actual closed independent bridge route deck": 2,
+      "continuous deep lower span chord": 4,
+      "continuous upper deck span chord": 4,
+      "independent full web vertical": 34,
+      "real alternating diagonal load web": 30,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 84,
+      "balcony newel": 8,
+      "deep transverse underside floor beam": 17,
+      "lower transverse cross bracing seat": 17,
+      "actual alternating lower plan torsion support": 15
+    }
+  }
+]

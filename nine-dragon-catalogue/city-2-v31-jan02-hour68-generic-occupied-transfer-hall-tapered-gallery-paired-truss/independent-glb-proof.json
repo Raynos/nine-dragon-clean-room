@@ -1,0 +1,74 @@
+[
+  {
+    "file": "paired-lower-homes-with-open-alley-and-broad-upper-occupied-transfer-hall-and-setback-roof-house.glb",
+    "sha256": "34aacb394624236daa35162028bd4d42ac11f83b421dcff2bc24ad9d709148aa",
+    "triangles": 16288,
+    "bytes": 1713516,
+    "materialPrimitives": 20,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.550000190734863,
+        0.11500000208616257,
+        -12.0
+      ],
+      [
+        5.550000190734863,
+        24.274999618530273,
+        12.0
+      ]
+    ]
+  },
+  {
+    "file": "three-stepped-height-occupied-wing-banks-with-alternating-separated-front-rooms-and-increasing-deep-floor-plates.glb",
+    "sha256": "2eb3121d6e411ade57571aec7569c0b3d43defba5b3a42a079f096262f36f894",
+    "triangles": 31896,
+    "bytes": 2829152,
+    "materialPrimitives": 20,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.600000381469727,
+        0.0,
+        -8.0
+      ],
+      [
+        12.600000381469727,
+        38.775001525878906,
+        8.555399894714355
+      ]
+    ]
+  },
+  {
+    "file": "paired-independent-deep-lattice-bridge-spans-with-common-central-mineral-bearing-seat.glb",
+    "sha256": "4f65b0497a87586a311b820927dd4e3355bf166388079893329c70d6e01428a7",
+    "triangles": 6384,
+    "bytes": 673852,
+    "materialPrimitives": 10,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -33.900001525878906,
+        0.0,
+        -6.75
+      ],
+      [
+        36.54999923706055,
+        15.8100004196167,
+        6.75
+      ]
+    ]
+  }
+]

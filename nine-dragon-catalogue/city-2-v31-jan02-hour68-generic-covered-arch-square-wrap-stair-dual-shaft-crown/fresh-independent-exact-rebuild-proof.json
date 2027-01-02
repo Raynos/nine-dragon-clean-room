@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+      "exactActualBinarySHA256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+      "bytes": 710628,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+      "exactActualBinarySHA256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+      "bytes": 1676608,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+      "exactActualBinarySHA256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+      "bytes": 605912,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

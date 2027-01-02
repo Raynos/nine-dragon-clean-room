@@ -1,0 +1,92 @@
+{
+  "scope": "Three independent local source-neutral architecture assemblies. Actual binary GLB validation; no source placement, existing original aperture identity, geometry integration, gameplay, collision engineering or global watertightness claim. Components individually closed.",
+  "embeddedTextureFormat": "192\u00d7192 original weathered albedo, tangent normal, occlusion/roughness/metal maps per material, PNG",
+  "models": [
+    {
+      "file": "01-paired-long-terrace-gallery-and-solid-coping-frontage.glb",
+      "sha256": "10ca76d9849c6c3bbd25a19ad8514ba589c7087f560a744352b9b8427d390fca",
+      "bytes": 1144856,
+      "actualTriangleCount": 2100,
+      "actualClosedPositiveVolumeComponents": 175,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -10.9399995803833,
+          -3.3399999141693115,
+          0.0
+        ],
+        [
+          10.9399995803833,
+          2.134999990463257,
+          8.979999542236328
+        ]
+      ],
+      "status": "PASS",
+      "actualLocalGalleryDoorToDeckCorridors": 4,
+      "actualApertureGuards": 14,
+      "localGuardCountIncludingGalleryAccessCorridors": 18
+    },
+    {
+      "file": "02-monumental-slit-service-edge-and-recessed-shutter-spine.glb",
+      "sha256": "66bd61601972479a7275f01f05c6a4db87559b738bd42e57a1d7e53d12c7663b",
+      "bytes": 1158700,
+      "actualTriangleCount": 2172,
+      "actualClosedPositiveVolumeComponents": 181,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.2821330825095743e-08,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -1.2899999618530273,
+          -1.5,
+          0.0
+        ],
+        [
+          1.2899999618530273,
+          1.2699999809265137,
+          25.940000534057617
+        ]
+      ],
+      "status": "PASS",
+      "actualLocalGalleryDoorToDeckCorridors": 0,
+      "actualApertureGuards": 5,
+      "localGuardCountIncludingGalleryAccessCorridors": 5
+    },
+    {
+      "file": "03-broad-shutter-frontage-with-folded-steel-weather-gallery.glb",
+      "sha256": "ea10828be47744135bb5122a20eee95e833600d16ab1e15b750b91597ed4b992",
+      "bytes": 1298088,
+      "actualTriangleCount": 3696,
+      "actualClosedPositiveVolumeComponents": 308,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.8286270548072423e-08,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -9.6899995803833,
+          -2.6424999237060547,
+          0.0
+        ],
+        [
+          9.6899995803833,
+          1.840000033378601,
+          10.140000343322754
+        ]
+      ],
+      "status": "PASS",
+      "actualLocalGalleryDoorToDeckCorridors": 0,
+      "actualApertureGuards": 14,
+      "localGuardCountIncludingGalleryAccessCorridors": 14
+    }
+  ],
+  "totalActualTriangles": 7968,
+  "totalClosedPositiveVolumeComponents": 664,
+  "totalLocalPhysicalApertures": 33,
+  "totalLocalGalleryAccessCorridors": 4,
+  "allActualGeometryAndLocalGuardChecksPassed": true
+}

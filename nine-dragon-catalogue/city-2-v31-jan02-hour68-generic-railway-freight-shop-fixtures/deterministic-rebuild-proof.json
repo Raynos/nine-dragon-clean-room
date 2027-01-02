@@ -1,0 +1,20 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "reclaimed-painted-door-and-four-open-crate-supports-desk.glb",
+      "sha256": "e6a942622c54a89d643e8a1ab8bdd9fd3ead10bbe5e74924068794d0093e9e82",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "five-level-rolled-angle-iron-open-storage-shelving.glb",
+      "sha256": "2b692c898734a6bfe961c08e58106509d795a29ebc719fa82c777b0246faaf30",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "six-compartment-vented-steel-lockers-with-ajar-door.glb",
+      "sha256": "4baeaf13f586b212e08251c3062f9402a0bd4890e2a4b1e3327502671fcfc81a",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}

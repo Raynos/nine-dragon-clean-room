@@ -1,0 +1,34 @@
+[
+  {
+    "file": "aged-open-five-column-three-tiered-bird-loft-cubby-cabinet.glb",
+    "sha256": "8d2978eff9ca948152ee651f32d3177ee994dc60f97e14da0c08d7f3d31ec8bc",
+    "triangles": 3264,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "aged-open-four-column-three-tiered-bird-loft-cubby-cabinet.glb",
+    "sha256": "1d94b264aaa5f0514425796b6299a6ce8ec13229b9c6ddc22057a36b446dee47",
+    "triangles": 2752,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "stacked-aged-woven-grain-feed-sacks.glb",
+    "sha256": "8d1ae272e3dd83c33bc85beee27983917f661686e75a2a8f65342e5b6e67cdf9",
+    "triangles": 4096,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "scuffed-blue-household-water-drum-with-inert-draped-hose.glb",
+    "sha256": "7a13c638a3d373cabeee816ff8f74f26e58f90c84e4bd89b38be806537063b66",
+    "triangles": 3952,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

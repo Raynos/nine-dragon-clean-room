@@ -1,0 +1,7 @@
+{
+  "scope": "Actual full wash-hall binary vertical same-plane clipping for distinct basin wall/rim/floor material pairs; zero positive overlap above 2mm\u00b2.",
+  "verticalSurfaceTriangles": 528,
+  "verticalCandidatePairClips": 0,
+  "failureCount": 0,
+  "failures": []
+}

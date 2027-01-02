@@ -1,0 +1,502 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "broad-mineral-arch-bearing-enclosed-slitted-panel-walkway-and-segmented-weather-roof.glb",
+      "actualSHA256": "8e02cb23356839388e381e45fb766d06602aca5bfb90fbdf8c9a1f74fd415ea2",
+      "roofFootprintTests": [
+        {
+          "label": "complete full-width mineral bridge corridor floor",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            37.22,
+            6.220000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.76,
+          "mode": "flat",
+          "expectedAreaM2": 231.50840000000002,
+          "actualUnionCoverageM2": 231.5083999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "complete broad ceramic weather roof corridor exact full sloping weather roof projected inset",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            37.81,
+            7.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 15.850000000000001,
+          "mode": "slope",
+          "expectedAreaM2": 271.09770000000003,
+          "actualUnionCoverageM2": 271.0977,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "monumental-four-corner-square-wrap-stair-tower-with-clear-central-void-and-upper-portal.glb",
+      "actualSHA256": "ae924df9f6e856ad343efa916079e015520eb18f84ac87ecdbaae161103e5a43",
+      "roofFootprintTests": [
+        {
+          "label": "whole solid square stair foundation",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            13.82,
+            13.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.84,
+          "mode": "flat",
+          "expectedAreaM2": 190.9924,
+          "actualUnionCoverageM2": 190.99239999999998,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.93,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.5599999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 6.19,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.82,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999998,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.450000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.08,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.709999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.339999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999998,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 21.969999999999995,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 24.599999999999994,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.229999999999993,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999999,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 29.859999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999998,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "whole continuous independent square corner stair landing",
+          "localCenter": [
+            -4.9,
+            -4.9
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.05,
+            2.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 32.49,
+          "mode": "flat",
+          "expectedAreaM2": 4.325499999999999,
+          "actualUnionCoverageM2": 4.325499999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "whole upper stairhead arrival landing",
+          "localCenter": [
+            -6.1000000000000005,
+            -6.1000000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.2700000000000005,
+            3.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 32.495000000000005,
+          "mode": "flat",
+          "expectedAreaM2": 16.311400000000003,
+          "actualUnionCoverageM2": 16.311399999999992,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "complete portal crown weather cap",
+          "localCenter": [
+            -4.9,
+            -6.58
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.6199999999999997,
+            1.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 36.23,
+          "mode": "flat",
+          "expectedAreaM2": 3.6923999999999997,
+          "actualUnionCoverageM2": 3.692399999999997,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "monumental-twin-mineral-transport-shafts-with-high-steel-lattice-service-crown-and-open-center.glb",
+      "actualSHA256": "e5167bea06b872a284edb4d789cdcb77043f54beaf66073cf11f49150ba74c3e",
+      "roofFootprintTests": [
+        {
+          "label": "complete broad foundation seat",
+          "localCenter": [
+            -13.1,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.220000000000001,
+            5.470000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.16,
+          "mode": "flat",
+          "expectedAreaM2": 28.553400000000007,
+          "actualUnionCoverageM2": 28.553399999999996,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual upper steel crown shaft bearing plate",
+          "localCenter": [
+            -13.1,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.2700000000000005,
+            3.9199999999999995
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 53.495000000000005,
+          "mode": "flat",
+          "expectedAreaM2": 16.7384,
+          "actualUnionCoverageM2": 16.738399999999988,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "complete broad foundation seat",
+          "localCenter": [
+            13.1,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.220000000000001,
+            5.470000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.16,
+          "mode": "flat",
+          "expectedAreaM2": 28.553400000000007,
+          "actualUnionCoverageM2": 28.55339999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "actual upper steel crown shaft bearing plate",
+          "localCenter": [
+            13.1,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.2700000000000005,
+            3.9199999999999995
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 53.495000000000005,
+          "mode": "flat",
+          "expectedAreaM2": 16.7384,
+          "actualUnionCoverageM2": 16.738399999999984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete closed elevated structural upper crown service gallery",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            28.92,
+            3.97
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 56.25,
+          "mode": "flat",
+          "expectedAreaM2": 114.81240000000001,
+          "actualUnionCoverageM2": 114.81239999999993,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "complete fixed roof over shoulder inspection platform",
+          "localCenter": [
+            -13.0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.6199999999999997,
+            3.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 57.985,
+          "mode": "flat",
+          "expectedAreaM2": 7.912399999999999,
+          "actualUnionCoverageM2": 7.912399999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "complete fixed roof over shoulder inspection platform",
+          "localCenter": [
+            13.0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.6199999999999997,
+            3.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 57.985,
+          "mode": "flat",
+          "expectedAreaM2": 7.912399999999999,
+          "actualUnionCoverageM2": 7.912399999999996,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

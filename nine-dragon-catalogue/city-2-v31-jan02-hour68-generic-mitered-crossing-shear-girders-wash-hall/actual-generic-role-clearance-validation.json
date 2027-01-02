@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof; ground contacts, connected supports, true mitered circulation, two actual empty basins and open rear passages, exposed surfaces. Not engineering, source placement or gameplay.",
+  "models": [
+    {
+      "file": "four-span-mitered-mineral-crossing-and-stepped-pier-bearings.glb",
+      "bearingTests": 45,
+      "roleTests": 697,
+      "closedVolumeContactTests": 25,
+      "exposedPlaneTests": 280,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "six-progressive-cliff-root-shear-girders-and-open-bearing-wall.glb",
+      "bearingTests": 30,
+      "roleTests": 438,
+      "closedVolumeContactTests": 276,
+      "exposedPlaneTests": 102,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "twin-long-dry-tiled-basin-hall-with-paired-rear-passages.glb",
+      "bearingTests": 88,
+      "roleTests": 530,
+      "closedVolumeContactTests": 68,
+      "exposedPlaneTests": 288,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 163,
+  "roleTests": 1665,
+  "closedVolumeContactTests": 369,
+  "exposedPlaneTests": 670,
+  "failureCount": 0
+}
