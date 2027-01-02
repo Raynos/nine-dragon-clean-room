@@ -1,0 +1,13 @@
+[
+  {
+    "file": "long-span-two-level-weathered-zinc-ribbed-soffit-skin.glb",
+    "bytes": 798188,
+    "triangles": 6480,
+    "sha256": "31c8956a10fc4659f5d1cf814cadfd04951d049174488a9ea704127371c4dbff",
+    "materials": [
+      "aged-zinc-soffit-sheet-face",
+      "formed-zinc-rib-crown",
+      "weathered-rolled-zinc-lap-join"
+    ]
+  }
+]

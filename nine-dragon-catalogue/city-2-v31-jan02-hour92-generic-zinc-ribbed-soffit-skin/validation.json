@@ -1,0 +1,43 @@
+{
+  "actualGLBSHA256": "31c8956a10fc4659f5d1cf814cadfd04951d049174488a9ea704127371c4dbff",
+  "triangles": 6480,
+  "bounds": {
+    "min": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      45.29999542236328,
+      0.48001599311828613,
+      7.5999979972839355
+    ]
+  },
+  "actualMeshCount": 1,
+  "embeddedTextureCount": 6,
+  "materialCount": 3,
+  "positiveAreaNormalsFinite": true,
+  "surfaceDeliberatelyOpenSkin": true,
+  "physicalShape": [
+    {
+      "material": "aged-zinc-soffit-sheet-face",
+      "triangles": 1080,
+      "minimumTriangleAreaM2": 0.08731679618358612,
+      "surfaceAreaM2": 273.42376708984375
+    },
+    {
+      "material": "formed-zinc-rib-crown",
+      "triangles": 1080,
+      "minimumTriangleAreaM2": 0.03547234460711479,
+      "surfaceAreaM2": 38.404083251953125
+    },
+    {
+      "material": "weathered-rolled-zinc-lap-join",
+      "triangles": 4320,
+      "minimumTriangleAreaM2": 0.00024698625202290714,
+      "surfaceAreaM2": 4.332059860229492
+    }
+  ],
+  "notStandaloneStructuralCollision": true,
+  "exactDeterministicBuildRepeat": true
+}
