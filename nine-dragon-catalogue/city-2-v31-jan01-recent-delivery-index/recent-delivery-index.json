@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1155,
+  "canonicalDesignFamilies": 1156,
   "optionalSameFamilyVariants": 164,
-  "standardGLBFilesInThisDeliveryIndex": 1319,
+  "standardGLBFilesInThisDeliveryIndex": 1320,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2089169916,
-  "totalCanonicalSceneInstanceTriangles": 19883174,
+  "totalCanonicalBytes": 2090211744,
+  "totalCanonicalSceneInstanceTriangles": 19891866,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -16353,6 +16353,20 @@
       "firstPublishedCommit": "bb744f2fd9c0607c7be6ea4bcdec3b2a79e40abf",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-weathered-river-stair-and-wall-architecture/README.md"
+    },
+    {
+      "name": "weathered-riveted-closed-steel-gate-slab",
+      "category": "weathered-riveted-steel-gate-slab",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour98-generic-weathered-riveted-steel-gate-slab/weathered-riveted-closed-steel-gate-slab.glb",
+      "gitBlobSHA": "46b92b083da9f3991a3eb46afc8cf2241bfa543f",
+      "bytes": 1041828,
+      "indexedMeshTriangles": 8692,
+      "sceneInstanceTriangles": 8692,
+      "embeddedImageCount": 1,
+      "firstPublishedCommit": "a0270d3566d32af147bc1f1737ed141b582381f9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour98-generic-weathered-riveted-steel-gate-slab/README.md"
     },
     {
       "name": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges",
