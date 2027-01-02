@@ -1,0 +1,25 @@
+{
+  "scope": "Independent clean-directory rebuild byte equality, source-neutral author tools only",
+  "files": [
+    {
+      "file": "period-cast-frame-treadle-sewing-workstation.glb",
+      "sha256": "aa561236b16339c184d65ee5d6d98e39dd7f26c9dd1b25d47c62d088dd108701",
+      "byteExactReplay": true
+    },
+    {
+      "file": "suspended-four-spool-textile-thread-rack.glb",
+      "sha256": "80610ea7ca93bb403106391612624c11db209300e5ed97ba00c988a877e5ff38",
+      "byteExactReplay": true
+    },
+    {
+      "file": "open-slatted-seamstress-cloth-bin-with-folded-remnants.glb",
+      "sha256": "3ac7b7c3de2d45af52bdbdf5759a383555cac1494cf8a84910d90cbd8011acf0",
+      "byteExactReplay": true
+    },
+    {
+      "file": "three-tier-loaded-folded-textile-workshop-rack.glb",
+      "sha256": "d0fe425427f1f1c271003fdd5c654f134f17bd5df7854a19b2e272d43eaaaf93",
+      "byteExactReplay": true
+    }
+  ]
+}

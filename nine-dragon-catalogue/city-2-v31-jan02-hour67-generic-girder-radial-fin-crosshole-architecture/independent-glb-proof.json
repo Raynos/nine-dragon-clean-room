@@ -1,0 +1,74 @@
+[
+  {
+    "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+    "sha256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+    "triangles": 17032,
+    "bytes": 1390132,
+    "materialPrimitives": 12,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -22.450000762939453,
+        0.0,
+        -6.199999809265137
+      ],
+      [
+        22.450000762939453,
+        14.300000190734863,
+        6.199999809265137
+      ]
+    ]
+  },
+  {
+    "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+    "sha256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+    "triangles": 7060,
+    "bytes": 778620,
+    "materialPrimitives": 13,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.468290328979492,
+        0.0,
+        -9.86721134185791
+      ],
+      [
+        22.793746948242188,
+        47.720001220703125,
+        3.221003770828247
+      ]
+    ]
+  },
+  {
+    "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+    "sha256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+    "triangles": 43212,
+    "bytes": 3580232,
+    "materialPrimitives": 24,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.850000381469727,
+        0.0,
+        -8.649999618530273
+      ],
+      [
+        13.850000381469727,
+        39.755001068115234,
+        8.649999618530273
+      ]
+    ]
+  }
+]

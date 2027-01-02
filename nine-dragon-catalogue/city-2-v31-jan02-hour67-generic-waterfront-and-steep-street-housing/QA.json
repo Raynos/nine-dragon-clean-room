@@ -1,0 +1,154 @@
+{
+  "scope": "Original independent local architecture model validation. All source-neutral; no source fit, placement, implementation or gameplay claims.",
+  "uniqueIndependentModels": 4,
+  "GLB2": true,
+  "embeddedTextureMapDimensions": [
+    256,
+    256
+  ],
+  "textureMapRoles": [
+    "base colour",
+    "tangent normal",
+    "occlusion roughness metallic"
+  ],
+  "triangleCount": 12576,
+  "closedPositiveVolumeComponents": 1048,
+  "localClearApertureGuardCount": 118,
+  "nonmanifoldComponentEdges": 0,
+  "invalidNormals": 0,
+  "guardViolationCount": 0,
+  "actualFinalImportedModelCPUReviewCount": 8,
+  "models": [
+    {
+      "file": "01-narrow-waterfront-skew-trade-house-three-sided-dress.glb",
+      "sha256": "082f6c95738ab55a2d50774b83d935f89990124ba7ed64ccd931f8421873871e",
+      "bytes": 2244072,
+      "actualTriangleCount": 2016,
+      "geometryNormalizedByTranslationSHA256": "ba16d14e4305cf8f7d623f325a254908b2f2bb162b381920b764c24d6a7b180a",
+      "actualClosedPositiveVolumeComponents": 168,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.828765916478403e-08,
+      "localApertureGuards": 21,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.365000009536743,
+          -3.9100000858306885,
+          0.0
+        ],
+        [
+          3.365000009536743,
+          3.7950000762939453,
+          14.020000457763672
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "02-waterline-two-wet-faces-perimeter-residential-shell.glb",
+      "sha256": "9c0df61c0c863800097176fc6068f3056a848fb8af54cfbb803b5f64c3ab5e0a",
+      "bytes": 2768804,
+      "actualTriangleCount": 3624,
+      "geometryNormalizedByTranslationSHA256": "213eef3d86fb879d8ba087d1311663defbdc11dda16e2841b9c13c3aa3ee964d",
+      "actualClosedPositiveVolumeComponents": 302,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.5809814618860116e-08,
+      "localApertureGuards": 38,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -5.605000019073486,
+          -4.574999809265137,
+          0.0
+        ],
+        [
+          5.110000133514404,
+          4.079999923706055,
+          15.335000038146973
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "03-separated-four-part-bridge-street-end-house-row.glb",
+      "sha256": "8b844ae2e67b7aeaebb87e1b90520b85242715d902089a97b27383d0ce772f9d",
+      "bytes": 2771120,
+      "actualTriangleCount": 3480,
+      "geometryNormalizedByTranslationSHA256": "2c165ef95bf97e94322e3d2241dd5430371d30e49485ddb643fb12361c594a02",
+      "actualClosedPositiveVolumeComponents": 290,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.4061803549635385e-08,
+      "localApertureGuards": 29,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -12.739999771118164,
+          -3.1500000953674316,
+          0.0
+        ],
+        [
+          12.739999771118164,
+          3.1700000762939453,
+          11.729999542236328
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "04-three-rising-oblique-cliff-approach-homes.glb",
+      "sha256": "be09e658991ac6e17f40940d07778261aec79de9f2e97432cab0a58df0ce8ad0",
+      "bytes": 2770184,
+      "actualTriangleCount": 3456,
+      "geometryNormalizedByTranslationSHA256": "dca1c076b9cac37fa0072385f1f7a7faf458b481871063bbd69dd3b800ea81e8",
+      "actualClosedPositiveVolumeComponents": 288,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.388947473175307e-08,
+      "localApertureGuards": 30,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -7.912130832672119,
+          -2.7473907470703125,
+          0.0
+        ],
+        [
+          7.796841621398926,
+          2.936598062515259,
+          14.864999771118164
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    }
+  ],
+  "separateGroupedHousingBodies": [
+    {
+      "file": "03-separated-four-part-bridge-street-end-house-row.glb",
+      "actualGroupComponentCounts": [
+        82,
+        85,
+        69,
+        54
+      ],
+      "actualBinaryPlanConvexHullsUsed": true,
+      "minimumSeparationLowerM": 0.04999995231628418
+    },
+    {
+      "file": "04-three-rising-oblique-cliff-approach-homes.glb",
+      "actualGroupComponentCounts": [
+        60,
+        96,
+        132
+      ],
+      "actualBinaryPlanConvexHullsUsed": true,
+      "minimumSeparationLowerM": 0.05371311548617985
+    }
+  ]
+}

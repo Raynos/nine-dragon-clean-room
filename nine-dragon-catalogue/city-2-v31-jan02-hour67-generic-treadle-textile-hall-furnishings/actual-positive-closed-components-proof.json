@@ -1,0 +1,34 @@
+[
+  {
+    "file": "period-cast-frame-treadle-sewing-workstation.glb",
+    "sha256": "aa561236b16339c184d65ee5d6d98e39dd7f26c9dd1b25d47c62d088dd108701",
+    "exactConnectedWeldedClosedComponents": 54,
+    "minimumPositiveVolumeM3": 7.610709612402876e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "suspended-four-spool-textile-thread-rack.glb",
+    "sha256": "80610ea7ca93bb403106391612624c11db209300e5ed97ba00c988a877e5ff38",
+    "exactConnectedWeldedClosedComponents": 21,
+    "minimumPositiveVolumeM3": 2.06900517507352e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "open-slatted-seamstress-cloth-bin-with-folded-remnants.glb",
+    "sha256": "3ac7b7c3de2d45af52bdbdf5759a383555cac1494cf8a84910d90cbd8011acf0",
+    "exactConnectedWeldedClosedComponents": 28,
+    "minimumPositiveVolumeM3": 0.00015874063947732853,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "three-tier-loaded-folded-textile-workshop-rack.glb",
+    "sha256": "d0fe425427f1f1c271003fdd5c654f134f17bd5df7854a19b2e272d43eaaaf93",
+    "exactConnectedWeldedClosedComponents": 62,
+    "minimumPositiveVolumeM3": 0.0007954903598208383,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

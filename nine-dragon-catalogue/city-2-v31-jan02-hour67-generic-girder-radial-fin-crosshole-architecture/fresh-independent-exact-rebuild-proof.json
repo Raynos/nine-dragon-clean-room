@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+      "exactActualBinarySHA256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+      "bytes": 1390132,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+      "exactActualBinarySHA256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+      "bytes": 778620,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+      "exactActualBinarySHA256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+      "bytes": 3580232,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

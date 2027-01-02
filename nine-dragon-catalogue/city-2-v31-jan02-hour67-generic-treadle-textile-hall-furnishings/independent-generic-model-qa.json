@@ -1,0 +1,105 @@
+{
+  "scope": "Generic independently authored model GLB geometry verification. No original source identities or room data.",
+  "models": [
+    {
+      "model": "period-cast-frame-treadle-sewing-workstation.glb",
+      "designFamily": "period-cast-frame-treadle-sewing-workstation",
+      "geometrySHA256": "59985fc51bb9c8ed01efd27c99f1d46139354ac5986ae7fb0b9180134436929a",
+      "actualLocalBounds": [
+        [
+          -0.5199999809265137,
+          0.0,
+          -0.28200000524520874
+        ],
+        [
+          0.5199999809265137,
+          1.1699999570846558,
+          0.23999999463558197
+        ]
+      ],
+      "triangles": 4872,
+      "materials": 10,
+      "embeddedImages": 20,
+      "minNormalFaceDot": 0.6693172141567985,
+      "minimumTriangleAreaM2": 5.112009609678392e-07,
+      "maximumUnitNormalError": 3.206904741759331e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "aa561236b16339c184d65ee5d6d98e39dd7f26c9dd1b25d47c62d088dd108701"
+    },
+    {
+      "model": "suspended-four-spool-textile-thread-rack.glb",
+      "designFamily": "suspended-four-spool-textile-thread-rack",
+      "geometrySHA256": "c422e657ded91c4615c2019f2f4912099bcc57ed15d558dead07d9d5bd06c4ee",
+      "actualLocalBounds": [
+        [
+          -0.5099999904632568,
+          0.006000000052154064,
+          -0.04800000041723251
+        ],
+        [
+          0.5099999904632568,
+          2.260999917984009,
+          0.04800000041723251
+        ]
+      ],
+      "triangles": 2400,
+      "materials": 9,
+      "embeddedImages": 18,
+      "minNormalFaceDot": 0.9918423022916392,
+      "minimumTriangleAreaM2": 6.249993899837268e-06,
+      "maximumUnitNormalError": 3.954905447578483e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "80610ea7ca93bb403106391612624c11db209300e5ed97ba00c988a877e5ff38"
+    },
+    {
+      "model": "open-slatted-seamstress-cloth-bin-with-folded-remnants.glb",
+      "designFamily": "open-slatted-seamstress-cloth-bin-with-folded-remnants",
+      "geometrySHA256": "a3c7b24720b40e3fc40a449680859e1a2d16012be299a9a67acee329ef62ae1a",
+      "actualLocalBounds": [
+        [
+          -0.18000000715255737,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          0.18000000715255737,
+          0.5172169208526611,
+          0.20000000298023224
+        ]
+      ],
+      "triangles": 2248,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999702808369,
+      "minimumTriangleAreaM2": 4.694203043332504e-06,
+      "maximumUnitNormalError": 2.971895485259779e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "3ac7b7c3de2d45af52bdbdf5759a383555cac1494cf8a84910d90cbd8011acf0"
+    },
+    {
+      "model": "three-tier-loaded-folded-textile-workshop-rack.glb",
+      "designFamily": "three-tier-loaded-folded-textile-workshop-rack",
+      "geometrySHA256": "0d6c6283e1de4607ba6bcbe3c97194abde6edd6f94423764658d38cfea3ad9c1",
+      "actualLocalBounds": [
+        [
+          -1.524999976158142,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          1.524999976158142,
+          2.200000047683716,
+          0.1899999976158142
+        ]
+      ],
+      "triangles": 11232,
+      "materials": 9,
+      "embeddedImages": 18,
+      "minNormalFaceDot": 0.999999971218994,
+      "minimumTriangleAreaM2": 4.694010778031244e-06,
+      "maximumUnitNormalError": 2.9705217396980288e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "d0fe425427f1f1c271003fdd5c654f134f17bd5df7854a19b2e272d43eaaaf93"
+    }
+  ]
+}

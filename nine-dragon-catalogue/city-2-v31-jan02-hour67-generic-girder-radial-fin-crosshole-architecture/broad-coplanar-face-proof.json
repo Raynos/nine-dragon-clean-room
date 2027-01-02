@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+      "actualSHA256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+      "exactCandidatePairChecks": 15320,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+      "actualSHA256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+      "exactCandidatePairChecks": 3192,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+      "actualSHA256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+      "exactCandidatePairChecks": 2594,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

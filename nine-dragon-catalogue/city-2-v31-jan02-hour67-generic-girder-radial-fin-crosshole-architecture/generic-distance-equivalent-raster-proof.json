@@ -1,0 +1,87 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m using 52\u00b0 600px reference full viewport scale and internal 2x rasterization. First-hit samples and visible materials, not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+      "actualSHA256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 74700,
+          "pixelBoundsAtEquivalentViewportScale": [
+            272.5,
+            140.0
+          ],
+          "distinctVisibleActualMaterials": 12,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 8285,
+          "pixelBoundsAtEquivalentViewportScale": [
+            91.0,
+            47.0
+          ],
+          "distinctVisibleActualMaterials": 12,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+      "actualSHA256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 212105,
+          "pixelBoundsAtEquivalentViewportScale": [
+            232.0,
+            321.5
+          ],
+          "distinctVisibleActualMaterials": 13,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 23607,
+          "pixelBoundsAtEquivalentViewportScale": [
+            77.5,
+            107.0
+          ],
+          "distinctVisibleActualMaterials": 13,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+      "actualSHA256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 170444,
+          "pixelBoundsAtEquivalentViewportScale": [
+            200.0,
+            254.5
+          ],
+          "distinctVisibleActualMaterials": 24,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19018,
+          "pixelBoundsAtEquivalentViewportScale": [
+            67.0,
+            84.5
+          ],
+          "distinctVisibleActualMaterials": 24,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

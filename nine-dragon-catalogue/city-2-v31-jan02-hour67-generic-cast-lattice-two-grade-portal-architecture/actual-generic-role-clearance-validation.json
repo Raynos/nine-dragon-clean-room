@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof of bearing, real exposed planes, positive closed-volume construction contacts, open frames and actual protected local routes; not source fit, engineering or gameplay.",
+  "models": [
+    {
+      "file": "six-grade-curved-cast-city-retaining-mass-and-compression-coping.glb",
+      "bearingTests": 75,
+      "roleTests": 336,
+      "closedVolumeContactTests": 72,
+      "exposedPlaneTests": 120,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "three-oblique-multi-grade-open-lattice-and-shear-bearing-cells.glb",
+      "bearingTests": 12,
+      "roleTests": 618,
+      "closedVolumeContactTests": 156,
+      "exposedPlaneTests": 225,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "asymmetric-two-grade-open-arch-bearing-and-independent-service-canopy.glb",
+      "bearingTests": 6,
+      "roleTests": 339,
+      "closedVolumeContactTests": 42,
+      "exposedPlaneTests": 186,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 93,
+  "roleTests": 1293,
+  "closedVolumeContactTests": 270,
+  "exposedPlaneTests": 531,
+  "failureCount": 0
+}

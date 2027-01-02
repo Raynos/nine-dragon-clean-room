@@ -1,0 +1,136 @@
+[
+  {
+    "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+    "sha256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+    "components": 626,
+    "componentClosedPositiveVolume": true,
+    "triangles": 17032,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -22.45,
+        0.0,
+        -6.2
+      ],
+      [
+        22.45,
+        14.299999999999999,
+        6.2
+      ]
+    ],
+    "bytes": 1390132,
+    "roles": {
+      "full substantial end bearing foundation": 2,
+      "massive angled battered mineral bearing wing": 2,
+      "true dark mineral individual girder seat base": 4,
+      "actual heavy copper iron pad shoe": 4,
+      "actual dark continuous mineral base damp cap course": 2,
+      "actual massive raised stone end bearing shoulder": 4,
+      "complete bottom flanged steel box plate": 2,
+      "complete upper closed steel box plate": 2,
+      "long closed thick structural box side web plate": 4,
+      "individually exposed riveted web reinforcement sheet": 40,
+      "actual rolling longitudinal web stiffening angle": 4,
+      "large actual rolled vertical external steel web stiffener": 44,
+      "small but genuine long horizontal web seam anchor under stiffener": 44,
+      "actual flush iron structural fastener head along web rib": 264,
+      "continuous actual lower outward flange edge angle": 4,
+      "continuous heavy weathered upper web flange angle": 4,
+      "closed heavy end plate between structural web side plates": 4,
+      "complete broad upper crossing floor over both plate girders": 1,
+      "genuine continuous central worn upper stone route": 1,
+      "long dark upper deck edge wearing course": 2,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 144,
+      "balcony newel": 8,
+      "whole suspended inspection passage sheet between girder bodies": 1,
+      "actual transverse inspection deck suspension cross member": 9,
+      "actual inward steel diagonal underwalk bearing bracket": 18
+    }
+  },
+  {
+    "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+    "sha256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+    "components": 277,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7060,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -20.468289660570033,
+        0.0,
+        -9.867211617159896
+      ],
+      [
+        22.793747120669483,
+        47.72,
+        3.2210038664604497
+      ]
+    ],
+    "bytes": 778620,
+    "roles": {
+      "whole lower curved mineral bearing footing ribbon": 1,
+      "actual spread stone foot directly beneath each massive wall fin": 5,
+      "full tapered tall mineral fin wall body": 15,
+      "actual deep tapered mid-face concrete stiffening buttress": 30,
+      "weathered massive vertical exterior cast wall fin rib": 30,
+      "thick integral mineral weather collar at structural level": 10,
+      "upper deep head collar beneath service landing": 5,
+      "whole independent tapered head roof bearing platform": 5,
+      "balcony upper handrail": 18,
+      "balcony lower rail": 18,
+      "balcony baluster": 100,
+      "balcony newel": 36,
+      "complete closed upper access link deck between adjacent massive fin heads": 4
+    }
+  },
+  {
+    "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+    "sha256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+    "components": 2505,
+    "componentClosedPositiveVolume": true,
+    "triangles": 43212,
+    "materialPrimitives": 24,
+    "bounds": [
+      [
+        -13.85,
+        0.0,
+        -8.65
+      ],
+      [
+        13.85,
+        39.755,
+        8.65
+      ]
+    ],
+    "bytes": 3580232,
+    "roles": {
+      "complete deep shared lower foundation of two opposed gallery wings": 1,
+      "continuous heavy opaque wall foot substrate": 2,
+      "genuine recessed rectilinear occupied front and rear wall ports": 238,
+      "actual framed deeply inset opaque window closure": 476,
+      "genuine closed side room walls with actual opening recesses": 340,
+      "separate opaque room-side glazing and sill": 714,
+      "broad weathered floor separation spandrel": 12,
+      "complete continuous closed upper occupied floor plate": 2,
+      "real layered upper building rain roof whole ceramic slope": 4,
+      "real layered upper building rain roof exterior weathered soffit eave": 4,
+      "real layered upper building rain roof closed triangular gable end cheek": 4,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 2,
+      "whole deep inset longitudinal open atrium gallery floor": 17,
+      "real broad cast gallery under-edge fascia": 17,
+      "balcony upper handrail": 33,
+      "balcony lower rail": 33,
+      "balcony baluster": 320,
+      "balcony newel": 66,
+      "deep actual transverse gallery bearer at every grade": 68,
+      "whole independent upper open gallery rain roof": 2,
+      "continuous exposed metal upper gallery canopy soffit": 2,
+      "four open tall atrium gallery bearing post stacks": 68,
+      "real heavy vertical gallery connecting seat head": 68,
+      "actual closed high transverse atrium crossing deck": 4,
+      "real transverse lower steel bridge bearing beam": 8
+    }
+  }
+]

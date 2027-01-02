@@ -1,0 +1,85 @@
+{
+  "scope": "Four independently authored generic period textile workshop furnishing design families. No source fit, source geometry or room data.",
+  "models": [
+    {
+      "file": "period-cast-frame-treadle-sewing-workstation.glb",
+      "sha256": "aa561236b16339c184d65ee5d6d98e39dd7f26c9dd1b25d47c62d088dd108701",
+      "triangles": 4872,
+      "materials": 10,
+      "localBounds": [
+        [
+          -0.5199999809265137,
+          0.0,
+          -0.28200000524520874
+        ],
+        [
+          0.5199999809265137,
+          1.1699999570846558,
+          0.23999999463558197
+        ]
+      ],
+      "bytes": 1565884,
+      "designFamily": "period-cast-frame-treadle-sewing-workstation"
+    },
+    {
+      "file": "suspended-four-spool-textile-thread-rack.glb",
+      "sha256": "80610ea7ca93bb403106391612624c11db209300e5ed97ba00c988a877e5ff38",
+      "triangles": 2400,
+      "materials": 9,
+      "localBounds": [
+        [
+          -0.5099999904632568,
+          0.006000000052154064,
+          -0.04800000041723251
+        ],
+        [
+          0.5099999904632568,
+          2.260999917984009,
+          0.04800000041723251
+        ]
+      ],
+      "bytes": 1629496,
+      "designFamily": "suspended-four-spool-textile-thread-rack"
+    },
+    {
+      "file": "open-slatted-seamstress-cloth-bin-with-folded-remnants.glb",
+      "sha256": "3ac7b7c3de2d45af52bdbdf5759a383555cac1494cf8a84910d90cbd8011acf0",
+      "triangles": 2248,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.18000000715255737,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          0.18000000715255737,
+          0.5172169208526611,
+          0.20000000298023224
+        ]
+      ],
+      "bytes": 780148,
+      "designFamily": "open-slatted-seamstress-cloth-bin-with-folded-remnants"
+    },
+    {
+      "file": "three-tier-loaded-folded-textile-workshop-rack.glb",
+      "sha256": "d0fe425427f1f1c271003fdd5c654f134f17bd5df7854a19b2e272d43eaaaf93",
+      "triangles": 11232,
+      "materials": 9,
+      "localBounds": [
+        [
+          -1.524999976158142,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          1.524999976158142,
+          2.200000047683716,
+          0.1899999976158142
+        ]
+      ],
+      "bytes": 1774368,
+      "designFamily": "three-tier-loaded-folded-textile-workshop-rack"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal 1440x1200, including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+      "actualSHA256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 248188,
+          "internalRasterBoundsXY": [
+            130,
+            400,
+            1309,
+            802
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 344223,
+          "internalRasterBoundsXY": [
+            141,
+            306,
+            1309,
+            907
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 651723,
+          "internalRasterBoundsXY": [
+            238,
+            121,
+            1206,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 316965,
+          "internalRasterBoundsXY": [
+            140,
+            339,
+            1309,
+            872
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 410847,
+          "internalRasterBoundsXY": [
+            141,
+            155,
+            1309,
+            1083
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 363545,
+          "internalRasterBoundsXY": [
+            141,
+            278,
+            1309,
+            941
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+      "actualSHA256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 611421,
+          "internalRasterBoundsXY": [
+            284,
+            111,
+            1155,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 485374,
+          "internalRasterBoundsXY": [
+            376,
+            108,
+            1076,
+            1080
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 232629,
+          "internalRasterBoundsXY": [
+            584,
+            112,
+            903,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 490504,
+          "internalRasterBoundsXY": [
+            375,
+            128,
+            1075,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 400888,
+          "internalRasterBoundsXY": [
+            367,
+            108,
+            1086,
+            1059
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 448578,
+          "internalRasterBoundsXY": [
+            389,
+            138,
+            1062,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+      "actualSHA256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 409451,
+          "internalRasterBoundsXY": [
+            390,
+            128,
+            1049,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 504720,
+          "internalRasterBoundsXY": [
+            375,
+            215,
+            1064,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 382747,
+          "internalRasterBoundsXY": [
+            468,
+            190,
+            971,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 531502,
+          "internalRasterBoundsXY": [
+            365,
+            191,
+            1074,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 415583,
+          "internalRasterBoundsXY": [
+            387,
+            197,
+            1052,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 487047,
+          "internalRasterBoundsXY": [
+            384,
+            152,
+            1055,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

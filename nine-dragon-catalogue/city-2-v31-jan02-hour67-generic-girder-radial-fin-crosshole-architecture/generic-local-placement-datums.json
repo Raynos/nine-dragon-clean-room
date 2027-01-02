@@ -1,0 +1,53 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "deep-weathered-closed-plate-girder-span-with-twin-box-bodies-underslung-inspection-gallery-and-real-bearing-heads.glb",
+      "actualSHA256": "582aa81d4dc7e686cb28beb408736f46b2598aa29d96f0cf3c86955707f7c56c",
+      "localBoundsMetres": [
+        [
+          -22.45,
+          0.0,
+          -6.2
+        ],
+        [
+          22.45,
+          14.299999999999999,
+          6.2
+        ]
+      ]
+    },
+    {
+      "file": "five-tapered-angled-radial-wall-fins-with-four-connected-upper-service-landings-and-open-vertical-slots.glb",
+      "actualSHA256": "2bcad40763323a6afca0711830b9cefb040c5ea2836a441429ea2bc7b7584f42",
+      "localBoundsMetres": [
+        [
+          -20.468289660570033,
+          0.0,
+          -9.867211617159896
+        ],
+        [
+          22.793747120669483,
+          47.72,
+          3.2210038664604497
+        ]
+      ]
+    },
+    {
+      "file": "deep-open-crosshole-vertical-atrium-with-two-occupied-gallery-wings-and-alternating-transverse-high-crossings.glb",
+      "actualSHA256": "0fe94cad67fa22f186ee890be0f29fa581b14a3a4f6b0a7837b04378f1d6b6fb",
+      "localBoundsMetres": [
+        [
+          -13.85,
+          0.0,
+          -8.65
+        ],
+        [
+          13.85,
+          39.755,
+          8.65
+        ]
+      ]
+    }
+  ]
+}
