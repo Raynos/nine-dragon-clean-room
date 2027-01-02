@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independent local GLB geometry verification. No source data.",
+  "models": [
+    {
+      "model": "large-ribbed-cast-iron-twin-drum-industrial-scenery-bank.glb",
+      "designFamily": "large-ribbed-cast-iron-twin-drum-industrial-scenery-bank",
+      "geometrySHA256": "c0c4dec016ad510a453b9ffa49d715b6fe0220674b4a6dd4891fcb5ff84c6e1d",
+      "actualLocalBounds": [
+        [
+          -2.25,
+          0.0,
+          -2.0
+        ],
+        [
+          2.25,
+          2.4000000953674316,
+          2.0
+        ]
+      ],
+      "triangles": 7972,
+      "materials": 9,
+      "embeddedImages": 18,
+      "minNormalFaceDot": 0.999999971465324,
+      "minimumTriangleAreaM2": 3.6602811516645505e-06,
+      "maximumUnitNormalError": 2.853428426874416e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "70a602c8ad19942462f1fee59a1ef503182de15988174fc3af4a8b01be072697"
+    },
+    {
+      "model": "large-patina-copper-jacketed-vertical-decorative-tank.glb",
+      "designFamily": "large-patina-copper-jacketed-vertical-decorative-tank",
+      "geometrySHA256": "c7baeb81644b6e05ac9d9ef64272a00e02c511cc0c5915d04918a0790af9438a",
+      "actualLocalBounds": [
+        [
+          -1.2000000476837158,
+          0.0,
+          -1.2000000476837158
+        ],
+        [
+          1.2000000476837158,
+          3.299999952316284,
+          1.2000000476837158
+        ]
+      ],
+      "triangles": 3952,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9951846884384749,
+      "minimumTriangleAreaM2": 9.270380585117734e-05,
+      "maximumUnitNormalError": 2.914034991086112e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "7a98de00c2b1ccfdeb4e6d4279cacab166064173d279b81dba3d53673020e672"
+    },
+    {
+      "model": "tall-red-lacquer-column-with-three-aged-gold-collars.glb",
+      "designFamily": "tall-red-lacquer-column-with-three-aged-gold-collars",
+      "geometrySHA256": "b3850e15d07e811bb52af97f82a8dea8853478669fff20b494a5fc9d053e0703",
+      "actualLocalBounds": [
+        [
+          -0.6100000143051147,
+          0.0,
+          -0.6100000143051147
+        ],
+        [
+          0.6100000143051147,
+          9.600000381469727,
+          0.6100000143051147
+        ]
+      ],
+      "triangles": 3584,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999759230906,
+      "minimumTriangleAreaM2": 9.085662634514048e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "624210b53e30e6a4bdde593bf8d361499ae1cad7e4ab23fb579379c7c9b35012"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "exactCandidatePairChecks": 3190,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "exactCandidatePairChecks": 1842,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

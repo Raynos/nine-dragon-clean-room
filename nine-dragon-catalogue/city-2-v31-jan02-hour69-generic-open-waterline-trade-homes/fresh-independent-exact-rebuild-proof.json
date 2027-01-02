@@ -1,0 +1,14 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder, full actual binary and declared generic witness bytes compared.",
+  "allModelsExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+      "exactActualBinarySHA256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+      "bytes": 1261836,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

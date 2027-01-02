@@ -1,0 +1,7 @@
+# Spaced waterline trade and upper-home architecture
+
+One independent source-neutral local architectural model: three separate deep occupied buildings arranged along a gently curved waterline. Each has an actual fully cut open lower shop entrance with clear accessible-looking front space, weathered ceramic plinths and masonry wet-zone walls. Integrated fixed counters and shelves sit toward the rear; genuine recessed upper-house openings are modeled on front, back and exposed sides. Separate complete roof silhouettes include a pitched middle roof and two different flat weather terraces. Full modeled bearing decks, real rain hood supports, selected projecting balcony and a common low closed mineral foundation ribbon give coherent architectural depth.
+
+The model is independently designed, with intentionally separated occupied bays rather than a single repetitive facade wall or a bank of new standalone towers. The model is not a copy, world placement, original source actor replacement, source-state change, live gameplay, collision approval or engineering claim.
+
+Actual checks cover decoded indexed GLB, independent local aperture and unobstructed entrance rays, complete projected roof/deck union, same-direction all-orientation positive coplanar overlap testing, conservative actual component-neighbour AABB gaps, embedded PBR repeat seams, full fresh exact-byte rebuild, all six isolated model angles and 100m/300m-equivalent viewport framing.

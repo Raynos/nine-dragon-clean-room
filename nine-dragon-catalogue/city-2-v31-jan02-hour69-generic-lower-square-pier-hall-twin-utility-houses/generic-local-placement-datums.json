@@ -1,0 +1,37 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "localBoundsMetres": [
+        [
+          -15.363297621815553,
+          0.0,
+          -7.307441539359305
+        ],
+        [
+          15.363297621815553,
+          15.02,
+          3.8999999999999986
+        ]
+      ]
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "localBoundsMetres": [
+        [
+          -9.7,
+          0.0,
+          -5.75
+        ],
+        [
+          9.7,
+          4.14,
+          5.75
+        ]
+      ]
+    }
+  ]
+}

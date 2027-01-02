@@ -1,0 +1,360 @@
+{
+  "scope": "Actual exported GLB triangles, predeclared independent local room aperture closures, physical unobstructed arc and public-route volumes, major bearing surfaces. No source placement.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "tests": [
+        {
+          "test": "clear deep lower hall opening between actual square bearing piers",
+          "localOrigin": [
+            -10.839205308135483,
+            7.0,
+            3.8168864948523087
+          ],
+          "localDirection": [
+            0.38711447529055293,
+            0.0,
+            -0.9220316605304397
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear deep lower hall opening between actual square bearing piers",
+          "localOrigin": [
+            -3.6991539106285543,
+            7.0,
+            5.754571881862663
+          ],
+          "localDirection": [
+            0.13211263966530554,
+            0.0,
+            -0.9912347100665236
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear deep lower hall opening between actual square bearing piers",
+          "localOrigin": [
+            3.6991539106285543,
+            7.0,
+            5.754571881862663
+          ],
+          "localDirection": [
+            -0.13211263966530554,
+            0.0,
+            -0.9912347100665236
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear deep lower hall opening between actual square bearing piers",
+          "localOrigin": [
+            10.839205308135483,
+            7.0,
+            3.8168864948523087
+          ],
+          "localDirection": [
+            -0.38711447529055293,
+            0.0,
+            -0.9220316605304397
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "tests": [
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -7.43891701231371,
+            1.9476,
+            -4.472669413851844
+          ],
+          "localDirection": [
+            -0.059964006479444595,
+            0.0,
+            0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -5.075337845833536,
+            1.9476,
+            -4.330684240749556
+          ],
+          "localDirection": [
+            -0.059964006479444595,
+            0.0,
+            0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -2.729566576985806,
+            1.9476,
+            -4.189768825522861
+          ],
+          "localDirection": [
+            -0.059964006479444595,
+            0.0,
+            0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -7.915630863825295,
+            1.9476,
+            3.4630248786330284
+          ],
+          "localDirection": [
+            0.059964006479444595,
+            0.0,
+            -0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -5.552051697345121,
+            1.9476,
+            3.605010051735317
+          ],
+          "localDirection": [
+            0.059964006479444595,
+            0.0,
+            -0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -3.20628042849739,
+            1.9476,
+            3.7459254669620115
+          ],
+          "localDirection": [
+            0.059964006479444595,
+            0.0,
+            -0.9982005399352042
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -9.762025026833335,
+            1.9476,
+            -2.7908659396983753
+          ],
+          "localDirection": [
+            0.9982005399352042,
+            0.0,
+            0.059964006479444595
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -9.99395620965479,
+            1.9476,
+            1.0700140366846058
+          ],
+          "localDirection": [
+            0.9982005399352042,
+            0.0,
+            0.059964006479444595
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -0.17929984345537606,
+            1.9476,
+            -2.215211477495707
+          ],
+          "localDirection": [
+            -0.9982005399352042,
+            0.0,
+            -0.059964006479444595
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            -0.41123102627683106,
+            1.9476,
+            1.6456684988872738
+          ],
+          "localDirection": [
+            -0.9982005399352042,
+            0.0,
+            -0.059964006479444595
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            2.9658139301038853,
+            1.9476,
+            4.765446842793936
+          ],
+          "localDirection": [
+            -0.16918234906699603,
+            0.0,
+            -0.9855847669095608
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            5.373439822101237,
+            1.9476,
+            4.352161433199115
+          ],
+          "localDirection": [
+            -0.16918234906699603,
+            0.0,
+            -0.9855847669095608
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            7.7634828818569215,
+            1.9476,
+            3.94189423671165
+          ],
+          "localDirection": [
+            -0.16918234906699603,
+            0.0,
+            -0.9855847669095608
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            9.427878974874597,
+            1.9476,
+            -2.1088348745895242
+          ],
+          "localDirection": [
+            -0.9855847669095608,
+            0.0,
+            0.16918234906699603
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bronze-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "valid recessed utility pane witness through actual wire frame",
+          "localOrigin": [
+            10.00611717480974,
+            1.9476,
+            1.2597361651446488
+          ],
+          "localDirection": [
+            -0.9855847669095608,
+            0.0,
+            0.16918234906699603
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "smoke-green-dim-utility-pane",
+          "passed": true
+        },
+        {
+          "test": "clear genuine outer courtyard between two nonoperating utility shelters",
+          "localOrigin": [
+            0.0,
+            1.75,
+            -6.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

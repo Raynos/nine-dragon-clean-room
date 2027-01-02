@@ -1,0 +1,152 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allModelsAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 424068,
+          "internalRasterBoundsXY": [
+            130,
+            291,
+            1309,
+            899
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 588412,
+          "internalRasterBoundsXY": [
+            130,
+            150,
+            1284,
+            999
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 424427,
+          "internalRasterBoundsXY": [
+            420,
+            108,
+            1104,
+            1074
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 548452,
+          "internalRasterBoundsXY": [
+            130,
+            213,
+            1288,
+            992
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 411781,
+          "internalRasterBoundsXY": [
+            229,
+            108,
+            1187,
+            979
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 615150,
+          "internalRasterBoundsXY": [
+            130,
+            147,
+            1283,
+            1060
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 308742,
+          "internalRasterBoundsXY": [
+            130,
+            453,
+            1309,
+            759
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 318284,
+          "internalRasterBoundsXY": [
+            130,
+            383,
+            1309,
+            852
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 407739,
+          "internalRasterBoundsXY": [
+            130,
+            320,
+            1309,
+            898
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 305304,
+          "internalRasterBoundsXY": [
+            130,
+            420,
+            1309,
+            818
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 506351,
+          "internalRasterBoundsXY": [
+            130,
+            213,
+            1309,
+            1084
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 348051,
+          "internalRasterBoundsXY": [
+            130,
+            373,
+            1309,
+            890
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

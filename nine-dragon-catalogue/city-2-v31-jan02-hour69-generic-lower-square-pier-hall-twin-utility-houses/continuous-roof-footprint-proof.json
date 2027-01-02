@@ -1,0 +1,882 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "roofFootprintTests": [
+        {
+          "label": "complete wide mineral head directly seated on square pier",
+          "localCenter": [
+            -11.121733506506633,
+            -3.018244448675258
+          ],
+          "localAngleRad": 0.53,
+          "closedInteriorFootprint": [
+            3.34,
+            4.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.620000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 15.163599999999999,
+          "actualUnionCoverageM2": 15.16359999999999,
+          "uncoveredAreaM2": 8.881784197001252e-15,
+          "passed": true
+        },
+        {
+          "label": "complete wide mineral head directly seated on square pier",
+          "localCenter": [
+            -5.762003899289537,
+            -0.7679649806107349
+          ],
+          "localAngleRad": 0.265,
+          "closedInteriorFootprint": [
+            3.34,
+            4.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.620000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 15.163599999999999,
+          "actualUnionCoverageM2": 15.163599999999994,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete wide mineral head directly seated on square pier",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            3.34,
+            4.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.620000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 15.163599999999999,
+          "actualUnionCoverageM2": 15.163599999999997,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete wide mineral head directly seated on square pier",
+          "localCenter": [
+            5.762003899289537,
+            -0.7679649806107349
+          ],
+          "localAngleRad": -0.265,
+          "closedInteriorFootprint": [
+            3.34,
+            4.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.620000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 15.163599999999999,
+          "actualUnionCoverageM2": 15.163599999999992,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete wide mineral head directly seated on square pier",
+          "localCenter": [
+            11.121733506506633,
+            -3.018244448675258
+          ],
+          "localAngleRad": -0.53,
+          "closedInteriorFootprint": [
+            3.34,
+            4.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.620000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 15.163599999999999,
+          "actualUnionCoverageM2": 15.163599999999995,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -10.897079337943381,
+              -7.1709113327681315
+            ],
+            [
+              -10.136498687340424,
+              -6.640976490687859
+            ],
+            [
+              -14.17397561429759,
+              -0.506392880996938
+            ],
+            [
+              -15.253375003372469,
+              -1.2584647938670206
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 35,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440699,
+          "actualUnionCoverageM2": 8.231792043440608,
+          "uncoveredAreaM2": 9.059419880941277e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -10.097486266332098,
+              -6.615300461195487
+            ],
+            [
+              -9.309940946230952,
+              -6.126336012887588
+            ],
+            [
+              -13.017296136269007,
+              0.21321077650500087
+            ],
+            [
+              -14.134963193289263,
+              -0.4807168515045648
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 35,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440713,
+          "actualUnionCoverageM2": 8.231792043440652,
+          "uncoveredAreaM2": 6.039613253960852e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.269625077365939,
+              -6.102759367641008
+            ],
+            [
+              -8.45731983684412,
+              -5.656134178983843
+            ],
+            [
+              -11.824174474005904,
+              0.8706281004485996
+            ],
+            [
+              -12.976980267403993,
+              0.23678742175158085
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 34,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440706,
+          "actualUnionCoverageM2": 8.231792043440661,
+          "uncoveredAreaM2": 4.440892098500626e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -8.415813385214014,
+              -5.634722921279034
+            ],
+            [
+              -7.58102228924783,
+              -5.231687328535863
+            ],
+            [
+              -10.597950795771736,
+              1.4640186377176891
+            ],
+            [
+              -11.782668022375798,
+              0.8920393581534083
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 33,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440706,
+          "actualUnionCoverageM2": 8.231792043440583,
+          "uncoveredAreaM2": 1.2256862191861728e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -7.538441453004797,
+              -5.212501399622514
+            ],
+            [
+              -6.683501516178392,
+              -4.854183709099811
+            ],
+            [
+              -9.342057939594243,
+              1.9917211794824343
+            ],
+            [
+              -10.555369959528702,
+              1.4832045666310387
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 31,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440706,
+          "actualUnionCoverageM2": 8.231792043440626,
+          "uncoveredAreaM2": 7.993605777301127e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -6.639965501236087,
+              -4.837276820374576
+            ],
+            [
+              -5.767270145221758,
+              -4.524680149705671
+            ],
+            [
+              -8.060011802965848,
+              2.4522584117871027
+            ],
+            [
+              -9.298521924651938,
+              2.0086280682076683
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 30,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440713,
+          "actualUnionCoverageM2": 8.231792043440596,
+          "uncoveredAreaM2": 1.1723955140041653e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -5.722900831535952,
+              -4.510099632346035
+            ],
+            [
+              -4.834893184661699,
+              -4.244099102242968
+            ],
+            [
+              -6.755401500017405,
+              2.844341051320409
+            ],
+            [
+              -8.015642489280042,
+              2.4668389291467387
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 28,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344071,
+          "actualUnionCoverageM2": 8.231792043440622,
+          "uncoveredAreaM2": 8.704148513061227e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -4.78981478502488,
+              -4.231885774702645
+            ],
+            [
+              -3.8889808426871584,
+              -4.013226059038008
+            ],
+            [
+              -5.431879313720476,
+              3.166871454790271
+            ],
+            [
+              -6.7103231003805845,
+              2.856554378860731
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 26,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440713,
+          "actualUnionCoverageM2": 8.231792043440567,
+          "uncoveredAreaM2": 1.4566126083082054e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -3.843319554992293,
+              -4.003414112774863
+            ],
+            [
+              -2.9321812200615405,
+              -3.8327073538522103
+            ],
+            [
+              -4.0931504712471725,
+              3.41894669179844
+            ],
+            [
+              -5.386218026025611,
+              3.1766834010534155
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 24,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344071,
+          "actualUnionCoverageM2": 8.231792043440565,
+          "uncoveredAreaM2": 1.438849039914203e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.886064874008527,
+              -3.825324257608575
+            ],
+            [
+              -1.9671728967109874,
+              -3.7030483524576465
+            ],
+            [
+              -2.7429627711116233,
+              3.5998610726124345
+            ],
+            [
+              -4.047034125194159,
+              3.426329788042075
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 22,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440713,
+          "actualUnionCoverageM2": 8.231792043440542,
+          "uncoveredAreaM2": 1.7053025658242404e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -1.9207305959448142,
+              -3.6981147753610197
+            ],
+            [
+              -0.9966574329856103,
+              -3.6246120378553166
+            ],
+            [
+              -1.3850960911321146,
+              3.7091081237582486
+            ],
+            [
+              -2.69652047034545,
+              3.6047946497090617
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 20,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440702,
+          "actualUnionCoverageM2": 8.231792043440528,
+          "uncoveredAreaM2": 1.7408297026122455e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -0.9500191936680883,
+              -3.622141791554723
+            ],
+            [
+              -0.023351806586558,
+              -3.5976179940968964
+            ],
+            [
+              -0.023351806586558,
+              3.7463820059031017
+            ],
+            [
+              -1.3384578518145926,
+              3.711578370058842
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 18,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344072,
+          "actualUnionCoverageM2": 8.231792043440642,
+          "uncoveredAreaM2": 7.815970093361102e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              0.023351806586558,
+              -3.5976179940968964
+            ],
+            [
+              0.9500191936680883,
+              -3.622141791554723
+            ],
+            [
+              1.3384578518145926,
+              3.711578370058842
+            ],
+            [
+              0.023351806586558,
+              3.7463820059031017
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 15,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344072,
+          "actualUnionCoverageM2": 8.231792043440642,
+          "uncoveredAreaM2": 7.815970093361102e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              0.9966574329856103,
+              -3.6246120378553166
+            ],
+            [
+              1.9207305959448142,
+              -3.6981147753610197
+            ],
+            [
+              2.69652047034545,
+              3.6047946497090617
+            ],
+            [
+              1.3850960911321146,
+              3.7091081237582486
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440702,
+          "actualUnionCoverageM2": 8.231792043440601,
+          "uncoveredAreaM2": 1.0125233984581428e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              1.9671728967109872,
+              -3.7030483524576465
+            ],
+            [
+              2.8860648740085257,
+              -3.825324257608575
+            ],
+            [
+              4.047034125194157,
+              3.426329788042075
+            ],
+            [
+              2.7429627711116233,
+              3.5998610726124345
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440702,
+          "actualUnionCoverageM2": 8.2317920434406,
+          "uncoveredAreaM2": 1.0302869668521453e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              2.932181220061539,
+              -3.8327073538522103
+            ],
+            [
+              3.843319554992293,
+              -4.003414112774863
+            ],
+            [
+              5.386218026025611,
+              3.1766834010534155
+            ],
+            [
+              4.093150471247171,
+              3.41894669179844
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440723,
+          "actualUnionCoverageM2": 8.231792043440624,
+          "uncoveredAreaM2": 9.947598300641403e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              3.8889808426871584,
+              -4.013226059038008
+            ],
+            [
+              4.7898147850248805,
+              -4.231885774702645
+            ],
+            [
+              6.710323100380586,
+              2.856554378860731
+            ],
+            [
+              5.431879313720476,
+              3.166871454790271
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344072,
+          "actualUnionCoverageM2": 8.231792043440672,
+          "uncoveredAreaM2": 4.796163466380676e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.8348931846617,
+              -4.244099102242968
+            ],
+            [
+              5.722900831535952,
+              -4.510099632346035
+            ],
+            [
+              8.015642489280042,
+              2.4668389291467387
+            ],
+            [
+              6.755401500017406,
+              2.844341051320409
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440706,
+          "actualUnionCoverageM2": 8.231792043440661,
+          "uncoveredAreaM2": 4.440892098500626e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              5.767270145221758,
+              -4.524680149705671
+            ],
+            [
+              6.6399655012360865,
+              -4.837276820374576
+            ],
+            [
+              9.298521924651936,
+              2.0086280682076683
+            ],
+            [
+              8.060011802965848,
+              2.4522584117871027
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440706,
+          "actualUnionCoverageM2": 8.231792043440663,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              6.683501516178391,
+              -4.854183709099811
+            ],
+            [
+              7.538441453004797,
+              -5.212501399622514
+            ],
+            [
+              10.555369959528702,
+              1.4832045666310387
+            ],
+            [
+              9.342057939594241,
+              1.9917211794824343
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.23179204344072,
+          "actualUnionCoverageM2": 8.231792043440672,
+          "uncoveredAreaM2": 4.796163466380676e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              7.58102228924783,
+              -5.231687328535863
+            ],
+            [
+              8.415813385214015,
+              -5.634722921279034
+            ],
+            [
+              11.782668022375798,
+              0.8920393581534083
+            ],
+            [
+              10.597950795771736,
+              1.4640186377176891
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440713,
+          "actualUnionCoverageM2": 8.231792043440695,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              8.457319836844121,
+              -5.656134178983843
+            ],
+            [
+              9.269625077365937,
+              -6.102759367641008
+            ],
+            [
+              12.97698026740399,
+              0.23678742175158085
+            ],
+            [
+              11.824174474005904,
+              0.8706281004485996
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440691,
+          "actualUnionCoverageM2": 8.23179204344066,
+          "uncoveredAreaM2": 3.197442310920451e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              9.30994094623095,
+              -6.126336012887588
+            ],
+            [
+              10.097486266332098,
+              -6.615300461195487
+            ],
+            [
+              14.134963193289263,
+              -0.4807168515045648
+            ],
+            [
+              13.017296136269003,
+              0.21321077650500087
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440734,
+          "actualUnionCoverageM2": 8.23179204344071,
+          "uncoveredAreaM2": 2.4868995751603507e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous deep curved mineral overhead floor carrier whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              10.136498687340424,
+              -6.640976490687859
+            ],
+            [
+              10.897079337943381,
+              -7.1709113327681315
+            ],
+            [
+              15.253375003372469,
+              -1.2584647938670206
+            ],
+            [
+              14.17397561429759,
+              -0.506392880996938
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 11,
+          "planeHeightOrSlopeMinimum": 15.02,
+          "mode": "flat-convex",
+          "expectedAreaM2": 8.231792043440699,
+          "actualUnionCoverageM2": 8.231792043440668,
+          "uncoveredAreaM2": 3.019806626980426e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "roofFootprintTests": [
+        {
+          "label": "complete common low mineral exterior compound apron",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            19.22,
+            11.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.26,
+          "mode": "flat",
+          "expectedAreaM2": 217.5704,
+          "actualUnionCoverageM2": 217.5703999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "complete independent cast service house footing",
+          "localCenter": [
+            -5.1,
+            -0.35
+          ],
+          "localAngleRad": 0.06,
+          "closedInteriorFootprint": [
+            7.4,
+            5.760000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.54,
+          "mode": "flat",
+          "expectedAreaM2": 42.62400000000001,
+          "actualUnionCoverageM2": 42.62399999999999,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete flat weathered cast utility roof",
+          "localCenter": [
+            -5.1,
+            -0.35
+          ],
+          "localAngleRad": 0.06,
+          "closedInteriorFootprint": [
+            7.590000000000001,
+            5.970000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.89,
+          "mode": "flat",
+          "expectedAreaM2": 45.31230000000001,
+          "actualUnionCoverageM2": 45.31229999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete independent cast service house footing",
+          "localCenter": [
+            4.95,
+            0.62
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            7.55,
+            5.3100000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.54,
+          "mode": "flat",
+          "expectedAreaM2": 40.090500000000006,
+          "actualUnionCoverageM2": 40.09049999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete flat weathered cast utility roof",
+          "localCenter": [
+            4.95,
+            0.62
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            7.74,
+            5.5200000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.69,
+          "mode": "flat",
+          "expectedAreaM2": 42.7248,
+          "actualUnionCoverageM2": 42.72479999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

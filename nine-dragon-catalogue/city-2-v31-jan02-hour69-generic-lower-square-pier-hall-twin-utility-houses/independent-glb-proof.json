@@ -1,0 +1,50 @@
+[
+  {
+    "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+    "sha256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+    "triangles": 4732,
+    "bytes": 499296,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.363297462463379,
+        0.0,
+        -7.307441711425781
+      ],
+      [
+        15.363297462463379,
+        15.020000457763672,
+        3.9000000953674316
+      ]
+    ]
+  },
+  {
+    "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+    "sha256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+    "triangles": 5956,
+    "bytes": 881152,
+    "materialPrimitives": 15,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.699999809265137,
+        0.0,
+        -5.75
+      ],
+      [
+        9.699999809265137,
+        4.139999866485596,
+        5.75
+      ]
+    ]
+  }
+]

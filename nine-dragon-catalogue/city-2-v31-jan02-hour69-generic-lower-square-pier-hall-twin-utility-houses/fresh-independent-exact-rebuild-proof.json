@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder, full actual binary and declared generic witness bytes compared.",
+  "allModelsExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "exactActualBinarySHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "bytes": 499296,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "exactActualBinarySHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "bytes": 881152,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

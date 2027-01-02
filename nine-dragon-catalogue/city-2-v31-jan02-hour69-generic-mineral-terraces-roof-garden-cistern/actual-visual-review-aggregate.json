@@ -1,0 +1,227 @@
+{
+  "scope": "Actual independent generic exported binary CPU visual review, no engine/source placement/native or gameplay.",
+  "models": [
+    {
+      "file": "river-facing-three-shelf-weathered-mineral-terrace-bank.glb",
+      "sha256": "cd8f472c4eec3bfe036ce1d00f414dfefa7e820e2d99d9d75cf30d8dcb65eb88",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 88107,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 13451,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 68737,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 79030,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 79334,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "wide-paved-rooftop-cultivation-court-and-ceramic-bearing-edge.glb",
+      "sha256": "5d061443ffb752f1b9ee9549b10df57e44d074def176459f55f8d249984621f0",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 43745,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 6682,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 45737,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 75807,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 44512,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "sha256": "6399b89e54f2b08ecfe851e8563d8243fe8a22d5fb53f27e1beeacd240997826",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 104786,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 15961,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 102090,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 78633,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 108933,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanVisualInspection": "PASS final terrain revised rear from broad flat exposed panels and rectangular green material patches to nonrectilinear layered mineral contours, smoother graded mineral/moss color and actual grounded roots. Planted court and complete standalone cistern exact prior V4 binaries unchanged; two opposing roof entrances and actual dry lowered cistern interior seen in three real perspective views. Generic isolated terrain bank end cuts and underground chamber exterior are utilitarian, not claimed fitted landscape or fully furnished room.",
+  "interiorActualSameBinary": [
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "sha256": "6399b89e54f2b08ecfe851e8563d8243fe8a22d5fb53f27e1beeacd240997826",
+      "view": "ACTUAL ENTRANCE VIEW",
+      "eye": [
+        0,
+        2.74,
+        -8.3
+      ],
+      "aim": [
+        0,
+        2.0,
+        4.4
+      ],
+      "fov": 85,
+      "actualVisiblePixels": 379096
+    },
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "sha256": "6399b89e54f2b08ecfe851e8563d8243fe8a22d5fb53f27e1beeacd240997826",
+      "view": "ACTUAL REAR PERIMETER VIEW",
+      "eye": [
+        8.2,
+        2.77,
+        7.3
+      ],
+      "aim": [
+        -3.3,
+        2.2,
+        -2.8
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 379049
+    },
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "sha256": "6399b89e54f2b08ecfe851e8563d8243fe8a22d5fb53f27e1beeacd240997826",
+      "view": "ACTUAL DRY BASIN AND CEILING",
+      "eye": [
+        0.8,
+        2.1,
+        -3.8
+      ],
+      "aim": [
+        2.9,
+        3.9,
+        3.2
+      ],
+      "fov": 88,
+      "actualVisiblePixels": 374468
+    }
+  ]
+}

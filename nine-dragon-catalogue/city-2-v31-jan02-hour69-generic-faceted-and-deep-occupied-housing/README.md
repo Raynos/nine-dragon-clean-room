@@ -1,0 +1,11 @@
+# Faceted and deep weathered occupied architecture
+
+Four original modular source-neutral 3D building-volume designs. Each has real local clear wall openings, opaque material areas, physical floor and roof depth, coarsely weathered cohesive mineral and brick palettes with selectively muted olive repair tile, and actual occupied volume silhouettes rather than a flat repeating window plane. These are independently authored model assets, not placed buildings, original source replacements, physics meshes or gameplay captures.
+
+1. **Deep faceted occupied mass and asymmetric roof crown:** actual chamfered long opaque side returns, opposing inhabited walls with true openings, connected convex floor plates and the physically supported narrower upper crown.
+2. **Asymmetric deep occupied tower and two projecting room bays:** true full-depth asymmetric shell, two local physically connected projecting occupied rooms, independent real exterior openings and internal clear access aisles. Actual floor and ceiling plates meet the main core floor at exact butt seams, and four true supporting diagonal arms have positive local volumetric contact with their plate and core masonry.
+3. **Two angled low occupied pavilions and open courtyard:** two distinct complete four-sided low occupied volumes positioned at different local angles, actual roof shapes (pitch with real gable bearing and separate coping), actual entrance porch steps, common paving and a physically clear central court prism. Independent pavilion component-separation QA, not an original source route.
+4. **Long folded depth-backed occupied wall bank and stepped roof:** broad connected convex bowed lower floor volume, distinct front wall facets, sparse physically cleared openings, deep side/rear support and a narrower real upper occupied roof wing.
+
+Original embedded PBR maps are 192×192 color, normal and ORM PNG, meter-scaled local UVs. The independent actual GLB binary QA records individually closed positive-volume components, local guard clearance, real support contacts and local geometry checks. It is not engineering certification or original source placement/fit. No original source data, geometry, IDs, textures, coordinates, fixtures, aperture records or world positions appear in this public-safe package. Actual CPU import photos are separately privately reviewed model-only evidence.
+

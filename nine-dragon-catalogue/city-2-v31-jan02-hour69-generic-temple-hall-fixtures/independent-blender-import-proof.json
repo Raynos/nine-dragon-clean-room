@@ -1,0 +1,26 @@
+[
+  {
+    "file": "large-red-lacquer-mortised-ceremonial-wood-table.glb",
+    "sha256": "91f14154371664d9f2fe5500764510522c74d790e8eb2a7b7d45cab783adce31",
+    "triangles": 2304,
+    "materials": 6,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "long-dark-timber-mortised-six-leg-hall-bench.glb",
+    "sha256": "fda3ffc244d800e509ec1204863d7e2b8c2a8999b95a3824990ced872bed496b",
+    "triangles": 1280,
+    "materials": 3,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame.glb",
+    "sha256": "547d0de4a3593b6ae74e0f519cdfca85f4ad7649bb00c687a8ea8d92285e2d82",
+    "triangles": 832,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

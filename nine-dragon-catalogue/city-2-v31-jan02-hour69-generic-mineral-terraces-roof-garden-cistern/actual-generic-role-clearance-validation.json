@@ -1,0 +1,37 @@
+{
+  "scope": "Independent exact actual geometry checks: lumpy continuous terrain, rooted vegetation, broad roof court circulation, independent cistern actual depth/roof/perimeter/door openings. No source fit, engineering or gameplay.",
+  "models": [
+    {
+      "file": "river-facing-three-shelf-weathered-mineral-terrace-bank.glb",
+      "bearingTests": 63,
+      "roleTests": 138,
+      "closedVolumeContactTests": 0,
+      "exposedPlaneTests": 0,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "wide-paved-rooftop-cultivation-court-and-ceramic-bearing-edge.glb",
+      "bearingTests": 99,
+      "roleTests": 410,
+      "closedVolumeContactTests": 36,
+      "exposedPlaneTests": 0,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "bearingTests": 110,
+      "roleTests": 378,
+      "closedVolumeContactTests": 20,
+      "exposedPlaneTests": 96,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 272,
+  "roleTests": 926,
+  "closedVolumeContactTests": 56,
+  "exposedPlaneTests": 96,
+  "failureCount": 0
+}

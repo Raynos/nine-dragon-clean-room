@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored source-neutral static period hall furniture/frame designs; no original artwork, ritual content, room or placement.",
+  "models": [
+    {
+      "file": "large-red-lacquer-mortised-ceremonial-wood-table.glb",
+      "sha256": "91f14154371664d9f2fe5500764510522c74d790e8eb2a7b7d45cab783adce31",
+      "triangles": 2304,
+      "materials": 6,
+      "localBounds": [
+        [
+          -2.049999952316284,
+          0.0,
+          -0.4950000047683716
+        ],
+        [
+          2.049999952316284,
+          0.9200000166893005,
+          0.4950000047683716
+        ]
+      ],
+      "bytes": 916844,
+      "designFamily": "large-red-lacquer-mortised-ceremonial-wood-table"
+    },
+    {
+      "file": "long-dark-timber-mortised-six-leg-hall-bench.glb",
+      "sha256": "fda3ffc244d800e509ec1204863d7e2b8c2a8999b95a3824990ced872bed496b",
+      "triangles": 1280,
+      "materials": 3,
+      "localBounds": [
+        [
+          -0.38499999046325684,
+          0.0,
+          -2.309999942779541
+        ],
+        [
+          0.38499999046325684,
+          0.44999998807907104,
+          2.309999942779541
+        ]
+      ],
+      "bytes": 620976,
+      "designFamily": "long-dark-timber-mortised-six-leg-hall-bench"
+    },
+    {
+      "file": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame.glb",
+      "sha256": "547d0de4a3593b6ae74e0f519cdfca85f4ad7649bb00c687a8ea8d92285e2d82",
+      "triangles": 832,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.47999998927116394,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          0.47999998927116394,
+          2.4000000953674316,
+          0.06499999761581421
+        ]
+      ],
+      "bytes": 492064,
+      "designFamily": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame"
+    }
+  ]
+}

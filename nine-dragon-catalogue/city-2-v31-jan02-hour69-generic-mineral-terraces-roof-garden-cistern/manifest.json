@@ -1,0 +1,65 @@
+{
+  "scope": "Three original source-neutral static landscape and civil architectural studies in freely chosen local metres; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 15008,
+  "bytes": 3230012,
+  "models": [
+    {
+      "file": "river-facing-three-shelf-weathered-mineral-terrace-bank.glb",
+      "sha256": "cd8f472c4eec3bfe036ce1d00f414dfefa7e820e2d99d9d75cf30d8dcb65eb88",
+      "triangles": 5084,
+      "bytes": 1012208,
+      "localBounds": [
+        [
+          -13.769885063171387,
+          -0.30000001192092896,
+          -12.917590141296387
+        ],
+        [
+          13.749757766723633,
+          9.72244930267334,
+          10.735316276550293
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "wide-paved-rooftop-cultivation-court-and-ceramic-bearing-edge.glb",
+      "sha256": "5d061443ffb752f1b9ee9549b10df57e44d074def176459f55f8d249984621f0",
+      "triangles": 8172,
+      "bytes": 1593424,
+      "localBounds": [
+        [
+          -10.4399995803833,
+          -0.30000001192092896,
+          -7.340000152587891
+        ],
+        [
+          10.4399995803833,
+          2.444577932357788,
+          7.340000152587891
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "sha256": "6399b89e54f2b08ecfe851e8563d8243fe8a22d5fb53f27e1beeacd240997826",
+      "triangles": 1752,
+      "bytes": 624380,
+      "localBounds": [
+        [
+          -10.475000381469727,
+          -0.30000001192092896,
+          -9.170000076293945
+        ],
+        [
+          10.550000190734863,
+          7.380000114440918,
+          9.170000076293945
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}

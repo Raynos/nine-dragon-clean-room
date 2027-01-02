@@ -1,0 +1,20 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "large-ribbed-cast-iron-twin-drum-industrial-scenery-bank.glb",
+      "sha256": "70a602c8ad19942462f1fee59a1ef503182de15988174fc3af4a8b01be072697",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "large-patina-copper-jacketed-vertical-decorative-tank.glb",
+      "sha256": "7a98de00c2b1ccfdeb4e6d4279cacab166064173d279b81dba3d53673020e672",
+      "byteExactDeterministicRebuild": true
+    },
+    {
+      "file": "tall-red-lacquer-column-with-three-aged-gold-collars.glb",
+      "sha256": "624210b53e30e6a4bdde593bf8d361499ae1cad7e4ab23fb579379c7c9b35012",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}

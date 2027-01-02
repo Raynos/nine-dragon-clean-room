@@ -1,0 +1,773 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+      "actualSHA256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+      "roofFootprintTests": [
+        {
+          "label": "complete local wet mineral shop bearing base",
+          "localCenter": [
+            -6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": 0.39,
+          "closedInteriorFootprint": [
+            4.87,
+            6.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.64,
+          "mode": "flat",
+          "expectedAreaM2": 29.560900000000004,
+          "actualUnionCoverageM2": 29.56089999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete broad lower-to-upper occupied floor bearing deck",
+          "localCenter": [
+            -6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": 0.39,
+          "closedInteriorFootprint": [
+            4.6899999999999995,
+            5.83
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4749999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 27.342699999999997,
+          "actualUnionCoverageM2": 27.34269999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": 0.39,
+          "closedInteriorFootprint": [
+            4.47,
+            5.550000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.5,
+          "mode": "flat",
+          "expectedAreaM2": 24.808500000000002,
+          "actualUnionCoverageM2": 24.808499999999988,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separate flat inhabited rain roof terrace",
+          "localCenter": [
+            -6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": 0.39,
+          "closedInteriorFootprint": [
+            4.82,
+            5.91
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.795,
+          "mode": "flat",
+          "expectedAreaM2": 28.486200000000004,
+          "actualUnionCoverageM2": 28.486199999999982,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete local wet mineral shop bearing base",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.49,
+            7.0200000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.64,
+          "mode": "flat",
+          "expectedAreaM2": 38.53980000000001,
+          "actualUnionCoverageM2": 38.5398,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad lower-to-upper occupied floor bearing deck",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.3100000000000005,
+            6.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4749999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 36.0018,
+          "actualUnionCoverageM2": 36.00179999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.09,
+            6.500000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.25,
+          "mode": "flat",
+          "expectedAreaM2": 33.085,
+          "actualUnionCoverageM2": 33.085,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual deep closed independent shop-home rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.509999999999999,
+            6.930000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.02,
+          "mode": "slope",
+          "expectedAreaM2": 38.18429999999999,
+          "actualUnionCoverageM2": 38.18429999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete local wet mineral shop bearing base",
+          "localCenter": [
+            6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": -0.39,
+          "closedInteriorFootprint": [
+            5.12,
+            6.2700000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.64,
+          "mode": "flat",
+          "expectedAreaM2": 32.1024,
+          "actualUnionCoverageM2": 32.10239999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete broad lower-to-upper occupied floor bearing deck",
+          "localCenter": [
+            6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": -0.39,
+          "closedInteriorFootprint": [
+            4.9399999999999995,
+            6.03
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4749999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 29.7882,
+          "actualUnionCoverageM2": 29.78819999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": -0.39,
+          "closedInteriorFootprint": [
+            4.72,
+            5.750000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.0,
+          "mode": "flat",
+          "expectedAreaM2": 27.140000000000004,
+          "actualUnionCoverageM2": 27.139999999999993,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separate flat inhabited rain roof terrace",
+          "localCenter": [
+            6.843391472216906,
+            -1.351636922568364
+          ],
+          "localAngleRad": -0.39,
+          "closedInteriorFootprint": [
+            5.07,
+            6.11
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.295,
+          "mode": "flat",
+          "expectedAreaM2": 30.977700000000002,
+          "actualUnionCoverageM2": 30.977699999999974,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -7.284556473465725,
+              -5.808016671912265
+            ],
+            [
+              -6.616117000501621,
+              -5.432732344572505
+            ],
+            [
+              -10.02797713471985,
+              1.0706165177085554
+            ],
+            [
+              -11.060371196166187,
+              0.49099588402365857
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 30,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712426,
+          "actualUnionCoverageM2": 7.159557999712363,
+          "uncoveredAreaM2": 6.306066779870889e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -6.5801464830593055,
+              -5.413861086537981
+            ],
+            [
+              -5.8914661259200445,
+              -5.077157921934612
+            ],
+            [
+              -8.928350834364938,
+              1.6095204214294188
+            ],
+            [
+              -9.992006617277534,
+              1.0894877757430796
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 30,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.1595579997124155,
+          "actualUnionCoverageM2": 7.159557999712374,
+          "uncoveredAreaM2": 4.1744385725905886e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -5.854481599167044,
+              -5.060360681514528
+            ],
+            [
+              -5.147784902195894,
+              -4.763326283079851
+            ],
+            [
+              -7.799884576346887,
+              2.08508253345324
+            ],
+            [
+              -8.891366307611937,
+              1.626317661849503
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 29,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712423,
+          "actualUnionCoverageM2": 7.159557999712355,
+          "uncoveredAreaM2": 6.750155989720952e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -5.109905831888599,
+              -4.7486573179654155
+            ],
+            [
+              -4.38747553500018,
+              -4.492251152865791
+            ],
+            [
+              -6.646223481663886,
+              2.495766714415493
+            ],
+            [
+              -7.762005506039592,
+              2.099751498567676
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 28,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712426,
+          "actualUnionCoverageM2": 7.159557999712307,
+          "uncoveredAreaM2": 1.1901590823981678e-13,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -4.348824276409373,
+              -4.4797578460889556
+            ],
+            [
+              -3.612993941485758,
+              -4.26480814599709
+            ],
+            [
+              -5.471094054543367,
+              2.840246390729232
+            ],
+            [
+              -6.607572223073079,
+              2.5082600211923287
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 26,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712417,
+          "actualUnionCoverageM2": 7.159557999712353,
+          "uncoveredAreaM2": 6.394884621840902e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -3.5736953441701167,
+              -4.254530852876009
+            ],
+            [
+              -2.8268418172940937,
+              -4.081731938654219
+            ],
+            [
+              -4.278292145255506,
+              3.1174088396234705
+            ],
+            [
+              -5.431795457227725,
+              2.8505236838503123
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 25,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.1595579997124155,
+          "actualUnionCoverageM2": 7.159557999712317,
+          "uncoveredAreaM2": 9.85878045867139e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.7870228218167554,
+              -4.073703856439315
+            ],
+            [
+              -2.031558555690429,
+              -3.9436138953754662
+            ],
+            [
+              -3.0716706889282537,
+              3.326358783410299
+            ],
+            [
+              -4.238473149778168,
+              3.1254369218383737
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 23,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712416,
+          "actualUnionCoverageM2": 7.1595579997123275,
+          "uncoveredAreaM2": 8.881784197001252e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -1.9913477835812885,
+              -3.9378609560171625
+            ],
+            [
+              -1.2297130449297533,
+              -3.8509001588578
+            ],
+            [
+              -1.8551272599694113,
+              3.466421281370606
+            ],
+            [
+              -3.031459916819113,
+              3.332111722768602
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 21,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712424,
+          "actualUnionCoverageM2": 7.159557999712305,
+          "uncoveredAreaM2": 1.1901590823981678e-13,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -1.1892403832179772,
+              -3.847440945242299
+            ],
+            [
+              -0.42389537034940894,
+              -3.803890208846755
+            ],
+            [
+              -0.6325914822969284,
+              3.5371439099173
+            ],
+            [
+              -1.814654598257635,
+              3.4698804949861066
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 19,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712415,
+          "actualUnionCoverageM2": 7.159557999712301,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -0.38329155200818954,
+              -3.802735894770435
+            ],
+            [
+              0.3832915520081879,
+              -3.802735894770435
+            ],
+            [
+              0.5919876639557066,
+              3.5382982239936203
+            ],
+            [
+              -0.5919876639557089,
+              3.5382982239936203
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 17,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712421,
+          "actualUnionCoverageM2": 7.15955799971234,
+          "uncoveredAreaM2": 8.08242361927114e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              0.4238953703494074,
+              -3.803890208846755
+            ],
+            [
+              1.1892403832179763,
+              -3.847440945242299
+            ],
+            [
+              1.8146545982576339,
+              3.4698804949861066
+            ],
+            [
+              0.6325914822969261,
+              3.5371439099173
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 15,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712423,
+          "actualUnionCoverageM2": 7.159557999712342,
+          "uncoveredAreaM2": 8.08242361927114e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              1.2297130449297526,
+              -3.8509001588578
+            ],
+            [
+              1.9913477835812876,
+              -3.9378609560171625
+            ],
+            [
+              3.031459916819112,
+              3.332111722768602
+            ],
+            [
+              1.8551272599694102,
+              3.466421281370606
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 13,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712425,
+          "actualUnionCoverageM2": 7.159557999712325,
+          "uncoveredAreaM2": 1.0036416142611415e-13,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              2.0315585556904283,
+              -3.9436138953754662
+            ],
+            [
+              2.7870228218167554,
+              -4.073703856439315
+            ],
+            [
+              4.238473149778168,
+              3.1254369218383737
+            ],
+            [
+              3.0716706889282523,
+              3.326358783410299
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 10,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712426,
+          "actualUnionCoverageM2": 7.159557999712385,
+          "uncoveredAreaM2": 4.085620730620576e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              2.8268418172940937,
+              -4.081731938654219
+            ],
+            [
+              3.573695344170115,
+              -4.254530852876009
+            ],
+            [
+              5.431795457227723,
+              2.8505236838503123
+            ],
+            [
+              4.278292145255506,
+              3.1174088396234705
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 7,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712407,
+          "actualUnionCoverageM2": 7.159557999712381,
+          "uncoveredAreaM2": 2.5757174171303632e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              3.6129939414857564,
+              -4.26480814599709
+            ],
+            [
+              4.348824276409372,
+              -4.4797578460889556
+            ],
+            [
+              6.607572223073078,
+              2.5082600211923287
+            ],
+            [
+              5.471094054543364,
+              2.840246390729232
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712419,
+          "actualUnionCoverageM2": 7.159557999712411,
+          "uncoveredAreaM2": 7.993605777301127e-15,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.3874755350001795,
+              -4.492251152865791
+            ],
+            [
+              5.109905831888598,
+              -4.7486573179654155
+            ],
+            [
+              7.762005506039591,
+              2.099751498567676
+            ],
+            [
+              6.646223481663885,
+              2.495766714415493
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712426,
+          "actualUnionCoverageM2": 7.159557999712405,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              5.147784902195893,
+              -4.763326283079851
+            ],
+            [
+              5.854481599167043,
+              -5.060360681514528
+            ],
+            [
+              8.891366307611936,
+              1.626317661849503
+            ],
+            [
+              7.799884576346886,
+              2.08508253345324
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712419,
+          "actualUnionCoverageM2": 7.15955799971241,
+          "uncoveredAreaM2": 8.881784197001252e-15,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              5.891466125920044,
+              -5.077157921934612
+            ],
+            [
+              6.580146483059304,
+              -5.413861086537979
+            ],
+            [
+              9.992006617277532,
+              1.0894877757430796
+            ],
+            [
+              8.928350834364936,
+              1.6095204214294188
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712405,
+          "actualUnionCoverageM2": 7.159557999712401,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete shared low wet mineral bearing corridor ribbon whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              6.61611700050162,
+              -5.4327323445725035
+            ],
+            [
+              7.284556473465725,
+              -5.808016671912265
+            ],
+            [
+              11.060371196166187,
+              0.49099588402365857
+            ],
+            [
+              10.027977134719848,
+              1.0706165177085554
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 0.19,
+          "mode": "flat-convex",
+          "expectedAreaM2": 7.159557999712437,
+          "actualUnionCoverageM2": 7.159557999712423,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

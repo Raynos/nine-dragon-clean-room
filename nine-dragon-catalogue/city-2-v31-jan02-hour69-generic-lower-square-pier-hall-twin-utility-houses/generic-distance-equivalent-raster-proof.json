@@ -1,0 +1,60 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m, 52 degree 600px reference scale and internal 2x rasterization. Not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "actualSHA256": "1655fbafd5b721d8261543d9e094e16edc5817f9f9e893dc62f202908b5f7ada",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 45410,
+          "pixelBoundsAtEquivalentViewportScale": [
+            160.5,
+            118.0
+          ],
+          "distinctVisibleActualMaterials": 6,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 5041,
+          "pixelBoundsAtEquivalentViewportScale": [
+            53.5,
+            39.5
+          ],
+          "distinctVisibleActualMaterials": 6,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "actualSHA256": "78f387dc650bbb4f76f98b4fc2cf0af1a4f2d440a1ef82bcc2e2472838de3e25",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 17501,
+          "pixelBoundsAtEquivalentViewportScale": [
+            138.0,
+            55.0
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 1937,
+          "pixelBoundsAtEquivalentViewportScale": [
+            46.0,
+            18.5
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

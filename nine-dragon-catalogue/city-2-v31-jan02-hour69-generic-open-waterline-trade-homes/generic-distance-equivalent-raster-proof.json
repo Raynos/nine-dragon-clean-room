@@ -1,0 +1,33 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m, 52 degree 600px reference scale and internal 2x rasterization. Not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+      "actualSHA256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 32137,
+          "pixelBoundsAtEquivalentViewportScale": [
+            119.5,
+            86.0
+          ],
+          "distinctVisibleActualMaterials": 19,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 3569,
+          "pixelBoundsAtEquivalentViewportScale": [
+            40.0,
+            28.5
+          ],
+          "distinctVisibleActualMaterials": 18,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

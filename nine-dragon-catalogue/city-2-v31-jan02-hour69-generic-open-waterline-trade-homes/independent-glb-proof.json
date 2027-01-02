@@ -1,0 +1,26 @@
+[
+  {
+    "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+    "sha256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+    "triangles": 11336,
+    "bytes": 1261836,
+    "materialPrimitives": 19,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.156750679016113,
+        0.0,
+        -5.949193000793457
+      ],
+      [
+        11.156750679016113,
+        12.074999809265137,
+        4.465000152587891
+      ]
+    ]
+  }
+]

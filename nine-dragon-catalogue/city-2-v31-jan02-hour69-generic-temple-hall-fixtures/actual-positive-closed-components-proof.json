@@ -1,0 +1,26 @@
+[
+  {
+    "file": "large-red-lacquer-mortised-ceremonial-wood-table.glb",
+    "sha256": "91f14154371664d9f2fe5500764510522c74d790e8eb2a7b7d45cab783adce31",
+    "exactConnectedWeldedClosedComponents": 36,
+    "minimumPositiveVolumeM3": 1.0794137564188224e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "long-dark-timber-mortised-six-leg-hall-bench.glb",
+    "sha256": "fda3ffc244d800e509ec1204863d7e2b8c2a8999b95a3824990ced872bed496b",
+    "exactConnectedWeldedClosedComponents": 20,
+    "minimumPositiveVolumeM3": 0.001707819002453118,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame.glb",
+    "sha256": "547d0de4a3593b6ae74e0f519cdfca85f4ad7649bb00c687a8ea8d92285e2d82",
+    "exactConnectedWeldedClosedComponents": 13,
+    "minimumPositiveVolumeM3": 6.920778755344443e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

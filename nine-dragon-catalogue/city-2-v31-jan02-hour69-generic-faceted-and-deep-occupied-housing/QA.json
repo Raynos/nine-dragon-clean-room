@@ -1,0 +1,154 @@
+{
+  "scope": "Four original source-neutral physically meaningful modular local building architecture families. Each component individually closed positive volume, intentionally open guarded apertures and local route/court clearances. Independent actual binary geometry, true local floor/arm support, upper mass footprint and separated pavilion proofs; no engineering, collision certificate, world source fit/placement, original source identity or gameplay.",
+  "textures": "Each material embeds original 192\u00d7192 PNG albedo, normal and ORM maps with meter-scaled local UVs. Coherent aged clay, ochre and bottle green mineral surfaces, muted slate returns and oxide steel.",
+  "models": [
+    {
+      "file": "01-deep-faceted-occupied-mass-and-asymmetric-roof-crown.glb",
+      "sha256": "1def1cda2d9de43672037db1ad67c0cc8dfbfa7f2594026b4180dc78082cfcfc",
+      "bytes": 1436992,
+      "actualTriangleCount": 3892,
+      "actualClosedPositiveVolumeComponents": 317,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.853428426874416e-08,
+      "localApertureGuards": 31,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -4.445000171661377,
+          -5.449999809265137,
+          0.0
+        ],
+        [
+          4.445000171661377,
+          5.449999809265137,
+          27.860000610351562
+        ]
+      ],
+      "status": "PASS",
+      "actualProjectingRoomConnectingAisles": 0,
+      "actualOpenCourtClearPrisms": 0,
+      "actualStrictLocallyClearWallApertures": 31,
+      "actualUpperVolumeSameZSupportingFloorContacts": 1,
+      "actualPositiveVolumetricBearingArmContacts": 0,
+      "actualCoreAndOrielFloorAndCeilingSeamsMaxErrorM": null,
+      "actualIndependentPavilionComponentPairChecks": 0,
+      "actualIndependentPavilionComponentPositiveOverlapCandidates": 0,
+      "actualClearCourtDimensionM": null
+    },
+    {
+      "file": "02-asymmetric-deep-occupied-tower-and-two-projecting-room-bays.glb",
+      "sha256": "377e93191e402ecd737150686b682d0e20693f300616aa59a338dc38d31aaa8b",
+      "bytes": 1878184,
+      "actualTriangleCount": 4176,
+      "actualClosedPositiveVolumeComponents": 348,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 42,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.7699999809265137,
+          -5.550000190734863,
+          0.0
+        ],
+        [
+          5.179999828338623,
+          5.550000190734863,
+          28.670000076293945
+        ]
+      ],
+      "status": "PASS",
+      "actualProjectingRoomConnectingAisles": 2,
+      "actualOpenCourtClearPrisms": 0,
+      "actualStrictLocallyClearWallApertures": 40,
+      "actualUpperVolumeSameZSupportingFloorContacts": 1,
+      "actualPositiveVolumetricBearingArmContacts": 4,
+      "actualCoreAndOrielFloorAndCeilingSeamsMaxErrorM": 0.0,
+      "actualIndependentPavilionComponentPairChecks": 0,
+      "actualIndependentPavilionComponentPositiveOverlapCandidates": 0,
+      "actualClearCourtDimensionM": null
+    },
+    {
+      "file": "03-two-angled-low-occupied-pavilions-and-open-courtyard.glb",
+      "sha256": "3fc4d88a46c638ee2379af14fc8596ce42140b927b685150cceaf36a6b3ea02e",
+      "bytes": 1636104,
+      "actualTriangleCount": 2612,
+      "actualClosedPositiveVolumeComponents": 217,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.5669916192683218e-08,
+      "localApertureGuards": 27,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -9.386934280395508,
+          -3.6936447620391846,
+          0.0
+        ],
+        [
+          9.592424392700195,
+          4.6051130294799805,
+          6.559999942779541
+        ]
+      ],
+      "status": "PASS",
+      "actualProjectingRoomConnectingAisles": 0,
+      "actualOpenCourtClearPrisms": 1,
+      "actualStrictLocallyClearWallApertures": 26,
+      "actualUpperVolumeSameZSupportingFloorContacts": 0,
+      "actualPositiveVolumetricBearingArmContacts": 0,
+      "actualCoreAndOrielFloorAndCeilingSeamsMaxErrorM": null,
+      "actualIndependentPavilionComponentPairChecks": 11550,
+      "actualIndependentPavilionComponentPositiveOverlapCandidates": 0,
+      "actualClearCourtDimensionM": [
+        1.7,
+        5.1,
+        2.25
+      ]
+    },
+    {
+      "file": "04-long-folded-depth-backed-occupied-wall-bank-and-stepped-roof.glb",
+      "sha256": "b957d0d09d1462ce4aa43ab94a1488ca43fb1c58a99802a24b95f0ee63af5325",
+      "bytes": 1376984,
+      "actualTriangleCount": 2212,
+      "actualClosedPositiveVolumeComponents": 181,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.7875734498472582e-08,
+      "localApertureGuards": 19,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -8.90999984741211,
+          -2.7834246158599854,
+          0.0
+        ],
+        [
+          9.095000267028809,
+          2.5350000858306885,
+          9.279999732971191
+        ]
+      ],
+      "status": "PASS",
+      "actualProjectingRoomConnectingAisles": 0,
+      "actualOpenCourtClearPrisms": 0,
+      "actualStrictLocallyClearWallApertures": 19,
+      "actualUpperVolumeSameZSupportingFloorContacts": 1,
+      "actualPositiveVolumetricBearingArmContacts": 0,
+      "actualCoreAndOrielFloorAndCeilingSeamsMaxErrorM": null,
+      "actualIndependentPavilionComponentPairChecks": 0,
+      "actualIndependentPavilionComponentPositiveOverlapCandidates": 0,
+      "actualClearCourtDimensionM": null
+    }
+  ],
+  "totalActualTriangles": 12892,
+  "totalActualClosedPositiveVolumeComponents": 1063,
+  "totalStrictLocalWallApertures": 116,
+  "totalLocallyClearConnectingAisles": 2,
+  "totalLocalClearCourtPrisms": 1,
+  "totalActualUpperVolumeBearingContacts": 3,
+  "totalActualVolumetricBearingArmContacts": 4,
+  "allActualBinaryAndPhysicalLocalGuardsPASS": true
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allModelsAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+      "actualSHA256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 554365,
+          "internalRasterBoundsXY": [
+            130,
+            285,
+            1309,
+            940
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 711716,
+          "internalRasterBoundsXY": [
+            130,
+            243,
+            1256,
+            1050
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 508969,
+          "internalRasterBoundsXY": [
+            371,
+            200,
+            1133,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 659149,
+          "internalRasterBoundsXY": [
+            130,
+            244,
+            1239,
+            1029
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 573061,
+          "internalRasterBoundsXY": [
+            204,
+            179,
+            1197,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 712246,
+          "internalRasterBoundsXY": [
+            141,
+            213,
+            1248,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independent local model GLB geometry verification. No original source geometry or placement.",
+  "models": [
+    {
+      "model": "large-red-lacquer-mortised-ceremonial-wood-table.glb",
+      "designFamily": "large-red-lacquer-mortised-ceremonial-wood-table",
+      "geometrySHA256": "bd087ede5b0dbd4fabca84f7765e80a08dc67f36e4f8132b8b43a6aba9116bfd",
+      "actualLocalBounds": [
+        [
+          -2.049999952316284,
+          0.0,
+          -0.4950000047683716
+        ],
+        [
+          2.049999952316284,
+          0.9200000166893005,
+          0.4950000047683716
+        ]
+      ],
+      "triangles": 2304,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.9999999805604,
+      "minimumTriangleAreaM2": 2.2718794858030328e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "91f14154371664d9f2fe5500764510522c74d790e8eb2a7b7d45cab783adce31"
+    },
+    {
+      "model": "long-dark-timber-mortised-six-leg-hall-bench.glb",
+      "designFamily": "long-dark-timber-mortised-six-leg-hall-bench",
+      "geometrySHA256": "0d9bec82daa32319e364fb7325becf65879e038df4e102eaf4436d86c6134a0f",
+      "actualLocalBounds": [
+        [
+          -0.38499999046325684,
+          0.0,
+          -2.309999942779541
+        ],
+        [
+          0.38499999046325684,
+          0.44999998807907104,
+          2.309999942779541
+        ]
+      ],
+      "triangles": 1280,
+      "materials": 3,
+      "embeddedImages": 6,
+      "minNormalFaceDot": 0.9999999815397487,
+      "minimumTriangleAreaM2": 2.6405804776672807e-06,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "fda3ffc244d800e509ec1204863d7e2b8c2a8999b95a3824990ced872bed496b"
+    },
+    {
+      "model": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame.glb",
+      "designFamily": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame",
+      "geometrySHA256": "f3d27520629fbc05fedf8fc1bb10ad1c0fcce7e22f35559b62d026e40e7ddf3a",
+      "actualLocalBounds": [
+        [
+          -0.47999998927116394,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          0.47999998927116394,
+          2.4000000953674316,
+          0.06499999761581421
+        ]
+      ],
+      "triangles": 832,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999803028745,
+      "minimumTriangleAreaM2": 1.8774165663383982e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "547d0de4a3593b6ae74e0f519cdfca85f4ad7649bb00c687a8ea8d92285e2d82"
+    }
+  ]
+}

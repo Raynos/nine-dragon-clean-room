@@ -1,0 +1,64 @@
+[
+  {
+    "file": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+    "sha256": "925b6367618a773b17038c532eb6bbcd543a183c157ac09e5fa8056bb439b9f4",
+    "components": 720,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11336,
+    "materialPrimitives": 19,
+    "bounds": [
+      [
+        -11.156751018872557,
+        0.0,
+        -5.94919302683827
+      ],
+      [
+        11.156751018872557,
+        12.075,
+        4.465
+      ]
+    ],
+    "bytes": 1261836,
+    "roles": {
+      "complete local wet mineral shop bearing base": 3,
+      "actual rectangular open ground shop doorway and wall bearing piers": 12,
+      "closed deep rear shop wall": 3,
+      "closed wet side shop masonry wall": 6,
+      "actual tiled wet-front door bearing pier": 6,
+      "actual interior low stationary timber counter": 3,
+      "complete ceramic-plinth rear sales counter facing": 3,
+      "thick worn timber shop counter worktop": 3,
+      "closed integrated old timber rear shop lining": 3,
+      "integrated vertical rear shop shelf-bearing divider": 9,
+      "complete real rear stationary trade storage shelf": 12,
+      "weathered rear timber shelf narrow face": 12,
+      "continuous rear shop upper dark service lintel": 3,
+      "actual visible shallow tiled shop threshold": 3,
+      "complete broad lower-to-upper occupied floor bearing deck": 3,
+      "continuous heavy opaque wall foot substrate": 3,
+      "genuine recessed rectilinear occupied front and rear wall ports": 98,
+      "actual framed deeply inset opaque window closure": 196,
+      "genuine closed side room walls with actual opening recesses": 98,
+      "separate opaque room-side glazing and sill": 196,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 3,
+      "actual separate flat inhabited rain roof terrace": 2,
+      "actual roof mineral rear coping": 2,
+      "actual front raised roof coping": 2,
+      "deep projecting weather eave with closed soffit": 3,
+      "short bearing iron bracket beneath hood": 6,
+      "distinct colored lintel hood edge": 3,
+      "actual deep closed independent shop-home rain roof whole ceramic slope": 2,
+      "actual deep closed independent shop-home rain roof exterior weathered soffit eave": 2,
+      "actual deep closed independent shop-home rain roof closed triangular gable end cheek": 2,
+      "actual deep closed independent shop-home rain roof long fitted ceramic ridge seam": 1,
+      "actual upper narrow weathered occupied terrace balcony": 1,
+      "actual brace under upstairs projecting floor": 2,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 3,
+      "balcony newel": 2,
+      "complete shared low wet mineral bearing corridor ribbon": 1
+    }
+  }
+]
