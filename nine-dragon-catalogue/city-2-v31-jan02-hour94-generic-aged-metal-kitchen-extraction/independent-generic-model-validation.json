@@ -1,0 +1,8 @@
+{
+  "sourceNeutralGLBSHA256": "93eb85c145a66cdda7415804275d94064041f5b3e0d14a42e42e96dc86d708e4",
+  "triangles": 2052,
+  "closedManifoldWeldedEdgeDefectCount": 0,
+  "normalWindingAgreesAllTriangles": true,
+  "positiveSignedVolume": 53.7708854675293,
+  "embeddedPBRMaterialCount": 6
+}

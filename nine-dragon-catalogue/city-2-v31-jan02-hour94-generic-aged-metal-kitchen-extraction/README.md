@@ -1,0 +1,2 @@
+# Continuous industrial extraction canopy and riser
+Independent source-neutral local-metre assembly. Fourteen-metre long continuous extraction hood with an upper enclosed bank of aged steel access panels, subtle copper edge seams, muted teal finish on service hatches and trim, and underside baffle filters. Both structural parts are closed manifold components. Six embedded independent procedural PBR materials, no proprietary source textures, source world placement, or functional equipment. Model-only visual architecture.
