@@ -1,0 +1,29 @@
+[
+  {
+    "file": "extensive-aged-stone-and-algae-market-quay-edges.glb",
+    "triangles": 7344,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 63.40971653179134,
+    "sha256": "4a9863301691f4019992d073247ac5bc354b84722187e09a2c602904b9044822",
+    "embeddedMaterialCount": 6
+  },
+  {
+    "file": "five-fixed-broad-timber-market-barges-stationary-fleet.glb",
+    "triangles": 2768,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 66.72319985397532,
+    "sha256": "9bc3b766c7d73fcc63b78f3a506958001d77f54a6c339eab209403d6762e9623",
+    "embeddedMaterialCount": 10
+  },
+  {
+    "file": "stepped-mineral-hump-crossing-with-aged-timber-crown.glb",
+    "triangles": 948,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 8.8380705426419,
+    "sha256": "384860f6bcc6b8df5c13244a705bbd1049d298df3610437e757546d788bfe583",
+    "embeddedMaterialCount": 7
+  }
+]

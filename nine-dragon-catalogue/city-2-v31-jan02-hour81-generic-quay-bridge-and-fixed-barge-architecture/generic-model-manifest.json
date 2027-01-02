@@ -1,0 +1,59 @@
+[
+  {
+    "file": "extensive-aged-stone-and-algae-market-quay-edges.glb",
+    "sha256": "4a9863301691f4019992d073247ac5bc354b84722187e09a2c602904b9044822",
+    "triangles": 7344,
+    "bytes": 728648,
+    "localBounds": [
+      [
+        0.40400001406669617,
+        -1.600000023841858,
+        6.079999923706055
+      ],
+      [
+        40.91999816894531,
+        0.07599999755620956,
+        33.41999816894531
+      ]
+    ],
+    "materials": 6
+  },
+  {
+    "file": "stepped-mineral-hump-crossing-with-aged-timber-crown.glb",
+    "sha256": "384860f6bcc6b8df5c13244a705bbd1049d298df3610437e757546d788bfe583",
+    "triangles": 948,
+    "bytes": 646144,
+    "localBounds": [
+      [
+        -1.100000023841858,
+        -0.04699999839067459,
+        -4.798999786376953
+      ],
+      [
+        1.100000023841858,
+        1.149999976158142,
+        4.798999786376953
+      ]
+    ],
+    "materials": 7
+  },
+  {
+    "file": "five-fixed-broad-timber-market-barges-stationary-fleet.glb",
+    "sha256": "9bc3b766c7d73fcc63b78f3a506958001d77f54a6c339eab209403d6762e9623",
+    "triangles": 2768,
+    "bytes": 1381816,
+    "localBounds": [
+      [
+        0.453000009059906,
+        -0.949999988079071,
+        1.0529999732971191
+      ],
+      [
+        19.547000885009766,
+        0.3400000035762787,
+        24.847000122070312
+      ]
+    ],
+    "materials": 10
+  }
+]
