@@ -1,0 +1,82 @@
+{
+  "scope": "Explicit local static source-neutral roof cap QA, horizontal upward coplanar projection, sampled vertical exposure. Pair-summed, not unique union or gameplay-visible pixels.",
+  "glbSHA256": "2ab13541f0fed9fabd92cb41db760a0c93f24335db72eb31a34e164ce3dee03b",
+  "roofNodes": 10,
+  "potentialNodePairs": 0,
+  "sampledExposedNodePairs": 0,
+  "potentialPairAreaM2": 0,
+  "sampledExposedPairAreaM2": 0,
+  "differentMaterialExposedAreaM2": 0,
+  "roofResults": [
+    {
+      "roofNode": 356,
+      "roofName": "assembly-356-q-stone",
+      "topY": 10.67,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 412,
+      "roofName": "assembly-412-q-stone",
+      "topY": 10.12,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 468,
+      "roofName": "assembly-468-q-stone",
+      "topY": 11.42,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 524,
+      "roofName": "assembly-524-q-stone",
+      "topY": 10.57,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 580,
+      "roofName": "assembly-580-q-stone",
+      "topY": 11.12,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 636,
+      "roofName": "assembly-636-q-stone",
+      "topY": 10.29,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 692,
+      "roofName": "assembly-692-q-stone",
+      "topY": 11.5,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 748,
+      "roofName": "assembly-748-q-stone",
+      "topY": 10.28,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 804,
+      "roofName": "assembly-804-q-stone",
+      "topY": 11.04,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    },
+    {
+      "roofNode": 860,
+      "roofName": "assembly-860-q-stone",
+      "topY": 10.41,
+      "actualUpwardTopTriangles": 2,
+      "pairs": []
+    }
+  ]
+}

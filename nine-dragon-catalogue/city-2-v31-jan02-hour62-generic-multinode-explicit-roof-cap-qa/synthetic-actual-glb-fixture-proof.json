@@ -1,0 +1,40 @@
+{
+  "scope": "Actual tiny generated static GLBs, no game data.",
+  "passed": 6,
+  "cases": [
+    {
+      "name": "coincident-different",
+      "potentialNodePairs": 1,
+      "sampledExposedNodePairs": 1,
+      "potentialPairAreaM2": 0.5
+    },
+    {
+      "name": "edge-only",
+      "potentialNodePairs": 0,
+      "sampledExposedNodePairs": 0,
+      "potentialPairAreaM2": 0
+    },
+    {
+      "name": "separate-heights",
+      "potentialNodePairs": 0,
+      "sampledExposedNodePairs": 0,
+      "potentialPairAreaM2": 0
+    },
+    {
+      "name": "hidden-joint",
+      "potentialNodePairs": 1,
+      "sampledExposedNodePairs": 0,
+      "potentialPairAreaM2": 0.5
+    },
+    {
+      "name": "same-material",
+      "potentialNodePairs": 1,
+      "sampledExposedNodePairs": 1,
+      "potentialPairAreaM2": 0.5
+    },
+    {
+      "name": "SHA mismatch refused",
+      "pass_": true
+    }
+  ]
+}

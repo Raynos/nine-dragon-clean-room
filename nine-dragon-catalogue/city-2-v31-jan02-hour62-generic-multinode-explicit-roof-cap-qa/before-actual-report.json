@@ -1,0 +1,492 @@
+{
+  "scope": "Explicit local static source-neutral roof cap QA, horizontal upward coplanar projection, sampled vertical exposure. Pair-summed, not unique union or gameplay-visible pixels.",
+  "glbSHA256": "1848998850adff668c5c44ea445fbf4b3f66274e48408d3bf6542b209ef23ba4",
+  "roofNodes": 10,
+  "potentialNodePairs": 40,
+  "sampledExposedNodePairs": 40,
+  "potentialPairAreaM2": 48.22646505268088,
+  "sampledExposedPairAreaM2": 48.22646505268088,
+  "differentMaterialExposedAreaM2": 44.15040089607242,
+  "roofResults": [
+    {
+      "roofNode": 356,
+      "roofName": "assembly-356-q-stone",
+      "topY": 10.67,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 308,
+          "otherName": "assembly-308-q-wall",
+          "potentialPairAreaM2": 3.3480000257492066,
+          "sampledExposedPairAreaM2": 3.3480000257492066,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492066,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 312,
+          "otherName": "assembly-312-q-stone",
+          "potentialPairAreaM2": 1.3338000798225451,
+          "sampledExposedPairAreaM2": 1.3338000798225451,
+          "sameMaterialExposedAreaM2": 1.3338000798225451,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 321,
+          "otherName": "assembly-321-q-stone",
+          "potentialPairAreaM2": 0.0704231998481708,
+          "sampledExposedPairAreaM2": 0.0704231998481708,
+          "sameMaterialExposedAreaM2": 0.0704231998481708,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 24
+        },
+        {
+          "otherNode": 322,
+          "otherName": "assembly-322-q-stone",
+          "potentialPairAreaM2": 0.07042319984816858,
+          "sampledExposedPairAreaM2": 0.07042319984816858,
+          "sameMaterialExposedAreaM2": 0.07042319984816858,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 412,
+      "roofName": "assembly-412-q-stone",
+      "topY": 10.12,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 364,
+          "otherName": "assembly-364-q-peach",
+          "potentialPairAreaM2": 3.3480000257492053,
+          "sampledExposedPairAreaM2": 3.3480000257492053,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492053,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 368,
+          "otherName": "assembly-368-q-peach",
+          "potentialPairAreaM2": 1.3338000798225522,
+          "sampledExposedPairAreaM2": 1.3338000798225522,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225522,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 377,
+          "otherName": "assembly-377-q-stone",
+          "potentialPairAreaM2": 0.07042319984816636,
+          "sampledExposedPairAreaM2": 0.07042319984816636,
+          "sameMaterialExposedAreaM2": 0.07042319984816636,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 20
+        },
+        {
+          "otherNode": 378,
+          "otherName": "assembly-378-q-stone",
+          "potentialPairAreaM2": 0.07042319984816858,
+          "sampledExposedPairAreaM2": 0.07042319984816858,
+          "sameMaterialExposedAreaM2": 0.07042319984816858,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 468,
+      "roofName": "assembly-468-q-stone",
+      "topY": 11.42,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 420,
+          "otherName": "assembly-420-q-wall",
+          "potentialPairAreaM2": 3.3480000257492075,
+          "sampledExposedPairAreaM2": 3.3480000257492075,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492075,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 424,
+          "otherName": "assembly-424-q-wall",
+          "potentialPairAreaM2": 1.3338000798225451,
+          "sampledExposedPairAreaM2": 1.3338000798225451,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225451,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 433,
+          "otherName": "assembly-433-q-stone",
+          "potentialPairAreaM2": 0.07042319984816725,
+          "sampledExposedPairAreaM2": 0.07042319984816725,
+          "sameMaterialExposedAreaM2": 0.07042319984816725,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 24
+        },
+        {
+          "otherNode": 434,
+          "otherName": "assembly-434-q-stone",
+          "potentialPairAreaM2": 0.0704231998481677,
+          "sampledExposedPairAreaM2": 0.0704231998481677,
+          "sameMaterialExposedAreaM2": 0.0704231998481677,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 524,
+      "roofName": "assembly-524-q-stone",
+      "topY": 10.57,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 476,
+          "otherName": "assembly-476-q-celadon",
+          "potentialPairAreaM2": 3.348000025749207,
+          "sampledExposedPairAreaM2": 3.348000025749207,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.348000025749207,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 480,
+          "otherName": "assembly-480-q-celadon",
+          "potentialPairAreaM2": 1.3338000798225433,
+          "sampledExposedPairAreaM2": 1.3338000798225433,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225433,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 489,
+          "otherName": "assembly-489-q-stone",
+          "potentialPairAreaM2": 0.07042319984816814,
+          "sampledExposedPairAreaM2": 0.07042319984816814,
+          "sameMaterialExposedAreaM2": 0.07042319984816814,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 19
+        },
+        {
+          "otherNode": 490,
+          "otherName": "assembly-490-q-stone",
+          "potentialPairAreaM2": 0.07042319984816847,
+          "sampledExposedPairAreaM2": 0.07042319984816847,
+          "sameMaterialExposedAreaM2": 0.07042319984816847,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 580,
+      "roofName": "assembly-580-q-stone",
+      "topY": 11.12,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 532,
+          "otherName": "assembly-532-q-ochre",
+          "potentialPairAreaM2": 3.348000025749208,
+          "sampledExposedPairAreaM2": 3.348000025749208,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.348000025749208,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 536,
+          "otherName": "assembly-536-q-ochre",
+          "potentialPairAreaM2": 1.3338000798225393,
+          "sampledExposedPairAreaM2": 1.3338000798225393,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225393,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 545,
+          "otherName": "assembly-545-q-stone",
+          "potentialPairAreaM2": 0.07042319984816792,
+          "sampledExposedPairAreaM2": 0.07042319984816792,
+          "sameMaterialExposedAreaM2": 0.07042319984816792,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 24
+        },
+        {
+          "otherNode": 546,
+          "otherName": "assembly-546-q-stone",
+          "potentialPairAreaM2": 0.0704231998481681,
+          "sampledExposedPairAreaM2": 0.0704231998481681,
+          "sameMaterialExposedAreaM2": 0.0704231998481681,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 636,
+      "roofName": "assembly-636-q-stone",
+      "topY": 10.29,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 588,
+          "otherName": "assembly-588-q-wall",
+          "potentialPairAreaM2": 3.348000025749207,
+          "sampledExposedPairAreaM2": 3.348000025749207,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.348000025749207,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 592,
+          "otherName": "assembly-592-q-stone",
+          "potentialPairAreaM2": 1.333800079822539,
+          "sampledExposedPairAreaM2": 1.333800079822539,
+          "sameMaterialExposedAreaM2": 1.333800079822539,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 601,
+          "otherName": "assembly-601-q-stone",
+          "potentialPairAreaM2": 0.07042319984816839,
+          "sampledExposedPairAreaM2": 0.07042319984816839,
+          "sameMaterialExposedAreaM2": 0.07042319984816839,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 22
+        },
+        {
+          "otherNode": 602,
+          "otherName": "assembly-602-q-stone",
+          "potentialPairAreaM2": 0.0704231998481677,
+          "sampledExposedPairAreaM2": 0.0704231998481677,
+          "sameMaterialExposedAreaM2": 0.0704231998481677,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 692,
+      "roofName": "assembly-692-q-stone",
+      "topY": 11.5,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 644,
+          "otherName": "assembly-644-q-peach",
+          "potentialPairAreaM2": 3.3480000257492075,
+          "sampledExposedPairAreaM2": 3.3480000257492075,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492075,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 648,
+          "otherName": "assembly-648-q-peach",
+          "potentialPairAreaM2": 1.3338000798225416,
+          "sampledExposedPairAreaM2": 1.3338000798225416,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225416,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 657,
+          "otherName": "assembly-657-q-stone",
+          "potentialPairAreaM2": 0.07042319984816836,
+          "sampledExposedPairAreaM2": 0.07042319984816836,
+          "sameMaterialExposedAreaM2": 0.07042319984816836,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 24
+        },
+        {
+          "otherNode": 658,
+          "otherName": "assembly-658-q-stone",
+          "potentialPairAreaM2": 0.07042319984816836,
+          "sampledExposedPairAreaM2": 0.07042319984816836,
+          "sameMaterialExposedAreaM2": 0.07042319984816836,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 748,
+      "roofName": "assembly-748-q-stone",
+      "topY": 10.28,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 700,
+          "otherName": "assembly-700-q-celadon",
+          "potentialPairAreaM2": 3.348000025749207,
+          "sampledExposedPairAreaM2": 3.348000025749207,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.348000025749207,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 704,
+          "otherName": "assembly-704-q-celadon",
+          "potentialPairAreaM2": 1.333800079822538,
+          "sampledExposedPairAreaM2": 1.333800079822538,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.333800079822538,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 713,
+          "otherName": "assembly-713-q-stone",
+          "potentialPairAreaM2": 0.07042319984816858,
+          "sampledExposedPairAreaM2": 0.07042319984816858,
+          "sameMaterialExposedAreaM2": 0.07042319984816858,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 19
+        },
+        {
+          "otherNode": 714,
+          "otherName": "assembly-714-q-stone",
+          "potentialPairAreaM2": 0.0704231998481668,
+          "sampledExposedPairAreaM2": 0.0704231998481668,
+          "sameMaterialExposedAreaM2": 0.0704231998481668,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 38
+        }
+      ]
+    },
+    {
+      "roofNode": 804,
+      "roofName": "assembly-804-q-stone",
+      "topY": 11.04,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 756,
+          "otherName": "assembly-756-q-wall",
+          "potentialPairAreaM2": 3.3480000257492084,
+          "sampledExposedPairAreaM2": 3.3480000257492084,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492084,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 760,
+          "otherName": "assembly-760-q-wall",
+          "potentialPairAreaM2": 1.3338000798225522,
+          "sampledExposedPairAreaM2": 1.3338000798225522,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.3338000798225522,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 769,
+          "otherName": "assembly-769-q-stone",
+          "potentialPairAreaM2": 0.07042319984816947,
+          "sampledExposedPairAreaM2": 0.07042319984816947,
+          "sameMaterialExposedAreaM2": 0.07042319984816947,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 24
+        },
+        {
+          "otherNode": 770,
+          "otherName": "assembly-770-q-stone",
+          "potentialPairAreaM2": 0.07042319984817169,
+          "sampledExposedPairAreaM2": 0.07042319984817169,
+          "sameMaterialExposedAreaM2": 0.07042319984817169,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    },
+    {
+      "roofNode": 860,
+      "roofName": "assembly-860-q-stone",
+      "topY": 10.41,
+      "actualUpwardTopTriangles": 2,
+      "pairs": [
+        {
+          "otherNode": 812,
+          "otherName": "assembly-812-q-ochre",
+          "potentialPairAreaM2": 3.3480000257492093,
+          "sampledExposedPairAreaM2": 3.3480000257492093,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 3.3480000257492093,
+          "samples": 18,
+          "visibleSamples": 18
+        },
+        {
+          "otherNode": 816,
+          "otherName": "assembly-816-q-ochre",
+          "potentialPairAreaM2": 1.333800079822538,
+          "sampledExposedPairAreaM2": 1.333800079822538,
+          "sameMaterialExposedAreaM2": 0.0,
+          "differentMaterialExposedAreaM2": 1.333800079822538,
+          "samples": 14,
+          "visibleSamples": 14
+        },
+        {
+          "otherNode": 825,
+          "otherName": "assembly-825-q-stone",
+          "potentialPairAreaM2": 0.07042319984816814,
+          "sampledExposedPairAreaM2": 0.07042319984816814,
+          "sameMaterialExposedAreaM2": 0.07042319984816814,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 24,
+          "visibleSamples": 22
+        },
+        {
+          "otherNode": 826,
+          "otherName": "assembly-826-q-stone",
+          "potentialPairAreaM2": 0.0704231998481677,
+          "sampledExposedPairAreaM2": 0.0704231998481677,
+          "sameMaterialExposedAreaM2": 0.0704231998481677,
+          "differentMaterialExposedAreaM2": 0.0,
+          "samples": 40,
+          "visibleSamples": 40
+        }
+      ]
+    }
+  ]
+}
