@@ -1,0 +1,329 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 3,
+  "newMaterialDesigns": 0,
+  "models": [
+    {
+      "model": {
+        "file": "01-wide-four-sector-crescent-occupied-gallery-bank-and-radially-pitched-roof-systems.glb",
+        "sha256": "f6897be47622c669befc61d88292704f8018bcdbb499c1fb037ca277241a0261",
+        "bytes": 1738224,
+        "actualTriangleCount": 8280,
+        "geometryNormalizedByTranslationSHA256": "ee938f3af7af16252d9d89edc6558ec6a95ca178fb79d739899331276d5a5eec",
+        "actualClosedPositiveVolumeComponents": 690,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.853428426874416e-08,
+        "localApertureGuards": 44,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -15.907134056091309,
+            -7.874913215637207,
+            0.0
+          ],
+          [
+            15.907134056091309,
+            11.129362106323242,
+            13.25781536102295
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "crescentOccupiedFloorBearing": 12,
+        "crescentColumnFoundationContact": 16,
+        "roofDeckBearingColumns": 4,
+        "roofPostDeckContacts": 16,
+        "roofPostCapContacts": 16,
+        "roofCapSupportingPosts": 4
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 36,
+        "upwardFaceCount": 36,
+        "exactSamePlaneOverlapCandidates": 8,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "01-wide-four-sector-crescent-occupied-gallery-bank-and-radially-pitched-roof-systems.glb",
+        "exactGLBSHA256": "f6897be47622c669befc61d88292704f8018bcdbb499c1fb037ca277241a0261",
+        "genericRole": "Generic local mounting feet/bearing plane only; original source not fitted.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual crescent wedge full bearing foundation 0",
+            "minimumLocalXYZM": [
+              -15.81513394620862,
+              -7.765374368920697,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -3.985953187769028,
+              9.732565160320759,
+              0.4
+            ]
+          },
+          {
+            "label": "actual crescent wedge full bearing foundation 1",
+            "minimumLocalXYZM": [
+              -8.12060461885205,
+              -6.24992025856698,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -0.03756653377538888,
+              10.850810776244693,
+              0.4
+            ]
+          },
+          {
+            "label": "actual crescent wedge full bearing foundation 2",
+            "minimumLocalXYZM": [
+              0.037566533775388884,
+              -6.24992025856698,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              8.12060461885205,
+              10.850810776244693,
+              0.4
+            ]
+          },
+          {
+            "label": "actual crescent wedge full bearing foundation 3",
+            "minimumLocalXYZM": [
+              3.985953187769028,
+              -7.765374368920697,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              15.81513394620862,
+              9.732565160320759,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -15.907134056091309,
+            -7.874913215637207,
+            0.0
+          ],
+          [
+            15.907134056091309,
+            11.129362106323242,
+            13.25781536102295
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "02-twin-suspended-paired-occupied-cells-and-full-height-arched-bearing-gallery.glb",
+        "sha256": "f4fd169cac6aa4452bdf508afada458b90c31fd25b158d3a426c76c77d63c640",
+        "bytes": 1673200,
+        "actualTriangleCount": 7608,
+        "geometryNormalizedByTranslationSHA256": "2c01e3af427584486165aae94ae2c57f9ed3da101ae0d2aa21aa9a5c973d9597",
+        "actualClosedPositiveVolumeComponents": 634,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 3.418557226186891e-08,
+        "localApertureGuards": 36,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -4.21999979019165,
+            -4.590000152587891,
+            0.0
+          ],
+          [
+            4.21999979019165,
+            4.985000133514404,
+            31.25
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "pairedOccupiedFloorBearing": 12,
+        "pairedStableColumnFoundationContact": 8,
+        "shallowCellTransferTwoStableColumns": 4,
+        "shallowCellPostBearingGirderContact": 4,
+        "allFloorLongitudinalGirdersTwoActualStableColumns": 24,
+        "allTransverseFloorGirdersTwoLongitudinalGirders": 24,
+        "allOccupiedFloorsSupportedByGirders": 12,
+        "gallerySpanningBeamSupport": 10,
+        "completeLowerOccupiedRoofFourColumnBearing": 2,
+        "completeLowerOccupiedRoofToMasonryShell": 2,
+        "completeLowerOccupiedRoofToGallerySpanningBeam": 2,
+        "lowerRoofActualFasciaDeckContacts": 4,
+        "archAbutmentsToBearingTie": 4,
+        "archTieToStableColumn": 4,
+        "archEndsToAbutments": 4,
+        "archAdjacentActualVoussoirPositive3DContacts": 24,
+        "roofDeckBearingColumns": 2,
+        "roofPostDeckContacts": 8,
+        "roofPostCapContacts": 8,
+        "roofCapSupportingPosts": 2
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 66,
+        "upwardFaceCount": 66,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "02-twin-suspended-paired-occupied-cells-and-full-height-arched-bearing-gallery.glb",
+        "exactGLBSHA256": "f4fd169cac6aa4452bdf508afada458b90c31fd25b158d3a426c76c77d63c640",
+        "genericRole": "Generic local mounting feet/bearing plane only; original source not fitted.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual independent paired cell foundation",
+            "minimumLocalXYZM": [
+              -3.9099999999999997,
+              -4.300000000000001,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -0.1499999999999999,
+              4.449999999999999,
+              0.4
+            ]
+          },
+          {
+            "label": "actual independent paired cell foundation",
+            "minimumLocalXYZM": [
+              0.1499999999999999,
+              -4.300000000000001,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              3.9099999999999997,
+              4.449999999999999,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -4.21999979019165,
+            -4.590000152587891,
+            0.0
+          ],
+          [
+            4.21999979019165,
+            4.985000133514404,
+            31.25
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "03-unequal-height-three-occupied-terraced-ridge-bank-and-sheltered-return-courts.glb",
+        "sha256": "16b4e29c4fc254adecbbdae30d90efca229799afac4816e5c18407b40908d08d",
+        "bytes": 2502684,
+        "actualTriangleCount": 16248,
+        "geometryNormalizedByTranslationSHA256": "ad858235f17560d73cffcc7e1ffe6d5ac8ed039b02aed34c39babc264fd8b1df",
+        "actualClosedPositiveVolumeComponents": 1354,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 8.397512019087117e-09,
+        "localApertureGuards": 86,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -10.399999618530273,
+            -6.489999771118164,
+            0.0
+          ],
+          [
+            10.430000305175781,
+            6.690000057220459,
+            31.920000076293945
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "terracedRidgeOccupiedFloorBearing": 16,
+        "terraceExposedFloorBearing": 6,
+        "eachSteppedDiagonalActualTwoColumnContact": 12,
+        "adjacentTransferConnectionActualTwoColumnContact": 6,
+        "roofDeckBearingColumns": 3,
+        "roofPostDeckContacts": 12,
+        "roofPostCapContacts": 12,
+        "roofCapSupportingPosts": 3
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 37,
+        "upwardFaceCount": 37,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "03-unequal-height-three-occupied-terraced-ridge-bank-and-sheltered-return-courts.glb",
+        "exactGLBSHA256": "16b4e29c4fc254adecbbdae30d90efca229799afac4816e5c18407b40908d08d",
+        "genericRole": "Generic local mounting feet/bearing plane only; original source not fitted.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual independent terraced ridge bearing foundation 0",
+            "minimumLocalXYZM": [
+              -10.020000000000001,
+              -6.18,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -3.380000000000001,
+              6.379999999999999,
+              0.4
+            ]
+          },
+          {
+            "label": "actual independent terraced ridge bearing foundation 1",
+            "minimumLocalXYZM": [
+              -3.32,
+              -6.18,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              3.32,
+              6.379999999999999,
+              0.4
+            ]
+          },
+          {
+            "label": "actual independent terraced ridge bearing foundation 2",
+            "minimumLocalXYZM": [
+              3.41,
+              -6.18,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              10.05,
+              6.379999999999999,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -10.399999618530273,
+            -6.489999771118164,
+            0.0
+          ],
+          [
+            10.430000305175781,
+            6.690000057220459,
+            31.920000076293945
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    }
+  ]
+}

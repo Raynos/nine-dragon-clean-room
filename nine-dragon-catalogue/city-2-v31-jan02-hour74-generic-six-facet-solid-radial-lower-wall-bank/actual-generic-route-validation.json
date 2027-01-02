@@ -1,0 +1,38 @@
+{
+  "scope": "Actual independent GLB triangle local rays: outer physically inset closed panes behind broad facade, and literal solid inward surface across all six facets. No source fit, route or structural certification.",
+  "file": "six-facet-solid-lower-urban-drum-wall-bank-with-outer-recessed-windows-and-blank-inward-compression-skin.glb",
+  "sha256": "5cc25c7aae7cfe8d6b6580cd544cb964ac6b1614b4b09db1df4c53f76c4452a5",
+  "results": [
+    {
+      "facet": 0,
+      "actualOuterRecessRays": 32,
+      "actualInwardClosedOpaqueWallRays": 54
+    },
+    {
+      "facet": 1,
+      "actualOuterRecessRays": 44,
+      "actualInwardClosedOpaqueWallRays": 54
+    },
+    {
+      "facet": 2,
+      "actualOuterRecessRays": 32,
+      "actualInwardClosedOpaqueWallRays": 54
+    },
+    {
+      "facet": 3,
+      "actualOuterRecessRays": 32,
+      "actualInwardClosedOpaqueWallRays": 54
+    },
+    {
+      "facet": 4,
+      "actualOuterRecessRays": 44,
+      "actualInwardClosedOpaqueWallRays": 54
+    },
+    {
+      "facet": 5,
+      "actualOuterRecessRays": 32,
+      "actualInwardClosedOpaqueWallRays": 54
+    }
+  ],
+  "totalActualRayCount": 540
+}

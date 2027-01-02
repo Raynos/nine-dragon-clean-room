@@ -1,0 +1,27 @@
+{
+  "scope": "One independently authored complete static scenic transit entrance shell, no original source dimensions, gameplay fit, operational door or station installation.",
+  "distinctDesignFamilies": 1,
+  "triangles": 8500,
+  "bytes": 1462780,
+  "models": [
+    {
+      "file": "broad-tiled-period-pedestrian-station-portal-with-closed-recessed-stair-and-ornamental-eave.glb",
+      "sha256": "c79a9f0141e121c70d61f77112c51d5798067f304ad4b8b560a6989d47c649d6",
+      "triangles": 8500,
+      "bytes": 1462780,
+      "localBounds": [
+        [
+          -7.659999847412109,
+          -0.25999999046325684,
+          -4.760000228881836
+        ],
+        [
+          7.659999847412109,
+          9.489999771118164,
+          2.2899999618530273
+        ]
+      ],
+      "materials": 17
+    }
+  ]
+}

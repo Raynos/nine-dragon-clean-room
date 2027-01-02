@@ -1,0 +1,33 @@
+{
+  "scope": "Actual six independent GLB CPU views including front, far, inward closed side, roof and low/high approaches; embedded PBR geometry shadows not game placement.",
+  "imageSHA256": "0d0ae8ae9d41cb7fb30c13d5304542e1d647ac9307865f2da539492193c3c765",
+  "visiblePixelCounts": [
+    {
+      "view": "EXTERIOR NEAR",
+      "visiblePixels": 107117
+    },
+    {
+      "view": "SAME ANGLE DISTANCE",
+      "visiblePixels": 28628
+    },
+    {
+      "view": "INWARD SOLID WALL",
+      "visiblePixels": 106018
+    },
+    {
+      "view": "ROOF AND THICKNESS",
+      "visiblePixels": 57928
+    },
+    {
+      "view": "SIDE LOWER APPROACH",
+      "visiblePixels": 161566
+    },
+    {
+      "view": "INWARD SIDE HIGH",
+      "visiblePixels": 123766
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "5cc25c7aae7cfe8d6b6580cd544cb964ac6b1614b4b09db1df4c53f76c4452a5"
+}

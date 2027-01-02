@@ -1,0 +1,33 @@
+{
+  "scope": "Six actual independent local model CPU embedded PBR and geometric shadow views; no game placement or gameplay.",
+  "imageSHA256": "f9bc70a4c8ecfae03d5b20adc2a48c485030284dcfa8e6e13286203813079906",
+  "visiblePixelCounts": [
+    {
+      "view": "FRONT APPROACH",
+      "visiblePixels": 163986
+    },
+    {
+      "view": "SAME ANGLE DISTANCE",
+      "visiblePixels": 37364
+    },
+    {
+      "view": "FRONT EXACT",
+      "visiblePixels": 179842
+    },
+    {
+      "view": "REAR & SIDE",
+      "visiblePixels": 164746
+    },
+    {
+      "view": "EXPOSED EAVE",
+      "visiblePixels": 141926
+    },
+    {
+      "view": "LOW APPROACH",
+      "visiblePixels": 160242
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "c79a9f0141e121c70d61f77112c51d5798067f304ad4b8b560a6989d47c649d6"
+}

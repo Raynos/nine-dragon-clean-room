@@ -1,0 +1,244 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 2,
+  "newMaterialDesigns": 0,
+  "actualRoofMaterialClarification": "Main gable roof panels are existing oxidized brown metal hood PBR, while B veranda canopy is existing dark glazed ceramic tile PBR. No newly authored individual clay roof tiles. Legacy GLB names are descriptive drafts.",
+  "models": [
+    {
+      "model": {
+        "file": "01-broad-deep-occupied-tower-with-shuttered-loggia-bands-and-true-tiled-gable-crown.glb",
+        "sha256": "d31e5db64283f6d88a864d2984663ef50c81dbb687180f431516c5140a5b38fc",
+        "bytes": 4850076,
+        "actualTriangleCount": 40720,
+        "geometryNormalizedByTranslationSHA256": "a270b315dd0a1fc8c3e79e3b3f60f06ee8aacc1564194800a895e90ad986ed00",
+        "actualClosedPositiveVolumeComponents": 3394,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.2884083739072025e-08,
+        "localApertureGuards": 112,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -7.605000019073486,
+            -6.920000076293945,
+            0.0
+          ],
+          [
+            7.605000019073486,
+            5.855000019073486,
+            54.14500045776367
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualFullOccupiedTowerFloors": 13,
+        "actualLoggiaDeckTwoFullBearingBeams": 4,
+        "actualLoggiaWallBeamTwoColumns": 4,
+        "actualLoggiaDiagonalColumnSupport": 8,
+        "actualLoggiaDiagonalOuterBeamContact": 8,
+        "actualLoggiaOuterBeamTwoDiagonals": 4,
+        "actualTowerRoofDeckFourColumns": 1,
+        "actualAtticPostToMainRoofDeck": 4,
+        "actualAtticRoofDeckFourPosts": 1,
+        "actualRoofPanelsSupportedByFiveRafters": 2,
+        "actualRoofPanelsRidgeContact": 2,
+        "actualSlopedRafterRoofContact": 10,
+        "actualSlopedRafterRidgeContact": 10,
+        "actualSlopedRafterEaveContact": 10,
+        "actualBearingGableWallsDeckContact": 2,
+        "actualRoofEaveBeamDeckContact": 2,
+        "actualFoldedShutterLeafHingeCount": 224,
+        "actualIndividualShutterLouverSlatCount": 1344,
+        "allActualOpenShutterLeavesPhysicallyHinged": 224,
+        "actualShutterHingesAttachedToMasonryRevealJamb": 224,
+        "actualIndividualLouverSlatsLeafAttachment": 1344
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 22,
+        "upwardFaceCount": 22,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "01-broad-deep-occupied-tower-with-shuttered-loggia-bands-and-true-tiled-gable-crown.glb",
+        "exactGLBSHA256": "d31e5db64283f6d88a864d2984663ef50c81dbb687180f431516c5140a5b38fc",
+        "genericRole": "Original generic local mounting feet/bearing plane, not source fitting.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual broad tower foundation",
+            "minimumLocalXYZM": [
+              -7.37,
+              -5.58,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              7.37,
+              5.58,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -7.605000019073486,
+            -6.920000076293945,
+            0.0
+          ],
+          [
+            7.605000019073486,
+            5.855000019073486,
+            54.14500045776367
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "02-low-wide-two-storey-shuttered-timber-veranda-hall-with-supported-tile-roof.glb",
+        "sha256": "79efc818028f949f9f87601164a2edfc4118867c9ce57de1d00ef4938a9276c1",
+        "bytes": 1650044,
+        "actualTriangleCount": 7612,
+        "geometryNormalizedByTranslationSHA256": "11603e6ccb6d39f9e6e23c285d5ab322604edc1a5e3867b4168c76d271adfe0c",
+        "actualClosedPositiveVolumeComponents": 635,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.779058394519751e-08,
+        "localApertureGuards": 20,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -7.900000095367432,
+            -5.96999979019165,
+            0.0
+          ],
+          [
+            7.900000095367432,
+            4.699999809265137,
+            11.845000267028809
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualOccupiedHallFloors": 2,
+        "actualVerandaDeckBeams": 2,
+        "actualVerandaFrontBeamsFourPosts": 2,
+        "actualVerandaWallBeamsTwoColumns": 2,
+        "actualVerandaPostFeet": 4,
+        "actualVerandaKneeToFrontBearer": 8,
+        "actualVerandaMainRoofDeckFourColumns": 1,
+        "actualShedRoofPostsEightCapContacts": 1,
+        "actualShedPostsToCap": 8,
+        "actualShedPostBearingEachRearOrFront": 8,
+        "actualRearBracketToMainRoofDeck": 4,
+        "actualRoofPanelsSupportedByFiveRafters": 2,
+        "actualRoofPanelsRidgeContact": 2,
+        "actualSlopedRafterRoofContact": 10,
+        "actualSlopedRafterRidgeContact": 10,
+        "actualSlopedRafterEaveContact": 10,
+        "actualBearingGableWallsDeckContact": 2,
+        "actualRoofEaveBeamDeckContact": 2,
+        "actualFoldedShutterLeafHingeCount": 34,
+        "actualIndividualShutterLouverSlatCount": 204,
+        "allActualOpenShutterLeavesPhysicallyHinged": 34,
+        "actualShutterHingesAttachedToMasonryRevealJamb": 34,
+        "actualIndividualLouverSlatsLeafAttachment": 204
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 12,
+        "upwardFaceCount": 16,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "02-low-wide-two-storey-shuttered-timber-veranda-hall-with-supported-tile-roof.glb",
+        "exactGLBSHA256": "79efc818028f949f9f87601164a2edfc4118867c9ce57de1d00ef4938a9276c1",
+        "genericRole": "Original generic local mounting feet/bearing plane, not source fitting.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual broad veranda hall bearing foundation",
+            "minimumLocalXYZM": [
+              -7.3100000000000005,
+              -4.1,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              7.3100000000000005,
+              4.1,
+              0.4
+            ]
+          },
+          {
+            "label": "actual veranda local individual mounting foot",
+            "minimumLocalXYZM": [
+              -7.355,
+              -5.945,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -6.705,
+              -5.295,
+              0.4
+            ]
+          },
+          {
+            "label": "actual veranda local individual mounting foot",
+            "minimumLocalXYZM": [
+              -2.685,
+              -5.945,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -2.0349999999999997,
+              -5.295,
+              0.4
+            ]
+          },
+          {
+            "label": "actual veranda local individual mounting foot",
+            "minimumLocalXYZM": [
+              2.0349999999999997,
+              -5.945,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              2.685,
+              -5.295,
+              0.4
+            ]
+          },
+          {
+            "label": "actual veranda local individual mounting foot",
+            "minimumLocalXYZM": [
+              6.705,
+              -5.945,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              7.355,
+              -5.295,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -7.900000095367432,
+            -5.96999979019165,
+            0.0
+          ],
+          [
+            7.900000095367432,
+            4.699999809265137,
+            11.845000267028809
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    }
+  ]
+}

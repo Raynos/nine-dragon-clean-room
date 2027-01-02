@@ -1,0 +1,9 @@
+{
+  "scope": "Actual independent local GLB triangle rays: clear scenic recessed approach and genuinely blocked back, opaque side walls, actual continuous ascending step surfaces. No playable passage, source fit or operational entrance.",
+  "file": "broad-tiled-period-pedestrian-station-portal-with-closed-recessed-stair-and-ornamental-eave.glb",
+  "sha256": "c79a9f0141e121c70d61f77112c51d5798067f304ad4b8b560a6989d47c649d6",
+  "closedScenicRearApproachRays": 187,
+  "opaqueSideWallRayCount": 78,
+  "actualStairTreadSurfaceRayCount": 110,
+  "totalActualRayCount": 375
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "One independent source-free static annular urban architectural sector; original local ornamental geometry, physically closed broad inward wall, real recessed opaque outward windows and continuous material coping; no game source values, fit, route or activation.",
+  "distinctDesignFamilies": 1,
+  "triangles": 40800,
+  "bytes": 3917084,
+  "models": [
+    {
+      "file": "six-facet-solid-lower-urban-drum-wall-bank-with-outer-recessed-windows-and-blank-inward-compression-skin.glb",
+      "sha256": "5cc25c7aae7cfe8d6b6580cd544cb964ac6b1614b4b09db1df4c53f76c4452a5",
+      "triangles": 40800,
+      "bytes": 3917084,
+      "localBounds": [
+        [
+          -27.621292114257812,
+          -0.25999999046325684,
+          19.08738899230957
+        ],
+        [
+          27.621292114257812,
+          20.510000228881836,
+          36.265235900878906
+        ]
+      ],
+      "materials": 18
+    }
+  ]
+}
