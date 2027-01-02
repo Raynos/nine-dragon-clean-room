@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -17.5,
+          0.0,
+          -21.5
+        ],
+        [
+          17.5,
+          19.170811018444137,
+          21.5
+        ]
+      ]
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -13.85,
+          0.0,
+          -6.6
+        ],
+        [
+          13.85,
+          25.805,
+          6.6
+        ]
+      ]
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -20.9,
+          0.0,
+          -6.8
+        ],
+        [
+          20.9,
+          29.09,
+          6.8
+        ]
+      ]
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -25.993193911693538,
+          0.0,
+          -12.265
+        ],
+        [
+          25.993193911693538,
+          19.898,
+          18.055798388730548
+        ]
+      ]
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -23.4,
+          0.0,
+          -12.7
+        ],
+        [
+          23.099999999999998,
+          24.055,
+          12.7
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate. Final strict nearest-gap threshold 0.0005 metres; actual measured maximum zero on all five.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "actualSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "positionWeldedActualMeshComponentCount": 55,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "actualSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "positionWeldedActualMeshComponentCount": 482,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "actualSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "positionWeldedActualMeshComponentCount": 154,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "actualSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "positionWeldedActualMeshComponentCount": 166,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "actualSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "positionWeldedActualMeshComponentCount": 123,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ],
+  "finalStrictNearestGapThresholdMetres": 0.0005
+}

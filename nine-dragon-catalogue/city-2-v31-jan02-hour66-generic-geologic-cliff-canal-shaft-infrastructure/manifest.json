@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored source-neutral static infrastructure architecture assemblies. No original geometry, fit or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 35724,
+  "bytes": 4326676,
+  "models": [
+    {
+      "file": "planted-mineral-cliff-switchback-with-four-bearing-flights.glb",
+      "sha256": "ac87fa2a6096050d7e13da008085a560e13f6575ec8c7f2e9f90576952ebfcfd",
+      "triangles": 16108,
+      "bytes": 2043872,
+      "localBounds": [
+        [
+          -10.350000381469727,
+          -0.30000001192092896,
+          -5.420207977294922
+        ],
+        [
+          10.350000381469727,
+          16.639999389648438,
+          4.849999904632568
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "wet-canal-bank-with-twin-descending-stairs-and-static-barrel-plankway.glb",
+      "sha256": "95443c29587df1fb5c2e7549fb06868036bc92ab42e8349750afbd2f73ff0cc7",
+      "triangles": 11264,
+      "bytes": 1317704,
+      "localBounds": [
+        [
+          -10.800000190734863,
+          -0.30000001192092896,
+          -4.599999904632568
+        ],
+        [
+          10.800000190734863,
+          4.190000057220459,
+          5.019999980926514
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "tall-fixed-illuminated-side-shaft-frame-and-lower-arrival-portal.glb",
+      "sha256": "548a3d318e49f982298d4d2e08468e8c002b267ba9d39ceed29ad22636b9aa4f",
+      "triangles": 8352,
+      "bytes": 965100,
+      "localBounds": [
+        [
+          -4.349999904632568,
+          -0.30000001192092896,
+          -4.699999809265137
+        ],
+        [
+          4.349999904632568,
+          31.75,
+          2.799999952316284
+        ]
+      ],
+      "materials": 7
+    }
+  ]
+}

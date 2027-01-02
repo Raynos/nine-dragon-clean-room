@@ -1,0 +1,3169 @@
+{
+  "scope": "Actual exported GLB triangles, predeclared independent local room aperture closures, physical unobstructed arc and public-route volumes, major bearing surfaces. No source placement.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "actualSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "tests": [
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            -18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            -18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            -18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            -12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            -12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            -12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 16,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            12.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            -12.2,
+            10.214994029122785,
+            18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            0.0,
+            14.899999999999999,
+            18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual deeply arched underside inner rib material first hit",
+          "localOrigin": [
+            12.2,
+            10.214994029122785,
+            18.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            -7.5,
+            2.2,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            -7.5,
+            6.8,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            0.0,
+            2.2,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            0.0,
+            6.8,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            7.5,
+            2.2,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true clear deep axial vault internal route",
+          "localOrigin": [
+            7.5,
+            6.8,
+            -21.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 42.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "actualSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "tests": [
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            3.4125000000000005,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            3.4125000000000005,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            3.4125000000000005,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            3.4125000000000005,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            3.4330000000000003,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            3.4330000000000003,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            3.4330000000000003,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            3.4330000000000003,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            7.5125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            7.5125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            7.5125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            7.5125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            7.533,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            7.533,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            7.533,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            7.533,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            11.6125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            11.6125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.73656,
+            11.6125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -10.41456,
+            11.6125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            11.633000000000001,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.66,
+            11.633000000000001,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            11.633000000000001,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -8.14,
+            11.633000000000001,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            3.4125000000000005,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            3.4125000000000005,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            3.4125000000000005,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            3.4125000000000005,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            3.4330000000000003,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            3.4330000000000003,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            3.4330000000000003,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            3.4330000000000003,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            7.5125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            7.5125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            7.5125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            7.5125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            7.533,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            7.533,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            7.533,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            7.533,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            11.6125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            11.6125,
+            -5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            10.06344,
+            11.6125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            12.385440000000001,
+            11.6125,
+            5.76
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            11.633000000000001,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            8.14,
+            11.633000000000001,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            11.633000000000001,
+            -2.5086000000000004
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.66,
+            11.633000000000001,
+            1.7694000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.343359999999999,
+            17.7715,
+            -5.66
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.211359999999999,
+            17.7715,
+            -5.66
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -12.343359999999999,
+            17.7715,
+            4.960000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.211359999999999,
+            17.7715,
+            4.960000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.459999999999999,
+            17.7998,
+            -0.7196
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -6.4399999999999995,
+            17.7998,
+            -0.7196
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.55664,
+            17.7715,
+            -5.66
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            11.68864,
+            17.7715,
+            -5.66
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.55664,
+            17.7715,
+            4.960000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            11.68864,
+            17.7715,
+            4.960000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            6.4399999999999995,
+            17.7998,
+            -0.7196
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.459999999999999,
+            17.7998,
+            -0.7196
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            -2.8,
+            3.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            -2.8,
+            7.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            0.0,
+            3.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            0.0,
+            7.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            2.8,
+            3.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine unfilled lower twin arch axial passage",
+          "localOrigin": [
+            2.8,
+            7.0,
+            -6.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine open elevated smaller arch portal route",
+          "localOrigin": [
+            0.0,
+            17.2,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "actualSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "tests": [
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -16.80219328149002,
+            9.9855,
+            -3.1052838029666097
+          ],
+          "localDirection": [
+            0.7613534680469533,
+            -0.0,
+            0.6483370240028538
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -15.738881230121928,
+            17.2884,
+            -2.2304601170644833
+          ],
+          "localDirection": [
+            0.7613534680469533,
+            -0.0,
+            0.6483370240028538
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -16.24296887697612,
+            9.9855,
+            3.870102236058349
+          ],
+          "localDirection": [
+            0.6483370240028538,
+            -0.0,
+            -0.7613534680469533
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -15.332613549865028,
+            17.2884,
+            2.8370474560972605
+          ],
+          "localDirection": [
+            0.6483370240028538,
+            -0.0,
+            -0.7613534680469533
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -9.757031123023879,
+            9.9855,
+            -3.6701022360583493
+          ],
+          "localDirection": [
+            -0.6483370240028538,
+            -0.0,
+            0.7613534680469533
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -10.667386450134972,
+            17.2884,
+            -2.6370474560972608
+          ],
+          "localDirection": [
+            -0.6483370240028538,
+            -0.0,
+            0.7613534680469533
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -9.19780671850998,
+            9.9855,
+            3.3052838029666094
+          ],
+          "localDirection": [
+            -0.7613534680469533,
+            -0.0,
+            -0.6483370240028538
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -10.261118769878072,
+            17.2884,
+            2.430460117064483
+          ],
+          "localDirection": [
+            -0.7613534680469533,
+            -0.0,
+            -0.6483370240028538
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual closed static crown head upper surface",
+          "localOrigin": [
+            -13.0,
+            25.98,
+            0.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -3.0896109695372593,
+            11.2105,
+            -4.356770722570546
+          ],
+          "localDirection": [
+            0.61737240526803,
+            -0.0,
+            0.786671032397639
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -2.221295002417427,
+            19.668400000000002,
+            -3.288137772842365
+          ],
+          "localDirection": [
+            0.61737240526803,
+            -0.0,
+            0.786671032397639
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -3.927329097570319,
+            11.2105,
+            2.5906727400272613
+          ],
+          "localDirection": [
+            0.786671032397639,
+            -0.0,
+            -0.61737240526803
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            -2.8298839656994947,
+            19.668400000000002,
+            1.7590699607311413
+          ],
+          "localDirection": [
+            0.786671032397639,
+            -0.0,
+            -0.61737240526803
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            3.927329097570319,
+            11.2105,
+            -3.5106727400272613
+          ],
+          "localDirection": [
+            -0.786671032397639,
+            -0.0,
+            0.61737240526803
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            2.8298839656994947,
+            19.668400000000002,
+            -2.6790699607311415
+          ],
+          "localDirection": [
+            -0.786671032397639,
+            -0.0,
+            0.61737240526803
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            3.0896109695372593,
+            11.2105,
+            3.4367707225705457
+          ],
+          "localDirection": [
+            -0.61737240526803,
+            -0.0,
+            -0.786671032397639
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            2.221295002417427,
+            19.668400000000002,
+            2.3681377728423647
+          ],
+          "localDirection": [
+            -0.61737240526803,
+            -0.0,
+            -0.786671032397639
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual closed static crown head upper surface",
+          "localOrigin": [
+            0.0,
+            29.48,
+            -0.46
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            9.103373486205536,
+            8.9355,
+            -2.569792844085496
+          ],
+          "localDirection": [
+            0.7804580780160038,
+            -0.0,
+            0.6252081161177974
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            10.192447857083842,
+            15.2484,
+            -1.7272573761697394
+          ],
+          "localDirection": [
+            0.7804580780160038,
+            -0.0,
+            0.6252081161177974
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            9.871576451956718,
+            8.9355,
+            4.38568029089528
+          ],
+          "localDirection": [
+            0.6252081161177974,
+            -0.0,
+            -0.7804580780160038
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            10.750535155032672,
+            15.2484,
+            3.3257837873219174
+          ],
+          "localDirection": [
+            0.6252081161177974,
+            -0.0,
+            -0.7804580780160038
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            16.128423548043283,
+            8.9355,
+            -3.3456802908952805
+          ],
+          "localDirection": [
+            -0.6252081161177974,
+            -0.0,
+            0.7804580780160038
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            15.249464844967328,
+            15.2484,
+            -2.2857837873219173
+          ],
+          "localDirection": [
+            -0.6252081161177974,
+            -0.0,
+            0.7804580780160038
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            16.896626513794462,
+            8.9355,
+            3.609792844085496
+          ],
+          "localDirection": [
+            -0.7804580780160038,
+            -0.0,
+            -0.6252081161177974
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual inclined taper crown main bearing chord witness",
+          "localOrigin": [
+            15.807552142916158,
+            15.2484,
+            2.7672573761697397
+          ],
+          "localDirection": [
+            -0.7804580780160038,
+            -0.0,
+            -0.6252081161177974
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual closed static crown head upper surface",
+          "localOrigin": [
+            13.0,
+            22.98,
+            0.52
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -13.434682294807176,
+            6.2,
+            -0.3165948902485097
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -13.434682294807176,
+            13.144000000000002,
+            -0.3165948902485097
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -13.434682294807176,
+            19.344,
+            -0.3165948902485097
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -0.3432529610615328,
+            7.075,
+            -0.9546487690498076
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -0.3432529610615328,
+            14.999,
+            -0.9546487690498076
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            -0.3432529610615328,
+            22.074,
+            -0.9546487690498076
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            12.553017325440592,
+            5.45,
+            0.11663107625435631
+          ],
+          "localDirection": [
+            0.10977830083717481,
+            0.0,
+            0.9939560979566968
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            12.553017325440592,
+            11.554,
+            0.11663107625435631
+          ],
+          "localDirection": [
+            0.10977830083717481,
+            0.0,
+            0.9939560979566968
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear inner splayed crown shaft center",
+          "localOrigin": [
+            12.553017325440592,
+            17.004,
+            0.11663107625435631
+          ],
+          "localDirection": [
+            0.10977830083717481,
+            0.0,
+            0.9939560979566968
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "actualSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "tests": [
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            -7.417729013241924,
+            0.9,
+            3.4757221698283587
+          ],
+          "localDirection": [
+            -0.9393727128473789,
+            0.0,
+            -0.34289780745545134
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -10.11610472316037,
+            6.7675,
+            0.87955657839893
+          ],
+          "localDirection": [
+            -0.34289780745545134,
+            -0.0,
+            0.9393727128473789
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -11.942399330282987,
+            12.805000000000001,
+            0.26879536647167346
+          ],
+          "localDirection": [
+            -0.34289780745545134,
+            -0.0,
+            0.9393727128473789
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            -19.735173785162726,
+            0.9,
+            5.635757884968466
+          ],
+          "localDirection": [
+            0.7666445685820953,
+            0.0,
+            -0.6420717292200093
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -16.137640575594567,
+            6.8078,
+            4.596978766938936
+          ],
+          "localDirection": [
+            -0.6420717292200093,
+            -0.0,
+            -0.7666445685820953
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -14.695558546858084,
+            12.8908,
+            3.3207418483398583
+          ],
+          "localDirection": [
+            -0.6420717292200093,
+            -0.0,
+            -0.7666445685820953
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            -15.447097201595351,
+            0.9,
+            -6.111480054796824
+          ],
+          "localDirection": [
+            0.17272814426528432,
+            0.0,
+            0.9849695366754604
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -16.346254701245062,
+            6.8481,
+            -2.4765353453378647
+          ],
+          "localDirection": [
+            0.9849695366754604,
+            -0.0,
+            -0.17272814426528432
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -15.962042122858929,
+            12.9766,
+            -0.5895372148115305
+          ],
+          "localDirection": [
+            0.9849695366754604,
+            -0.0,
+            -0.17272814426528432
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high branch mounting apex node",
+          "localOrigin": [
+            -14.2,
+            17.9,
+            1.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "deep-bronze-iron",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            3.5924629657782687,
+            0.9,
+            7.812795688788802
+          ],
+          "localDirection": [
+            -0.49757104789172696,
+            0.0,
+            -0.867423225594017
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            3.201127178685648,
+            6.7675,
+            4.088797360145165
+          ],
+          "localDirection": [
+            -0.867423225594017,
+            -0.0,
+            0.49757104789172696
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            2.197763192150388,
+            12.805000000000001,
+            2.4451301308909983
+          ],
+          "localDirection": [
+            -0.867423225594017,
+            -0.0,
+            0.49757104789172696
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            -7.219971648091898,
+            0.9,
+            1.529766346124366
+          ],
+          "localDirection": [
+            0.9999960731429222,
+            0.0,
+            0.0028024451351293576
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -3.7992265982894073,
+            6.8078,
+            3.052858777413997
+          ],
+          "localDirection": [
+            0.0028024451351293576,
+            -0.0,
+            -0.9999960731429222
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -1.874087029119688,
+            12.8908,
+            3.0057536904591173
+          ],
+          "localDirection": [
+            0.0028024451351293576,
+            -0.0,
+            -0.9999960731429222
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            3.6275086823136258,
+            0.9,
+            -4.692562034913171
+          ],
+          "localDirection": [
+            -0.5024250252511947,
+            0.0,
+            0.8646207804588879
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            0.5980994196037568,
+            6.8481,
+            -2.491656137559163
+          ],
+          "localDirection": [
+            0.8646207804588879,
+            -0.0,
+            0.5024250252511947
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            -0.3236761630307014,
+            12.9766,
+            -0.8008838213501158
+          ],
+          "localDirection": [
+            0.8646207804588879,
+            -0.0,
+            0.5024250252511947
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high branch mounting apex node",
+          "localOrigin": [
+            0.0,
+            17.9,
+            1.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "deep-bronze-iron",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            10.308698335335526,
+            0.9,
+            7.081625716416581
+          ],
+          "localDirection": [
+            0.5389614493995115,
+            0.0,
+            -0.8423304316366457
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            13.429508407810916,
+            6.7675,
+            5.01236214172723
+          ],
+          "localDirection": [
+            -0.8423304316366457,
+            -0.0,
+            -0.5389614493995115
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            14.422786850244051,
+            12.805000000000001,
+            3.3625805847332133
+          ],
+          "localDirection": [
+            -0.8423304316366457,
+            -0.0,
+            -0.5389614493995115
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            10.878808465606738,
+            0.9,
+            -5.410778953596398
+          ],
+          "localDirection": [
+            0.45999882747829096,
+            0.0,
+            0.8879195226587809
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            11.110438252175822,
+            6.8078,
+            -1.6734463631016798
+          ],
+          "localDirection": [
+            0.8879195226587809,
+            -0.0,
+            -0.45999882747829096
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            12.042551770011118,
+            12.8908,
+            0.011648779573863066
+          ],
+          "localDirection": [
+            0.8879195226587809,
+            -0.0,
+            -0.45999882747829096
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual individual mineral lower branch foot mounting witness",
+          "localOrigin": [
+            21.41249319905773,
+            0.9,
+            1.3291532371798114
+          ],
+          "localDirection": [
+            -0.9989602768778023,
+            0.0,
+            -0.045589091022134536
+          ],
+          "localLength": 2.12,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "damp-arch-pier-green",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            18.060053340013255,
+            6.8481,
+            -0.33891577862555344
+          ],
+          "localDirection": [
+            -0.045589091022134536,
+            -0.0,
+            0.9989602768778023
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upward fan bearing primary lattice chord witness",
+          "localOrigin": [
+            16.134661379744824,
+            12.9766,
+            -0.37422936430707765
+          ],
+          "localDirection": [
+            -0.045589091022134536,
+            -0.0,
+            0.9989602768778023
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high branch mounting apex node",
+          "localOrigin": [
+            14.2,
+            17.9,
+            1.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 9,
+          "actualFirstHitMaterial": "deep-bronze-iron",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            -14.549999999999999,
+            17.62,
+            -4.875
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            -15.052,
+            17.62,
+            6.6
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            -0.35,
+            17.62,
+            -4.6
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            0.0,
+            17.62,
+            8.925
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            13.85,
+            17.62,
+            -4.875
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual colored deck underside distribution rib witness",
+          "localOrigin": [
+            15.052,
+            17.62,
+            6.6
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.08,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "clear local lower space between inclined node fans",
+          "localOrigin": [
+            -7.1,
+            3.3,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear local lower space between inclined node fans",
+          "localOrigin": [
+            -7.1,
+            10.4,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear local lower space between inclined node fans",
+          "localOrigin": [
+            7.1,
+            3.3,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear local lower space between inclined node fans",
+          "localOrigin": [
+            7.1,
+            10.4,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "actualSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "tests": [
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -8.392542797834722,
+            7.1,
+            -8.18702191968629
+          ],
+          "localDirection": [
+            -0.32719442717343034,
+            0.0,
+            0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            2.0564572021652805,
+            7.1,
+            -4.569021919686288
+          ],
+          "localDirection": [
+            -0.32719442717343034,
+            0.0,
+            0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            10.95745720216528,
+            7.1,
+            -1.4870219196862882
+          ],
+          "localDirection": [
+            -0.32719442717343034,
+            0.0,
+            0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -11.257457202165277,
+            7.1,
+            0.08702191968628825
+          ],
+          "localDirection": [
+            0.32719442717343034,
+            0.0,
+            -0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -0.8084572021652761,
+            7.1,
+            3.7050219196862892
+          ],
+          "localDirection": [
+            0.32719442717343034,
+            0.0,
+            -0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            8.092542797834724,
+            7.1,
+            6.787021919686289
+          ],
+          "localDirection": [
+            0.32719442717343034,
+            0.0,
+            -0.9449570396725191
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "old-rust-compression",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -10.16027755111003,
+            15.7,
+            -0.15382701104287522
+          ],
+          "localDirection": [
+            0.35169016237157874,
+            0.0,
+            0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -0.38627755111002915,
+            15.7,
+            -3.8258270110428754
+          ],
+          "localDirection": [
+            0.35169016237157874,
+            0.0,
+            0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            7.939722448889971,
+            15.7,
+            -6.953827011042875
+          ],
+          "localDirection": [
+            0.35169016237157874,
+            0.0,
+            0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            -7.33972244888997,
+            15.7,
+            7.353827011042875
+          ],
+          "localDirection": [
+            -0.35169016237157874,
+            0.0,
+            -0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            2.434277551110031,
+            15.7,
+            3.6818270110428752
+          ],
+          "localDirection": [
+            -0.35169016237157874,
+            0.0,
+            -0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual oblique span lower longitudinal lattice chord witness",
+          "localOrigin": [
+            10.76027755111003,
+            15.7,
+            0.553827011042876
+          ],
+          "localDirection": [
+            -0.35169016237157874,
+            0.0,
+            -0.9361164616067023
+          ],
+          "localLength": 2.25,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "dark-green-structural-iron",
+          "passed": true
+        },
+        {
+          "test": "actual open center latticed span above bearing deck and below weather structure",
+          "localOrigin": [
+            -0.5500000000000004,
+            11.45,
+            -0.7000000000000002
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open center latticed span above bearing deck and below weather structure",
+          "localOrigin": [
+            -0.10000000000000109,
+            20.049999999999997,
+            0.20000000000000018
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

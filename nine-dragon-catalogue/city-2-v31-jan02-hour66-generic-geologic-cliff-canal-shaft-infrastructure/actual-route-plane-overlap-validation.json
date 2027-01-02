@@ -1,0 +1,27 @@
+{
+  "scope": "Actual local top walk/landing surface horizontal triangle pair clipping. Distinct from approximate projected bounding boxes, rejects any positive coplanar overlap >2mm2.",
+  "models": [
+    {
+      "file": "planted-mineral-cliff-switchback-with-four-bearing-flights.glb",
+      "actualHorizontalSurfaceTriangles": 232,
+      "actualCandidatePairIntersections": 116,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    },
+    {
+      "file": "wet-canal-bank-with-twin-descending-stairs-and-static-barrel-plankway.glb",
+      "actualHorizontalSurfaceTriangles": 196,
+      "actualCandidatePairIntersections": 98,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    },
+    {
+      "file": "tall-fixed-illuminated-side-shaft-frame-and-lower-arrival-portal.glb",
+      "actualHorizontalSurfaceTriangles": 2,
+      "actualCandidatePairIntersections": 1,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    }
+  ],
+  "failureCount": 0
+}

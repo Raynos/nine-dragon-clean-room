@@ -1,0 +1,83 @@
+{
+  "scope": "Three independent generic static visual architectural infrastructure modules, final geological relief refinement of one family (no additional design count), no source data/photos/placement.",
+  "distinctNewFamilies": 3,
+  "canonicalTriangleTotal": 35724,
+  "canonicalGLBByteTotal": 4326676,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2385,
+      "sha256": "1eaaec598f69075ed6891fa5e4fbd5ac3e1afd69d8c1d3cb688b62a5e9fa1461"
+    },
+    {
+      "path": "actual-generic-geological-revision-validation.json",
+      "bytes": 5932,
+      "sha256": "9bb2c33b45d37d5d90727bbefe5644bbaa9d860b3b69cc2a20585a208262e98d"
+    },
+    {
+      "path": "actual-generic-role-clearance-validation.json",
+      "bytes": 1133,
+      "sha256": "438a81deaecdf770808529fa6a4d8bde55312ff1e2092432003e417a531073ec"
+    },
+    {
+      "path": "actual-route-plane-overlap-validation.json",
+      "bytes": 997,
+      "sha256": "614d32ece3a5c3c74819862e3807892029a9f0e98b603c25949696b83fbedcd9"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 5620,
+      "sha256": "b53817d758b2f95d6fd8b631c9a14a0160ce242a2f3d25e677d2239fbd49e532"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 61847,
+      "sha256": "7fb2083b3242e5e096e995870d14189a2028d85691c6422621156fdbfe0e08aa"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1742,
+      "sha256": "b827ac61d6914826c41c83e2d9239cc8a5b8a9a0c9d863497c70a878cabfb15f"
+    },
+    {
+      "path": "models/planted-mineral-cliff-switchback-with-four-bearing-flights.glb",
+      "bytes": 2043872,
+      "sha256": "ac87fa2a6096050d7e13da008085a560e13f6575ec8c7f2e9f90576952ebfcfd"
+    },
+    {
+      "path": "models/tall-fixed-illuminated-side-shaft-frame-and-lower-arrival-portal.glb",
+      "bytes": 965100,
+      "sha256": "548a3d318e49f982298d4d2e08468e8c002b267ba9d39ceed29ad22636b9aa4f"
+    },
+    {
+      "path": "models/wet-canal-bank-with-twin-descending-stairs-and-static-barrel-plankway.glb",
+      "bytes": 1317704,
+      "sha256": "95443c29587df1fb5c2e7549fb06868036bc92ab42e8349750afbd2f73ff0cc7"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 7019,
+      "sha256": "ba38bb4000ac9c83d1c4b04283bcbb8c0f9485b5a9e40947ce2a2b96ff90fdda"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 40764,
+      "sha256": "1241b09d6b5897d83d3da91f01d638b3ee913e21bebbf4111f71a78341fe54c0"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 14968,
+      "sha256": "1dc1c7238b4bcf42fde637ab89bfc45cd7a06d4b554feeaca8afc022db0f96d5"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    },
+    {
+      "path": "verify_route_planes.py",
+      "bytes": 3292,
+      "sha256": "152e0496eddc998421094f85eeb5d61a302381b802cce788893b1e6fa95187a4"
+    }
+  ]
+}

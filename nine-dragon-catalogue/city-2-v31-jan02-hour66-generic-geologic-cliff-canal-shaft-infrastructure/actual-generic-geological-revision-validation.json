@@ -1,0 +1,127 @@
+{
+  "scope": "Comparison of two independently authored generic cliff modules, exact actual exported GLB material primitive attribute/index and map bytes, signed-zero normalized only for exact front oriented position triangles. No game/source claim.",
+  "oldGenericModelSHA256": "58730837447ba7e1cf6ec72da4bb6145a9b6baccedae01c1585c89009a09358e",
+  "newGenericModelSHA256": "ac87fa2a6096050d7e13da008085a560e13f6575ec8c7f2e9f90576952ebfcfd",
+  "unchangedOtherTwoGLBs": [
+    "95443c29587df1fb5c2e7549fb06868036bc92ab42e8349750afbd2f73ff0cc7",
+    "548a3d318e49f982298d4d2e08468e8c002b267ba9d39ceed29ad22636b9aa4f"
+  ],
+  "nonRockExactMaterialCount": 11,
+  "nonRockExactTriangles": 13720,
+  "unchangedNonRockMaterialPrimitiveAndMapRecords": [
+    {
+      "material": "valley_foot",
+      "triangles": 276,
+      "exactGeometryAttributeAndIndexSHA256": "c4a5f0a8a22f9361197e29f8c4dd0dc214b8db945898aaaeb078e27a1e50a4be",
+      "exactBaseORMNormalSHA256": [
+        "96bd6ae45ec9fbef25e28ac768e6de49c77a19cd92e1c173d4f9c5f9625063e7",
+        "2995f8ed4f01b3df28ddb9f4ade359a5834466032042b8122a2eaa839e794b0b",
+        "ff950a1df90c4ccefa20773273199b1e50bc1e3cb4b8bc2488245f5260106aa7"
+      ]
+    },
+    {
+      "material": "valley_cap",
+      "triangles": 168,
+      "exactGeometryAttributeAndIndexSHA256": "c04c78991a6b6a954c6ad6dd02863a0ab02e7dd837f696a8acdd9deb158d49c8",
+      "exactBaseORMNormalSHA256": [
+        "7833157f0bccffbd3546a88d57ebf9b34445af6ef099e58e70e14a0c05609639",
+        "ea15e9377e9f638db4889eebf1c41df06efa57f50b69e7d9142d746f78108d36",
+        "525fa089f79cfb463f5c13711b5e72bbe511787c204b8933fdd4b130923a6aaa"
+      ]
+    },
+    {
+      "material": "valley_riser",
+      "triangles": 1272,
+      "exactGeometryAttributeAndIndexSHA256": "66b1f3f2d0c165ebdcb156bc756d93d013c3676bab15acec157530efef901c3d",
+      "exactBaseORMNormalSHA256": [
+        "b46ac4ddec284c3a433e88f116388b6e8a87cc7b5628899cda055b639b5ea109",
+        "6da9a6553b2c2a83fa4edac9d1c1b55f8ef4399e8b3d754806dc366d9d7a17ab",
+        "923af91ae839ddf2fe50c1792f7ca0b1ba6b2fb1ac99227d57976e02af28249f"
+      ]
+    },
+    {
+      "material": "valley_tread",
+      "triangles": 960,
+      "exactGeometryAttributeAndIndexSHA256": "ec12dee8c7bb37a7bb5d792acc1cdbab0d3b5c1961d814b66c3532ea4aab4344",
+      "exactBaseORMNormalSHA256": [
+        "d92214f3998f90a18842f88d8285c6e3dc8e2b3129601d5239943d19fa33bed2",
+        "29bbe2e30fd4439b8bde7493b30ec6d85718e077cf0b1fda489cd8bed07ab5e3",
+        "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe"
+      ]
+    },
+    {
+      "material": "valley_oxide",
+      "triangles": 440,
+      "exactGeometryAttributeAndIndexSHA256": "27ea8e44df92e5b5ed2deb09d476bc68d1b8f7fff2fa77bef77583bb7e71d329",
+      "exactBaseORMNormalSHA256": [
+        "08d1332014fae37f0cf0ddcbde8f1d958d325b6c1f88db6f346c4117494d0a18",
+        "31bbd33198dcd2be133289b9627bed61f8f420cd3da5e7efe987b95be8a4125d",
+        "8886b9b8342daf04f0a5727df92e35b5a692e6ee018f153ce5271eb5dd0ec902"
+      ]
+    },
+    {
+      "material": "valley_iron",
+      "triangles": 8352,
+      "exactGeometryAttributeAndIndexSHA256": "9ac4ac058eb9338cd70e77b1225d68da55d1187183b2fc2fb0c21279eba56dc6",
+      "exactBaseORMNormalSHA256": [
+        "322951c70a1f63641f11a8092b030d0c2744dcbb57cb2642c03b0562a9851605",
+        "1d793c56ecf51ee35703586feaac9f463464fc5e42f14e3dca15aa4ac6853219",
+        "ffbbbca33396b2d83262500a94ef8618b428e9dfb9c7db077d02275e26704052"
+      ]
+    },
+    {
+      "material": "valley_wood",
+      "triangles": 48,
+      "exactGeometryAttributeAndIndexSHA256": "29ecc6e581a1d29327b82a42cfc97f625370c5d7b26a52969afcc656d5230706",
+      "exactBaseORMNormalSHA256": [
+        "51abe0abb659aa62b0caa64ddceeee824a9a39cf645fa83009a5f92b7b72e64f",
+        "d059e1f7536568cac41b72af7993d1d5ddc606aa4c330b8e3b66fad40e7053c0",
+        "18e06e19869cd95a3ef7db0b60700c40b47a1fefb44d85eedd058d1f5d70f010"
+      ]
+    },
+    {
+      "material": "valley_lantern",
+      "triangles": 128,
+      "exactGeometryAttributeAndIndexSHA256": "3ae15a683dff83aa2fb3d4c861981853708ec86bf751ba6b06f33eb1517b89cb",
+      "exactBaseORMNormalSHA256": [
+        "7395697c49d209fe80204943d4876106f1198e30642b91cf495e96e872763bb0",
+        "8047c1cc2bd28d838b1bf907cbe6398a63be9e63043c056b66c72585ac91938b",
+        "62340c657011cfd9e77cfdf709feedd9dbdd06d9b6f4cc98f5503897c81efcc6"
+      ]
+    },
+    {
+      "material": "valley_soil",
+      "triangles": 108,
+      "exactGeometryAttributeAndIndexSHA256": "36098fd825e39e1c02ed42427fa2ea65531c63bf59ec8cde41a71d1ca2d1e632",
+      "exactBaseORMNormalSHA256": [
+        "31a4839bdbdb35698a238f4a6dfe1650805cfa5b8cb5eaf8df102c7c1f5a0e6f",
+        "dfcc46161fb3175d4c8de4ac5aafc1eb61244bb946f5bdb29e1e18629da4d03d",
+        "f3dca93656e52af689349b6604ce5c958ba7c47eec05cd1390c6662c9bc41fcf"
+      ]
+    },
+    {
+      "material": "valley_green",
+      "triangles": 1104,
+      "exactGeometryAttributeAndIndexSHA256": "14780c0b4ad464984818d2704904ff02e00530785bcb717580a5504a34945df7",
+      "exactBaseORMNormalSHA256": [
+        "79af9d1f6bc147300eaa76c0388503a2711bfe7b556a57a4acde989d405cde03",
+        "6bfd0c7214eb18855e35abef299ab0e2abbed75e49a3ff924e6997e873f71e8c",
+        "c340f4c68607d39a0208d99f31d02977d11d2105b9c80ceb654a676362941566"
+      ]
+    },
+    {
+      "material": "valley_green_light",
+      "triangles": 864,
+      "exactGeometryAttributeAndIndexSHA256": "3883fd6df1d7668e3efd9ca6952000a16810909aa592e1779e60a45e9289d87d",
+      "exactBaseORMNormalSHA256": [
+        "147b3452e1f0c0aa3876c6b73906a611507104c56aae392c606e9c99b6582474",
+        "bfe8d590e60eefb856fc3f9f8eaac8bc834a9a52602b2728207317e65db815de",
+        "c6d13a3221c69c319b536c3860101632f6850f823e3faaf657d9ab9a5fbf2949"
+      ]
+    }
+  ],
+  "exactFrontRockOrientedTrianglePositionCount": 1100,
+  "rearRockTriangles": 1100,
+  "oldRearDepthRangeMetres": 0.0,
+  "newRearDepthRangeMetres": 1.600182056427002
+}

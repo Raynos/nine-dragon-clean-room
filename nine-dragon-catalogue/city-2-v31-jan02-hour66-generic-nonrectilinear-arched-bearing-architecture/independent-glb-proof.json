@@ -1,0 +1,122 @@
+[
+  {
+    "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+    "sha256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+    "triangles": 8232,
+    "bytes": 910976,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -17.5,
+        0.0,
+        -21.5
+      ],
+      [
+        17.5,
+        19.17081069946289,
+        21.5
+      ]
+    ]
+  },
+  {
+    "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+    "sha256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+    "triangles": 10720,
+    "bytes": 1183100,
+    "materialPrimitives": 19,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.850000381469727,
+        0.0,
+        -6.599999904632568
+      ],
+      [
+        13.850000381469727,
+        25.80500030517578,
+        6.599999904632568
+      ]
+    ]
+  },
+  {
+    "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+    "sha256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+    "triangles": 2200,
+    "bytes": 393732,
+    "materialPrimitives": 7,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.899999618530273,
+        0.0,
+        -6.800000190734863
+      ],
+      [
+        20.899999618530273,
+        29.09000015258789,
+        6.800000190734863
+      ]
+    ]
+  },
+  {
+    "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+    "sha256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+    "triangles": 2480,
+    "bytes": 422876,
+    "materialPrimitives": 7,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -25.993194580078125,
+        0.0,
+        -12.265000343322754
+      ],
+      [
+        25.993194580078125,
+        19.898000717163086,
+        18.055797576904297
+      ]
+    ]
+  },
+  {
+    "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+    "sha256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+    "triangles": 1896,
+    "bytes": 425336,
+    "materialPrimitives": 10,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -23.399999618530273,
+        0.0,
+        -12.699999809265137
+      ],
+      [
+        23.100000381469727,
+        24.05500030517578,
+        12.699999809265137
+      ]
+    ]
+  }
+]

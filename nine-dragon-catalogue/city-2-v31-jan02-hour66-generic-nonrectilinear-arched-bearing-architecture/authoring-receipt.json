@@ -1,0 +1,190 @@
+[
+  {
+    "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+    "sha256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+    "components": 642,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8232,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -17.5,
+        0.0,
+        -21.5
+      ],
+      [
+        17.5,
+        19.170811018444137,
+        21.5
+      ]
+    ],
+    "bytes": 910976,
+    "roles": {
+      "complete broad local substrate stone bearing apron": 1,
+      "continuous broad deep sidewall footing strip": 2,
+      "full solid long dark stone shoulder spring support": 2,
+      "actual broad masonry arch-end bonded pier buttress": 14,
+      "actual deep rusted bearing shoe at upper pier": 14,
+      "actual major closed deep transverse masonry structural rib": 168,
+      "actual deep inner load-rib colored mineral liner": 175,
+      "entire continuous closed curved ceramic vault weather membrane": 35,
+      "actual raised continuous metal roof weather seam band": 231
+    }
+  },
+  {
+    "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+    "sha256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+    "components": 754,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10720,
+    "materialPrimitives": 19,
+    "bounds": [
+      [
+        -13.85,
+        0.0,
+        -6.6
+      ],
+      [
+        13.85,
+        25.805,
+        6.6
+      ]
+    ],
+    "bytes": 1183100,
+    "roles": {
+      "deep complete local lower bearing foundation": 1,
+      "actual tall lower stone arch bearing pier": 4,
+      "heavy ochre mineral lower arch pier shoulder": 4,
+      "actual rusted lower pier footplate": 4,
+      "actual physically open lower elliptical arch ring structural voussoirs": 44,
+      "actual central arch keystone deep support bearing": 2,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 112,
+      "actual framed deeply inset opaque window closure": 224,
+      "genuine closed side room walls with actual opening recesses": 100,
+      "separate opaque room-side glazing and sill": 196,
+      "broad weathered floor separation spandrel": 8,
+      "complete continuous closed upper occupied floor plate": 4,
+      "actual entire continuous tall upper arched terrace slab": 1,
+      "actual upper thinner arch bearing pier attached to terrace": 2,
+      "actual smaller upper arch wall frame": 20,
+      "actual upper arched gallery crown bearing neck": 1,
+      "high side support column for central pitched arched canopy": 2,
+      "raised pavilion true pitched roof whole ceramic slope": 2,
+      "raised pavilion true pitched roof exterior weathered soffit eave": 2,
+      "raised pavilion true pitched roof closed triangular gable end cheek": 2,
+      "raised pavilion true pitched roof long fitted ceramic ridge seam": 1,
+      "occupied side upper full gabled roof whole ceramic slope": 4,
+      "occupied side upper full gabled roof exterior weathered soffit eave": 4,
+      "occupied side upper full gabled roof closed triangular gable end cheek": 4,
+      "occupied side upper full gabled roof long fitted ceramic ridge seam": 2
+    }
+  },
+  {
+    "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+    "sha256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+    "components": 154,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2200,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -20.9,
+        0.0,
+        -6.8
+      ],
+      [
+        20.9,
+        29.09,
+        6.8
+      ]
+    ],
+    "bytes": 393732,
+    "roles": {
+      "actual whole integrated long mineral crown mounting ledge": 1,
+      "heavy independent crown rooftop stone lower bearing base": 3,
+      "actual broad independent heavy cast crown leg mounting foot": 12,
+      "true full-height angled outer steel bearing column": 12,
+      "actual parallel inner steel chord of splayed compression leg": 12,
+      "small diagonal bearing web plate between outer and inner chord": 60,
+      "actual short transverse steel taper collar brace": 24,
+      "actual horizontal crown collar transverse support": 24,
+      "complete fixed crown structural head neck": 3,
+      "actual full static upper crown bearing head cap": 3
+    }
+  },
+  {
+    "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+    "sha256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+    "components": 166,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2480,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -25.993193911693538,
+        0.0,
+        -12.265
+      ],
+      [
+        25.993193911693538,
+        19.898,
+        18.055798388730548
+      ]
+    ],
+    "bytes": 422876,
+    "roles": {
+      "entire faceted fan-shaped local solid mineral footing": 1,
+      "actual physical apex mounting pressure node": 3,
+      "individual deep stone lower branch foot mounting pad": 9,
+      "whole long oblique primary iron load-spreading chord": 18,
+      "actual lower chord spreading transverse anchor": 9,
+      "true upper yoke transverse branch connection": 9,
+      "actual triangulated structural web cross member": 54,
+      "actual horizontal cross tie between structural web chords": 45,
+      "actual complete continuous faceted structural fan load-bearing thick upper deck": 1,
+      "whole long deep actual underside structural distribution main girder": 1,
+      "actual heavy radial underside branching deck distribution rib": 6,
+      "massive copper and iron weathered exterior fan deck fascia": 7,
+      "actual discrete upper stationary bearing compression pad": 3
+    }
+  },
+  {
+    "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+    "sha256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+    "components": 124,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1896,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -23.4,
+        0.0,
+        -12.7
+      ],
+      [
+        23.099999999999998,
+        24.055,
+        12.7
+      ]
+    ],
+    "bytes": 425336,
+    "roles": {
+      "complete continuous common local footing substrate": 1,
+      "actual massive tapered angular mineral span wing abutment": 4,
+      "real broad head bearing transfer seat on tapered mineral abutment": 4,
+      "actual rusty top anchoring plate at lattice bearing wing": 4,
+      "actual full longitudinal deep steel structural chord": 8,
+      "actual triangular load-bearing lattice diagonal": 32,
+      "actual lattice vertical planar steel web": 32,
+      "actual attached overhead cross transverse bracing beam": 18,
+      "actual whole upper skewed load-bearing plane over lattice span": 2,
+      "actual continuous roof weather shelter steel support post": 8,
+      "actual transverse high canopy frame tie over open truss": 4,
+      "full clear raised sloped maintenance shelter whole ceramic slope": 2,
+      "full clear raised sloped maintenance shelter exterior weathered soffit eave": 2,
+      "full clear raised sloped maintenance shelter closed triangular gable end cheek": 2,
+      "full clear raised sloped maintenance shelter long fitted ceramic ridge seam": 1
+    }
+  }
+]

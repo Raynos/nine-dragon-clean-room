@@ -1,0 +1,47 @@
+{
+  "scope": "Independent fresh deterministic source-neutral full GLB export and exact complete local declared model witnesses; all entire GLB bytes exact before duplicate hardlink dedup.",
+  "allFiveExact": true,
+  "totalGLBBytes": 3336020,
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "canonicalSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "independentFreshSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "bytes": 910976,
+      "bitwiseExact": true,
+      "genericLocalDesignWitnessesExact": true
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "canonicalSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "independentFreshSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "bytes": 1183100,
+      "bitwiseExact": true,
+      "genericLocalDesignWitnessesExact": true
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "canonicalSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "independentFreshSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "bytes": 393732,
+      "bitwiseExact": true,
+      "genericLocalDesignWitnessesExact": true
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "canonicalSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "independentFreshSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "bytes": 422876,
+      "bitwiseExact": true,
+      "genericLocalDesignWitnessesExact": true
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "canonicalSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "independentFreshSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "bytes": 425336,
+      "bitwiseExact": true,
+      "genericLocalDesignWitnessesExact": true
+    }
+  ]
+}

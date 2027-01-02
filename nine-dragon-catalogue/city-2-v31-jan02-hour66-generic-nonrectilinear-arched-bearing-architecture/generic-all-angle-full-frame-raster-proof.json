@@ -1,0 +1,371 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal 1440x1200, including below model and above roof. No occlusion or runtime placement claim.",
+  "allFiveAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "actualSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 494642,
+          "internalRasterBoundsXY": [
+            130,
+            214,
+            1309,
+            993
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 570891,
+          "internalRasterBoundsXY": [
+            130,
+            277,
+            1309,
+            984
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 577445,
+          "internalRasterBoundsXY": [
+            130,
+            351,
+            1309,
+            914
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 555527,
+          "internalRasterBoundsXY": [
+            130,
+            287,
+            1309,
+            959
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 484969,
+          "internalRasterBoundsXY": [
+            247,
+            209,
+            1192,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 601443,
+          "internalRasterBoundsXY": [
+            130,
+            252,
+            1309,
+            1023
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "actualSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 560042,
+          "internalRasterBoundsXY": [
+            215,
+            140,
+            1224,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 576006,
+          "internalRasterBoundsXY": [
+            253,
+            209,
+            1186,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 391464,
+          "internalRasterBoundsXY": [
+            417,
+            160,
+            1022,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 615793,
+          "internalRasterBoundsXY": [
+            229,
+            159,
+            1210,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 422258,
+          "internalRasterBoundsXY": [
+            315,
+            219,
+            1124,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 550931,
+          "internalRasterBoundsXY": [
+            273,
+            187,
+            1166,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "actualSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 274509,
+          "internalRasterBoundsXY": [
+            130,
+            185,
+            1309,
+            1027
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 352983,
+          "internalRasterBoundsXY": [
+            160,
+            216,
+            1279,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 235212,
+          "internalRasterBoundsXY": [
+            418,
+            203,
+            1021,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 367547,
+          "internalRasterBoundsXY": [
+            130,
+            205,
+            1309,
+            1081
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 284643,
+          "internalRasterBoundsXY": [
+            261,
+            294,
+            1178,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 334101,
+          "internalRasterBoundsXY": [
+            189,
+            246,
+            1250,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "actualSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 223494,
+          "internalRasterBoundsXY": [
+            130,
+            351,
+            1309,
+            858
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 411592,
+          "internalRasterBoundsXY": [
+            222,
+            251,
+            1309,
+            912
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 514259,
+          "internalRasterBoundsXY": [
+            272,
+            185,
+            1309,
+            1027
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 353944,
+          "internalRasterBoundsXY": [
+            203,
+            317,
+            1309,
+            925
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 574008,
+          "internalRasterBoundsXY": [
+            285,
+            108,
+            1245,
+            984
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 483470,
+          "internalRasterBoundsXY": [
+            225,
+            272,
+            1309,
+            992
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "actualSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 404901,
+          "internalRasterBoundsXY": [
+            130,
+            286,
+            1309,
+            935
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 525161,
+          "internalRasterBoundsXY": [
+            136,
+            319,
+            1309,
+            1015
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 600841,
+          "internalRasterBoundsXY": [
+            197,
+            188,
+            1244,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 458200,
+          "internalRasterBoundsXY": [
+            130,
+            283,
+            1309,
+            984
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 431216,
+          "internalRasterBoundsXY": [
+            233,
+            330,
+            1211,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 554650,
+          "internalRasterBoundsXY": [
+            135,
+            315,
+            1309,
+            1047
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Actual independent generic local geometry, bearing, positive material contact and clear route tests; no engineering, original placement, physics, runtime or navigability claim.",
+  "models": [
+    {
+      "file": "planted-mineral-cliff-switchback-with-four-bearing-flights.glb",
+      "bearingTests": 20,
+      "roleTests": 732,
+      "closedVolumeContactTests": 102,
+      "exposedPlaneTests": 318,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "wet-canal-bank-with-twin-descending-stairs-and-static-barrel-plankway.glb",
+      "bearingTests": 10,
+      "roleTests": 521,
+      "closedVolumeContactTests": 90,
+      "exposedPlaneTests": 218,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "tall-fixed-illuminated-side-shaft-frame-and-lower-arrival-portal.glb",
+      "bearingTests": 15,
+      "roleTests": 140,
+      "closedVolumeContactTests": 36,
+      "exposedPlaneTests": 30,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 45,
+  "roleTests": 1393,
+  "closedVolumeContactTests": 228,
+  "exposedPlaneTests": 566,
+  "failureCount": 0
+}

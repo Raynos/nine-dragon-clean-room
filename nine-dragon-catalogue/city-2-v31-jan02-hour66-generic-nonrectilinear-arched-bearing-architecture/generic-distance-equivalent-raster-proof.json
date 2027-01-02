@@ -1,0 +1,141 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent of 100m and 300m, using 52\u00b0 600px reference full viewport scale and internal 2x rasterization. First-hit samples and actual visible materials, not native gameplay camera, source occlusion, LOD/performance. Ground shadow excluded.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "monumental-deep-elliptical-rib-vault-and-complete-layered-curved-ceramic-roof-bearing-shell.glb",
+      "actualSHA256": "e238eacd100d120dd96a78467ad6dbea08e19206cbc4c90589747b1ba70f999e",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 168348,
+          "pixelBoundsAtEquivalentViewportScale": [
+            321.0,
+            192.0
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 18701,
+          "pixelBoundsAtEquivalentViewportScale": [
+            107.0,
+            64.0
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "offset-double-arched-breezeway-with-upper-arched-terrace-and-paired-pitched-occupied-roof-envelopes.glb",
+      "actualSHA256": "0697e29ccc1616d1971cd1cba4490a81f85792ae493b0a0d9f28a3921a49cdd2",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 92575,
+          "pixelBoundsAtEquivalentViewportScale": [
+            187.0,
+            177.0
+          ],
+          "distinctVisibleActualMaterials": 19,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 10261,
+          "pixelBoundsAtEquivalentViewportScale": [
+            62.0,
+            59.0
+          ],
+          "distinctVisibleActualMaterials": 19,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "triple-tapered-steel-roof-crown-bearing-frame-bank-on-stepped-mineral-ledge-and-weathered-fixed-heads.glb",
+      "actualSHA256": "c4c7bad112f76e5d330fa775853b07a82e53afab3b49f9000835376d8eabd7a5",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 77390,
+          "pixelBoundsAtEquivalentViewportScale": [
+            262.0,
+            205.0
+          ],
+          "distinctVisibleActualMaterials": 7,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 8607,
+          "pixelBoundsAtEquivalentViewportScale": [
+            87.0,
+            68.5
+          ],
+          "distinctVisibleActualMaterials": 7,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "wide-tri-node-three-way-radial-lattice-underdeck-fan-with-full-faceted-mineral-bearing-cap.glb",
+      "actualSHA256": "d303e7eec09bb1206165515b16942216677fa1e3e6c6d1f2357ee5fefd89f5b8",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 133496,
+          "pixelBoundsAtEquivalentViewportScale": [
+            310.0,
+            188.5
+          ],
+          "distinctVisibleActualMaterials": 7,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 14801,
+          "pixelBoundsAtEquivalentViewportScale": [
+            103.5,
+            62.5
+          ],
+          "distinctVisibleActualMaterials": 7,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "double-height-long-oblique-lattice-bearing-span-and-kinked-maintenance-roof-with-splayed-mineral-abutments.glb",
+      "actualSHA256": "59aa11f57460f2421ed256285fcc6f174f00cc16eefd6b0ac511d75e5f1e7e27",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 146798,
+          "pixelBoundsAtEquivalentViewportScale": [
+            310.5,
+            184.5
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 16308,
+          "pixelBoundsAtEquivalentViewportScale": [
+            103.5,
+            61.5
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

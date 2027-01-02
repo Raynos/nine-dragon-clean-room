@@ -1,0 +1,231 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "planted-mineral-cliff-switchback-with-four-bearing-flights.glb",
+      "sha256": "ac87fa2a6096050d7e13da008085a560e13f6575ec8c7f2e9f90576952ebfcfd",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 166386,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 25354,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 139054,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 65430,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 166301,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "wet-canal-bank-with-twin-descending-stairs-and-static-barrel-plankway.glb",
+      "sha256": "95443c29587df1fb5c2e7549fb06868036bc92ab42e8349750afbd2f73ff0cc7",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 57106,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 8716,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 55561,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 56106,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 51578,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "tall-fixed-illuminated-side-shaft-frame-and-lower-arrival-portal.glb",
+      "sha256": "548a3d318e49f982298d4d2e08468e8c002b267ba9d39ceed29ad22636b9aa4f",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 23266,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 3429,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 25656,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 45368,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 23112,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "actualViews": 15,
+  "additionalMatchedActualViews": 6,
+  "matchedRearSideComparison": {
+    "scope": "Actual full generic GLB CPU matched views with unchanged shared camera projection bounds and rear-side key light, no source placement.",
+    "oldModelSHA256": "58730837447ba7e1cf6ec72da4bb6145a9b6baccedae01c1585c89009a09358e",
+    "newModelSHA256": "ac87fa2a6096050d7e13da008085a560e13f6575ec8c7f2e9f90576952ebfcfd",
+    "views": [
+      {
+        "view": "FIXED REAR",
+        "cameraLook": [
+          0.31,
+          0.16,
+          -1
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 213621,
+        "significantPixelsMaxRGB8gt10": 205731,
+        "visiblePixels": [
+          232413,
+          232898
+        ]
+      },
+      {
+        "view": "FIXED REAR THREE-QUARTER SIDE",
+        "cameraLook": [
+          0.92,
+          0.18,
+          -0.48
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 114103,
+        "significantPixelsMaxRGB8gt10": 105553,
+        "visiblePixels": [
+          146457,
+          151374
+        ]
+      },
+      {
+        "view": "FIXED SIDE",
+        "cameraLook": [
+          1,
+          0.1,
+          -0.14
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 69571,
+        "significantPixelsMaxRGB8gt10": 60832,
+        "visiblePixels": [
+          118820,
+          125787
+        ]
+      }
+    ]
+  },
+  "visualReview": "All actual model angles and three paired exact fixed-world rear/side views inspected. Cliff rear is no longer a planar gray slab: warm continuous mineral strata and actual 1.60m varied relief with retained true stair and terrace geometry. Representative stylized local geology, not a full mountain or original source. Canal and shaft actual unchanged."
+}
