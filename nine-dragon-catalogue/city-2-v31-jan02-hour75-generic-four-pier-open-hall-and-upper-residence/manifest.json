@@ -1,0 +1,27 @@
+{
+  "scope": "One independently authored complete static scenic open four-bearing-pier hall with closed occupied upper residence; source-neutral dimensions, no source placement or gameplay.",
+  "distinctDesignFamilies": 1,
+  "triangles": 15064,
+  "bytes": 2184332,
+  "models": [
+    {
+      "file": "four-bearing-pier-open-pedestrian-hall-and-four-sided-occupied-upper-residence.glb",
+      "sha256": "605f7d9ebb59dac3638b2522ce24a2fe60cfadbea42a8d07f0a080e167bf3843",
+      "triangles": 15064,
+      "bytes": 2184332,
+      "localBounds": [
+        [
+          -7.182000160217285,
+          -0.10000000149011612,
+          -6.631999969482422
+        ],
+        [
+          7.182000160217285,
+          17.209999084472656,
+          6.631999969482422
+        ]
+      ],
+      "materials": 20
+    }
+  ]
+}

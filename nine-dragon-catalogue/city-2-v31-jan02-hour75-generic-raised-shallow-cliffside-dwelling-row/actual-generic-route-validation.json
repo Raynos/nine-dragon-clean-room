@@ -1,0 +1,11 @@
+{
+  "scope": "Actual independent static binary, permanent closed recessed door panels, opaque body, true rear closure, uninterrupted sloping roofs and lower bearing support. No gameplay or source fit.",
+  "file": "closed-shallow-cliffside-dwelling-row-with-backed-timber-fronts-and-real-supports.glb",
+  "sha256": "91b27c06a49ce376e0fddf493692f22623675f64929ecb3a119afcc5dca07842",
+  "closedRecessedFrontRays": 315,
+  "opaqueBodyRays": 96,
+  "closedRearRays": 175,
+  "actualContinuousRoofRays": 105,
+  "actualUnderBearingRays": 45,
+  "totalActualRayCount": 736
+}

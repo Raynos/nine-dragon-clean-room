@@ -1,0 +1,18 @@
+[
+  {
+    "file": "occupied-old-house-solid-endwall-facing.glb",
+    "sha256": "1b43b9c9964bccdd78e12893e80751692954ee29de0c6599d7f085a56d4eb271",
+    "triangles": 1676,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "old-arcade-opaque-vertical-wall-strip.glb",
+    "sha256": "8a0135d87771a79bb157cf4f98860d55c09c426cfe0010cf28154abb5b043583",
+    "triangles": 1508,
+    "materials": 5,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "file": "occupied-old-house-solid-endwall-facing.glb",
+    "sha256": "1b43b9c9964bccdd78e12893e80751692954ee29de0c6599d7f085a56d4eb271",
+    "triangles": 1676,
+    "materials": [
+      {
+        "name": "damp_olive_cement",
+        "triangles": 190,
+        "minTriangleAreaM2": 0.0016309886705130339,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_charcoal_junction",
+        "triangles": 916,
+        "minTriangleAreaM2": 0.0009999980684369802,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "boardcast_salt_trim",
+        "triangles": 284,
+        "minTriangleAreaM2": 0.0012039858847856522,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_old_eaves_lime",
+        "triangles": 286,
+        "minTriangleAreaM2": 0.001024914439767599,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "26a72419a046eca3dd91711a9eb01743f30b1f11a19b36e033c101c424fbfbb6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "9abbc8d92b9e65a92b2081e4d2443e11581a7d3f7fc1febe4a0d52db662ed4a8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "e87e5c22d9ba0e243b49cb37642c83a175f829595d8a9c7cfe058786b0767d7b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "0e2d93d953bb197d5b656ab5f98980f9ade81c6439df72ccd4ee7261432df3ce",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "5a34e14703bc049cca5129b73b9dc4283c194969c854898831c7e0a680d16e02",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "fb56651e13534c3d1a4765ab59f507f715b55000c8f02e14925bb26ee5b841af",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "29651981b447e7fe5b3198dcf5287358b281c4f2fe25b7f6834c6e6e1de38ac2",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "e243b24469d9f991c0c993bdb42f4236c4e4492dca5fe67235c14d3379eab0e7",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "old-arcade-opaque-vertical-wall-strip.glb",
+    "sha256": "8a0135d87771a79bb157cf4f98860d55c09c426cfe0010cf28154abb5b043583",
+    "triangles": 1508,
+    "materials": [
+      {
+        "name": "narrow_worn_clay_base",
+        "triangles": 136,
+        "minTriangleAreaM2": 0.000900843704584986,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_charcoal_junction",
+        "triangles": 828,
+        "minTriangleAreaM2": 0.0009000000427477062,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "damp_olive_cement",
+        "triangles": 102,
+        "minTriangleAreaM2": 0.0011032369220629334,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "boardcast_salt_trim",
+        "triangles": 156,
+        "minTriangleAreaM2": 0.0009010749636217952,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "faded_ochre_plaster",
+        "triangles": 286,
+        "minTriangleAreaM2": 0.0012010436039417982,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "19acb3fe6e8d182fda463e72d146bd47c1259ec9c0b88da2479099bd1a52b54b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "c93348c588a67308129b4242f15f9993729d393d35364dc7bdb56eb04da5b740",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "e87e5c22d9ba0e243b49cb37642c83a175f829595d8a9c7cfe058786b0767d7b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "0e2d93d953bb197d5b656ab5f98980f9ade81c6439df72ccd4ee7261432df3ce",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "26a72419a046eca3dd91711a9eb01743f30b1f11a19b36e033c101c424fbfbb6",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "9abbc8d92b9e65a92b2081e4d2443e11581a7d3f7fc1febe4a0d52db662ed4a8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "5a34e14703bc049cca5129b73b9dc4283c194969c854898831c7e0a680d16e02",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "fb56651e13534c3d1a4765ab59f507f715b55000c8f02e14925bb26ee5b841af",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "eb2e0c4fea34f676e88a3e67e235ccbbdcad41719133693dfaa01c9b3462ce30",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "049b28883ef430dcc7294fcbcf32bf0041b577925e0e9262f2af3723a44204d9",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

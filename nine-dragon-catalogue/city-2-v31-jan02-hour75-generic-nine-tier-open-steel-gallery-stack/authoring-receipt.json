@@ -1,0 +1,62 @@
+[
+  {
+    "file": "nine-level-alternating-open-steel-gallery-stack-with-recessed-courts-and-occupied-wing-envelope.glb",
+    "sha256": "a96702313b0ff256dfd2378e8cae93877f2d3468864a54b69b4f5a82d1c02817",
+    "components": 2197,
+    "componentClosedPositiveVolume": true,
+    "triangles": 56620,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -15.23,
+        0.0,
+        -12.465
+      ],
+      [
+        15.23,
+        118.985,
+        12.65
+      ]
+    ],
+    "bytes": 4442984,
+    "roles": {
+      "eleven independent deep mineral bearing piers": 11,
+      "pier dimensional broad mineral collar": 22,
+      "individual deep fixed pier upper steel bearing": 11,
+      "complete rear inhabited slab plate": 9,
+      "two side wing floor plates around open central court": 18,
+      "independent side front landing after room return": 18,
+      "nine original-role alternating long elevated cross bars": 9,
+      "deep transverse box stiffener beneath each crossing": 18,
+      "individual outer girder bearing ribs": 90,
+      "crossing fixed upper weathered handrail": 18,
+      "crossing fixed lower kick rail": 18,
+      "crossing nine-span rail vertical balusters": 180,
+      "continuous high steel side gallery posts": 72,
+      "distinct steel pier knee gusset block": 72,
+      "alternating external diagonal steel knee braces": 18,
+      "rear full steel vertical column line": 36,
+      "occupied rear full opaque lower wall strip": 36,
+      "occupied rear full opaque upper wall strip": 36,
+      "opaque rear wall physically left between recessed apertures": 108,
+      "recessed glass pane": 108,
+      "glazing rails": 216,
+      "window mullion": 216,
+      "window transom": 108,
+      "actual projecting rear aperture sill": 108,
+      "opaque rear wall right shoulder": 36,
+      "deep opaque occupied rear belt course": 18,
+      "physical masonry divided around real reveal": 288,
+      "recessed fixed pane or standing closed leaf": 36,
+      "jamb narrow trim": 72,
+      "head and sill narrow trim": 72,
+      "paired window central mullion": 36,
+      "stone sill projecting rain nose": 36,
+      "side occupied room transverse internal return": 36,
+      "occasional opaque upper gallery service cheek": 6,
+      "continuous broad rear weathered wing roof": 1,
+      "separate narrow side wing top roof": 2,
+      "visible front support head at occupied wing ends": 2
+    }
+  }
+]

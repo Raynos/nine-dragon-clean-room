@@ -1,0 +1,47 @@
+{
+  "scope": "Two independently authored source-neutral architectural facings, no original source or placements.",
+  "models": [
+    {
+      "file": "occupied-old-house-solid-endwall-facing.glb",
+      "sha256": "1b43b9c9964bccdd78e12893e80751692954ee29de0c6599d7f085a56d4eb271",
+      "triangles": 1676,
+      "materials": 4,
+      "localBounds": [
+        [
+          -3.5,
+          -2.5,
+          -0.08500000089406967
+        ],
+        [
+          3.5,
+          2.5,
+          0.05799559876322746
+        ]
+      ],
+      "bytes": 482532,
+      "designFamily": "occupied-old-house-solid-endwall-facing",
+      "closedDisjointComponents": 1
+    },
+    {
+      "file": "old-arcade-opaque-vertical-wall-strip.glb",
+      "sha256": "8a0135d87771a79bb157cf4f98860d55c09c426cfe0010cf28154abb5b043583",
+      "triangles": 1508,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.7400000095367432,
+          -2.049999952316284,
+          -0.08500000089406967
+        ],
+        [
+          0.7400000095367432,
+          2.049999952316284,
+          0.06099998205900192
+        ]
+      ],
+      "bytes": 567520,
+      "designFamily": "old-arcade-opaque-vertical-wall-strip",
+      "closedDisjointComponents": 1
+    }
+  ]
+}

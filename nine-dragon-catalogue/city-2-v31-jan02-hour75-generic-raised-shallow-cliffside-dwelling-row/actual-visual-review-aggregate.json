@@ -1,0 +1,33 @@
+{
+  "scope": "Six actual independent local GLB CPU views; embedded PBR mesh shadow; not source installed or native gameplay.",
+  "imageSHA256": "d4f691049d4196ac6e030d26df1659f630e69fb39ce60ba38501e29a8ca154fb",
+  "visiblePixelCounts": [
+    {
+      "view": "FRONT STREET APPROACH",
+      "visiblePixels": 62634
+    },
+    {
+      "view": "SAME ANGLE DISTANCE",
+      "visiblePixels": 14278
+    },
+    {
+      "view": "FRONT EXACT",
+      "visiblePixels": 62022
+    },
+    {
+      "view": "REAR STRUCTURAL SUPPORTS",
+      "visiblePixels": 67285
+    },
+    {
+      "view": "EXPOSED ROOFLINE",
+      "visiblePixels": 59410
+    },
+    {
+      "view": "LOW APPROACH",
+      "visiblePixels": 64055
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "91b27c06a49ce376e0fddf493692f22623675f64929ecb3a119afcc5dca07842"
+}

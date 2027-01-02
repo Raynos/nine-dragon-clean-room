@@ -1,0 +1,26 @@
+[
+  {
+    "file": "nine-level-alternating-open-steel-gallery-stack-with-recessed-courts-and-occupied-wing-envelope.glb",
+    "sha256": "a96702313b0ff256dfd2378e8cae93877f2d3468864a54b69b4f5a82d1c02817",
+    "triangles": 56620,
+    "bytes": 4442984,
+    "materialPrimitives": 17,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.229999542236328,
+        0.0,
+        -12.46500015258789
+      ],
+      [
+        15.229999542236328,
+        118.98500061035156,
+        12.649999618530273
+      ]
+    ]
+  }
+]

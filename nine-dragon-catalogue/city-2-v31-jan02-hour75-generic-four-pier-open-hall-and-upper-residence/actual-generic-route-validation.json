@@ -1,0 +1,11 @@
+{
+  "scope": "Actual independent GLB open orthogonal cross-route, genuinely four physical bearings, continuous slab/roof, closed recessed upper casements. No operating game doors, source placement or native install.",
+  "file": "four-bearing-pier-open-pedestrian-hall-and-four-sided-occupied-upper-residence.glb",
+  "sha256": "605f7d9ebb59dac3638b2522ce24a2fe60cfadbea42a8d07f0a080e167bf3843",
+  "openCrossRouteRays": 510,
+  "physicalBearingRays": 84,
+  "actualContinuousCeilingRays": 195,
+  "closedRecessedUpperWindowRays": 168,
+  "actualRoofDeckRays": 169,
+  "totalActualRayCount": 1126
+}
