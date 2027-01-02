@@ -38,7 +38,30 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [Letters for upstairs](#letters-for-upstairs)
 - [Twelve breaths](#twelve-breaths)
 - [Looking out](#looking-out)
+- [The first street](#the-first-street)
+- [The brass viewer](#the-brass-viewer)
+- [Through the viewer](#through-the-viewer)
+- [The lantern wind](#the-lantern-wind)
+- [Over the roofs](#over-the-roofs)
+- [Into the well](#into-the-well)
+- [Nineteen](#nineteen)
+- [Tea](#tea)
+- [An egg tart](#an-egg-tart)
+- [Through his eyes](#through-his-eyes)
+- [The camera raised](#the-camera-raised)
+- [The roll](#the-roll)
+- [A kite by its tail](#a-kite-by-its-tail)
+- [The inspection](#the-inspection)
+- [Before the duel](#before-the-duel)
+- [The brim](#the-brim)
+- [Where the theatre stood](#where-the-theatre-stood)
+- [One ticket, two passengers](#one-ticket-two-passengers)
+- [Bowls on the rail](#bowls-on-the-rail)
+- [The seal room](#the-seal-room)
+- [The linen room](#the-linen-room)
+- [A friendly bout](#a-friendly-bout)
 - [The paper dragon](#the-paper-dragon)
+- [Everything on the cart](#everything-on-the-cart)
 - [Rain](#rain)
 - [Sitting down](#sitting-down)
 - [The iron flower](#the-iron-flower)
@@ -92,8 +115,8 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The red gate of the lift between two stalls, its cage behind the bars, and its keeper beside it.
-- **Where:** The Gorge Lift, between the river and the Dyers' Hall.
+- **What:** The red gate of the lift between two stalls, its cage behind the bars, lanterns in a row over it, and bales beside it that wait to go down.
+- **Where:** The Gorge Lift, at its landing in the Night Market.
 - **Why:** He rides with the cloth, 147 m high.
 
 ## The kite lift
@@ -242,7 +265,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A small room under one bulb, cages on a bar, and the seller on his bench, who listens.
+- **What:** A small blue room under one bulb, little cages in a row on a bar, and the seller on his bench with both hands at his mouth, who listens.
 - **Where:** A room by the west cliff.
 - **Why:** One finds it by listening.
 
@@ -252,7 +275,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Blades on the wall, a hat and a pair of boots on the counter, coals in the forge, and the smith behind it all.
+- **What:** Blades in a row on the wall, a hat and a pair of boots on the counter, coals in the forge, and the smith behind it all; the word is Trade.
 - **Where:** Dragon Gate Square.
 - **Why:** He buys whatever one brings him, and says when new goods come.
 
@@ -282,7 +305,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Three dice on a red plate, two players and the dealer round the green table, and three bets to choose from with what each pays.
+- **What:** Three dice on a red plate, two players and the dealer round the green table, and three bets to choose from with what each pays. Weak in landscape: the bets lie over the dice.
 - **Where:** The tables of Dragon Gate Square.
 - **Why:** The house stops him by itself: one night costs a fifth of his coins at most.
 
@@ -292,7 +315,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A green table under a lamp, his hat at its corner, and the stake he may set before the cards are dealt.
+- **What:** A green table under a lamp, his hat at its corner, and the stake he may set before the cards are dealt. Weak in landscape: the stake lies over the table.
 - **Where:** The yard of the Drowned Market.
 - **Why:** Whoever sits across touches his ear when he lies. Mostly.
 
@@ -302,7 +325,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** His kite with its red tail hangs in the dusk beside a tower, the other man's line runs across it, and the moment has come to pull.
+- **What:** His kite with its red tail stands in the dusk beside a tower, another line runs up across it, and the words say that the moment has come to pull.
 - **Where:** The cliff of the kite makers.
 - **Why:** One steers over the other's line and pulls. Three flyers, each better than the last.
 
@@ -312,7 +335,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A hoop as high as two men, hung with red lanterns: the first gate of a race over the roofs.
+- **What:** A hoop hung with red lanterns stands on a roof, higher than he is, with the red steel of an engine and carved birds on their strings behind it.
 - **Where:** Kite Roofs, under the wind engines.
 - **Why:** By hook and under the umbrella against the clock: bronze, silver, gold.
 
@@ -322,7 +345,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He stands at the rope by the cooks' table with a tray of rice, and the windows of the train wait above.
+- **What:** He stands at the rope by the cooks' table, two bowls on a tray ride up before him, and the words say to let go before the window of the train.
 - **Where:** The cooks' roofs of Kitchen Line, under the ring railway.
 - **Why:** One lets go before it is there: soup stops soon, buns fly.
 
@@ -332,7 +355,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Before a board of old switches he taps along a row of rivets, listens for the loose ones, and marks three.
+- **What:** Before a wall of old switches he taps along twelve rivets; the words say to hold where one sounds dull, and none of three is found yet.
 - **Where:** First Station, under the river.
 - **Why:** One hears it, and whoever plays without sound sees it shiver.
 
@@ -342,7 +365,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The letter office behind its counter: a wall of boxes, sacks of post, and a clerk whose letters he may sort against the clock.
+- **What:** The letter office behind its counter: a wall of boxes, sacks of post, two people who wait, and a sign over the right box for the letter he sorts.
 - **Where:** Letter Walk, in the New Tower.
 - **Why:** Against the clock, and the drawings are others each time.
 
@@ -352,7 +375,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A ring closes in the click of the street, and when it shuts he presses the bag: twelve breaths for the bed in front of him.
+- **What:** He stands at a bed in a green tiled ward; a ring closes on a circle, and when they meet he presses the bag. Two of twelve, and the last one was missing.
 - **Where:** The White Wards.
 - **Why:** One hears that click all through the district, and here one learns what it is.
 
@@ -362,9 +385,229 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A telescope and a shaft of light mark the lookout, and behind the rail stands the whole lit city over the bay.
+- **What:** The brass telescope of a lookout under a string of lanterns, and behind the rail the whole lit city over the bay. Weak in portrait: the game's own lens leaves him at the edge and the telescope out.
 - **Where:** The Mill Roofs, 454 m up.
 - **Why:** There are viewpoints in every district, and each shows him what lies round it.
+
+## The first street
+
+<a href="opening-p.jpg"><img src="opening-p.jpg" height="180" alt="The first street, portrait 402x874"></a> <a href="opening-l.jpg"><img src="opening-l.jpg" height="180" alt="The first street, landscape 874x402"></a> <a href="opening-d.jpg"><img src="opening-d.jpg" height="180" alt="The first street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain on the market street where the game sets him down: awnings and fruit along the houses, lanterns over the rail, and the lights of it all in the wet stone. On the desktop the paper dragon goes by.
+- **Where:** Dragon Gate Square, 250 m up.
+- **Why:** The first minute of the game. Nobody tells him where to go: the viewer, the stalls and the cable car are all in sight.
+
+## The brass viewer
+
+<a href="viewer-p.jpg"><img src="viewer-p.jpg" height="180" alt="The brass viewer, portrait 402x874"></a> <a href="viewer-l.jpg"><img src="viewer-l.jpg" height="180" alt="The brass viewer, landscape 874x402"></a> <a href="viewer-d.jpg"><img src="viewer-d.jpg" height="180" alt="The brass viewer, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He stands at the brass viewer on the rail, the words Look out over it, with the stalls along the wet street and the carp that swim over the well.
+- **Where:** Dragon Gate Square, 250 m up.
+- **Why:** The first thing within reach. It shows him the square, and then lets him fly over it.
+
+## Through the viewer
+
+<a href="lanterns-rise-p.jpg"><img src="lanterns-rise-p.jpg" height="180" alt="Through the viewer, portrait 402x874"></a> <a href="lanterns-rise-l.jpg"><img src="lanterns-rise-l.jpg" height="180" alt="Through the viewer, landscape 874x402"></a> <a href="lanterns-rise-d.jpg"><img src="lanterns-rise-d.jpg" height="180" alt="Through the viewer, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Through the viewer: sky lanterns with wishes on them go up between paper carp and the lit round tower.
+- **Where:** The brass viewer on Dragon Gate Square.
+- **Why:** What he looks at becomes a road: the warm air that lifts the lanterns will lift him.
+
+## The lantern wind
+
+<a href="lantern-wind-p.jpg"><img src="lantern-wind-p.jpg" height="180" alt="The lantern wind, portrait 402x874"></a> <a href="lantern-wind-l.jpg"><img src="lantern-wind-l.jpg" height="180" alt="The lantern wind, landscape 874x402"></a> <a href="lantern-wind-d.jpg"><img src="lantern-wind-d.jpg" height="180" alt="The lantern wind, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He hangs under his umbrella among rising lanterns and paper carp, two swallow kites before him, and the words say how to bank towards one.
+- **Where:** Over the well of Dragon Gate Square.
+- **Why:** A flight in the first minutes, and nothing can go wrong in it.
+
+## Over the roofs
+
+<a href="fireworks-p.jpg"><img src="fireworks-p.jpg" height="180" alt="Over the roofs, portrait 402x874"></a> <a href="fireworks-l.jpg"><img src="fireworks-l.jpg" height="180" alt="Over the roofs, landscape 874x402"></a> <a href="fireworks-d.jpg"><img src="fireworks-d.jpg" height="180" alt="Over the roofs, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Higher than the roofs, fireworks burst beside his umbrella over the red gate of the square, a swallow kite above him and the whole lit city behind the bridge.
+- **Where:** Above Dragon Gate Square.
+- **Why:** The top of the lantern wind: from here he sees how much city there is.
+
+## Into the well
+
+<a href="well-dive-p.jpg"><img src="well-dive-p.jpg" height="180" alt="Into the well, portrait 402x874"></a> <a href="well-dive-l.jpg"><img src="well-dive-l.jpg" height="180" alt="Into the well, landscape 874x402"></a> <a href="well-dive-d.jpg"><img src="well-dive-d.jpg" height="180" alt="Into the well, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The umbrella is shut and he drops into the well towards a net with lanterns in it, and a green ring says what his hook can hold.
+- **Where:** The well in the middle of Dragon Gate Square.
+- **Why:** The square is a ring round a hole, and the quickest way down is through it.
+
+## Nineteen
+
+<a href="pigeon-p.jpg"><img src="pigeon-p.jpg" height="180" alt="Nineteen, portrait 402x874"></a> <a href="pigeon-l.jpg"><img src="pigeon-l.jpg" height="180" alt="Nineteen, landscape 874x402"></a> <a href="pigeon-d.jpg"><img src="pigeon-d.jpg" height="180" alt="Nineteen, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A pigeon sits on his open hand and looks at him, another waits on the rail, and the words say to let it fly.
+- **Where:** The rail on Dragon Gate Square.
+- **Why:** Its ring says Nineteen. He may hold it as long as he likes and then let it fly.
+
+## Tea
+
+<a href="tea-p.jpg"><img src="tea-p.jpg" height="180" alt="Tea, portrait 402x874"></a> <a href="tea-l.jpg"><img src="tea-l.jpg" height="180" alt="Tea, landscape 874x402"></a> <a href="tea-d.jpg"><img src="tea-d.jpg" height="180" alt="Tea, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He drinks a bowl of tea at the cart, in the yellow light of its tiles, with the wet square behind him.
+- **Where:** The tea cart on Dragon Gate Square.
+- **Why:** Food costs a few coins and helps for some minutes. One sees him eat it.
+
+## An egg tart
+
+<a href="egg-tart-p.jpg"><img src="egg-tart-p.jpg" height="180" alt="An egg tart, portrait 402x874"></a> <a href="egg-tart-l.jpg"><img src="egg-tart-l.jpg" height="180" alt="An egg tart, landscape 874x402"></a> <a href="egg-tart-d.jpg"><img src="egg-tart-d.jpg" height="180" alt="An egg tart, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The second thing the cart sells: he bites into an egg tart, both hands at his mouth.
+- **Where:** The tea cart on Dragon Gate Square.
+- **Why:** Three coins. Each dish has its own way of being eaten.
+
+## Through his eyes
+
+<a href="first-person-p.jpg"><img src="first-person-p.jpg" height="180" alt="Through his eyes, portrait 402x874"></a> <a href="first-person-l.jpg"><img src="first-person-l.jpg" height="180" alt="Through his eyes, landscape 874x402"></a> <a href="first-person-d.jpg"><img src="first-person-d.jpg" height="180" alt="Through his eyes, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The same street through his own eyes: the brass viewer on the rail, the stalls, the wet stone and the lanterns over it.
+- **Where:** Dragon Gate Square, 250 m up.
+- **Why:** One key turns the whole game to his eyes, for whoever wants to walk about and look.
+
+## The camera raised
+
+<a href="camera-p.jpg"><img src="camera-p.jpg" height="180" alt="The camera raised, portrait 402x874"></a> <a href="camera-l.jpg"><img src="camera-l.jpg" height="180" alt="The camera raised, landscape 874x402"></a> <a href="camera-d.jpg"><img src="camera-d.jpg" height="180" alt="The camera raised, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The camera is up: a frame, a zoom, a red shutter, and twelve pictures on the film, pointed at the players' stage and a mask as high as a man.
+- **Where:** The mask yard of Red Door.
+- **Why:** He can take pictures anywhere, and the film is part of his save.
+
+## The roll
+
+<a href="film-roll-p.jpg"><img src="film-roll-p.jpg" height="180" alt="The roll, portrait 402x874"></a> <a href="film-roll-l.jpg"><img src="film-roll-l.jpg" height="180" alt="The roll, landscape 874x402"></a> <a href="film-roll-d.jpg"><img src="film-roll-d.jpg" height="180" alt="The roll, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The roll with the pictures he has taken, each with its number and the name of the street, and the word that the prints wait in the darkroom of West Market.
+- **Where:** The pause, under Camera.
+- **Why:** The prints hang in the darkroom of West Market afterwards.
+
+## A kite by its tail
+
+<a href="kite-caught-p.jpg"><img src="kite-caught-p.jpg" height="180" alt="A kite by its tail, portrait 402x874"></a> <a href="kite-caught-l.jpg"><img src="kite-caught-l.jpg" height="180" alt="A kite by its tail, landscape 874x402"></a> <a href="kite-caught-d.jpg"><img src="kite-caught-d.jpg" height="180" alt="A kite by its tail, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He has caught the red swallow kite by its tail: it flies from the edge of his umbrella while fireworks burst beside him over the square.
+- **Where:** Above Dragon Gate Square.
+- **Why:** He has to lean into the wind to get it. The stall on the square wants it back.
+
+## The inspection
+
+<a href="inspection-p.jpg"><img src="inspection-p.jpg" height="180" alt="The inspection, portrait 402x874"></a> <a href="inspection-l.jpg"><img src="inspection-l.jpg" height="180" alt="The inspection, landscape 874x402"></a> <a href="inspection-d.jpg"><img src="inspection-d.jpg" height="180" alt="The inspection, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The cable car is stopped: Ho in a yellow helmet holds out a bucket and asks for knives and scissors, a sergeant behind him, the passengers along the wall.
+- **Where:** The first mission, in the cable car to Dragon Gate.
+- **Why:** Before anybody draws a sword in this story, somebody is asked to give one up.
+
+## Before the duel
+
+<a href="before-the-duel-p.jpg"><img src="before-the-duel-p.jpg" height="180" alt="Before the duel, portrait 402x874"></a> <a href="before-the-duel-l.jpg"><img src="before-the-duel-l.jpg" height="180" alt="Before the duel, landscape 874x402"></a> <a href="before-the-duel-d.jpg"><img src="before-the-duel-d.jpg" height="180" alt="Before the duel, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Zhen waits on the wet roof in plum red and sends Ho inside with the knives; Ren Tao has his sword out and the cable car hangs beside them.
+- **Where:** The first mission, on the roof of the cable station.
+- **Why:** He came to duel her, and she is in no hurry.
+
+## The brim
+
+<a href="the-offer-p.jpg"><img src="the-offer-p.jpg" height="180" alt="The brim, portrait 402x874"></a> <a href="the-offer-l.jpg"><img src="the-offer-l.jpg" height="180" alt="The brim, landscape 874x402"></a> <a href="the-offer-d.jpg"><img src="the-offer-d.jpg" height="180" alt="The brim, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Ren Tao close, the evening sky behind his hat, and the flat of her blade comes in from the side and rests at his scarf.
+- **Where:** The first mission, after the duel.
+- **Why:** She could, and both of them know it.
+
+## Where the theatre stood
+
+<a href="the-terrace-p.jpg"><img src="the-terrace-p.jpg" height="180" alt="Where the theatre stood, portrait 402x874"></a> <a href="the-terrace-l.jpg"><img src="the-terrace-l.jpg" height="180" alt="Where the theatre stood, landscape 874x402"></a> <a href="the-terrace-d.jpg"><img src="the-terrace-d.jpg" height="180" alt="Where the theatre stood, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The street sits on stools before a stage of planks laid over the rail: one player at a table, the chair across from her empty, soup on the red stove.
+- **Where:** Mission 8, on the terrace by the Red Door theatre.
+- **Why:** The theatre is gone, so they play in front of where it stood.
+
+## One ticket, two passengers
+
+<a href="local-job-p.jpg"><img src="local-job-p.jpg" height="180" alt="One ticket, two passengers, portrait 402x874"></a> <a href="local-job-l.jpg"><img src="local-job-l.jpg" height="180" alt="One ticket, two passengers, landscape 874x402"></a> <a href="local-job-d.jpg"><img src="local-job-d.jpg" height="180" alt="One ticket, two passengers, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Kai tears a ticket down the middle and asks him to carry the halves, and two answers wait under his words.
+- **Where:** Station Road, by the east cliff stop.
+- **Why:** Every street has small work of its own, told in three sentences and done in some minutes.
+
+## Bowls on the rail
+
+<a href="meal-rail-p.jpg"><img src="meal-rail-p.jpg" height="180" alt="Bowls on the rail, portrait 402x874"></a> <a href="meal-rail-l.jpg"><img src="meal-rail-l.jpg" height="180" alt="Bowls on the rail, landscape 874x402"></a> <a href="meal-rail-d.jpg"><img src="meal-rail-d.jpg" height="180" alt="Bowls on the rail, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A counter of drawers and bowls under one big lamp, the brass wheel that runs the supper line, and behind it a wall of lit windows; the words say to check the order book.
+- **Where:** The meal rail, over The Well.
+- **Why:** Bowls go along a rail from the kitchen to the flats. Somebody has to read the order book and turn the wheel.
+
+## The seal room
+
+<a href="room-seals-p.jpg"><img src="room-seals-p.jpg" height="180" alt="The seal room, portrait 402x874"></a> <a href="room-seals-l.jpg"><img src="room-seals-l.jpg" height="180" alt="The seal room, landscape 874x402"></a> <a href="room-seals-d.jpg"><img src="room-seals-d.jpg" height="180" alt="The seal room, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A bright room seen from its door: stacked pots, brushes, trays of stamps, and shelves of ink in every colour; the words say to ask for a seal.
+- **Where:** The Letter Quay, off Dragon Gate Square.
+- **Why:** One of the new rooms along the quays and courts. It has no door to open and no loading behind it.
+
+## The linen room
+
+<a href="room-linen-p.jpg"><img src="room-linen-p.jpg" height="180" alt="The linen room, portrait 402x874"></a> <a href="room-linen-l.jpg"><img src="room-linen-l.jpg" height="180" alt="The linen room, landscape 874x402"></a> <a href="room-linen-d.jpg"><img src="room-linen-d.jpg" height="180" alt="The linen room, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A linen room in a dark gallery, coloured cloth folded to the ceiling, two people at its door and a checked sheet on the line.
+- **Where:** The Linen Walk of the Four Towers.
+- **Why:** Somebody works in each of these rooms, and most of them have something to ask.
+
+## A friendly bout
+
+<a href="spar-p.jpg"><img src="spar-p.jpg" height="180" alt="A friendly bout, portrait 402x874"></a> <a href="spar-l.jpg"><img src="spar-l.jpg" height="180" alt="A friendly bout, landscape 874x402"></a> <a href="spar-d.jpg"><img src="spar-d.jpg" height="180" alt="A friendly bout, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A bout with Sau in a tiled room of closed lockers: the count stands at the side, and the words say how to end it. Weak on the desktop: Ren Tao half hides him.
+- **Where:** The winding rooms of Hum Street.
+- **Why:** A parry is a point, and the first to three wins. There are no stakes and no wounds.
 
 ## The paper dragon
 
@@ -372,9 +615,19 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A dragon of lit paper goes through the square on its poles after a shining pearl, and people on the benches turn to look.
+- **What:** A dragon of lit paper goes through the square on its poles after a shining pearl, past fruit stalls and people on the benches.
 - **Where:** Dragon Gate Square.
 - **Why:** The gate has its name from it. The people carry it for themselves, not for him.
+
+## Everything on the cart
+
+<a href="the-cart-p.jpg"><img src="the-cart-p.jpg" height="180" alt="Everything on the cart, portrait 402x874"></a> <a href="the-cart-l.jpg"><img src="the-cart-l.jpg" height="180" alt="Everything on the cart, landscape 874x402"></a> <a href="the-cart-d.jpg"><img src="the-cart-d.jpg" height="180" alt="Everything on the cart, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He pushes a handcart along the cliff street with a whole household on it, a woman with her shoulder to the wheel, and the count says that nothing has fallen off yet.
+- **Where:** West Market, the cliff street.
+- **Why:** It starts in the street by itself, and whoever is near can help.
 
 ## Rain
 
@@ -382,7 +635,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Rain on West Market: the paving shines, the drops stand in the lamplight, and the traders stay under their awnings.
+- **What:** Rain on West Market: the paving shines, the drops stand in the lamplight, and the traders stay by their stalls.
 - **Where:** West Market.
 - **Why:** It comes over the open streets for two minutes, and the stone shines for a while after it.
 
@@ -392,7 +645,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He sits on a bench among the stone jars and listens to the drops.
+- **What:** He sits on a bench among the vegetable beds and stone jars and listens to the drops.
 - **Where:** The rain garden under the Tea Terraces.
 - **Why:** There are such benches all over the city, and nothing comes of them.
 
@@ -422,7 +675,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He runs up a house front past balconies, plants and washing, with the lamps of the market beside him.
+- **What:** He runs up a bare house wall by the rice sacks, already above the chalk board with the day's goods, towards a balcony of green plants.
 - **Where:** West Market.
 - **Why:** Up a wall, or along it: with the hook and the umbrella it makes a way of every house.
 
@@ -432,6 +685,6 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A shaft of light and a gold ring stand on a satchel that somebody left behind the benches, and the word is Open.
+- **What:** A gold ring and a glint mark a satchel that somebody left behind the benches, and the word is Open.
 - **Where:** Behind the benches of the Chess Yard.
 - **Why:** A lookout shows the hidden things round it on the map: getting there is his affair.
