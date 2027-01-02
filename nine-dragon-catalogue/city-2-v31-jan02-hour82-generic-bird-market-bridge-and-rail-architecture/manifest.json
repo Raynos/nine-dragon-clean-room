@@ -1,0 +1,48 @@
+{
+  "scope": "Independent static generic approach bridge and long handrail beam systems. Original source material, collision, locations and fixtures are not included.",
+  "distinctDesignFamilies": 2,
+  "models": [
+    {
+      "file": "period-sandstone-and-painted-steel-public-approach-bridge.glb",
+      "sha256": "4be08ff64074b4f6d4898c1aea2e8969504439605d4c998ca49c700c6786f75d",
+      "triangles": 216,
+      "bytes": 107372,
+      "localBounds": [
+        [
+          -4.124000072479248,
+          -1.0470000505447388,
+          -3.171999931335449
+        ],
+        [
+          4.124000072479248,
+          -0.029999999329447746,
+          3.171999931335449
+        ]
+      ],
+      "materials": 3,
+      "role": "bridge"
+    },
+    {
+      "file": "period-red-enamel-and-patina-long-gallery-horizontal-rail-bars.glb",
+      "sha256": "ce5495c5552ee1cce90c036b80fac7564c3754456b258fd1488e8d187f5ec28c",
+      "triangles": 672,
+      "bytes": 133820,
+      "localBounds": [
+        [
+          -2.2680087089538574,
+          0.33219999074935913,
+          -58.083404541015625
+        ],
+        [
+          0.037740614265203476,
+          1.0889999866485596,
+          -0.015413424000144005
+        ]
+      ],
+      "materials": 2,
+      "role": "upper-rail"
+    }
+  ],
+  "triangles": 888,
+  "bytes": 241192
+}

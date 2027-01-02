@@ -1,0 +1,18 @@
+[
+  {
+    "file": "period-sandstone-and-painted-steel-public-approach-bridge.glb",
+    "sha256": "4be08ff64074b4f6d4898c1aea2e8969504439605d4c998ca49c700c6786f75d",
+    "exactConnectedWeldedClosedComponents": 5,
+    "minimumPositiveVolumeM3": 1.1076001804374929,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-red-enamel-and-patina-long-gallery-horizontal-rail-bars.glb",
+    "sha256": "ce5495c5552ee1cce90c036b80fac7564c3754456b258fd1488e8d187f5ec28c",
+    "exactConnectedWeldedClosedComponents": 21,
+    "minimumPositiveVolumeM3": 0.0035089383662786585,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

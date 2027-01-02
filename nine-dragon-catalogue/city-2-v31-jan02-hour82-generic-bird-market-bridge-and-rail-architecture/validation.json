@@ -1,0 +1,321 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 2,
+  "triangleTotal": 888,
+  "byteTotal": 241192,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "period-sandstone-and-painted-steel-public-approach-bridge.glb",
+      "sha256": "4be08ff64074b4f6d4898c1aea2e8969504439605d4c998ca49c700c6786f75d",
+      "triangles": 216,
+      "vertices": 414,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "bridge_sandstone-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.012308071376698827,
+            0.013291057163606183
+          ]
+        },
+        {
+          "name": "bridge_sandstone-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005958865027492477,
+            0.006624131133935054
+          ],
+          "normalDecodeMaxUnitError": 0.004067085042079421
+        },
+        {
+          "name": "bridge_sandstone-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007931969083929869,
+            0.008308045440398383
+          ],
+          "occlusionMin": 0.8392156862745098,
+          "roughnessRange": [
+            0.8941176470588236,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "bridge_trim-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006821247017325448,
+            0.0071305374001452435
+          ]
+        },
+        {
+          "name": "bridge_trim-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0061216153127917824,
+            0.006622834318912749
+          ],
+          "normalDecodeMaxUnitError": 0.004114577909133832
+        },
+        {
+          "name": "bridge_trim-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00806165058616039,
+            0.008588157485216309
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.8549019607843137,
+            0.9764705882352941
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "bridge_steel-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00827270212546961,
+            0.008419053316864803
+          ]
+        },
+        {
+          "name": "bridge_steel-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005078225515928154,
+            0.0040688847717564695
+          ],
+          "normalDecodeMaxUnitError": 0.0034542417195282393
+        },
+        {
+          "name": "bridge_steel-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008212392568575987,
+            0.010647612063197982
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.803921568627451,
+            1.0
+          ],
+          "metallicRange": [
+            0.043137254901960784,
+            0.25098039215686274
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999828834631,
+      "minimumAbsoluteUVTriangleDeterminant": 3.146787275909446e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 107372,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    },
+    {
+      "file": "period-red-enamel-and-patina-long-gallery-horizontal-rail-bars.glb",
+      "sha256": "ce5495c5552ee1cce90c036b80fac7564c3754456b258fd1488e8d187f5ec28c",
+      "triangles": 672,
+      "vertices": 1399,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "rail_red-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004459746861707646,
+            0.0029690579935677977
+          ]
+        },
+        {
+          "name": "rail_red-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028478057889822555,
+            0.0030786388629525834
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "rail_red-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00787037037037037,
+            0.008350191928623301
+          ],
+          "occlusionMin": 0.8352941176470589,
+          "roughnessRange": [
+            0.788235294117647,
+            0.9137254901960784
+          ],
+          "metallicRange": [
+            0.2196078431372549,
+            0.2196078431372549
+          ]
+        },
+        {
+          "name": "rail_green-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007470987082497041,
+            0.007521003808347485
+          ]
+        },
+        {
+          "name": "rail_green-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005000225155679067,
+            0.004128551026709894
+          ],
+          "normalDecodeMaxUnitError": 0.003576840323106678
+        },
+        {
+          "name": "rail_green-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008464406103648809,
+            0.010852825382121352
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.7686274509803922,
+            1.0
+          ],
+          "metallicRange": [
+            0.043137254901960784,
+            0.23921568627450981
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999495698569,
+      "minimumAbsoluteUVTriangleDeterminant": 6.0961241828749735e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 133820,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}
