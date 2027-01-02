@@ -1,0 +1,2 @@
+# Radial inspection gallery deck and fascia
+One compact self-contained independent model, modular 45° radial sector of an annular gallery deck. Inner radius 10m, outer radius 12.22m, deck thickness 0.242m, tangent width at each radius. Layered warm stone tile top, worn oxidized cast metal underside, aged teal fascia and brass band. Closed manifold components, embedded independent procedural PBR maps. No lights, signs, actors, rails or stairs, and no city world placement.

@@ -1,0 +1,26 @@
+[
+  {
+    "model": "industrial-folded-panel-deck-soffit-long.glb",
+    "meshCount": 1,
+    "triangleCount": 2928,
+    "materialCount": 3,
+    "blenderDimsXYZ": [
+      39.20000076293945,
+      2.7200000286102295,
+      0.1599999964237213
+    ],
+    "blenderVersion": "4.3.2"
+  },
+  {
+    "model": "industrial-folded-panel-deck-soffit-return.glb",
+    "meshCount": 1,
+    "triangleCount": 408,
+    "materialCount": 3,
+    "blenderDimsXYZ": [
+      2.6500000953674316,
+      5.840000152587891,
+      0.1599999964237213
+    ],
+    "blenderVersion": "4.3.2"
+  }
+]

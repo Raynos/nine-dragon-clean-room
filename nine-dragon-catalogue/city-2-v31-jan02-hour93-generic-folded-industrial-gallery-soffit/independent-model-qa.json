@@ -1,0 +1,124 @@
+[
+  {
+    "model": "industrial-folded-panel-deck-soffit-long.glb",
+    "sha256": "c5f6938ea5cbc5c915f73403c5ae71e01362a8faca7e314d00780b466316f229",
+    "completeTriangles": 2928,
+    "explicitUndersideTriangles": 1460,
+    "explicitClosureTriangles": 1468,
+    "weldedBoundaryEdges": 0,
+    "weldedNonmanifoldEdges": 0,
+    "positiveClosedVolumeM3": 14.99417781829834,
+    "embeddedTextureMaps": [
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "a7f1f20537f801890ea1ea49da034dc95240e707b6674a0f1cf7f16773048fa3"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "68e61514c630831cca05cfe8b83a1072e179b4bdbaa61f21e8d871a57691ceb5"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "f416151b7a2b695d17ca24f52e68176637664ab7c42599c16e2afd7cd2dac265"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "25717ab76e17a5ba6bbfdf3340aa332db152d140c8dab1f5727f29dea26b21d8"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "7ca944378b1f8aa0450ff6b3f3c5a6583808d8ca6465e295b2505dc33af58ec1"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "aad450da7ed98b4e178ba59852ddfa70f5bdaea0e6b4e58377f5a64d1c2b9fc7"
+      }
+    ],
+    "sourceNeutralMetadata": true
+  },
+  {
+    "model": "industrial-folded-panel-deck-soffit-return.glb",
+    "sha256": "07a4da3e983e35e31bafd19d7541ff1dc3de5c75fd88adc294134b16268d86ad",
+    "completeTriangles": 408,
+    "explicitUndersideTriangles": 200,
+    "explicitClosureTriangles": 208,
+    "weldedBoundaryEdges": 0,
+    "weldedNonmanifoldEdges": 0,
+    "positiveClosedVolumeM3": 2.1989147663116455,
+    "embeddedTextureMaps": [
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "a7f1f20537f801890ea1ea49da034dc95240e707b6674a0f1cf7f16773048fa3"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "68e61514c630831cca05cfe8b83a1072e179b4bdbaa61f21e8d871a57691ceb5"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "f416151b7a2b695d17ca24f52e68176637664ab7c42599c16e2afd7cd2dac265"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "25717ab76e17a5ba6bbfdf3340aa332db152d140c8dab1f5727f29dea26b21d8"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/jpeg",
+        "sha256": "7ca944378b1f8aa0450ff6b3f3c5a6583808d8ca6465e295b2505dc33af58ec1"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "mime": "image/png",
+        "sha256": "aad450da7ed98b4e178ba59852ddfa70f5bdaea0e6b4e58377f5a64d1c2b9fc7"
+      }
+    ],
+    "sourceNeutralMetadata": true
+  }
+]

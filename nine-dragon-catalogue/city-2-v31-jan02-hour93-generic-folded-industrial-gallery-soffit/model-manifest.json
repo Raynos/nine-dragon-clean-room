@@ -1,0 +1,58 @@
+[
+  {
+    "file": "industrial-folded-panel-deck-soffit-long.glb",
+    "sha256": "c5f6938ea5cbc5c915f73403c5ae71e01362a8faca7e314d00780b466316f229",
+    "bytes": 475312,
+    "triangles": 2928,
+    "undersideTriangles": 1460,
+    "physicalDesignFamily": "industrial-deck-soffit",
+    "genericWidthDepthM": [
+      39.2,
+      2.72
+    ],
+    "weldedEdges": 4392,
+    "signedVolume": 14.994178771972656,
+    "maxPhysicalInsetM": 0.03,
+    "edgeFlushMarginM": 0.24,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        39.20000076293945,
+        0.1599999964237213,
+        2.7200000286102295
+      ]
+    ]
+  },
+  {
+    "file": "industrial-folded-panel-deck-soffit-return.glb",
+    "sha256": "07a4da3e983e35e31bafd19d7541ff1dc3de5c75fd88adc294134b16268d86ad",
+    "bytes": 344512,
+    "triangles": 408,
+    "undersideTriangles": 200,
+    "physicalDesignFamily": "industrial-deck-soffit",
+    "genericWidthDepthM": [
+      2.65,
+      5.84
+    ],
+    "weldedEdges": 612,
+    "signedVolume": 2.1989147663116455,
+    "maxPhysicalInsetM": 0.03,
+    "edgeFlushMarginM": 0.24,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2.6500000953674316,
+        0.1599999964237213,
+        5.840000152587891
+      ]
+    ]
+  }
+]
