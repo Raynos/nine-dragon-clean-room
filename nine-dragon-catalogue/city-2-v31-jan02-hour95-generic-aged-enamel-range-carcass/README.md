@@ -1,0 +1,2 @@
+# Aged enamel commercial range carcass
+One source-neutral independent modular commercial range-body visual model: 1.25 × 0.86 × 1.52m nominal chamfered hull, worn teal enamel and aged warm stainless, soot-darkened top trim, dark refractory backing, copper bands and shallow seams. Closed manifold independent components, six embedded original procedural PBR materials. No actual cookware, liquid, fire, light, controls, world placement, or operating mechanism; intended to fit a separate existing visual fixture set.

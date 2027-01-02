@@ -1,0 +1,4 @@
+# Long board-formed mineral and petrol oil-painted wall cladding
+One broad old masonry architectural surface assembly: warm weathered mineral backing and a second original-style shallow oil-painted lower surface. Long poured-board courses, restrained cold joints, vertical runoff, limewash and old petrol paint. Embedded independent base-color and normal maps; all source-neutral local coordinates. Designed for replacing an existing solid blind wall surface, not a free-standing collision structure. No openings/signs, furniture or glazing are supplied, and adjacent existing fixtures remain separate.
+
+Width 59.000 m, height 15.100 m, lower skin approximately 25 mm offset. Purposefully open, close-to-planar surface cladding. One design family. Run build.py using Python, NumPy, Pillow and SciPy; verify.py independently decodes and checks geometry, materials and deterministic regeneration. 

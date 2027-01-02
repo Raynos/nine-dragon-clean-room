@@ -1,0 +1,23 @@
+{
+  "actualGLBSHA256": "fa2eb407343bf51d2f36979f4449257f28e8f9aa7d596bba137a5dacec3f7ba1",
+  "triangles": 6192,
+  "boundsMin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "boundsMax": [
+    59.00000762939453,
+    15.099998474121094,
+    0.025006882846355438
+  ],
+  "genuinePlanarAreaM2": 1084.354248046875,
+  "minPositiveTriangleAreaM2": 0.0009799920953810215,
+  "finiteNormalsUVIndices": true,
+  "actualMeshCount": 1,
+  "embeddedTextureCount": 8,
+  "materialCount": 4,
+  "allTextureDecodesPassed": true,
+  "exactDeterministicRebuild": true,
+  "deliberateOpenCoplanarSkinNotIndependentStructuralCollision": true
+}
