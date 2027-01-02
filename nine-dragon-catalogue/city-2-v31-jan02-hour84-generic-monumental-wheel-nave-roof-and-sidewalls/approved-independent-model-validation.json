@@ -1,0 +1,42 @@
+[
+  {
+    "file": "canonical/models/paired-broad-mineral-lined-industrial-sidewalls.glb",
+    "geometry": {
+      "file": "paired-broad-mineral-lined-industrial-sidewalls.glb",
+      "triangles": 4632,
+      "closedManifoldWeldedEdgeDefectCount": 0,
+      "normalWindingAgreesAllTriangles": true,
+      "positiveSignedVolume": 4924.981549091331,
+      "sha256": "b2947f60771284341d4a5fad93b604938de631436c46c2b56aedbac38c7c896e",
+      "embeddedMaterialCount": 6
+    },
+    "blender": {
+      "file": "paired-broad-mineral-lined-industrial-sidewalls.glb",
+      "blenderTriangleCount": 4632,
+      "sha256": "b2947f60771284341d4a5fad93b604938de631436c46c2b56aedbac38c7c896e",
+      "importSucceeded": true
+    },
+    "independentDeterministicRebuildByteIdentical": true,
+    "sha256": "b2947f60771284341d4a5fad93b604938de631436c46c2b56aedbac38c7c896e"
+  },
+  {
+    "file": "roof-v2/models/monumental-industrial-roof-soffit-and-cross-beams.glb",
+    "geometry": {
+      "file": "monumental-industrial-roof-soffit-and-cross-beams.glb",
+      "triangles": 3468,
+      "closedManifoldWeldedEdgeDefectCount": 0,
+      "normalWindingAgreesAllTriangles": true,
+      "positiveSignedVolume": 2202.1417703997126,
+      "sha256": "378ee34eb86deb167ac9bdaaff102c8f6c61d8f0df49748339806e53bd555614",
+      "embeddedMaterialCount": 6
+    },
+    "blender": {
+      "file": "monumental-industrial-roof-soffit-and-cross-beams.glb",
+      "blenderTriangleCount": 3468,
+      "sha256": "378ee34eb86deb167ac9bdaaff102c8f6c61d8f0df49748339806e53bd555614",
+      "importSucceeded": true
+    },
+    "independentDeterministicRebuildByteIdentical": true,
+    "sha256": "378ee34eb86deb167ac9bdaaff102c8f6c61d8f0df49748339806e53bd555614"
+  }
+]

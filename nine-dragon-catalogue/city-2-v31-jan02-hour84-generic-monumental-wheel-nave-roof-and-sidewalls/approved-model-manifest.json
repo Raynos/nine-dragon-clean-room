@@ -1,0 +1,40 @@
+[
+  {
+    "file": "canonical/models/paired-broad-mineral-lined-industrial-sidewalls.glb",
+    "sha256": "b2947f60771284341d4a5fad93b604938de631436c46c2b56aedbac38c7c896e",
+    "triangles": 4632,
+    "bytes": 537988,
+    "localBounds": [
+      [
+        -32.349998474121094,
+        -3.9000000953674316,
+        -15.539999961853027
+      ],
+      [
+        21.350000381469727,
+        34.0,
+        17.0
+      ]
+    ],
+    "materials": 6
+  },
+  {
+    "file": "roof-v2/models/monumental-industrial-roof-soffit-and-cross-beams.glb",
+    "sha256": "378ee34eb86deb167ac9bdaaff102c8f6c61d8f0df49748339806e53bd555614",
+    "triangles": 3468,
+    "bytes": 488856,
+    "localBounds": [
+      [
+        -31.350000381469727,
+        32.400001525878906,
+        -15.539999961853027
+      ],
+      [
+        20.350000381469727,
+        35.0,
+        17.0
+      ]
+    ],
+    "materials": 6
+  }
+]
