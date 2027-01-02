@@ -1,0 +1,141 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent of 100m and 300m, using 52\u00b0 600px reference full viewport scale and internal 2x rasterization. First-hit samples and actual visible materials, not native gameplay camera, source occlusion, LOD/performance. Ground shadow excluded.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+      "actualSHA256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 175374,
+          "pixelBoundsAtEquivalentViewportScale": [
+            283.0,
+            315.5
+          ],
+          "distinctVisibleActualMaterials": 34,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19516,
+          "pixelBoundsAtEquivalentViewportScale": [
+            94.0,
+            105.0
+          ],
+          "distinctVisibleActualMaterials": 34,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+      "actualSHA256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 174854,
+          "pixelBoundsAtEquivalentViewportScale": [
+            259.0,
+            234.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19417,
+          "pixelBoundsAtEquivalentViewportScale": [
+            86.0,
+            78.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+      "actualSHA256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 74090,
+          "pixelBoundsAtEquivalentViewportScale": [
+            274.5,
+            109.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 8203,
+          "pixelBoundsAtEquivalentViewportScale": [
+            91.5,
+            36.5
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+      "actualSHA256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 91537,
+          "pixelBoundsAtEquivalentViewportScale": [
+            211.0,
+            149.5
+          ],
+          "distinctVisibleActualMaterials": 23,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 10184,
+          "pixelBoundsAtEquivalentViewportScale": [
+            70.0,
+            50.0
+          ],
+          "distinctVisibleActualMaterials": 22,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+      "actualSHA256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 220188,
+          "pixelBoundsAtEquivalentViewportScale": [
+            340.0,
+            261.5
+          ],
+          "distinctVisibleActualMaterials": 18,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 24465,
+          "pixelBoundsAtEquivalentViewportScale": [
+            113.0,
+            87.5
+          ],
+          "distinctVisibleActualMaterials": 18,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

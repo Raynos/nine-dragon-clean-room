@@ -1,0 +1,371 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal 1440x1200, including below model and above roof. No occlusion or runtime placement claim.",
+  "allFiveAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+      "actualSHA256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 315123,
+          "internalRasterBoundsXY": [
+            298,
+            124,
+            1141,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 336504,
+          "internalRasterBoundsXY": [
+            328,
+            217,
+            1111,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 245039,
+          "internalRasterBoundsXY": [
+            490,
+            202,
+            949,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 359957,
+          "internalRasterBoundsXY": [
+            310,
+            195,
+            1129,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 280544,
+          "internalRasterBoundsXY": [
+            351,
+            353,
+            1088,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 326952,
+          "internalRasterBoundsXY": [
+            340,
+            178,
+            1099,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+      "actualSHA256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 946043,
+          "internalRasterBoundsXY": [
+            172,
+            127,
+            1267,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 699891,
+          "internalRasterBoundsXY": [
+            201,
+            155,
+            1238,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 555982,
+          "internalRasterBoundsXY": [
+            336,
+            125,
+            1103,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 759339,
+          "internalRasterBoundsXY": [
+            173,
+            167,
+            1266,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 485595,
+          "internalRasterBoundsXY": [
+            297,
+            180,
+            1142,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 648991,
+          "internalRasterBoundsXY": [
+            227,
+            164,
+            1212,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+      "actualSHA256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 288376,
+          "internalRasterBoundsXY": [
+            130,
+            409,
+            1309,
+            807
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 272866,
+          "internalRasterBoundsXY": [
+            254,
+            430,
+            1309,
+            847
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 461137,
+          "internalRasterBoundsXY": [
+            368,
+            289,
+            1260,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 266384,
+          "internalRasterBoundsXY": [
+            240,
+            415,
+            1309,
+            874
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 287383,
+          "internalRasterBoundsXY": [
+            262,
+            260,
+            1309,
+            917
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 289317,
+          "internalRasterBoundsXY": [
+            257,
+            346,
+            1309,
+            943
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+      "actualSHA256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 653460,
+          "internalRasterBoundsXY": [
+            130,
+            193,
+            1309,
+            1030
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 665265,
+          "internalRasterBoundsXY": [
+            151,
+            288,
+            1288,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 376266,
+          "internalRasterBoundsXY": [
+            384,
+            265,
+            1056,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 730348,
+          "internalRasterBoundsXY": [
+            130,
+            250,
+            1309,
+            1075
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 421873,
+          "internalRasterBoundsXY": [
+            262,
+            275,
+            1177,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 610439,
+          "internalRasterBoundsXY": [
+            182,
+            168,
+            1257,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+      "actualSHA256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 581121,
+          "internalRasterBoundsXY": [
+            130,
+            213,
+            1309,
+            1001
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 633238,
+          "internalRasterBoundsXY": [
+            144,
+            206,
+            1295,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 358853,
+          "internalRasterBoundsXY": [
+            437,
+            183,
+            1002,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 631279,
+          "internalRasterBoundsXY": [
+            130,
+            206,
+            1309,
+            1066
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 412414,
+          "internalRasterBoundsXY": [
+            249,
+            292,
+            1190,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 582296,
+          "internalRasterBoundsXY": [
+            174,
+            226,
+            1265,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

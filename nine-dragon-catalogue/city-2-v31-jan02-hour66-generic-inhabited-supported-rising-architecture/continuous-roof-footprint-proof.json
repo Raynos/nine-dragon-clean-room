@@ -1,0 +1,1314 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+      "actualSHA256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+      "roofFootprintTests": [
+        {
+          "label": "whole deep street-bearing foundation",
+          "localCenter": [
+            0,
+            -1.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            43.22,
+            17.22
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 1.2,
+          "mode": "flat",
+          "expectedAreaM2": 744.2484,
+          "actualUnionCoverageM2": 744.248399999988,
+          "uncoveredAreaM2": 1.1937117960769683e-11,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -17.1,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.98,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.2,
+          "mode": "flat",
+          "expectedAreaM2": 55.6764,
+          "actualUnionCoverageM2": 55.6764,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -17.1,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.2299999999999995,
+            11.4
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 12.91,
+          "mode": "slope",
+          "expectedAreaM2": 59.622,
+          "actualUnionCoverageM2": 59.62199999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -10.3,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.08,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.099999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 56.794399999999996,
+          "actualUnionCoverageM2": 56.794399999999996,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -3.4,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.98,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.299999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 55.6764,
+          "actualUnionCoverageM2": 55.6764,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -3.4,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.2299999999999995,
+            11.4
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 15.01,
+          "mode": "slope",
+          "expectedAreaM2": 59.622,
+          "actualUnionCoverageM2": 59.621999999999986,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            3.7,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.28,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.599999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 59.0304,
+          "actualUnionCoverageM2": 59.03039999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            10.8,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.98,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.7,
+          "mode": "flat",
+          "expectedAreaM2": 55.6764,
+          "actualUnionCoverageM2": 55.6764,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            17.6,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.180000000000001,
+            11.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.7,
+          "mode": "flat",
+          "expectedAreaM2": 57.912400000000005,
+          "actualUnionCoverageM2": 57.9124,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            17.6,
+            0.25
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.43,
+            11.4
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 15.41,
+          "mode": "slope",
+          "expectedAreaM2": 61.902,
+          "actualUnionCoverageM2": 61.901999999999994,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            3.7,
+            -1.48
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.5200000000000005,
+            6.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.6,
+          "mode": "flat",
+          "expectedAreaM2": 31.549600000000005,
+          "actualUnionCoverageM2": 31.54959999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            3.7,
+            -1.48
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.77,
+            7.2
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 39.31,
+          "mode": "slope",
+          "expectedAreaM2": 34.344,
+          "actualUnionCoverageM2": 34.34399999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "whole service shaft closed cap",
+          "localCenter": [
+            3.7,
+            -7.89
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.06,
+            1.99
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 38.96,
+          "mode": "flat",
+          "expectedAreaM2": 4.0994,
+          "actualUnionCoverageM2": 4.099399999999997,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            10.8,
+            -1.48
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.220000000000001,
+            6.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 48.1,
+          "mode": "flat",
+          "expectedAreaM2": 29.455600000000008,
+          "actualUnionCoverageM2": 29.45559999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            10.8,
+            -1.48
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.47,
+            7.2
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 47.81,
+          "mode": "slope",
+          "expectedAreaM2": 32.184,
+          "actualUnionCoverageM2": 32.18399999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "whole service shaft closed cap",
+          "localCenter": [
+            10.8,
+            -7.89
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.06,
+            1.99
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 47.46,
+          "mode": "flat",
+          "expectedAreaM2": 4.0994,
+          "actualUnionCoverageM2": 4.099399999999998,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+      "actualSHA256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+      "roofFootprintTests": [
+        {
+          "label": "whole heavy colonnade foundation and street floor",
+          "localCenter": [
+            0,
+            1.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            36.12,
+            21.52
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 1.3,
+          "mode": "flat",
+          "expectedAreaM2": 777.3023999999999,
+          "actualUnionCoverageM2": 777.3023999999996,
+          "uncoveredAreaM2": 3.410605131648481e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            -3.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            30.580000000000002,
+            8.93
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.000000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 273.0794,
+          "actualUnionCoverageM2": 273.07939999999974,
+          "uncoveredAreaM2": 2.8421709430404007e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            -3.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            30.28,
+            8.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.2,
+          "mode": "flat",
+          "expectedAreaM2": 271.9144,
+          "actualUnionCoverageM2": 271.9144,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire continuous clear gallery deck atop lower open column aisle",
+          "localCenter": [
+            0,
+            5.92
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            34.32,
+            9.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.52,
+          "mode": "flat",
+          "expectedAreaM2": 337.0224,
+          "actualUnionCoverageM2": 337.02239999999966,
+          "uncoveredAreaM2": 3.410605131648481e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            -3.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            30.28,
+            8.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.549999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 271.9144,
+          "actualUnionCoverageM2": 271.9144,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire continuous clear gallery deck atop lower open column aisle",
+          "localCenter": [
+            0,
+            5.92
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            34.32,
+            9.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.87,
+          "mode": "flat",
+          "expectedAreaM2": 337.0224,
+          "actualUnionCoverageM2": 337.02239999999966,
+          "uncoveredAreaM2": 3.410605131648481e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            -3.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            30.28,
+            8.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.799999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 271.9144,
+          "actualUnionCoverageM2": 271.9144,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire continuous clear gallery deck atop lower open column aisle",
+          "localCenter": [
+            0,
+            5.92
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            34.32,
+            9.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 28.12,
+          "mode": "flat",
+          "expectedAreaM2": 337.0224,
+          "actualUnionCoverageM2": 337.02239999999966,
+          "uncoveredAreaM2": 3.410605131648481e-13,
+          "passed": true
+        },
+        {
+          "label": "full double eaved upper occupied roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0,
+            -3.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            31.11,
+            9.92
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 27.75,
+          "mode": "slope",
+          "expectedAreaM2": 308.6112,
+          "actualUnionCoverageM2": 308.61119999999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "complete raised continuous gallery shelter",
+          "localCenter": [
+            0,
+            5.97
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            34.52,
+            9.620000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 28.34,
+          "mode": "flat",
+          "expectedAreaM2": 332.08240000000006,
+          "actualUnionCoverageM2": 332.0824000000001,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+      "actualSHA256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+      "roofFootprintTests": [
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            -19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": 0.64,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.25,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.517999999999986,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": 0.64,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.6,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.15039999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": 0.64,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 9.31,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.676999999998586,
+          "uncoveredAreaM2": 1.4139800441625994e-12,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            -13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": 0.42666666666666664,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.91,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.517999999999986,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": 0.42666666666666664,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 10.26,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.1504,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": 0.42666666666666664,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 9.97,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.676999999999815,
+          "uncoveredAreaM2": 1.8474111129762605e-13,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            -6.986721678699614,
+            -0.7480896661238241
+          ],
+          "localAngleRad": 0.21333333333333332,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.57,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.517999999999997,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -6.986721678699614,
+            -0.7480896661238241
+          ],
+          "localAngleRad": 0.21333333333333332,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.02,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.150399999999987,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -6.986721678699614,
+            -0.7480896661238241
+          ],
+          "localAngleRad": 0.21333333333333332,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 12.73,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.67699999625779,
+          "uncoveredAreaM2": 3.742208321000362e-09,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 6.23,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.517999999999986,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.68,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.150399999999998,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 13.39,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.676999999999996,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            6.986721678699617,
+            -0.7480896661238241
+          ],
+          "localAngleRad": -0.21333333333333337,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 6.890000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.51799999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            6.986721678699617,
+            -0.7480896661238241
+          ],
+          "localAngleRad": -0.21333333333333337,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.34,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.15039999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            6.986721678699617,
+            -0.7480896661238241
+          ],
+          "localAngleRad": -0.21333333333333337,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 14.05,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.676999996168743,
+          "uncoveredAreaM2": 3.831257089359497e-09,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": -0.42666666666666664,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.550000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.517999999999994,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": -0.42666666666666664,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.0,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.150399999999983,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            13.65667400661629,
+            -2.958441200946132
+          ],
+          "localAngleRad": -0.42666666666666664,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 14.71,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.67699999999982,
+          "uncoveredAreaM2": 1.8118839761882555e-13,
+          "passed": true
+        },
+        {
+          "label": "whole individual bearing deck with actual rooflike closed slab",
+          "localCenter": [
+            19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": -0.64,
+          "closedInteriorFootprint": [
+            4.9,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.21,
+          "mode": "flat",
+          "expectedAreaM2": 28.518000000000004,
+          "actualUnionCoverageM2": 28.518,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": -0.64,
+          "closedInteriorFootprint": [
+            4.78,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.56,
+          "mode": "flat",
+          "expectedAreaM2": 27.150400000000005,
+          "actualUnionCoverageM2": 27.150399999999987,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            19.70744956495894,
+            -6.530839989818342
+          ],
+          "localAngleRad": -0.64,
+          "closedInteriorFootprint": [
+            5.029999999999999,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 13.270000000000001,
+          "mode": "slope",
+          "expectedAreaM2": 29.677,
+          "actualUnionCoverageM2": 29.67699999999857,
+          "uncoveredAreaM2": 1.4281908988778014e-12,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+      "actualSHA256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+      "roofFootprintTests": [
+        {
+          "label": "whole shared broad cliff-aligned mineral basis",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            32.42,
+            12.52
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.04,
+          "mode": "flat",
+          "expectedAreaM2": 405.8984,
+          "actualUnionCoverageM2": 405.8983999999999,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "full stepped projecting mineral house bearer",
+          "localCenter": [
+            -11.7,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.1000000000000005,
+            8.639999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.2999999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 52.704,
+          "actualUnionCoverageM2": 52.70399999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -11.7,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.630000000000001,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.0,
+          "mode": "flat",
+          "expectedAreaM2": 46.0534,
+          "actualUnionCoverageM2": 46.05339999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -11.7,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.88,
+            8.4
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 14.71,
+          "mode": "slope",
+          "expectedAreaM2": 49.392,
+          "actualUnionCoverageM2": 49.39199999999997,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "full stepped projecting mineral house bearer",
+          "localCenter": [
+            -3.9,
+            0.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.2,
+            8.84
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 2.25,
+          "mode": "flat",
+          "expectedAreaM2": 54.808,
+          "actualUnionCoverageM2": 54.80799999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -3.9,
+            0.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.73,
+            8.38
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.749999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 48.01740000000001,
+          "actualUnionCoverageM2": 48.01739999999999,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -3.9,
+            0.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.9799999999999995,
+            8.600000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 17.459999999999997,
+          "mode": "slope",
+          "expectedAreaM2": 51.428000000000004,
+          "actualUnionCoverageM2": 51.42799999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "full stepped projecting mineral house bearer",
+          "localCenter": [
+            4.2,
+            -0.45
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.6000000000000005,
+            8.639999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.3999999999999995,
+          "mode": "flat",
+          "expectedAreaM2": 57.023999999999994,
+          "actualUnionCoverageM2": 57.02399999999996,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            4.2,
+            -0.45
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.130000000000001,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.699999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 50.14340000000001,
+          "actualUnionCoverageM2": 50.1434,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            4.2,
+            -0.45
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.38,
+            8.4
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 16.409999999999997,
+          "mode": "slope",
+          "expectedAreaM2": 53.592,
+          "actualUnionCoverageM2": 53.59199999999995,
+          "uncoveredAreaM2": 4.973799150320701e-14,
+          "passed": true
+        },
+        {
+          "label": "full stepped projecting mineral house bearer",
+          "localCenter": [
+            12.0,
+            0.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.25,
+            9.139999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.43,
+          "mode": "flat",
+          "expectedAreaM2": 57.12499999999999,
+          "actualUnionCoverageM2": 57.124999999999986,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            12.0,
+            0.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.78,
+            8.68
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 21.229999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 50.1704,
+          "actualUnionCoverageM2": 50.17039999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            12.0,
+            0.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.029999999999999,
+            8.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 20.939999999999998,
+          "mode": "slope",
+          "expectedAreaM2": 53.666999999999994,
+          "actualUnionCoverageM2": 53.666999999999994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+      "actualSHA256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+      "roofFootprintTests": [
+        {
+          "label": "wide connected lower footing bases under both yoke lines",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            55.62,
+            14.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 6,
+          "planeHeightOrSlopeMinimum": 1.1,
+          "mode": "flat",
+          "expectedAreaM2": 824.2884,
+          "actualUnionCoverageM2": 824.2883999999998,
+          "uncoveredAreaM2": 2.2737367544323206e-13,
+          "passed": true
+        },
+        {
+          "label": "continuous whole elevated long occupied hall floor",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            53.82,
+            13.22
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.42,
+          "mode": "flat",
+          "expectedAreaM2": 711.5004,
+          "actualUnionCoverageM2": 711.5003999999997,
+          "uncoveredAreaM2": 3.410605131648481e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            53.279999999999994,
+            12.48
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.06,
+          "mode": "flat",
+          "expectedAreaM2": 664.9344,
+          "actualUnionCoverageM2": 664.9343999999994,
+          "uncoveredAreaM2": 5.684341886080801e-13,
+          "passed": true
+        },
+        {
+          "label": "broad complete end-wing canopy with true roof slopes exact full sloping weather roof projected inset",
+          "localCenter": [
+            -18.32,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.41,
+            12.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 18.79,
+          "mode": "slope",
+          "expectedAreaM2": 223.1962,
+          "actualUnionCoverageM2": 223.1961999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "broad complete end-wing canopy with true roof slopes exact full sloping weather roof projected inset",
+          "localCenter": [
+            18.32,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.41,
+            12.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 18.79,
+          "mode": "slope",
+          "expectedAreaM2": 223.1962,
+          "actualUnionCoverageM2": 223.19619999999995,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            16.63,
+            11.780000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.550000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 195.9014,
+          "actualUnionCoverageM2": 195.90139999999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            16.88,
+            12.000000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 34.260000000000005,
+          "mode": "slope",
+          "expectedAreaM2": 202.56000000000003,
+          "actualUnionCoverageM2": 202.55999999999995,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

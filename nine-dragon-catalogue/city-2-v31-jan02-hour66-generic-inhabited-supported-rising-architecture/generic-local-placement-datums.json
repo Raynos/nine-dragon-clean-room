@@ -1,0 +1,85 @@
+{
+  "scope": "Exact generic local model-metre AABBs; no world mapping, source collision, orientation advice or placement.",
+  "models": [
+    {
+      "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+      "actualSHA256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+      "localBoundsMetres": [
+        [
+          -21.7,
+          0.0,
+          -9.7
+        ],
+        [
+          21.7,
+          49.055,
+          7.699999999999999
+        ]
+      ]
+    },
+    {
+      "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+      "actualSHA256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+      "localBoundsMetres": [
+        [
+          -18.15,
+          0.0,
+          -9.75
+        ],
+        [
+          18.15,
+          30.575,
+          11.95
+        ]
+      ]
+    },
+    {
+      "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+      "actualSHA256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+      "localBoundsMetres": [
+        [
+          -24.59297319567591,
+          0.0,
+          -11.580283873752833
+        ],
+        [
+          24.59297319567591,
+          15.885000000000002,
+          3.95
+        ]
+      ]
+    },
+    {
+      "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+      "actualSHA256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+      "localBoundsMetres": [
+        [
+          -16.3,
+          0.0,
+          -6.35
+        ],
+        [
+          16.3,
+          22.674999999999997,
+          6.385
+        ]
+      ]
+    },
+    {
+      "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+      "actualSHA256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+      "localBoundsMetres": [
+        [
+          -27.9,
+          0.0,
+          -7.5
+        ],
+        [
+          27.9,
+          36.715,
+          7.5
+        ]
+      ]
+    }
+  ]
+}

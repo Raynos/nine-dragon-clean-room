@@ -1,0 +1,122 @@
+[
+  {
+    "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+    "sha256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+    "triangles": 47740,
+    "bytes": 4232680,
+    "materialPrimitives": 35,
+    "embeddedTextures": 30,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.700000762939453,
+        0.0,
+        -9.699999809265137
+      ],
+      [
+        21.700000762939453,
+        49.05500030517578,
+        7.699999809265137
+      ]
+    ]
+  },
+  {
+    "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+    "sha256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+    "triangles": 23296,
+    "bytes": 2179116,
+    "materialPrimitives": 20,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -18.149999618530273,
+        0.0,
+        -9.75
+      ],
+      [
+        18.149999618530273,
+        30.575000762939453,
+        11.949999809265137
+      ]
+    ]
+  },
+  {
+    "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+    "sha256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+    "triangles": 15284,
+    "bytes": 1520712,
+    "materialPrimitives": 20,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -24.592973709106445,
+        0.0,
+        -11.580284118652344
+      ],
+      [
+        24.592973709106445,
+        15.885000228881836,
+        3.950000047683716
+      ]
+    ]
+  },
+  {
+    "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+    "sha256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+    "triangles": 22284,
+    "bytes": 2095128,
+    "materialPrimitives": 23,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -16.299999237060547,
+        0.0,
+        -6.349999904632568
+      ],
+      [
+        16.299999237060547,
+        22.674999237060547,
+        6.385000228881836
+      ]
+    ]
+  },
+  {
+    "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+    "sha256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+    "triangles": 22392,
+    "bytes": 2056180,
+    "materialPrimitives": 18,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -27.899999618530273,
+        0.0,
+        -7.5
+      ],
+      [
+        27.899999618530273,
+        36.71500015258789,
+        7.5
+      ]
+    ]
+  }
+]

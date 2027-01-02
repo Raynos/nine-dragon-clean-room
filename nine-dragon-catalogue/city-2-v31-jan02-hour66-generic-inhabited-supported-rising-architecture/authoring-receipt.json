@@ -1,0 +1,250 @@
+[
+  {
+    "file": "six-bay-terraced-occupied-street-wall-with-twin-high-rear-service-wings-and-layered-rooflines.glb",
+    "sha256": "016a4780993120d8ed3b372cd3d8c071be263379d5bbb776942cf2df6680fc2b",
+    "components": 3367,
+    "componentClosedPositiveVolume": true,
+    "triangles": 47740,
+    "materialPrimitives": 35,
+    "bounds": [
+      [
+        -21.7,
+        0.0,
+        -9.7
+      ],
+      [
+        21.7,
+        49.055,
+        7.699999999999999
+      ]
+    ],
+    "bytes": 4232680,
+    "roles": {
+      "whole deep street-bearing foundation": 1,
+      "continuous heavy opaque wall foot substrate": 8,
+      "genuine recessed rectilinear occupied front and rear wall ports": 574,
+      "actual framed deeply inset opaque window closure": 1148,
+      "genuine closed side room walls with actual opening recesses": 490,
+      "separate opaque room-side glazing and sill": 952,
+      "broad weathered floor separation spandrel": 34,
+      "complete continuous closed upper occupied floor plate": 8,
+      "real layered upper building rain roof whole ceramic slope": 10,
+      "real layered upper building rain roof exterior weathered soffit eave": 10,
+      "real layered upper building rain roof closed triangular gable end cheek": 10,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 5,
+      "deep projecting weather eave with closed soffit": 6,
+      "short bearing iron bracket beneath hood": 12,
+      "distinct colored lintel hood edge": 6,
+      "real narrow projecting occupied exterior service balcony": 5,
+      "real diagonal metal balcony bearing brace": 10,
+      "balcony upper handrail": 5,
+      "balcony lower rail": 5,
+      "balcony baluster": 12,
+      "balcony newel": 10,
+      "long roof weather coping": 6,
+      "side roof weather coping": 6,
+      "tall exposed continuous mineral service shaft core": 2,
+      "weathered iron rear shaft service ventilation slot": 10,
+      "rear concrete shaft collar": 10,
+      "actual narrow shaft access tie at room service level": 10,
+      "whole service shaft closed cap": 2
+    }
+  },
+  {
+    "file": "three-storey-deep-occupied-arcaded-gallery-house-with-six-column-open-sheltered-street-face.glb",
+    "sha256": "f20aadf38956113177deb8d3c06000f327aeae53bca28d06d25cdfe85910c141",
+    "components": 1574,
+    "componentClosedPositiveVolume": true,
+    "triangles": 23296,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -18.15,
+        0.0,
+        -9.75
+      ],
+      [
+        18.15,
+        30.575,
+        11.95
+      ]
+    ],
+    "bytes": 2179116,
+    "roles": {
+      "whole heavy colonnade foundation and street floor": 1,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 338,
+      "actual framed deeply inset opaque window closure": 756,
+      "broad weathered floor separation spandrel": 8,
+      "genuine closed side room walls with actual opening recesses": 98,
+      "separate opaque room-side glazing and sill": 196,
+      "complete continuous closed upper occupied floor plate": 4,
+      "entire continuous clear gallery deck atop lower open column aisle": 3,
+      "deep iron under gallery front fascia": 3,
+      "full transverse under gallery beam to occupied room face": 18,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 60,
+      "balcony newel": 4,
+      "actual wide mineral column foot on continuous street": 6,
+      "actual open gallery load bearing vertical column": 18,
+      "solid upper column seat": 18,
+      "gallery column knee brace": 24,
+      "long rear weathered roof ridge support block": 2,
+      "full double eaved upper occupied roof whole ceramic slope": 2,
+      "full double eaved upper occupied roof exterior weathered soffit eave": 2,
+      "full double eaved upper occupied roof closed triangular gable end cheek": 2,
+      "full double eaved upper occupied roof long fitted ceramic ridge seam": 1,
+      "complete raised continuous gallery shelter": 1,
+      "full long gallery shelter head band": 1
+    }
+  },
+  {
+    "file": "seven-rising-curved-steel-occupied-house-cassettes-on-separate-posted-mineral-and-iron-decks.glb",
+    "sha256": "fec583f64255d5a916a9ae9b60837606c3274782088cfdfbb8d36a8abec22c9c",
+    "components": 991,
+    "componentClosedPositiveVolume": true,
+    "triangles": 15284,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -24.59297319567591,
+        0.0,
+        -11.580283873752833
+      ],
+      [
+        24.59297319567591,
+        15.885000000000002,
+        3.95
+      ]
+    ],
+    "bytes": 1520712,
+    "roles": {
+      "continuous curved low stone footing ribbon beneath all real post rows": 1,
+      "actual separate masonry base plate beneath each support leg": 42,
+      "actual weathered steel column leg between footing and room floor": 42,
+      "true underfloor diagonal leg knee": 42,
+      "deep transverse room bearing girder": 21,
+      "actual visible lateral diagonal room post bracing": 28,
+      "whole individual bearing deck with actual rooflike closed slab": 7,
+      "continuous heavy opaque wall foot substrate": 7,
+      "genuine recessed rectilinear occupied front and rear wall ports": 154,
+      "actual framed deeply inset opaque window closure": 308,
+      "broad weathered floor separation spandrel": 14,
+      "genuine closed side room walls with actual opening recesses": 88,
+      "separate opaque room-side glazing and sill": 154,
+      "complete continuous closed upper occupied floor plate": 7,
+      "real layered upper building rain roof whole ceramic slope": 14,
+      "real layered upper building rain roof exterior weathered soffit eave": 14,
+      "real layered upper building rain roof closed triangular gable end cheek": 14,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 7,
+      "deep projecting weather eave with closed soffit": 7,
+      "short bearing iron bracket beneath hood": 14,
+      "curved stepped connected lower structural tie": 6
+    }
+  },
+  {
+    "file": "four-tall-staggered-timber-quay-houses-with-true-side-walls-and-terraced-mineral-bearing-plinths.glb",
+    "sha256": "9a3d3963bb90f53c8feb5d78ff3b5828a6af3919fe0b76a1bca11d393bd523a0",
+    "components": 1517,
+    "componentClosedPositiveVolume": true,
+    "triangles": 22284,
+    "materialPrimitives": 23,
+    "bounds": [
+      [
+        -16.3,
+        0.0,
+        -6.35
+      ],
+      [
+        16.3,
+        22.674999999999997,
+        6.385
+      ]
+    ],
+    "bytes": 2095128,
+    "roles": {
+      "whole shared broad cliff-aligned mineral basis": 1,
+      "full stepped projecting mineral house bearer": 4,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 224,
+      "actual framed deeply inset opaque window closure": 448,
+      "genuine closed side room walls with actual opening recesses": 224,
+      "separate opaque room-side glazing and sill": 448,
+      "real narrow projecting occupied exterior service balcony": 2,
+      "real diagonal metal balcony bearing brace": 4,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 6,
+      "balcony newel": 4,
+      "broad weathered floor separation spandrel": 16,
+      "complete continuous closed upper occupied floor plate": 4,
+      "real layered upper building rain roof whole ceramic slope": 8,
+      "real layered upper building rain roof exterior weathered soffit eave": 8,
+      "real layered upper building rain roof closed triangular gable end cheek": 8,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 4,
+      "tall genuine weathered timber external corner structural binding": 16,
+      "deep projecting weather eave with closed soffit": 8,
+      "short bearing iron bracket beneath hood": 16,
+      "distinct colored lintel hood edge": 8,
+      "deep dark weather timber floor beam with projecting joint": 12,
+      "raised brass timber end plate at load transfer": 24,
+      "projected heavy front plinth apron under timber fa\u00e7ade": 4,
+      "sloping iron and timber bracket supporting real projecting plinth": 8
+    }
+  },
+  {
+    "file": "elongated-elevated-steel-occupied-hall-on-deep-transverse-yoke-bearings-with-central-upper-room-crown.glb",
+    "sha256": "3bbb670721384f86b70519a5e14b56aecbdf92310d059bfe87d32131b276cf1f",
+    "components": 1560,
+    "componentClosedPositiveVolume": true,
+    "triangles": 22392,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -27.9,
+        0.0,
+        -7.5
+      ],
+      [
+        27.9,
+        36.715,
+        7.5
+      ]
+    ],
+    "bytes": 2056180,
+    "roles": {
+      "wide connected lower footing bases under both yoke lines": 1,
+      "heavy weathered mineral lower yoke standing foot": 22,
+      "actual paired long industrial under-hall slender pier": 22,
+      "substantial paired steel bearing knee": 22,
+      "complete transverse deep raised floor bearing girder": 11,
+      "actual heavy lower floor bearing head": 11,
+      "heavy visible diagonal longitudinal yoke side keeper": 12,
+      "complete long longitudinal underside tie": 2,
+      "continuous whole elevated long occupied hall floor": 1,
+      "continuous heavy opaque wall foot substrate": 2,
+      "genuine recessed rectilinear occupied front and rear wall ports": 326,
+      "actual framed deeply inset opaque window closure": 728,
+      "genuine closed side room walls with actual opening recesses": 116,
+      "separate opaque room-side glazing and sill": 238,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 2,
+      "broad complete end-wing canopy with true roof slopes whole ceramic slope": 4,
+      "broad complete end-wing canopy with true roof slopes exterior weathered soffit eave": 4,
+      "broad complete end-wing canopy with true roof slopes closed triangular gable end cheek": 4,
+      "broad complete end-wing canopy with true roof slopes long fitted ceramic ridge seam": 2,
+      "real narrow projecting occupied exterior service balcony": 1,
+      "real diagonal metal balcony bearing brace": 2,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 8,
+      "balcony newel": 2,
+      "real layered upper building rain roof whole ceramic slope": 2,
+      "real layered upper building rain roof exterior weathered soffit eave": 2,
+      "real layered upper building rain roof closed triangular gable end cheek": 2,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 1,
+      "central supporting steel rain eave collar": 2
+    }
+  }
+]
