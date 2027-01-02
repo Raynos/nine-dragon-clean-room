@@ -1,0 +1,59 @@
+[
+  {
+    "file": "double-elevated-timber-gallery-industrial-hall.glb",
+    "sha256": "e4cd202182ac475fbd2f4aaae9276a032fa240aa33956ece2b0dace33c34927b",
+    "triangles": 5040,
+    "bytes": 1145204,
+    "localBounds": [
+      [
+        0.1720000058412552,
+        0.006000000052154064,
+        0.1720000058412552
+      ],
+      [
+        26.92799949645996,
+        12.593999862670898,
+        18.327999114990234
+      ]
+    ],
+    "materials": 8
+  },
+  {
+    "file": "three-parallel-static-belt-border-industrial-hall.glb",
+    "sha256": "acc2fb6d839c1d3805cdff157ef070974b19edc27450cfc7aa6806aaf8d415f3",
+    "triangles": 1080,
+    "bytes": 741084,
+    "localBounds": [
+      [
+        0.1720000058412552,
+        0.0020000000949949026,
+        0.1720000058412552
+      ],
+      [
+        26.92799949645996,
+        11.593999862670898,
+        18.327999114990234
+      ]
+    ],
+    "materials": 6
+  },
+  {
+    "file": "opposed-slot-static-industrial-approach-hall.glb",
+    "sha256": "9fb9ca170f4a41757bebffbb842704780c92e43f24f12c83b941eb6d81c1b0de",
+    "triangles": 2016,
+    "bytes": 912832,
+    "localBounds": [
+      [
+        0.1720000058412552,
+        0.0010000000474974513,
+        0.1720000058412552
+      ],
+      [
+        26.92799949645996,
+        10.093999862670898,
+        18.327999114990234
+      ]
+    ],
+    "materials": 8
+  }
+]

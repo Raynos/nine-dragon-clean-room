@@ -1,0 +1,20 @@
+[
+  {
+    "file": "double-elevated-timber-gallery-industrial-hall.glb",
+    "bytes": 1145204,
+    "sha256": "e4cd202182ac475fbd2f4aaae9276a032fa240aa33956ece2b0dace33c34927b",
+    "byteExactIndependentRebuild": true
+  },
+  {
+    "file": "opposed-slot-static-industrial-approach-hall.glb",
+    "bytes": 912832,
+    "sha256": "9fb9ca170f4a41757bebffbb842704780c92e43f24f12c83b941eb6d81c1b0de",
+    "byteExactIndependentRebuild": true
+  },
+  {
+    "file": "three-parallel-static-belt-border-industrial-hall.glb",
+    "bytes": 741084,
+    "sha256": "acc2fb6d839c1d3805cdff157ef070974b19edc27450cfc7aa6806aaf8d415f3",
+    "byteExactIndependentRebuild": true
+  }
+]
