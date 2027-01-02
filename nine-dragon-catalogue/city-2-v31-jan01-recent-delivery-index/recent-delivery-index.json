@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1140,
+  "canonicalDesignFamilies": 1143,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1302,
+  "standardGLBFilesInThisDeliveryIndex": 1305,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2078280784,
-  "totalCanonicalSceneInstanceTriangles": 19819184,
+  "totalCanonicalBytes": 2080609264,
+  "totalCanonicalSceneInstanceTriangles": 19837628,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -5736,6 +5736,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour87-generic-jade-mineral-sunken-court-retaining-wrap/README.md"
     },
     {
+      "name": "paired-monumental-mineral-and-jade-station-upper-wall-lining",
+      "category": "jade-mineral-upper-hall-wall-pair",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-jade-mineral-upper-hall-wall-pair/models/paired-monumental-mineral-and-jade-station-upper-wall-lining.glb",
+      "gitBlobSHA": "a1fb494a30c136597c956f658f43ea10f203e7e1",
+      "bytes": 1871512,
+      "indexedMeshTriangles": 18048,
+      "sceneInstanceTriangles": 18048,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "67201b8a562501f0c01d33dbe857cbb73bce69cc",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-jade-mineral-upper-hall-wall-pair/README.md"
+    },
+    {
       "name": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck",
       "category": "joinery-court-red-bridge-and-station-passage",
       "assetKind": "structural",
@@ -10220,6 +10234,34 @@
       "firstPublishedCommit": "a311c5a4789a6473bcf8dada7d6de15d2d1c2551",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/README.md"
+    },
+    {
+      "name": "broad-freight-hall-mineral-lintel-jade-bronze-fascia",
+      "category": "mineral-jade-freight-hall-pier-lintel",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-mineral-jade-freight-hall-pier-lintel/models/broad-freight-hall-mineral-lintel-jade-bronze-fascia.glb",
+      "gitBlobSHA": "7ffed38ff4904f416952de07cf08391cc6c9c7e7",
+      "bytes": 245104,
+      "indexedMeshTriangles": 132,
+      "sceneInstanceTriangles": 132,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "67201b8a562501f0c01d33dbe857cbb73bce69cc",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-mineral-jade-freight-hall-pier-lintel/README.md"
+    },
+    {
+      "name": "paired-tall-freight-hall-mineral-jade-pier-facings",
+      "category": "mineral-jade-freight-hall-pier-lintel",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-mineral-jade-freight-hall-pier-lintel/models/paired-tall-freight-hall-mineral-jade-pier-facings.glb",
+      "gitBlobSHA": "30eb6611d6f9eb44dce5c8b9e67f895b412e967b",
+      "bytes": 211864,
+      "indexedMeshTriangles": 264,
+      "sceneInstanceTriangles": 264,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "67201b8a562501f0c01d33dbe857cbb73bce69cc",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour91-generic-mineral-jade-freight-hall-pier-lintel/README.md"
     },
     {
       "name": "period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank",
