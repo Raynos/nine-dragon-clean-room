@@ -1,0 +1,2 @@
+# Four-pillared vermilion public hall structural base
+Independent architectural assembly in local metres: four broad panelled red shafts, four crossed beams with layered restrained joinery, and a square red support ledge with aged brass and muted jade mouldings. A warm lacquer/mineral material hierarchy rather than a flat red mass. Closed manifold components; six embedded independently generated procedural PBR materials. No city world placement, lanterns, windows, original source fixtures, gameplay routes or collision.

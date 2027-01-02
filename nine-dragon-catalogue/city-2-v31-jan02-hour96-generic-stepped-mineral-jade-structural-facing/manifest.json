@@ -1,0 +1,16 @@
+{
+  "file": "stepped-weathered-mineral-and-jade-structural-facing.glb",
+  "sha256": "57ee286d452e1e1600a282a711e3ecdd97853c387b977c80b854a55a1edb68aa",
+  "bytes": 228976,
+  "triangles": 816,
+  "closedPositiveComponents": 68,
+  "materials": [
+    "old-mineral",
+    "warm-mineral",
+    "repair-mineral",
+    "dark-jade",
+    "aged-bronze"
+  ],
+  "sourceNeutral": true,
+  "distinctDesignFamilies": 1
+}
