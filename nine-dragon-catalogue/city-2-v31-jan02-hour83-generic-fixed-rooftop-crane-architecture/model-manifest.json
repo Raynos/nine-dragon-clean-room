@@ -1,0 +1,13 @@
+[
+  {
+    "file": "weathered-fixed-cantilever-lifting-crane-structural-frame.glb",
+    "bytes": 1188008,
+    "triangles": 5786,
+    "sha256": "5a9bb47562d4a46c4cd0cfdaeb6c3aa1dfa2a95bf8747e063506cbaca990bcde",
+    "materials": [
+      "aged-lacquered-steel",
+      "gunmetal-joint-bands",
+      "worn-red-rolled-edges"
+    ]
+  }
+]

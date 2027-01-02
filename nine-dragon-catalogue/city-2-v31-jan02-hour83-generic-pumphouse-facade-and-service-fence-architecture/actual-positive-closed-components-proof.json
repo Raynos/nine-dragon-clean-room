@@ -1,0 +1,26 @@
+[
+  {
+    "file": "period-weathered-jade-ceramic-and-mineral-industrial-facade-dado.glb",
+    "sha256": "09a952c985bec0cdb9c59bc924bfacbc8a78a9de21eaaf50fdf94d4af4a4cb2a",
+    "exactConnectedWeldedClosedComponents": 5,
+    "minimumPositiveVolumeM3": 0.006181031353867456,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-nine-metre-reclaimed-painted-timber-boundary-screen.glb",
+    "sha256": "eedd7d984efa1c1a57d97295f323a9c53c0f66916764e2318b8a1e0018ca093f",
+    "exactConnectedWeldedClosedComponents": 45,
+    "minimumPositiveVolumeM3": 0.009002089415428844,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-capped-warm-mineral-utility-house-upper-facade-lining.glb",
+    "sha256": "59f96917b6f592baff1064f6930594aa20a5ed0d8fe7cd5f14c6a824c1e8f9ff",
+    "exactConnectedWeldedClosedComponents": 11,
+    "minimumPositiveVolumeM3": 0.0006180937804645474,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

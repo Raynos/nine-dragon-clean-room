@@ -1,0 +1,68 @@
+{
+  "scope": "Three independent generic local-metre industrial public architecture assemblies; source fit held separately.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "period-weathered-jade-ceramic-and-mineral-industrial-facade-dado.glb",
+      "sha256": "09a952c985bec0cdb9c59bc924bfacbc8a78a9de21eaaf50fdf94d4af4a4cb2a",
+      "triangles": 112,
+      "bytes": 148060,
+      "localBounds": [
+        [
+          -0.003000000026077032,
+          -0.0949999988079071,
+          -0.0949999988079071
+        ],
+        [
+          6.4029998779296875,
+          1.1970000267028809,
+          0.06400000303983688
+        ]
+      ],
+      "materials": 4,
+      "role": "pump-dado"
+    },
+    {
+      "file": "period-nine-metre-reclaimed-painted-timber-boundary-screen.glb",
+      "sha256": "eedd7d984efa1c1a57d97295f323a9c53c0f66916764e2318b8a1e0018ca093f",
+      "triangles": 2880,
+      "bytes": 420268,
+      "localBounds": [
+        [
+          0.010999999940395355,
+          0.03400000184774399,
+          -0.008999999612569809
+        ],
+        [
+          9.48900032043457,
+          2.811383008956909,
+          0.010999999940395355
+        ]
+      ],
+      "materials": 4,
+      "role": "fence-plank-bank"
+    },
+    {
+      "file": "period-capped-warm-mineral-utility-house-upper-facade-lining.glb",
+      "sha256": "59f96917b6f592baff1064f6930594aa20a5ed0d8fe7cd5f14c6a824c1e8f9ff",
+      "triangles": 132,
+      "bytes": 59192,
+      "localBounds": [
+        [
+          0.017999999225139618,
+          1.2050000429153442,
+          -0.03880000114440918
+        ],
+        [
+          8.20199966430664,
+          2.9619998931884766,
+          -0.03709999844431877
+        ]
+      ],
+      "materials": 2,
+      "role": "upper-pump-wall"
+    }
+  ],
+  "triangles": 3124,
+  "bytes": 627520
+}
