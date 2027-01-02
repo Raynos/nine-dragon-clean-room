@@ -1,0 +1,27 @@
+{
+  "scope": "Actual local top walk/landing surface horizontal triangle pair clipping. Distinct from approximate projected bounding boxes, rejects any positive coplanar overlap >2mm2.",
+  "models": [
+    {
+      "file": "long-covered-masonry-and-steel-civic-passage-bank.glb",
+      "actualHorizontalSurfaceTriangles": 406,
+      "actualCandidatePairIntersections": 235,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    },
+    {
+      "file": "four-column-bay-deep-elevated-mineral-platform.glb",
+      "actualHorizontalSurfaceTriangles": 1130,
+      "actualCandidatePairIntersections": 901,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    },
+    {
+      "file": "wide-annular-mineral-deck-with-open-center-and-layered-rims.glb",
+      "actualHorizontalSurfaceTriangles": 2560,
+      "actualCandidatePairIntersections": 4384,
+      "positiveAreaCoplanarOverlapCount": 0,
+      "failures": []
+    }
+  ],
+  "failureCount": 0
+}

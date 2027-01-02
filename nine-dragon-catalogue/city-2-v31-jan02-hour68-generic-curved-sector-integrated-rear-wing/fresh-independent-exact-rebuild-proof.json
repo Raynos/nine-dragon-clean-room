@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder, full actual binary and declared generic witness bytes compared.",
+  "allModelsExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+      "exactActualBinarySHA256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+      "bytes": 4057928,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+      "exactActualBinarySHA256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+      "bytes": 2582824,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

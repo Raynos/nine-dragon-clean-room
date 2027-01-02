@@ -1,0 +1,23 @@
+[
+  {
+    "file": "empty-open-thirty-five-cell-wooden-postal-cubby-carcass.glb",
+    "sha256": "e452ea7a7a13c7790746fc745816e272d2f7e2d007d159c48cec1f981d30688a",
+    "sameFacingPlaneCandidatePairs": 2108,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "paired-four-drawer-aged-metal-filing-cabinets-with-open-drawer.glb",
+    "sha256": "f4880ac6e020529b749d3c1099c64338237eb7245f4c8ba3928d3c8187249a31",
+    "sameFacingPlaneCandidatePairs": 3345,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "double-pedestal-wooden-office-desk-with-six-letter-cubbies.glb",
+    "sha256": "269b97692095cba277c95a1a2b19b26866792d5e2f602fc082163ea96207f01f",
+    "sameFacingPlaneCandidatePairs": 2527,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

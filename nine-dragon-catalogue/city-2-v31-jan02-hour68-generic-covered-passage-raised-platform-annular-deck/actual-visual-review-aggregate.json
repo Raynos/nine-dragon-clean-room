@@ -1,0 +1,174 @@
+{
+  "scope": "Actual generic binary CPU model visual review only; no source placement, native or gameplay.",
+  "models": [
+    {
+      "file": "long-covered-masonry-and-steel-civic-passage-bank.glb",
+      "sha256": "d68a3480616fb9fe95264ce502597fd00468cd9ec9236ac2b05b88f28a76e364",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 112946,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 17235,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 96116,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 72778,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 125967,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "four-column-bay-deep-elevated-mineral-platform.glb",
+      "sha256": "b77619a3744314ed06d2b80f02f4bb59d95be0e83fffe441ee7498b4dacc9c38",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 160053,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 24455,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 151671,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 72091,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 153246,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "wide-annular-mineral-deck-with-open-center-and-layered-rims.glb",
+      "sha256": "654d6091092bc98448e444b4d2df016178334f6618de191ef14bd7bf77d99dc3",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 47863,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 7280,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 54503,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 98401,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 46545,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanVisualInspection": "PASS actual exported five angles per model. Long covered passage apertures and ceiling structure coherent; high support platform has thick segmented mineral collars and color hierarchy; broad annular deck shows true hole, radial joints and layered exposed rims. Earlier versions withheld, no extra design count."
+}

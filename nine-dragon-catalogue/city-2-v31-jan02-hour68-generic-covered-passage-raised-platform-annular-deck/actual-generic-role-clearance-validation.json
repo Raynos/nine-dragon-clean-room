@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof; true full longitudinal and transverse open passage, high raised deck, same-material actual geometry and bearing joins, continuous radial deck and true clear central opening. No original placement or game collision/playability.",
+  "models": [
+    {
+      "file": "long-covered-masonry-and-steel-civic-passage-bank.glb",
+      "bearingTests": 33,
+      "roleTests": 320,
+      "closedVolumeContactTests": 56,
+      "exposedPlaneTests": 48,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "four-column-bay-deep-elevated-mineral-platform.glb",
+      "bearingTests": 24,
+      "roleTests": 495,
+      "closedVolumeContactTests": 336,
+      "exposedPlaneTests": 128,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "wide-annular-mineral-deck-with-open-center-and-layered-rims.glb",
+      "bearingTests": 256,
+      "roleTests": 960,
+      "closedVolumeContactTests": 64,
+      "exposedPlaneTests": 320,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 313,
+  "roleTests": 1775,
+  "closedVolumeContactTests": 456,
+  "exposedPlaneTests": 496,
+  "failureCount": 0
+}

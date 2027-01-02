@@ -1,0 +1,50 @@
+[
+  {
+    "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+    "sha256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+    "triangles": 50416,
+    "bytes": 4057928,
+    "materialPrimitives": 15,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.102702140808105,
+        0.0,
+        -5.713581085205078
+      ],
+      [
+        14.102702140808105,
+        48.939998626708984,
+        4.099999904632568
+      ]
+    ]
+  },
+  {
+    "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+    "sha256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+    "triangles": 28452,
+    "bytes": 2582824,
+    "materialPrimitives": 20,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.300000190734863,
+        0.0,
+        -6.949999809265137
+      ],
+      [
+        14.300000190734863,
+        40.7400016784668,
+        7.65500020980835
+      ]
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architectures in freely chosen local metres; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 18688,
+  "bytes": 2715008,
+  "models": [
+    {
+      "file": "long-covered-masonry-and-steel-civic-passage-bank.glb",
+      "sha256": "d68a3480616fb9fe95264ce502597fd00468cd9ec9236ac2b05b88f28a76e364",
+      "triangles": 2308,
+      "bytes": 629576,
+      "localBounds": [
+        [
+          -7.175000190734863,
+          -0.30000001192092896,
+          -16.649999618530273
+        ],
+        [
+          7.175000190734863,
+          6.980000019073486,
+          16.649999618530273
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "four-column-bay-deep-elevated-mineral-platform.glb",
+      "sha256": "b77619a3744314ed06d2b80f02f4bb59d95be0e83fffe441ee7498b4dacc9c38",
+      "triangles": 5436,
+      "bytes": 856248,
+      "localBounds": [
+        [
+          -11.270000457763672,
+          -0.30000001192092896,
+          -17.94499969482422
+        ],
+        [
+          11.270000457763672,
+          18.709999084472656,
+          17.94499969482422
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "wide-annular-mineral-deck-with-open-center-and-layered-rims.glb",
+      "sha256": "654d6091092bc98448e444b4d2df016178334f6618de191ef14bd7bf77d99dc3",
+      "triangles": 10944,
+      "bytes": 1229184,
+      "localBounds": [
+        [
+          -12.805827140808105,
+          -0.30000001192092896,
+          -12.805827140808105
+        ],
+        [
+          12.805827140808105,
+          1.7599999904632568,
+          12.805827140808105
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

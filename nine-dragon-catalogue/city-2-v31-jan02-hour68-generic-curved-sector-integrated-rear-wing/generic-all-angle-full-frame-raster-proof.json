@@ -1,0 +1,152 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allModelsAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+      "actualSHA256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 508236,
+          "internalRasterBoundsXY": [
+            441,
+            111,
+            998,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 406599,
+          "internalRasterBoundsXY": [
+            472,
+            108,
+            949,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 174528,
+          "internalRasterBoundsXY": [
+            614,
+            112,
+            853,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 422822,
+          "internalRasterBoundsXY": [
+            463,
+            120,
+            952,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 384985,
+          "internalRasterBoundsXY": [
+            444,
+            108,
+            977,
+            1087
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 384782,
+          "internalRasterBoundsXY": [
+            477,
+            124,
+            945,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+      "actualSHA256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 619238,
+          "internalRasterBoundsXY": [
+            384,
+            109,
+            1055,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 501615,
+          "internalRasterBoundsXY": [
+            390,
+            112,
+            1057,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 252400,
+          "internalRasterBoundsXY": [
+            510,
+            110,
+            940,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 521144,
+          "internalRasterBoundsXY": [
+            381,
+            137,
+            1065,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 419033,
+          "internalRasterBoundsXY": [
+            391,
+            119,
+            1056,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 453078,
+          "internalRasterBoundsXY": [
+            400,
+            151,
+            1046,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

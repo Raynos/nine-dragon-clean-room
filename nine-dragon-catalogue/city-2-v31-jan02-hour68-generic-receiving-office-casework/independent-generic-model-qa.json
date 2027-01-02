@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source placement or data.",
+  "models": [
+    {
+      "model": "empty-open-thirty-five-cell-wooden-postal-cubby-carcass.glb",
+      "designFamily": "empty-open-thirty-five-cell-wooden-postal-cubby-carcass",
+      "geometrySHA256": "a2fc478ee9c607ef9e4ff8b3a47168052d71c1ec1a0f88a475af74e6c6c3431e",
+      "actualLocalBounds": [
+        [
+          -0.5,
+          0.0,
+          -0.22499999403953552
+        ],
+        [
+          0.5,
+          1.7999999523162842,
+          0.22499999403953552
+        ]
+      ],
+      "triangles": 3328,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999828579731,
+      "minimumTriangleAreaM2": 2.933835595238561e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "e452ea7a7a13c7790746fc745816e272d2f7e2d007d159c48cec1f981d30688a"
+    },
+    {
+      "model": "paired-four-drawer-aged-metal-filing-cabinets-with-open-drawer.glb",
+      "designFamily": "paired-four-drawer-aged-metal-filing-cabinets-with-open-drawer",
+      "geometrySHA256": "570cef4dc1d5fc6cb8025f69263bdd0d3f2efd115d6da51c50affbbd2e631c9f",
+      "actualLocalBounds": [
+        [
+          -0.44999998807907104,
+          0.0,
+          -0.22499999403953552
+        ],
+        [
+          0.44999998807907104,
+          1.600000023841858,
+          0.28700000047683716
+        ]
+      ],
+      "triangles": 4800,
+      "materials": 7,
+      "embeddedImages": 14,
+      "minNormalFaceDot": 0.9999999817250598,
+      "minimumTriangleAreaM2": 1.2778466612615538e-07,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "f4880ac6e020529b749d3c1099c64338237eb7245f4c8ba3928d3c8187249a31"
+    },
+    {
+      "model": "double-pedestal-wooden-office-desk-with-six-letter-cubbies.glb",
+      "designFamily": "double-pedestal-wooden-office-desk-with-six-letter-cubbies",
+      "geometrySHA256": "7f91af44054b58dcfaaedc5ea9a6b309bd4bf34991316fba2f43c45b5b4545da",
+      "actualLocalBounds": [
+        [
+          -0.44999998807907104,
+          0.0,
+          -0.25
+        ],
+        [
+          0.44999998807907104,
+          0.8999999761581421,
+          0.3009999990463257
+        ]
+      ],
+      "triangles": 3584,
+      "materials": 7,
+      "embeddedImages": 14,
+      "minNormalFaceDot": 0.9999999828111485,
+      "minimumTriangleAreaM2": 6.601250789675151e-07,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "269b97692095cba277c95a1a2b19b26866792d5e2f602fc082163ea96207f01f"
+    }
+  ]
+}

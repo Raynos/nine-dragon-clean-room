@@ -1,0 +1,22 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+      "actualSHA256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+      "exactCandidatePairChecks": 28400,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+      "actualSHA256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+      "exactCandidatePairChecks": 12600,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+    "sha256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+    "components": 3344,
+    "componentClosedPositiveVolume": true,
+    "triangles": 50416,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -14.102702327111379,
+        0.0,
+        -5.71358126283738
+      ],
+      [
+        14.102702327111379,
+        48.93999999999999,
+        4.100000000000001
+      ]
+    ],
+    "bytes": 4057928,
+    "roles": {
+      "whole broad continuous curved wall bearing apron": 1,
+      "complete occupied mineral face with actual closed aperture cuts": 960,
+      "actual deeply recessed household aperture closure": 2016,
+      "real narrow projection concrete balcony bearing deck": 6,
+      "actual deep balcony underside bracket": 12,
+      "balcony upper handrail": 6,
+      "balcony lower rail": 6,
+      "balcony baluster": 24,
+      "balcony newel": 12,
+      "continuous thin ceramic weather band across occupied face": 32,
+      "actual closed narrow mineral side cheek return": 32,
+      "complete closed occupied facade cassette bottom plane": 16,
+      "complete closed occupied facade cassette upper plane": 16,
+      "continuous deep weathered building bay quoin": 32,
+      "entire continuous curved grade-floor and weather ledge": 4,
+      "deep continuous curved exterior water ledge fascia": 112,
+      "complete continuous curved upper crown roof platform": 1,
+      "closed upper mineral edge parapet": 28,
+      "closed inner roof coping": 28
+    }
+  },
+  {
+    "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+    "sha256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+    "components": 2011,
+    "componentClosedPositiveVolume": true,
+    "triangles": 28452,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -14.3,
+        0.0,
+        -6.95
+      ],
+      [
+        14.3,
+        40.739999999999995,
+        7.655
+      ]
+    ],
+    "bytes": 2582824,
+    "roles": {
+      "complete broad structural bearing and service base": 1,
+      "complete occupied mineral face with actual closed aperture cuts": 504,
+      "actual deeply recessed household aperture closure": 1008,
+      "continuous thin ceramic weather band across occupied face": 24,
+      "actual closed narrow mineral side cheek return": 24,
+      "complete closed occupied facade cassette bottom plane": 12,
+      "complete closed occupied facade cassette upper plane": 12,
+      "complete integrated long occupied wall bearing spandrel roof plate": 4,
+      "broad real exterior stone belt weather projection": 8,
+      "real narrow projection concrete balcony bearing deck": 2,
+      "actual deep balcony underside bracket": 4,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 15,
+      "balcony newel": 6,
+      "complete high long integrated weather roof terrace": 1,
+      "closed actual high weather roof parapet": 2,
+      "real underside projecting terrace iron bearing bracket": 10,
+      "separate real lower occupied room support deck": 3,
+      "continuous heavy opaque wall foot substrate": 3,
+      "genuine recessed rectilinear occupied front and rear wall ports": 70,
+      "actual framed deeply inset opaque window closure": 140,
+      "genuine closed side room walls with actual opening recesses": 40,
+      "separate opaque room-side glazing and sill": 70,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 3,
+      "actual separate lower occupied wing rain roof whole ceramic slope": 4,
+      "actual separate lower occupied wing rain roof exterior weathered soffit eave": 4,
+      "actual separate lower occupied wing rain roof closed triangular gable end cheek": 4,
+      "actual separate lower occupied wing rain roof long fitted ceramic ridge seam": 2,
+      "deep projecting weather eave with closed soffit": 3,
+      "short bearing iron bracket beneath hood": 6,
+      "distinct colored lintel hood edge": 3,
+      "actual independent lower occupied room floor bearing strut": 6,
+      "true flat roof at intermediate service room terrace": 1
+    }
+  }
+]

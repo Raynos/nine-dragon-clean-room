@@ -1,0 +1,37 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+      "actualSHA256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+      "localBoundsMetres": [
+        [
+          -14.102702327111379,
+          0.0,
+          -5.71358126283738
+        ],
+        [
+          14.102702327111379,
+          48.93999999999999,
+          4.100000000000001
+        ]
+      ]
+    },
+    {
+      "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+      "actualSHA256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+      "localBoundsMetres": [
+        [
+          -14.3,
+          0.0,
+          -6.95
+        ],
+        [
+          14.3,
+          40.739999999999995,
+          7.655
+        ]
+      ]
+    }
+  ]
+}

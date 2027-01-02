@@ -1,0 +1,60 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m, 52 degree 600px reference scale and internal 2x rasterization. Not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges.glb",
+      "actualSHA256": "670ddc7a1fe91abf32f5a848756f0cc59bf278a74e2bc5bd62a1233d1f6b8851",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 173525,
+          "pixelBoundsAtEquivalentViewportScale": [
+            156.0,
+            321.0
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19269,
+          "pixelBoundsAtEquivalentViewportScale": [
+            52.0,
+            107.0
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "broad-linear-occupied-rear-wall-wing-with-three-lower-projecting-rooms-and-deep-coherent-roof-terraces.glb",
+      "actualSHA256": "626973c7bdd7869c9c3fd9bbac584c2912b163caf1279513dfa10507d75eda47",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 169489,
+          "pixelBoundsAtEquivalentViewportScale": [
+            194.5,
+            285.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 18804,
+          "pixelBoundsAtEquivalentViewportScale": [
+            65.0,
+            95.0
+          ],
+          "distinctVisibleActualMaterials": 20,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}
