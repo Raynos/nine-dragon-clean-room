@@ -1,0 +1,293 @@
+[
+  {
+    "file": "mineral-ceramic-stepped-courtyard-home-and-trade-wings.glb",
+    "triangles": 18204,
+    "components": 1518,
+    "minimumPositiveVolume": 0.0024749999999998523,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 99,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.289999771118164,
+    "maxApertureDepth": 0.29000038146972706,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.008946078829467297,
+        "seamMeanY": 0.009068626910448074
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.009606480598449707,
+        "seamMeanY": 0.009449890814721584
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007577613927423954,
+        "seamMeanY": 0.007666121702641249
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0012935729464516044,
+        "seamMeanY": 0.001130174263380468
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0070329513400793076,
+        "seamMeanY": 0.00791802816092968
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007318899035453796,
+        "seamMeanY": 0.008632898330688477
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.006930827163159847,
+        "seamMeanY": 0.00892565306276083
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007250816561281681,
+        "seamMeanY": 0.007911219261586666
+      }
+    ],
+    "bytes": 1478636,
+    "sha256": "6ca9ae04141061dbfacb0424d71d7c75de9b7e2cb0b4fcd9e561aa4132e5a4c3"
+  },
+  {
+    "file": "shadowed-mixed-height-occupied-courtyard-perimeter-wing.glb",
+    "triangles": 21004,
+    "components": 1751,
+    "minimumPositiveVolume": 0.0024749999999999304,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 124,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999954223632607,
+    "maxApertureDepth": 0.29000053405761966,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.008946078829467297,
+        "seamMeanY": 0.009068626910448074
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.009606480598449707,
+        "seamMeanY": 0.009449890814721584
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007577613927423954,
+        "seamMeanY": 0.007666121702641249
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0012935729464516044,
+        "seamMeanY": 0.001130174263380468
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0070329513400793076,
+        "seamMeanY": 0.00791802816092968
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007318899035453796,
+        "seamMeanY": 0.008632898330688477
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.006930827163159847,
+        "seamMeanY": 0.00892565306276083
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007250816561281681,
+        "seamMeanY": 0.007911219261586666
+      }
+    ],
+    "bytes": 1692488,
+    "sha256": "2b6539e92a40470593c3abfd37d700acf529731f3506fea45213f185ae3ce717"
+  },
+  {
+    "file": "deep-craft-loft-clerestory-and-merchant-home-bodies.glb",
+    "triangles": 12240,
+    "components": 1021,
+    "minimumPositiveVolume": 0.0024749999999999777,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 67,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.2899993896484371,
+    "maxApertureDepth": 0.2900001525878909,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.008946078829467297,
+        "seamMeanY": 0.009068626910448074
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.009606480598449707,
+        "seamMeanY": 0.009449890814721584
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007577613927423954,
+        "seamMeanY": 0.007666121702641249
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0012935729464516044,
+        "seamMeanY": 0.001130174263380468
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0070329513400793076,
+        "seamMeanY": 0.00791802816092968
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007318899035453796,
+        "seamMeanY": 0.008632898330688477
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.006930827163159847,
+        "seamMeanY": 0.00892565306276083
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007250816561281681,
+        "seamMeanY": 0.007911219261586666
+      }
+    ],
+    "bytes": 1028688,
+    "sha256": "b7dff12256fc6c73a3e53b817f02f633e1adaf0c3ead7c7f53390379c93f9946"
+  }
+]

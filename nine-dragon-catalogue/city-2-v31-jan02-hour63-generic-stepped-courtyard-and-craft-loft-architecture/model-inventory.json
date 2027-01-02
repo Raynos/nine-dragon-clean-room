@@ -1,0 +1,62 @@
+[
+  {
+    "file": "mineral-ceramic-stepped-courtyard-home-and-trade-wings.glb",
+    "bytes": 1478636,
+    "sha256": "6ca9ae04141061dbfacb0424d71d7c75de9b7e2cb0b4fcd9e561aa4132e5a4c3",
+    "triangles": 18204,
+    "components": 1518,
+    "materialCount": 18,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.2199999988079071,
+        -1.0399999618530273
+      ],
+      [
+        21.040000915527344,
+        15.630000114440918,
+        8.729999542236328
+      ]
+    ]
+  },
+  {
+    "file": "shadowed-mixed-height-occupied-courtyard-perimeter-wing.glb",
+    "bytes": 1692488,
+    "sha256": "2b6539e92a40470593c3abfd37d700acf529731f3506fea45213f185ae3ce717",
+    "triangles": 21004,
+    "components": 1751,
+    "materialCount": 19,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.2199999988079071,
+        -0.7400000095367432
+      ],
+      [
+        22.260000228881836,
+        15.630000114440918,
+        14.979999542236328
+      ]
+    ]
+  },
+  {
+    "file": "deep-craft-loft-clerestory-and-merchant-home-bodies.glb",
+    "bytes": 1028688,
+    "sha256": "b7dff12256fc6c73a3e53b817f02f633e1adaf0c3ead7c7f53390379c93f9946",
+    "triangles": 12240,
+    "components": 1021,
+    "materialCount": 21,
+    "bounds": [
+      [
+        -0.1599999964237213,
+        -0.2199999988079071,
+        -1.0399999618530273
+      ],
+      [
+        23.559999465942383,
+        12.729999542236328,
+        8.729999542236328
+      ]
+    ]
+  }
+]

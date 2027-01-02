@@ -1,0 +1,17 @@
+{
+  "scope": "Canonical independently authored source-neutral geometry and local QA only. Static geometry not installed. No source owner or placement fit and no gameplay proof.",
+  "distinctNewFamilies": 3,
+  "canonicalTriangleTotal": 51448,
+  "canonicalGLBByteTotal": 4199812,
+  "verifiedPositiveClosedComponents": 4290,
+  "actualRecessedApertureRayTests": 290,
+  "broadSameFacingCoplanarOverlaps": 0,
+  "conservativeNearestAABBGapOver8mmCount": 0,
+  "explicitRoofComponents": 60,
+  "roofSameFacingPositiveAreaOverlapCount": 0,
+  "roofFootprintOrBearingFailures": 0,
+  "roofActualTriangleBearingWitnesses": 1500,
+  "freshIndependentGLBRebuilds": 3,
+  "independentBlenderExactImports": 3,
+  "actualCPUVisualViewsReviewed": 9
+}

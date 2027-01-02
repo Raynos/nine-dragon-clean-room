@@ -1,0 +1,20 @@
+[
+  {
+    "file": "deep-craft-loft-clerestory-and-merchant-home-bodies.glb",
+    "shippedSHA256": "b7dff12256fc6c73a3e53b817f02f633e1adaf0c3ead7c7f53390379c93f9946",
+    "independentRebuildSHA256": "b7dff12256fc6c73a3e53b817f02f633e1adaf0c3ead7c7f53390379c93f9946",
+    "exact": true
+  },
+  {
+    "file": "mineral-ceramic-stepped-courtyard-home-and-trade-wings.glb",
+    "shippedSHA256": "6ca9ae04141061dbfacb0424d71d7c75de9b7e2cb0b4fcd9e561aa4132e5a4c3",
+    "independentRebuildSHA256": "6ca9ae04141061dbfacb0424d71d7c75de9b7e2cb0b4fcd9e561aa4132e5a4c3",
+    "exact": true
+  },
+  {
+    "file": "shadowed-mixed-height-occupied-courtyard-perimeter-wing.glb",
+    "shippedSHA256": "2b6539e92a40470593c3abfd37d700acf529731f3506fea45213f185ae3ce717",
+    "independentRebuildSHA256": "2b6539e92a40470593c3abfd37d700acf529731f3506fea45213f185ae3ce717",
+    "exact": true
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "mineral-ceramic-stepped-courtyard-home-and-trade-wings.glb",
+    "components": 1518,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "shadowed-mixed-height-occupied-courtyard-perimeter-wing.glb",
+    "components": 1751,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "deep-craft-loft-clerestory-and-merchant-home-bodies.glb",
+    "components": 1021,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  }
+]
