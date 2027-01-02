@@ -1,0 +1,383 @@
+{
+  "scope": "Independent embedded periodic PBR maps.",
+  "materials": {
+    "ledge_dark_foot": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_mineral": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_cream_tile": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_pale_paving": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_web_green": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_old_steel": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_jade": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ledge_bronze": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "cut_living_rock": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "cut_strata": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "cut_masonry": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "cut_stone_old": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "cut_threshold": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_wet": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_cast": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_turn": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_light": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_deck": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_green": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_oxide": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "rail_arch_bearing": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    }
+  }
+}

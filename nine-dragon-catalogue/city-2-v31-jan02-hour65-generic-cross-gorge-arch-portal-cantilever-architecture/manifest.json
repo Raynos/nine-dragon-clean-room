@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static generic major structural assemblies, no original source fit, no functioning infrastructure.",
+  "distinctDesignFamilies": 3,
+  "triangles": 29748,
+  "bytes": 3212832,
+  "models": [
+    {
+      "file": "paired-cantilever-lookout-bays-and-underdeck-bearing-braces.glb",
+      "sha256": "6a057dbf4051fb205465c62b6d9f8950c55e2e0107451f14cea9bad4f6f61ae6",
+      "triangles": 8148,
+      "bytes": 892124,
+      "localBounds": [
+        [
+          -18.0,
+          -0.30000001192092896,
+          -5.53000020980835
+        ],
+        [
+          18.0,
+          10.925000190734863,
+          5.53000020980835
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "opposed-hewn-rock-rail-cut-and-rectangular-portal-frames.glb",
+      "sha256": "9c2e393c4d63d613c96d4c18616fb3c7108ab4521a3f5badb84d44c304b80436",
+      "triangles": 4800,
+      "bytes": 842636,
+      "localBounds": [
+        [
+          -19.0,
+          -0.30000001192092896,
+          -25.49882698059082
+        ],
+        [
+          19.0,
+          31.100000381469727,
+          25.438356399536133
+        ]
+      ],
+      "materials": 5
+    },
+    {
+      "file": "major-dual-level-crossing-and-open-spandrel-concrete-arch.glb",
+      "sha256": "ff7b406cc6029e31aab4ff7af8d5906814db3dbf7d4e928efe3082ceb9bd5220",
+      "triangles": 16800,
+      "bytes": 1478072,
+      "localBounds": [
+        [
+          -30.899999618530273,
+          -0.30000001192092896,
+          -5.449999809265137
+        ],
+        [
+          30.899999618530273,
+          37.17499923706055,
+          12.100000381469727
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Prior independent generic model oriented POSITION/NORMAL/TEXCOORD_0 full float32 triangle multiset exact after explicit signed-zero normalization, no source data. Material regrouping may change signed zero bits only; no geometric value drift.",
+  "oldSHA256": "ae5a5aec07318065fd302d1abbc0f0e7f23be6f890baa098d140cb0925ecdbe7",
+  "newSHA256": "9c2e393c4d63d613c96d4c18616fb3c7108ab4521a3f5badb84d44c304b80436",
+  "exactGeometryTriangles": 4800,
+  "signedZeroOnlyRawPayloadDifferenceTriangles": 89,
+  "oldGeometryMissing": 0,
+  "newGeometryAdded": 0,
+  "actualColorMultisetChanged": true
+}

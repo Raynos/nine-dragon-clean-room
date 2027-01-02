@@ -1,0 +1,37 @@
+{
+  "scope": "Actual original-neutral architecture closed local geometry, independently measured bearing/support volumes, true rock void, open arch and separate deck planes. Not source fit or functional engineering.",
+  "models": [
+    {
+      "file": "paired-cantilever-lookout-bays-and-underdeck-bearing-braces.glb",
+      "bearingTests": 6,
+      "roleTests": 370,
+      "closedVolumeContactTests": 35,
+      "exposedPlaneTests": 168,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "opposed-hewn-rock-rail-cut-and-rectangular-portal-frames.glb",
+      "bearingTests": 10,
+      "roleTests": 208,
+      "closedVolumeContactTests": 8,
+      "exposedPlaneTests": 31,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "major-dual-level-crossing-and-open-spandrel-concrete-arch.glb",
+      "bearingTests": 30,
+      "roleTests": 550,
+      "closedVolumeContactTests": 56,
+      "exposedPlaneTests": 210,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 46,
+  "roleTests": 1128,
+  "closedVolumeContactTests": 99,
+  "exposedPlaneTests": 409,
+  "failureCount": 0
+}

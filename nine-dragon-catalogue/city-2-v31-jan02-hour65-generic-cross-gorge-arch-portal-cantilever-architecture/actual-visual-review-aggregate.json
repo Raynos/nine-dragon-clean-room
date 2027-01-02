@@ -1,0 +1,189 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "paired-cantilever-lookout-bays-and-underdeck-bearing-braces.glb",
+      "sha256": "6a057dbf4051fb205465c62b6d9f8950c55e2e0107451f14cea9bad4f6f61ae6",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 43186,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 6590,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 48113,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 52067,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 48805,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "opposed-hewn-rock-rail-cut-and-rectangular-portal-frames.glb",
+      "sha256": "9c2e393c4d63d613c96d4c18616fb3c7108ab4521a3f5badb84d44c304b80436",
+      "views": [
+        {
+          "view": "VALLEY INTERIOR NEAR",
+          "visiblePixels": 104308,
+          "cameraLook": [
+            1.0,
+            0.18,
+            0.42
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 15908,
+          "cameraLook": [
+            1.0,
+            0.18,
+            0.42
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "OPPOSITE VALLEY/REAR",
+          "visiblePixels": 105063,
+          "cameraLook": [
+            -1,
+            0.25,
+            -0.42
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 36083,
+          "cameraLook": [
+            0.22,
+            1,
+            0.18
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "LOW PORTAL APPROACH",
+          "visiblePixels": 122700,
+          "cameraLook": [
+            1,
+            -0.16,
+            0.65
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "major-dual-level-crossing-and-open-spandrel-concrete-arch.glb",
+      "sha256": "ff7b406cc6029e31aab4ff7af8d5906814db3dbf7d4e928efe3082ceb9bd5220",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 89875,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "IDENTICAL ANGLE FAR",
+          "visiblePixels": 13787,
+          "cameraLook": [
+            0.28,
+            0.15,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 99142,
+          "cameraLook": [
+            0.43,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 54498,
+          "cameraLook": [
+            0.19,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "UNDERSIDE",
+          "visiblePixels": 97385,
+          "cameraLook": [
+            0.35,
+            -0.27,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "additionalAlignedPortalView": {
+    "scope": "Full actual GLB, parallel exact alignment along the paired protected clearance direction, no geometry filtering or clipped roof.",
+    "sha256": "9c2e393c4d63d613c96d4c18616fb3c7108ab4521a3f5badb84d44c304b80436",
+    "look": [
+      0,
+      0,
+      1
+    ],
+    "visiblePixels": 367362
+  },
+  "visualReview": "PASS",
+  "actualReviewObservations": [
+    "True continuous center walking deck, larger side lookout plates, open underlying triangular brace seats, genuine tiled upper finish.",
+    "Two hewn local rock faces with continuous coherent weathered mineral pigment, true dressed rectangular aperture on both faces, separately verified full clear aligned tunnel sight.",
+    "Two independently supported major crossing grades: open-spandrel monumental upper concrete arch, lower red inclined steel-bearing deck, clear central arch void, no inferred functional or load connection between grades."
+  ]
+}
