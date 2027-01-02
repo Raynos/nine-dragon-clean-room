@@ -1,0 +1,11 @@
+# Three major independent vertical city architectures
+
+Three original static generic visual architectural model families in freely chosen local metres (+Y up), without original source geometry, copied asset, actual source fit, engineering certification or installation.
+
+* Six-grade double-arched mineral bearing gallery: two genuine open semicircular masonry apertures per storey with individual mineral voussoirs, ceramic plinth, fired-brick accent and continuous protected local grade decks; deeply articulated solid back and side relief, full roof cap. The separate levels are not asserted to connect to any other route, and no original room occupation is asserted.
+* Eight-flight external switchback: two lanes of actual alternating flights, 128 solid stair treads and nine local landings, separately supported open steel frames, external cross bracing, mineral backing spine and colored material bands. No assumed connection to a wider city route.
+* Five-tier cantilever bearing and occupied façade bank: a deep mineral bearing spine, fixed horizontal and raking steel supports, five differently projecting local housing envelope tiers with true recessed opaque framed window faces and varied warm brick, sage and ochre facing, separately seated corrugated eave roofs, actual open narrow outer gallery. Static architecture shell, not gameplay or fully furnished occupancy.
+
+All three GLBs embed independently authored repeat-safe 128px PBR base-color, normal and packed ORM material textures. Reproduction Python 3 with NumPy/Pillow: create_models.py, verify_models.py, verify_art_roles.py, verify_route_planes.py. Actual exported geometry verification covers exact bytes and local bounds, finite UVs/normals/indices and even geometric edge pairing, actual positive common-point closed material contacts, true local aperture and circulation clearance, exposed surface checks and no positive horizontal coplanar triangle overlap over 2mm². This is not global nonintersecting-manifold, engineering, collision or gameplay certification. Fifteen actual local CPU embedded-PBR model views inspected; review pictures private. Earlier held iterations retained independently, not counted as additional models.
+
+Canonical: 3 independent architecture design families, 29,356 triangles and 4,012,384 GLB bytes.

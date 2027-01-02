@@ -1,0 +1,174 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "six-grade-double-arched-mineral-bearing-gallery.glb",
+      "sha256": "93df7f070fb19a470b4226f260291e06ac7abedde54d0ff009e16e89915928c6",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 81482,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 12360,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 80501,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 65554,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 80782,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "eight-flight-external-switchback-and-weathered-mineral-backwall.glb",
+      "sha256": "4ede08a8e16d761086bbb25e00daba27dd7382cc4b1162ec3670ef57e5f3c9f9",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 63467,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 9608,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 60353,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 61052,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 64183,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "five-tier-cantilever-bearing-and-occupied-facade-bank.glb",
+      "sha256": "3363aa06f1e56bd76b0fbc2c31408abcf983b64561f0a1d268be7ec4d3f31189",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 64940,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 9893,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 63805,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 64668,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 65126,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanReview": "Actual near/far/rear/top/lower views all fifteen inspected: complete six-grade double-arch gallery with true open apertures and solid coherent rear mineral relief; open eight-flight exterior switchback and supported weathered rear wall; five distinct stacked colored enclosed façade tiers with distinct glazed opaque front windows, support brackets, roof/eaves and actual shallow open outer galleries. Earlier roof-cap and corner overlap holds corrected physically; review pictures remain private."
+}

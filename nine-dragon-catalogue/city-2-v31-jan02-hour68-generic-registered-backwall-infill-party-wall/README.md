@@ -1,0 +1,11 @@
+# Three occupied exterior architecture systems
+
+Three independently authored source-neutral local-coordinate GLBs with physically modeled recesses, roof profiles and coherent weathered material articulation. These are generic local model concepts only, not source placement or runtime geometry.
+
+1. **Tall thin occupied wall and high crown terrace.** A thin occupied architectural volume with two substantial stacked groups of real front, back and narrow side window openings. Separate layups of masonry, weathered plaster, ceramic belt courses and mineral corner quoins support a complete projecting high roof terrace with actual iron underside brackets and continuous external guards.
+2. **Interleaved projecting room bank.** Independent narrow occupied room bodies at differing heights, alternating roof planes and footprints, real separate bearing floors, braces and rear carriers. Two vertical local columns leave a genuine clear middle passage; individual occupied side/back faces remain exposed rather than an invented opaque wall.
+3. **Paired oblique occupied party-wall court.** Two independent angled groups of lower and upper occupied rooms, with actual separate deeper tall side and rear occupied shelter walls, each with independently modeled true recessed aperture closures. A genuine open middle court and stepped lower/upper roof silhouettes remain clear; the tall walls are physically independent of the recessed occupied bodies.
+
+Every model includes source-neutral embedded base-colour, normal and roughness/metallic/occlusion materials, actual closed component construction, independent local dimensions and full angle render inspection. Generic original art only: no copied world geometry, collision or structural engineering certificate, actual game fit, source installation or live gameplay claim.
+
+The separate verification receipts cover decoded actual GLB binary structure, local physical aperture and void witnesses, closed roof/deck projection union, all-orientation positive coplanar overlap tests, conservative actual welded-component AABB gap checks, embedded repeat seams, exact fresh regeneration, and isolated actual six-angle and calibrated 100m/300m distance-equivalent appearance.

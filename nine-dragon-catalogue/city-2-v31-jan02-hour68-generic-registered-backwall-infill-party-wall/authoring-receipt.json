@@ -1,0 +1,133 @@
+[
+  {
+    "file": "tall-thin-double-sided-registered-occupied-wall-bank-with-deep-crowned-terrace.glb",
+    "sha256": "0b6652419a0ff300e2215f0f761d4b25809feb0a0a0a4c03c227578cc3567088",
+    "components": 1135,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16580,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -9.9,
+        0.0,
+        -4.425000000000001
+      ],
+      [
+        9.9,
+        34.550000000000004,
+        4.425000000000001
+      ]
+    ],
+    "bytes": 1630936,
+    "roles": {
+      "complete deep mineral base of tall dense occupied wall": 1,
+      "continuous heavy opaque wall foot substrate": 2,
+      "genuine recessed rectilinear occupied front and rear wall ports": 260,
+      "actual framed deeply inset opaque window closure": 560,
+      "genuine closed side room walls with actual opening recesses": 80,
+      "separate opaque room-side glazing and sill": 140,
+      "broad weathered floor separation spandrel": 8,
+      "complete continuous closed upper occupied floor plate": 2,
+      "entire intermediate bearing transfer spandrel": 1,
+      "full height mineral end edge quoin bearing pilaster": 4,
+      "long restrained stained mineral service edge pier": 4,
+      "deep exterior finished occupied wall belt course": 8,
+      "entire heavy closed high terrace platform over occupied wall": 1,
+      "deep projecting terrace edge colored architectural fascia": 2,
+      "actual iron high terrace diagonal bearing bracket": 10,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 36,
+      "balcony newel": 8
+    }
+  },
+  {
+    "file": "vertically-interleaved-narrow-projecting-occupied-room-cassettes-with-exposed-support-and-side-weather-roofs.glb",
+    "sha256": "57f2647373cf10d0779b0ae2186b267a0b6f2d449990d5aa96bdaa46b4e5705a",
+    "components": 768,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11392,
+    "materialPrimitives": 21,
+    "bounds": [
+      [
+        -7.2,
+        0.0,
+        -3.625
+      ],
+      [
+        7.2,
+        24.825000000000003,
+        5.59
+      ]
+    ],
+    "bytes": 1292908,
+    "roles": {
+      "complete broad occupied room cassette bearing plinth": 1,
+      "tall separate rear mineral occupied room bearing spine": 2,
+      "tall outer iron occupied room load-transfer upright": 2,
+      "actual whole individual projecting occupied floor deck": 7,
+      "actual diagonal underbearing to rear service spine": 14,
+      "independent short rear floor bearing head": 14,
+      "continuous heavy opaque wall foot substrate": 7,
+      "genuine recessed rectilinear occupied front and rear wall ports": 140,
+      "actual framed deeply inset opaque window closure": 280,
+      "broad weathered floor separation spandrel": 14,
+      "genuine closed side room walls with actual opening recesses": 80,
+      "separate opaque room-side glazing and sill": 140,
+      "complete continuous closed upper occupied floor plate": 7,
+      "individual occupied room weathered roof whole ceramic slope": 8,
+      "individual occupied room weathered roof exterior weathered soffit eave": 8,
+      "individual occupied room weathered roof closed triangular gable end cheek": 8,
+      "individual occupied room weathered roof long fitted ceramic ridge seam": 4,
+      "real separate rear room support brace": 14,
+      "deep projecting weather eave with closed soffit": 3,
+      "short bearing iron bracket beneath hood": 6,
+      "distinct colored lintel hood edge": 3,
+      "separate deep narrow support spandrel bridging rear spine": 6
+    }
+  },
+  {
+    "file": "paired-oblique-occupied-room-wings-with-deep-tall-party-wall-shelters-and-open-roof-terrace-court.glb",
+    "sha256": "8b9b79f06e1b6713551c0db1d80f28efd24c5993122e1ebe7c3e6e92e51cddfe",
+    "components": 955,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13452,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -13.5,
+        0.0,
+        -9.1
+      ],
+      [
+        13.5,
+        17.384999999999998,
+        8.700000000000001
+      ]
+    ],
+    "bytes": 1439660,
+    "roles": {
+      "broad closed shared offset party-wall court lower foundation": 1,
+      "deep registered rear occupied wall course with actual aperture cutouts": 44,
+      "actual recessed rear service wall pane": 84,
+      "high exterior side occupied wall actual aperture-bearing cheek": 44,
+      "actual side shelter wall recessed pane": 84,
+      "broad old structural mineral party-wall belt": 8,
+      "continuous heavy opaque wall foot substrate": 5,
+      "genuine recessed rectilinear occupied front and rear wall ports": 150,
+      "actual framed deeply inset opaque window closure": 308,
+      "genuine closed side room walls with actual opening recesses": 72,
+      "separate opaque room-side glazing and sill": 126,
+      "broad weathered floor separation spandrel": 10,
+      "complete continuous closed upper occupied floor plate": 5,
+      "complete occupied chamber first floor extending into side court": 2,
+      "real layered upper building rain roof whole ceramic slope": 2,
+      "real layered upper building rain roof exterior weathered soffit eave": 2,
+      "real layered upper building rain roof closed triangular gable end cheek": 2,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 1,
+      "closed entire high long rear shelter party-wall top coping": 2,
+      "closed true upper flank wall coping": 2,
+      "complete broad open upper occupied weather terrace": 1
+    }
+  }
+]

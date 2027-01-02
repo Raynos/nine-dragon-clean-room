@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof; true arch apertures, bearing connections, open gallery floors, continuous switchback stairs, closed opaque window faces and roof planes. Not engineering, original placement, game collision or playability.",
+  "models": [
+    {
+      "file": "six-grade-double-arched-mineral-bearing-gallery.glb",
+      "bearingTests": 55,
+      "roleTests": 1131,
+      "closedVolumeContactTests": 132,
+      "exposedPlaneTests": 363,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "eight-flight-external-switchback-and-weathered-mineral-backwall.glb",
+      "bearingTests": 14,
+      "roleTests": 1648,
+      "closedVolumeContactTests": 232,
+      "exposedPlaneTests": 708,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "five-tier-cantilever-bearing-and-occupied-facade-bank.glb",
+      "bearingTests": 33,
+      "roleTests": 512,
+      "closedVolumeContactTests": 53,
+      "exposedPlaneTests": 219,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 102,
+  "roleTests": 3291,
+  "closedVolumeContactTests": 417,
+  "exposedPlaneTests": 1290,
+  "failureCount": 0
+}

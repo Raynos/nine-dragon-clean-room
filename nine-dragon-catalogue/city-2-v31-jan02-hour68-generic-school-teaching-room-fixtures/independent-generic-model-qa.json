@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source placement or data.",
+  "models": [
+    {
+      "model": "open-mortised-teak-side-teaching-table-with-lower-brace.glb",
+      "designFamily": "open-mortised-teak-side-teaching-table-with-lower-brace",
+      "geometrySHA256": "975daba15b3feff304130c7415e48dee079f20e93eddc101bca34ce259c3581d",
+      "actualLocalBounds": [
+        [
+          -0.23800000548362732,
+          0.019999999552965164,
+          -0.7200000286102295
+        ],
+        [
+          0.23800000548362732,
+          0.8259999752044678,
+          0.7200000286102295
+        ]
+      ],
+      "triangles": 1280,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999714487815,
+      "minimumTriangleAreaM2": 4.694168990242272e-06,
+      "maximumUnitNormalError": 2.853428426874416e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "754eb16c6680c3173050483052c2498685c94007e214deed93074214be1267c0"
+    },
+    {
+      "model": "ink-painted-side-teaching-cabinet-with-teak-top-and-drawer.glb",
+      "designFamily": "ink-painted-side-teaching-cabinet-with-teak-top-and-drawer",
+      "geometrySHA256": "d22a66fe0c7026d2f09db28edea54c91170d9643a878528b0edc09c1071cc994",
+      "actualLocalBounds": [
+        [
+          -0.23800000548362732,
+          0.019999999552965164,
+          -0.7200000286102295
+        ],
+        [
+          0.23800000548362732,
+          0.8259999752044678,
+          0.7200000286102295
+        ]
+      ],
+      "triangles": 2000,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.9999999714487815,
+      "minimumTriangleAreaM2": 2.044812417283215e-06,
+      "maximumUnitNormalError": 2.853428426874416e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "e98de232aaee6e63eefbd537bebc1c380c077f8aec72b17bde966dd73e05e820"
+    },
+    {
+      "model": "wide-timber-framed-slate-teaching-board-with-writing-tray.glb",
+      "designFamily": "wide-timber-framed-slate-teaching-board-with-writing-tray",
+      "geometrySHA256": "4aadc2a5e4cfc15a05e9f6b37e4a1e4c432d7c87a0eb59ea98af84af89f6d0b7",
+      "actualLocalBounds": [
+        [
+          -1.2599999904632568,
+          -0.0689999982714653,
+          -0.02199999988079071
+        ],
+        [
+          1.2599999904632568,
+          0.9440000057220459,
+          0.1469999998807907
+        ]
+      ],
+      "triangles": 912,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.9999999808772483,
+      "minimumTriangleAreaM2": 6.600651312990257e-07,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "30c2d87ec90b1e157f6dc58980eef89521ffa226cf9c2afac117bed2cb3753da"
+    }
+  ]
+}

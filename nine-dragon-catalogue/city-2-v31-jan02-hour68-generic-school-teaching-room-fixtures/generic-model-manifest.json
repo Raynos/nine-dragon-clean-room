@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored source-neutral generic teaching room scenery model families. No source geometry, notes, or placement.",
+  "models": [
+    {
+      "file": "open-mortised-teak-side-teaching-table-with-lower-brace.glb",
+      "sha256": "754eb16c6680c3173050483052c2498685c94007e214deed93074214be1267c0",
+      "triangles": 1280,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.23800000548362732,
+          0.019999999552965164,
+          -0.7200000286102295
+        ],
+        [
+          0.23800000548362732,
+          0.8259999752044678,
+          0.7200000286102295
+        ]
+      ],
+      "bytes": 287132,
+      "designFamily": "open-mortised-teak-side-teaching-table-with-lower-brace"
+    },
+    {
+      "file": "ink-painted-side-teaching-cabinet-with-teak-top-and-drawer.glb",
+      "sha256": "e98de232aaee6e63eefbd537bebc1c380c077f8aec72b17bde966dd73e05e820",
+      "triangles": 2000,
+      "materials": 6,
+      "localBounds": [
+        [
+          -0.23800000548362732,
+          0.019999999552965164,
+          -0.7200000286102295
+        ],
+        [
+          0.23800000548362732,
+          0.8259999752044678,
+          0.7200000286102295
+        ]
+      ],
+      "bytes": 388440,
+      "designFamily": "ink-painted-side-teaching-cabinet-with-teak-top-and-drawer"
+    },
+    {
+      "file": "wide-timber-framed-slate-teaching-board-with-writing-tray.glb",
+      "sha256": "30c2d87ec90b1e157f6dc58980eef89521ffa226cf9c2afac117bed2cb3753da",
+      "triangles": 912,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.2599999904632568,
+          -0.0689999982714653,
+          -0.02199999988079071
+        ],
+        [
+          1.2599999904632568,
+          0.9440000057220459,
+          0.1469999998807907
+        ]
+      ],
+      "bytes": 254432,
+      "designFamily": "wide-timber-framed-slate-teaching-board-with-writing-tray"
+    }
+  ]
+}

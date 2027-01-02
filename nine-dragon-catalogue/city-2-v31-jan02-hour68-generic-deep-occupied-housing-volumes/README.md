@@ -1,0 +1,10 @@
+# Deep occupied housing volume systems
+
+Four independently authored architectural model families, each an actual 3D occupied-shell building-volume kit with complete side and rear walls, supported-looking intermediate floor plates, roof volume, real unfilled window and entrance apertures. They are not source-fitted or placed assets, interiors, safety-engineered structures, or gameplay captures. Closed positive-volume components are individually validated; assemblies intentionally contain apertures.
+
+- **Overlooking scale house:** three separate, full-depth occupied structures with unequal roof heights, tall central mass showing free exposed upper side windows above two lower neighbors. Adjacent sides are opaque below the roofline, not false windows into adjoining masses. Distinct warm smudged brick, dark copper weathered mineral and petrol/jade ceramic.
+- **Deep occupied wing and shallow annex:** a substantially deep longitudinal housing volume with real exposed side window cadence and steel slab edge detailing alongside a much shallower complete separate volume. Actual four-sided walls, roof and real openings rather than a planar backdrop.
+- **Low deep transverse house:** wide and very deep two-storey volume with deep enveloping masonry, multiple actual entry/opening cuts, and physically built low folded roof slopes, closed gable end bearing and an actual continuous internal bearing spine over a full floor plate. Subtle aged dark roofing over mixed warm and cool masonry patches.
+- **Compact tall setback roof home:** tall complete deep four-sided occupied volume, stepped roof and smaller upper inhabited volume, varying warm oxidized and dark mineral wall tones, local recessed true windows.
+
+All four GLBs contain original embedded 192×192 PBR albedo, normal and ORM maps. QA records actual mesh checks and local aperture intersections, and conservatively independent local mass AABB separation for grouped models. No original world source, IDs, placement coordinates, original textures or original role data appears in these public asset files. Model-only local views are privately reviewed and not source-native screenshots.

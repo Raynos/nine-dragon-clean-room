@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architectures in freely chosen local dimensions; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 29356,
+  "bytes": 4012384,
+  "models": [
+    {
+      "file": "six-grade-double-arched-mineral-bearing-gallery.glb",
+      "sha256": "93df7f070fb19a470b4226f260291e06ac7abedde54d0ff009e16e89915928c6",
+      "triangles": 14580,
+      "bytes": 1510208,
+      "localBounds": [
+        [
+          -7.340000152587891,
+          -0.30000001192092896,
+          -4.215000152587891
+        ],
+        [
+          7.340000152587891,
+          27.239999771118164,
+          4.204999923706055
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "eight-flight-external-switchback-and-weathered-mineral-backwall.glb",
+      "sha256": "4ede08a8e16d761086bbb25e00daba27dd7382cc4b1162ec3670ef57e5f3c9f9",
+      "triangles": 8020,
+      "bytes": 1222808,
+      "localBounds": [
+        [
+          -6.090000152587891,
+          -0.30000001192092896,
+          -5.079999923706055
+        ],
+        [
+          6.090000152587891,
+          25.44499969482422,
+          3.309999942779541
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "five-tier-cantilever-bearing-and-occupied-facade-bank.glb",
+      "sha256": "3363aa06f1e56bd76b0fbc2c31408abcf983b64561f0a1d268be7ec4d3f31189",
+      "triangles": 6756,
+      "bytes": 1279368,
+      "localBounds": [
+        [
+          -6.099999904632568,
+          -0.30000001192092896,
+          -3.680000066757202
+        ],
+        [
+          6.099999904632568,
+          28.100000381469727,
+          4.440000057220459
+        ]
+      ],
+      "materials": 14
+    }
+  ]
+}
