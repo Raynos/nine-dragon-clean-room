@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -19.200000000000003,
+          0.0,
+          -7.5
+        ],
+        [
+          19.0,
+          61.53,
+          7.9350000000000005
+        ]
+      ]
+    },
+    {
+      "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -17.040969000583353,
+          0.0,
+          9.511955295359671
+        ],
+        [
+          17.040969000583353,
+          42.855000000000004,
+          25.0
+        ]
+      ]
+    },
+    {
+      "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -10.0,
+          0.0,
+          -8.0
+        ],
+        [
+          10.0,
+          66.49000000000001,
+          8.0
+        ]
+      ]
+    },
+    {
+      "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -27.590429390942518,
+          0.0,
+          25.02538764598993
+        ],
+        [
+          27.590429390942518,
+          20.13,
+          46.157954112430836
+        ]
+      ]
+    },
+    {
+      "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -18.92258782243973,
+          0.0,
+          12.5589744885564
+        ],
+        [
+          18.92258782243973,
+          39.93,
+          29.200000000000003
+        ]
+      ]
+    }
+  ]
+}

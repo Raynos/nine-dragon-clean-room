@@ -1,0 +1,3518 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+      "actualSHA256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+      "roofFootprintTests": [
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -10.0,
+            -0.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.78,
+            12.08
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 52.6,
+          "mode": "flat",
+          "expectedAreaM2": 214.78240000000002,
+          "actualUnionCoverageM2": 214.7824,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -11.35,
+            0.35
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.55,
+            8.45
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 61.1,
+          "mode": "flat",
+          "expectedAreaM2": 97.5975,
+          "actualUnionCoverageM2": 97.59749999999995,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            10.0,
+            1.15
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            9.780000000000001,
+            10.780000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 45.5,
+          "mode": "flat",
+          "expectedAreaM2": 105.42840000000002,
+          "actualUnionCoverageM2": 105.4284,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            10.6,
+            1.5999999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.526000000000002,
+            7.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 59.699999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 56.746040000000015,
+          "actualUnionCoverageM2": 56.74603999999999,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+      "actualSHA256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+      "roofFootprintTests": [
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -12.033992313156064,
+            14.655193889600866
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -10.112966709674318,
+            16.04118397325811
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -8.03413164305738,
+            17.176856746125523
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.26306125773947,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -5.829926639235419,
+            18.04449041441811
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739475,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -3.5347475800776307,
+            18.63054584492975
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739471,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            -1.184409967159663,
+            18.925877838678623
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            1.184409967159663,
+            18.925877838678623
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739471,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            3.5347475800776307,
+            18.63054584492975
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            5.829926639235419,
+            18.04449041441811
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.26306125773947,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            8.03413164305738,
+            17.176856746125523
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.26306125773947,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            10.112966709674318,
+            16.04118397325811
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous broad radial mounting foot apron",
+          "localCenter": [
+            12.033992313156064,
+            14.655193889600866
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            9.959999999999999,
+            1.3316326563995458
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.7,
+          "mode": "flat",
+          "expectedAreaM2": 13.263061257739475,
+          "actualUnionCoverageM2": 13.263061257739473,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -12.81620181351121,
+            15.607781492424923
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -10.770309545803148,
+            17.083860931519887
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119866,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -8.55635019985611,
+            18.293352434623685
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119864,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -6.208871870785722,
+            19.21738229135529
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119867,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -3.764506172782677,
+            19.841531324850184
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -1.261396615025041,
+            20.156059898192737
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119867,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            1.261396615025041,
+            20.156059898192737
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            3.764506172782677,
+            19.841531324850184
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            6.208871870785722,
+            19.21738229135529
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            8.55635019985611,
+            18.293352434623685
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.44292796211987,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            10.770309545803148,
+            17.083860931519887
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119871,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            12.81620181351121,
+            15.607781492424923
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            7.826899999999999,
+            1.5897645251785346
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.989999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 12.442927962119871,
+          "actualUnionCoverageM2": 12.442927962119862,
+          "uncoveredAreaM2": 8.881784197001252e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -12.80986813334639,
+            15.600068232483027
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -10.764986931745424,
+            17.075418203112907
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -8.552121709517658,
+            18.28431198370467
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -6.205803488344018,
+            19.207885191137173
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -3.7626457793194774,
+            19.831725774405484
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.65374180943499,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -1.260773241358115,
+            20.146098909856587
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.65374180943499,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            1.260773241358115,
+            20.146098909856587
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.65374180943499,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            3.7626457793194774,
+            19.831725774405484
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434992,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            6.205803488344018,
+            19.207885191137173
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.65374180943499,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            8.552121709517658,
+            18.28431198370467
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434992,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            10.764986931745424,
+            17.075418203112907
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434994,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            12.80986813334639,
+            15.600068232483027
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            7.146299999999999,
+            1.630737837683136
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 17.189999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 11.653741809434994,
+          "actualUnionCoverageM2": 11.653741809434992,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -12.803534453181571,
+            15.592354972541132
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -10.759664317687701,
+            17.06697547470593
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -8.547893219179208,
+            18.275271532785656
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.808782783768851,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -6.202735105902316,
+            19.198388090919057
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.808782783768851,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -3.760785385856279,
+            19.821920223960785
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -1.2601498676911889,
+            20.13613792152044
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            1.2601498676911889,
+            20.13613792152044
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.808782783768851,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            3.760785385856279,
+            19.821920223960785
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            6.202735105902316,
+            19.198388090919057
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            8.547893219179208,
+            18.275271532785656
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            10.759664317687701,
+            17.06697547470593
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.808782783768848,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            12.803534453181571,
+            15.592354972541132
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            6.465699999999999,
+            1.6717111501877373
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 25.389999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 10.808782783768851,
+          "actualUnionCoverageM2": 10.80878278376885,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -12.797200773016751,
+            15.584641712599236
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121446,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -10.754341703629978,
+            17.05853274629895
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.90805088512145,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -8.543664728840755,
+            18.266231081866643
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -6.199666723460612,
+            19.18889099070094
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -3.75892499239308,
+            19.81211467351608
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121444,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -1.2595264940242625,
+            20.126176933184293
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121444,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            1.2595264940242625,
+            20.126176933184293
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            3.75892499239308,
+            19.81211467351608
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            6.199666723460612,
+            19.18889099070094
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121444,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            8.543664728840755,
+            18.266231081866643
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            10.754341703629978,
+            17.05853274629895
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            12.797200773016751,
+            15.584641712599236
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            5.785099999999999,
+            1.712684462692339
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 33.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 9.90805088512145,
+          "actualUnionCoverageM2": 9.908050885121447,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -12.790867092851933,
+            15.576928452657341
+          ],
+          "localAngleRad": 2.2582963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -10.749019089572254,
+            17.050090017891975
+          ],
+          "localAngleRad": 2.1332963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -8.539436238502304,
+            18.25719063094763
+          ],
+          "localAngleRad": 2.0082963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -6.19659834101891,
+            19.179393890482828
+          ],
+          "localAngleRad": 1.8832963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.95154611349278,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -3.7570645989298814,
+            19.802309123071385
+          ],
+          "localAngleRad": 1.7582963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            -1.2589031203573364,
+            20.116215944848147
+          ],
+          "localAngleRad": 1.6332963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.95154611349278,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            1.2589031203573364,
+            20.116215944848147
+          ],
+          "localAngleRad": 1.5082963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            3.7570645989298814,
+            19.802309123071385
+          ],
+          "localAngleRad": 1.3832963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            6.19659834101891,
+            19.179393890482828
+          ],
+          "localAngleRad": 1.2582963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            8.539436238502304,
+            18.25719063094763
+          ],
+          "localAngleRad": 1.1332963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            10.749019089572254,
+            17.050090017891975
+          ],
+          "localAngleRad": 1.0082963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.951546113492778,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete curved upper gallery floor and roof deck",
+          "localCenter": [
+            12.790867092851933,
+            15.576928452657341
+          ],
+          "localAngleRad": 0.8832963267948966,
+          "closedInteriorFootprint": [
+            5.104499999999999,
+            1.7536577751969404
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 41.79,
+          "mode": "flat",
+          "expectedAreaM2": 8.95154611349278,
+          "actualUnionCoverageM2": 8.95154611349278,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+      "actualSHA256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+      "roofFootprintTests": [
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.889999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            1.3,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            10.23,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.19,
+          "mode": "flat",
+          "expectedAreaM2": 83.6814,
+          "actualUnionCoverageM2": 83.68139999999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.09,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -1.1,
+            0.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.280000000000001,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.389999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 92.27040000000001,
+          "actualUnionCoverageM2": 92.27039999999997,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 23.29,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 30.490000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -1.1,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.280000000000001,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 29.79,
+          "mode": "flat",
+          "expectedAreaM2": 92.27040000000001,
+          "actualUnionCoverageM2": 92.27039999999998,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 37.690000000000005,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            1.3,
+            0.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            10.23,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 36.99,
+          "mode": "flat",
+          "expectedAreaM2": 83.6814,
+          "actualUnionCoverageM2": 83.68139999999995,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 44.89,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 52.09,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            1.3,
+            -0.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            10.23,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 51.39,
+          "mode": "flat",
+          "expectedAreaM2": 83.6814,
+          "actualUnionCoverageM2": 83.68139999999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 59.29,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -1.1,
+            0.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.280000000000001,
+            8.18
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 58.589999999999996,
+          "mode": "flat",
+          "expectedAreaM2": 92.27040000000001,
+          "actualUnionCoverageM2": 92.27039999999997,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "whole continuous floor plate and roof bearing deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.42,
+            13.32
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 66.49000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 232.03440000000003,
+          "actualUnionCoverageM2": 232.03440000000003,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+      "actualSHA256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+      "roofFootprintTests": [
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -21.746602225093895,
+            31.96952430486271
+          ],
+          "localAngleRad": 2.16812966012823,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286706,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -18.942716879339855,
+            33.70665616528639
+          ],
+          "localAngleRad": 2.0827963267948966,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.18250567094672
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286667,
+          "actualUnionCoverageM2": 27.172195603286667,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -16.00097856045474,
+            35.198492549021665
+          ],
+          "localAngleRad": 1.9974629934615633,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286703,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -12.942795357680197,
+            36.43417682540499
+          ],
+          "localAngleRad": 1.91212966012823,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.1825056709467217
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286692,
+          "actualUnionCoverageM2": 27.17219560328668,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -9.790422771616651,
+            37.40471647491365
+          ],
+          "localAngleRad": 1.8267963267948966,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.1825056709467217
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286692,
+          "actualUnionCoverageM2": 27.172195603286685,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -6.566801752929935,
+            38.10304853096905
+          ],
+          "localAngleRad": 1.7414629934615633,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286706,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -3.295391752790879,
+            38.52409097968834
+          ],
+          "localAngleRad": 1.6561296601282298,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.18250567094672
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286667,
+          "actualUnionCoverageM2": 27.172195603286664,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            -2.1463264356663525e-15,
+            38.66477974352972
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286706,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            3.2953917527908767,
+            38.52409097968834
+          ],
+          "localAngleRad": 1.4854629934615633,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.1721956032867,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            6.5668017529299325,
+            38.10304853096905
+          ],
+          "localAngleRad": 1.40012966012823,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.18250567094672
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286667,
+          "actualUnionCoverageM2": 27.172195603286667,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            9.79042277161665,
+            37.40471647491365
+          ],
+          "localAngleRad": 1.3147963267948966,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286703,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            12.942795357680195,
+            36.43417682540499
+          ],
+          "localAngleRad": 1.2294629934615633,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.182505670946723
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286706,
+          "actualUnionCoverageM2": 27.172195603286703,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            16.00097856045474,
+            35.198492549021665
+          ],
+          "localAngleRad": 1.1441296601282298,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.18250567094672
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286667,
+          "actualUnionCoverageM2": 27.172195603286657,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            18.94271687933985,
+            33.7066561652864
+          ],
+          "localAngleRad": 1.0587963267948965,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.18250567094672
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.172195603286667,
+          "actualUnionCoverageM2": 27.172195603286667,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous curved local stone mounting shelf",
+          "localCenter": [
+            21.746602225093895,
+            31.96952430486271
+          ],
+          "localAngleRad": 0.9734629934615633,
+          "closedInteriorFootprint": [
+            12.450000000000003,
+            2.1825056709467257
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.65,
+          "mode": "flat",
+          "expectedAreaM2": 27.17219560328674,
+          "actualUnionCoverageM2": 27.172195603286738,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -18.84364172968023,
+            33.687937995126
+          ],
+          "localAngleRad": 0.51,
+          "closedInteriorFootprint": [
+            6.66,
+            10.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.499999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 70.4628,
+          "actualUnionCoverageM2": 70.46279999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -17.94051382294685,
+            32.07336065598136
+          ],
+          "localAngleRad": 0.51,
+          "closedInteriorFootprint": [
+            5.99,
+            5.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.2,
+          "mode": "flat",
+          "expectedAreaM2": 32.226200000000006,
+          "actualUnionCoverageM2": 32.2262,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -21.58719785716217,
+            38.592762128095124
+          ],
+          "localAngleRad": 0.51,
+          "closedInteriorFootprint": [
+            3.1,
+            2.88
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.089999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 8.927999999999999,
+          "actualUnionCoverageM2": 8.927999999999997,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -9.736672773286994,
+            37.35180321357902
+          ],
+          "localAngleRad": 0.255,
+          "closedInteriorFootprint": [
+            6.66,
+            10.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.450000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 70.4628,
+          "actualUnionCoverageM2": 70.46279999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -9.270018767313395,
+            35.56162611655515
+          ],
+          "localAngleRad": 0.255,
+          "closedInteriorFootprint": [
+            5.99,
+            5.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.15,
+          "mode": "flat",
+          "expectedAreaM2": 32.226200000000006,
+          "actualUnionCoverageM2": 32.22619999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            38.6
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.66,
+            10.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 70.4628,
+          "actualUnionCoverageM2": 70.46279999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            36.75
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.99,
+            5.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.7,
+          "mode": "flat",
+          "expectedAreaM2": 32.226200000000006,
+          "actualUnionCoverageM2": 32.226199999999984,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            44.22
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            3.1,
+            2.88
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.59,
+          "mode": "flat",
+          "expectedAreaM2": 8.927999999999999,
+          "actualUnionCoverageM2": 8.927999999999997,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            9.736672773286994,
+            37.35180321357902
+          ],
+          "localAngleRad": -0.255,
+          "closedInteriorFootprint": [
+            6.66,
+            10.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.450000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 70.4628,
+          "actualUnionCoverageM2": 70.46279999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            9.270018767313395,
+            35.56162611655515
+          ],
+          "localAngleRad": -0.255,
+          "closedInteriorFootprint": [
+            5.99,
+            5.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.15,
+          "mode": "flat",
+          "expectedAreaM2": 32.226200000000006,
+          "actualUnionCoverageM2": 32.2262,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            18.84364172968023,
+            33.687937995126
+          ],
+          "localAngleRad": -0.51,
+          "closedInteriorFootprint": [
+            6.66,
+            10.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 10.249999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 70.4628,
+          "actualUnionCoverageM2": 70.46279999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            17.94051382294685,
+            32.07336065598136
+          ],
+          "localAngleRad": -0.51,
+          "closedInteriorFootprint": [
+            5.99,
+            5.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.95,
+          "mode": "flat",
+          "expectedAreaM2": 32.226200000000006,
+          "actualUnionCoverageM2": 32.226199999999984,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            21.58719785716217,
+            38.592762128095124
+          ],
+          "localAngleRad": -0.51,
+          "closedInteriorFootprint": [
+            3.1,
+            2.88
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.839999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 8.927999999999999,
+          "actualUnionCoverageM2": 8.927999999999995,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+      "actualSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+      "roofFootprintTests": [
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -11.905844425612269,
+            18.64309105198461
+          ],
+          "localAngleRad": 2.13912966012823,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575508
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.10587249111664,
+          "actualUnionCoverageM2": 14.105872491116639,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -9.91931078557644,
+            19.77172852834618
+          ],
+          "localAngleRad": 2.0357963267948964,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116624,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -7.826955161525962,
+            20.68943567038341
+          ],
+          "localAngleRad": 1.9324629934615634,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.33819111005755
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116633,
+          "actualUnionCoverageM2": 14.10587249111663,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -5.651099388937866,
+            21.386422121425955
+          ],
+          "localAngleRad": 1.8291296601282299,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.33819111005755
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116633,
+          "actualUnionCoverageM2": 14.105872491116632,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -3.414956106246656,
+            21.85525223491781
+          ],
+          "localAngleRad": 1.7257963267948966,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116624,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            -1.1423811159199257,
+            22.09092439997613
+          ],
+          "localAngleRad": 1.6224629934615633,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575508
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.10587249111664,
+          "actualUnionCoverageM2": 14.105872491116639,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            1.1423811159199257,
+            22.09092439997613
+          ],
+          "localAngleRad": 1.5191296601282298,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575508
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.10587249111664,
+          "actualUnionCoverageM2": 14.105872491116637,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            3.414956106246656,
+            21.85525223491781
+          ],
+          "localAngleRad": 1.4157963267948965,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116626,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            5.651099388937866,
+            21.386422121425955
+          ],
+          "localAngleRad": 1.3124629934615633,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116624,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            7.8269551615259605,
+            20.68943567038341
+          ],
+          "localAngleRad": 1.20912966012823,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116628,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            9.91931078557644,
+            19.77172852834618
+          ],
+          "localAngleRad": 1.1057963267948967,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575523
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116656,
+          "actualUnionCoverageM2": 14.105872491116653,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous whole local curved pressure mounting ledge",
+          "localCenter": [
+            11.905844425612269,
+            18.64309105198461
+          ],
+          "localAngleRad": 1.0024629934615632,
+          "closedInteriorFootprint": [
+            10.540999999999999,
+            1.3381911100575494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.91,
+          "mode": "flat",
+          "expectedAreaM2": 14.105872491116626,
+          "actualUnionCoverageM2": 14.105872491116624,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 2.13912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 2.0357963267948964,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -7.818121126354941,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.9324629934615634,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.8291296601282299,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798786,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.7257963267948966,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.6224629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.5191296601282298,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.4157963267948965,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.3124629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            7.818121126354939,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.20912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798777,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 1.1057963267948967,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219592004
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798808,
+          "actualUnionCoverageM2": 12.894648614798806,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 1.0024629934615632,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 2.13912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 2.0357963267948964,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -7.818121126354941,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.9324629934615634,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.8291296601282299,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798786,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.7257963267948966,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.6224629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.5191296601282298,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.4157963267948965,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.3124629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            7.818121126354939,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.20912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798777,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 1.1057963267948967,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219592004
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798808,
+          "actualUnionCoverageM2": 12.894648614798806,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 1.0024629934615632,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 20.950000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 2.13912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 2.0357963267948964,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -7.818121126354941,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.9324629934615634,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798783,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.8291296601282299,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591982
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798786,
+          "actualUnionCoverageM2": 12.894648614798786,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.7257963267948966,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            -1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.6224629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            1.1410917467145987,
+            22.0659910767256
+          ],
+          "localAngleRad": 1.5191296601282298,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.405947621959199
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798795,
+          "actualUnionCoverageM2": 12.894648614798793,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            3.4111017539822694,
+            21.8305849073389
+          ],
+          "localAngleRad": 1.4157963267948965,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798776,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            5.644721172923265,
+            21.36228394747401
+          ],
+          "localAngleRad": 1.3124629934615633,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            7.818121126354939,
+            20.666084162854762
+          ],
+          "localAngleRad": 1.20912966012823,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798777,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            9.908115175208975,
+            19.749412807659564
+          ],
+          "localAngleRad": 1.1057963267948967,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219592004
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.894648614798808,
+          "actualUnionCoverageM2": 12.894648614798806,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete broad curved supporting terrace compression tie",
+          "localCenter": [
+            11.892406677953566,
+            18.622049188494785
+          ],
+          "localAngleRad": 1.0024629934615632,
+          "closedInteriorFootprint": [
+            9.1715,
+            1.4059476219591975
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 30.95,
+          "mode": "flat",
+          "expectedAreaM2": 12.89464861479878,
+          "actualUnionCoverageM2": 12.894648614798779,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -12.339263799674717,
+            20.58500835273178
+          ],
+          "localAngleRad": 0.54,
+          "closedInteriorFootprint": [
+            5.7,
+            6.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.5,
+          "mode": "flat",
+          "expectedAreaM2": 38.646,
+          "actualUnionCoverageM2": 38.64599999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -4.2967097622197805,
+            23.612248626914916
+          ],
+          "localAngleRad": 0.18,
+          "closedInteriorFootprint": [
+            5.7,
+            6.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.5,
+          "mode": "flat",
+          "expectedAreaM2": 38.646,
+          "actualUnionCoverageM2": 38.64599999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            4.296709762219781,
+            23.612248626914916
+          ],
+          "localAngleRad": -0.18000000000000005,
+          "closedInteriorFootprint": [
+            5.7,
+            6.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.5,
+          "mode": "flat",
+          "expectedAreaM2": 38.646,
+          "actualUnionCoverageM2": 38.646,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            12.339263799674717,
+            20.58500835273178
+          ],
+          "localAngleRad": -0.54,
+          "closedInteriorFootprint": [
+            5.7,
+            6.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.5,
+          "mode": "flat",
+          "expectedAreaM2": 38.646,
+          "actualUnionCoverageM2": 38.645999999999994,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -13.733451817571193,
+            18.206785764263
+          ],
+          "localAngleRad": 2.2170463267948968,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545619
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.75120896771648,
+          "actualUnionCoverageM2": 16.75120896771648,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -11.504378994443124,
+            19.691216586171993
+          ],
+          "localAngleRad": 2.0995463267948966,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.75120896771646,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -9.116656494652872,
+            20.904098187910975
+          ],
+          "localAngleRad": 1.9820463267948965,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.587897677354561
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716472,
+          "actualUnionCoverageM2": 16.751208967716472,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -6.603211901926044,
+            21.828704479871945
+          ],
+          "localAngleRad": 1.8645463267948965,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.587897677354561
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716472,
+          "actualUnionCoverageM2": 16.751208967716465,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -3.998706554535407,
+            22.452284796475276
+          ],
+          "localAngleRad": 1.7470463267948966,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.75120896771646,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            -1.339057552519826,
+            22.766239732603164
+          ],
+          "localAngleRad": 1.6295463267948966,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545619
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.75120896771648,
+          "actualUnionCoverageM2": 16.75120896771648,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            1.339057552519826,
+            22.766239732603164
+          ],
+          "localAngleRad": 1.5120463267948965,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545619
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.75120896771648,
+          "actualUnionCoverageM2": 16.751208967716476,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            3.998706554535407,
+            22.452284796475276
+          ],
+          "localAngleRad": 1.3945463267948965,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.751208967716465,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            6.603211901926044,
+            21.828704479871945
+          ],
+          "localAngleRad": 1.2770463267948966,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.751208967716458,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            9.116656494652869,
+            20.90409818791098
+          ],
+          "localAngleRad": 1.1595463267948967,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.751208967716458,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            11.504378994443124,
+            19.691216586171993
+          ],
+          "localAngleRad": 1.0420463267948965,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545634
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716497,
+          "actualUnionCoverageM2": 16.751208967716497,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "entire broad curved underlying upper structural roof and floor ledge",
+          "localCenter": [
+            13.733451817571193,
+            18.206785764263
+          ],
+          "localAngleRad": 0.9245463267948966,
+          "closedInteriorFootprint": [
+            10.5493,
+            1.5878976773545603
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 31.22,
+          "mode": "flat",
+          "expectedAreaM2": 16.751208967716465,
+          "actualUnionCoverageM2": 16.75120896771646,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

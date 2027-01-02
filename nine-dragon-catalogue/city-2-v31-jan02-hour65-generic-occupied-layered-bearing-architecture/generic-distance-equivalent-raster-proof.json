@@ -1,0 +1,141 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent of 100m and 300m, using 52\u00b0 600px reference full viewport scale and internal 2x rasterization. First-hit samples and actual visible materials, not native game lens, occlusion, performance or replacement. Ground shadow excluded.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+      "actualSHA256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 307032,
+          "pixelBoundsAtEquivalentViewportScale": [
+            246.5,
+            413.5
+          ],
+          "distinctVisibleActualMaterials": 16,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 34127,
+          "pixelBoundsAtEquivalentViewportScale": [
+            82.0,
+            138.0
+          ],
+          "distinctVisibleActualMaterials": 16,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+      "actualSHA256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 132592,
+          "pixelBoundsAtEquivalentViewportScale": [
+            178.0,
+            286.0
+          ],
+          "distinctVisibleActualMaterials": 9,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 14784,
+          "pixelBoundsAtEquivalentViewportScale": [
+            59.5,
+            95.0
+          ],
+          "distinctVisibleActualMaterials": 9,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+      "actualSHA256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 189986,
+          "pixelBoundsAtEquivalentViewportScale": [
+            156.0,
+            431.5
+          ],
+          "distinctVisibleActualMaterials": 14,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 21158,
+          "pixelBoundsAtEquivalentViewportScale": [
+            52.0,
+            144.0
+          ],
+          "distinctVisibleActualMaterials": 14,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+      "actualSHA256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 121358,
+          "pixelBoundsAtEquivalentViewportScale": [
+            288.5,
+            152.0
+          ],
+          "distinctVisibleActualMaterials": 17,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 13504,
+          "pixelBoundsAtEquivalentViewportScale": [
+            96.0,
+            50.5
+          ],
+          "distinctVisibleActualMaterials": 17,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+      "actualSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 160825,
+          "pixelBoundsAtEquivalentViewportScale": [
+            198.0,
+            273.5
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 17866,
+          "pixelBoundsAtEquivalentViewportScale": [
+            66.0,
+            91.0
+          ],
+          "distinctVisibleActualMaterials": 15,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

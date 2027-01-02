@@ -1,0 +1,208 @@
+[
+  {
+    "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+    "sha256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+    "components": 2409,
+    "componentClosedPositiveVolume": true,
+    "triangles": 33980,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -19.200000000000003,
+        0.0,
+        -7.5
+      ],
+      [
+        19.0,
+        61.53,
+        7.9350000000000005
+      ]
+    ],
+    "bytes": 2885076,
+    "roles": {
+      "continuous common local mounting foundation": 1,
+      "deep heavy individual structural base plinth": 2,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 430,
+      "actual framed deeply inset opaque window closure": 882,
+      "genuine closed side room walls with actual opening recesses": 334,
+      "separate opaque room-side glazing and sill": 658,
+      "broad weathered floor separation spandrel": 20,
+      "real narrow projecting occupied exterior service balcony": 4,
+      "real diagonal metal balcony bearing brace": 8,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 28,
+      "balcony newel": 8,
+      "complete continuous closed upper occupied floor plate": 4,
+      "long roof weather coping": 8,
+      "side roof weather coping": 8,
+      "crown occupied upper room retaining plinth": 2
+    }
+  },
+  {
+    "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+    "sha256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+    "components": 668,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11792,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -17.040969000583353,
+        0.0,
+        9.511955295359671
+      ],
+      [
+        17.040969000583353,
+        42.855000000000004,
+        25.0
+      ]
+    ],
+    "bytes": 1180296,
+    "roles": {
+      "continuous broad radial mounting foot apron": 12,
+      "separate tall cast arch-bearing outer pier": 50,
+      "actual projecting stone arch pier base": 50,
+      "true spring line mineral capital": 50,
+      "individual actual voussoir arch structural ring segment": 300,
+      "solid upper key bearing slab connection": 25,
+      "separate inner column aligned below gallery deck": 25,
+      "actual continuous red-brown curved floor slab deep fascia": 60,
+      "actual complete curved upper gallery floor and roof deck": 60,
+      "continuous curved upper terrace iron rail": 12,
+      "lower safety rail": 12,
+      "individual seated upper guard post": 12
+    }
+  },
+  {
+    "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+    "sha256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+    "components": 750,
+    "componentClosedPositiveVolume": true,
+    "triangles": 15240,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -10.0,
+        0.0,
+        -8.0
+      ],
+      [
+        10.0,
+        66.49000000000001,
+        8.0
+      ]
+    ],
+    "bytes": 1463988,
+    "roles": {
+      "common solid dark masonry foundation": 1,
+      "individual heavy anchored steel foot pedestal": 4,
+      "continuous actual heavy external vertical iron main frame column": 36,
+      "bolted stepped external structural column splice cap": 36,
+      "whole continuous floor plate and roof bearing deck": 9,
+      "deep full-width iron perimeter closed web": 18,
+      "long structural perimeter top iron flange": 18,
+      "real steel external local vertical web ribs": 108,
+      "short side deck bearing steel joist web": 18,
+      "actual full outer side wind bracing steel member": 12,
+      "massive attached corner side steel girder footing plate": 36,
+      "structural interior occupied room-bearing slab": 6,
+      "actual first interior room deck foundation stanchion": 4,
+      "continuous heavy opaque wall foot substrate": 6,
+      "genuine recessed rectilinear occupied front and rear wall ports": 84,
+      "actual framed deeply inset opaque window closure": 168,
+      "broad weathered floor separation spandrel": 12,
+      "genuine closed side room walls with actual opening recesses": 48,
+      "separate opaque room-side glazing and sill": 84,
+      "complete continuous closed upper occupied floor plate": 6,
+      "long roof weather coping": 12,
+      "side roof weather coping": 12,
+      "independent central open floor heel supporting deck": 12
+    }
+  },
+  {
+    "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+    "sha256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+    "components": 1742,
+    "componentClosedPositiveVolume": true,
+    "triangles": 26072,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -27.590429390942518,
+        0.0,
+        25.02538764598993
+      ],
+      [
+        27.590429390942518,
+        20.13,
+        46.157954112430836
+      ]
+    ],
+    "bytes": 2268336,
+    "roles": {
+      "continuous curved local stone mounting shelf": 15,
+      "broad individual cast shelf foundation mass": 5,
+      "continuous heavy opaque wall foot substrate": 13,
+      "genuine recessed rectilinear occupied front and rear wall ports": 276,
+      "actual framed deeply inset opaque window closure": 546,
+      "genuine closed side room walls with actual opening recesses": 246,
+      "separate opaque room-side glazing and sill": 476,
+      "broad weathered floor separation spandrel": 26,
+      "complete continuous closed upper occupied floor plate": 13,
+      "long roof weather coping": 26,
+      "side roof weather coping": 26,
+      "upper terrace offset rear floor pad": 5,
+      "actual projected independent forward room substrate slab": 3,
+      "actual deep angled lower pocket bracket seated into older wall": 6,
+      "balcony upper handrail": 10,
+      "balcony lower rail": 10,
+      "balcony baluster": 20,
+      "balcony newel": 20
+    }
+  },
+  {
+    "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+    "sha256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+    "components": 869,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13436,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -18.92258782243973,
+        0.0,
+        12.5589744885564
+      ],
+      [
+        18.92258782243973,
+        39.93,
+        29.200000000000003
+      ]
+    ],
+    "bytes": 1365644,
+    "roles": {
+      "continuous whole local curved pressure mounting ledge": 12,
+      "continuous thick original-role opaque inner masonry pressure wall": 13,
+      "each massive recessed gallery pier and deep mineral cheek": 24,
+      "actual massive arch base damp plinth": 24,
+      "individual actual voussoir arch structural ring segment": 144,
+      "keystone and spandrel pressure connection": 12,
+      "interior recessed occupied backwall plane": 12,
+      "recessed broad horizontal service lintel": 12,
+      "independently modeled dark closed service leaf at rear of actual recess": 24,
+      "complete broad curved supporting terrace compression tie": 36,
+      "continuous heavy opaque wall foot substrate": 4,
+      "genuine recessed rectilinear occupied front and rear wall ports": 112,
+      "actual framed deeply inset opaque window closure": 224,
+      "genuine closed side room walls with actual opening recesses": 64,
+      "separate opaque room-side glazing and sill": 112,
+      "broad weathered floor separation spandrel": 8,
+      "complete continuous closed upper occupied floor plate": 4,
+      "long roof weather coping": 8,
+      "side roof weather coping": 8,
+      "entire broad curved underlying upper structural roof and floor ledge": 12
+    }
+  }
+]

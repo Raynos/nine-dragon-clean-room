@@ -1,0 +1,47 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate. Final strict nearest-gap threshold 0.0005 metres; actual measured maximum zero on all five.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+      "actualSHA256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+      "positionWeldedActualMeshComponentCount": 1649,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+      "actualSHA256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+      "positionWeldedActualMeshComponentCount": 267,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+      "actualSHA256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+      "positionWeldedActualMeshComponentCount": 592,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+      "actualSHA256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+      "positionWeldedActualMeshComponentCount": 1219,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+      "actualSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+      "positionWeldedActualMeshComponentCount": 498,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ],
+  "finalStrictNearestGapThresholdMetres": 0.0005
+}

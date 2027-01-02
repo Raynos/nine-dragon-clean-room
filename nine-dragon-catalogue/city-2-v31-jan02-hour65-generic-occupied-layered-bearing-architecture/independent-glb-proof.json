@@ -1,0 +1,122 @@
+[
+  {
+    "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+    "sha256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+    "triangles": 33980,
+    "bytes": 2885076,
+    "materialPrimitives": 16,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.200000762939453,
+        0.0,
+        -7.5
+      ],
+      [
+        19.0,
+        61.529998779296875,
+        7.934999942779541
+      ]
+    ]
+  },
+  {
+    "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+    "sha256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+    "triangles": 11792,
+    "bytes": 1180296,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -17.040969848632812,
+        0.0,
+        9.511955261230469
+      ],
+      [
+        17.040969848632812,
+        42.85499954223633,
+        25.0
+      ]
+    ]
+  },
+  {
+    "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+    "sha256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+    "triangles": 15240,
+    "bytes": 1463988,
+    "materialPrimitives": 15,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.0,
+        0.0,
+        -8.0
+      ],
+      [
+        10.0,
+        66.48999786376953,
+        8.0
+      ]
+    ]
+  },
+  {
+    "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+    "sha256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+    "triangles": 26072,
+    "bytes": 2268336,
+    "materialPrimitives": 17,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -27.590429306030273,
+        0.0,
+        25.025386810302734
+      ],
+      [
+        27.590429306030273,
+        20.1299991607666,
+        46.157955169677734
+      ]
+    ]
+  },
+  {
+    "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+    "sha256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+    "triangles": 13436,
+    "bytes": 1365644,
+    "materialPrimitives": 15,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -18.922588348388672,
+        0.0,
+        12.558974266052246
+      ],
+      [
+        18.922588348388672,
+        39.93000030517578,
+        29.200000762939453
+      ]
+    ]
+  }
+]

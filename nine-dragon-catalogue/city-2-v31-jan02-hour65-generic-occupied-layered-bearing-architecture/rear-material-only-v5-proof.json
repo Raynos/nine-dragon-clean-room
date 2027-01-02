@@ -1,0 +1,32 @@
+{
+  "scope": "Exact source-neutral rear solid backing weathered tint. Only eligible RGB vertex bytes of one preexisting blue slate primitive change, everything else including all actual triangle geometry, topology, material roles, alpha and image data remains exactly the same.",
+  "model": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+  "changedVertexRGBRows": 312,
+  "changedRGBBytes": 936,
+  "allOtherWholeGLBBytesExact": true,
+  "actualPriorSHA256": "f7a3ff25c79ea135e20ebe755a01338c715e7c810d49cbff53d741dc213b5ef5",
+  "actualCandidateSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+  "actualRGBZones": {
+    "lowerDampRGBMeanBefore": [
+      216.92307692307693,
+      215.1153846153846,
+      211.25
+    ],
+    "lowerDampRGBMeanAfter": [
+      125.96153846153847,
+      154.8653846153846,
+      131.03846153846155
+    ],
+    "upperWeatheredRGBMeanBefore": [
+      208.76923076923077,
+      207.15384615384616,
+      203.46153846153845
+    ],
+    "upperWeatheredRGBMeanAfter": [
+      252.32692307692307,
+      142.84615384615384,
+      97.76923076923077
+    ],
+    "eligiblePositions": 312
+  }
+}

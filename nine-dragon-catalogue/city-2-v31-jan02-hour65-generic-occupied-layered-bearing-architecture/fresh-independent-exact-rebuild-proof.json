@@ -1,0 +1,42 @@
+{
+  "scope": "Four source-neutral whole files unchanged from V4 exact independent fresh generation; V5 revised fifth independently freshly exported and exact whole-file byte reproduction after scoped rear vertex-RGB post-process. No source data.",
+  "allFiveExact": true,
+  "totalGLBBytes": 9163340,
+  "models": [
+    {
+      "file": "asymmetric-broad-and-narrow-occupied-slab-envelope-pair-with-separate-upper-room-crowns.glb",
+      "canonicalSHA256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+      "independentFreshSHA256": "91d70851ab29b3d6cc2499ef8c3e6fb1e53721686cc1d4f2901c28b02aa25e61",
+      "bytes": 2885076,
+      "bitwiseExact": true
+    },
+    {
+      "file": "deep-curved-occupied-recess-and-solid-backwall-bank-with-two-storey-monumental-masonry-arches.glb",
+      "canonicalSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+      "independentFreshSHA256": "fbbfc53d4011dedfab3a0d054cc7c6037aa83d1e1d969e301eb288e3d3fb5c44",
+      "bytes": 1365644,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-curving-occupied-shelf-bays-with-staggered-roofs-and-forward-upper-room-pockets.glb",
+      "canonicalSHA256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+      "independentFreshSHA256": "1549505aa2a037437c39134d6069130b76a831d74df6b67226cd52e52d83d764",
+      "bytes": 2268336,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-tier-open-radial-pier-and-arched-bearing-gallery-with-continuous-curved-deck-caps.glb",
+      "canonicalSHA256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+      "independentFreshSHA256": "e2dd2d5ae26744a6ee61aea2890caddaf308cde647e4eef375d25f5076fbd510",
+      "bytes": 1180296,
+      "bitwiseExact": true
+    },
+    {
+      "file": "tall-nine-grade-exposed-steel-perimeter-bearing-cage-with-offset-occupied-room-and-deck-bank.glb",
+      "canonicalSHA256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+      "independentFreshSHA256": "86bf0922e5830d8405432024c373ca31a7cfcf194892a5cc53cad29aa950a178",
+      "bytes": 1463988,
+      "bitwiseExact": true
+    }
+  ]
+}
