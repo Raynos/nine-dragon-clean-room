@@ -1,0 +1,174 @@
+{
+  "scope": "Fifteen actual model CPU embedded-PBR visual inspections of independent static local geometry; not gameplay, source fit or installation. Photographs intentionally omitted.",
+  "reviewedAll15": true,
+  "models": [
+    {
+      "file": "long-inclined-jade-truss-hung-public-gangway-and-landings.glb",
+      "sha256": "b3976457f046cb2e8017203825fd21a6ff8972260db86467a245832d793c0df4",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 53652,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 8162,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 53803,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 46938,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 56562,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "paired-deep-cantilever-foundation-truss-yard-platforms-and-double-runners.glb",
+      "sha256": "bab798a5f68653b24cf1189b123614c379e1ba5fcd1336d41ae78655013e2c4c",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 73613,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 11239,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 72726,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 77709,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 85940,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "three-ribbed-mineral-bearing-courts-with-raised-side-platforms.glb",
+      "sha256": "cf8a45d163929603d7c8eea03f5fc7f989f3770858a770d18e10e5d1ab54a645",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 92044,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14092,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 93705,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 65558,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 91972,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}\n

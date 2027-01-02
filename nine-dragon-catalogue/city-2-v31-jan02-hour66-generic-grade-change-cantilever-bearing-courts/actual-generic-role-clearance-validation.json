@@ -1,0 +1,37 @@
+{
+  "scope": "Independent exported static geometry. Local bearing, true unobstructed walking routes and openings, exposed planes and positive closed-volume construction contacts. No actual gameplay, engineering or source fit.",
+  "models": [
+    {
+      "file": "long-inclined-jade-truss-hung-public-gangway-and-landings.glb",
+      "bearingTests": 8,
+      "roleTests": 542,
+      "closedVolumeContactTests": 82,
+      "exposedPlaneTests": 230,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "paired-deep-cantilever-foundation-truss-yard-platforms-and-double-runners.glb",
+      "bearingTests": 6,
+      "roleTests": 650,
+      "closedVolumeContactTests": 120,
+      "exposedPlaneTests": 235,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "three-ribbed-mineral-bearing-courts-with-raised-side-platforms.glb",
+      "bearingTests": 75,
+      "roleTests": 907,
+      "closedVolumeContactTests": 155,
+      "exposedPlaneTests": 362,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 89,
+  "roleTests": 2099,
+  "closedVolumeContactTests": 357,
+  "exposedPlaneTests": 827,
+  "failureCount": 0
+}

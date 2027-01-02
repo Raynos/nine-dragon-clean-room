@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static generic infrastructure architecture modules, no source placement, function or original dimensions.",
+  "distinctDesignFamilies": 3,
+  "triangles": 14432,
+  "bytes": 2594948,
+  "models": [
+    {
+      "file": "long-inclined-jade-truss-hung-public-gangway-and-landings.glb",
+      "sha256": "b3976457f046cb2e8017203825fd21a6ff8972260db86467a245832d793c0df4",
+      "triangles": 3268,
+      "bytes": 666696,
+      "localBounds": [
+        [
+          -13.0,
+          -0.30000001192092896,
+          -3.630000114440918
+        ],
+        [
+          12.024999618530273,
+          13.079999923706055,
+          3.630000114440918
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "paired-deep-cantilever-foundation-truss-yard-platforms-and-double-runners.glb",
+      "sha256": "bab798a5f68653b24cf1189b123614c379e1ba5fcd1336d41ae78655013e2c4c",
+      "triangles": 4872,
+      "bytes": 956008,
+      "localBounds": [
+        [
+          -10.125,
+          -0.30000001192092896,
+          -13.0
+        ],
+        [
+          8.09000015258789,
+          8.782500267028809,
+          13.0
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "three-ribbed-mineral-bearing-courts-with-raised-side-platforms.glb",
+      "sha256": "cf8a45d163929603d7c8eea03f5fc7f989f3770858a770d18e10e5d1ab54a645",
+      "triangles": 6292,
+      "bytes": 972244,
+      "localBounds": [
+        [
+          -14.510000228881836,
+          -0.30000001192092896,
+          -6.519999980926514
+        ],
+        [
+          14.510000228881836,
+          9.582500457763672,
+          6.519999980926514
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}
