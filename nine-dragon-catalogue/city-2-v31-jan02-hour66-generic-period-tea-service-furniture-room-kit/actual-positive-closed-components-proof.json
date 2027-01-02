@@ -1,0 +1,50 @@
+[
+  {
+    "file": "recessed-joinery-period-timber-service-counter.glb",
+    "sha256": "4abcd99571914691237eec42b07372aa3c5e5bb53deadf7764e3ce2a521d3557",
+    "exactConnectedWeldedClosedComponents": 57,
+    "minimumPositiveVolumeM3": 4.071003988657155e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "swept-aged-brass-tea-urn.glb",
+    "sha256": "9512a890ef1eb1dc02b11afec59bdb8ef65a5b7f407c49dc7ed37b783ba35b0d",
+    "exactConnectedWeldedClosedComponents": 17,
+    "minimumPositiveVolumeM3": 2.4297488693866195e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "marbled-pedestal-cafe-table.glb",
+    "sha256": "b61525a5ee817a1ba09842d6291b5500d0ff755faa4b1aaa05424420a6056728",
+    "exactConnectedWeldedClosedComponents": 14,
+    "minimumPositiveVolumeM3": 0.00012288313773871806,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "rounded-splayed-timber-stool.glb",
+    "sha256": "300b9134277ff218dda9bd41693e863982af39efaaaef1441cc91810775a9007",
+    "exactConnectedWeldedClosedComponents": 10,
+    "minimumPositiveVolumeM3": 9.676799301379107e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "old-timber-slat-iron-frame-settle.glb",
+    "sha256": "b750798bb2d0c84c2551dc2abf4bdc0f244ee1ff260f8cb0ec31ed2022503628",
+    "exactConnectedWeldedClosedComponents": 30,
+    "minimumPositiveVolumeM3": 2.4267111766826225e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "supported-tea-ceramic-shelf-assembly.glb",
+    "sha256": "86ce7f9113eeee50741212590a6dc68f8f927a633c4f8e09de28a79a1f923675",
+    "exactConnectedWeldedClosedComponents": 34,
+    "minimumPositiveVolumeM3": 5.366113628102148e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

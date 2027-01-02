@@ -1,0 +1,155 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification. No source identities, camera, placement or fit data.",
+  "models": [
+    {
+      "model": "recessed-joinery-period-timber-service-counter.glb",
+      "designFamily": "recessed-joinery-period-timber-service-counter",
+      "geometrySHA256": "c1b6c25adbd1743127371043f039256cfe077767707483af97b2409d86c24951",
+      "actualLocalBounds": [
+        [
+          -0.800000011920929,
+          0.0,
+          -0.3160000145435333
+        ],
+        [
+          0.800000011920929,
+          1.0,
+          0.3140000104904175
+        ]
+      ],
+      "triangles": 3712,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.862339840157371,
+      "minimumTriangleAreaM2": 4.600684611635703e-06,
+      "maximumUnitNormalError": 2.685543720737371e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "4abcd99571914691237eec42b07372aa3c5e5bb53deadf7764e3ce2a521d3557"
+    },
+    {
+      "model": "swept-aged-brass-tea-urn.glb",
+      "designFamily": "swept-aged-brass-tea-urn",
+      "geometrySHA256": "a662974d31a7139f901979081db6761425745863c48d60d208f9775c003b52e6",
+      "actualLocalBounds": [
+        [
+          -0.25200000405311584,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          0.25200000405311584,
+          0.7889999747276306,
+          0.257999986410141
+        ]
+      ],
+      "triangles": 7804,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.6510165180352018,
+      "minimumTriangleAreaM2": 1.2940899242426529e-05,
+      "maximumUnitNormalError": 3.95245089990226e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "9512a890ef1eb1dc02b11afec59bdb8ef65a5b7f407c49dc7ed37b783ba35b0d"
+    },
+    {
+      "model": "marbled-pedestal-cafe-table.glb",
+      "designFamily": "marbled-pedestal-cafe-table",
+      "geometrySHA256": "8301cbffa64634482a4c9db06aaf05364092d7f1ffd594a0f8beb1bf29e027dc",
+      "actualLocalBounds": [
+        [
+          -0.44999998807907104,
+          -0.004870579112321138,
+          -0.44999998807907104
+        ],
+        [
+          0.44999998807907104,
+          0.75,
+          0.44999998807907104
+        ]
+      ],
+      "triangles": 5664,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.8892929453176822,
+      "minimumTriangleAreaM2": 3.336118476731953e-05,
+      "maximumUnitNormalError": 4.067080450198546e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "b61525a5ee817a1ba09842d6291b5500d0ff755faa4b1aaa05424420a6056728"
+    },
+    {
+      "model": "rounded-splayed-timber-stool.glb",
+      "designFamily": "rounded-splayed-timber-stool",
+      "geometrySHA256": "3fa5dc6afdf207afbfa9ae6f75dcd9446c3006d2ac473b6f27f363f8cc95eee8",
+      "actualLocalBounds": [
+        [
+          -0.17399999499320984,
+          0.006335682701319456,
+          -0.17399999499320984
+        ],
+        [
+          0.17399999499320984,
+          0.44999998807907104,
+          0.17399999499320984
+        ]
+      ],
+      "triangles": 1968,
+      "materials": 2,
+      "embeddedImages": 4,
+      "minNormalFaceDot": 0.8965685071698299,
+      "minimumTriangleAreaM2": 3.59999670982436e-05,
+      "maximumUnitNormalError": 3.922013724899642e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "300b9134277ff218dda9bd41693e863982af39efaaaef1441cc91810775a9007"
+    },
+    {
+      "model": "old-timber-slat-iron-frame-settle.glb",
+      "designFamily": "old-timber-slat-iron-frame-settle",
+      "geometrySHA256": "756b3280cba28765d4617b29dbb47914a8bb7d0de9751cb6a5bd5443e5164e6e",
+      "actualLocalBounds": [
+        [
+          -0.800000011920929,
+          0.0,
+          -0.21899999678134918
+        ],
+        [
+          0.800000011920929,
+          0.7833969593048096,
+          0.22599999606609344
+        ]
+      ],
+      "triangles": 2680,
+      "materials": 5,
+      "embeddedImages": 10,
+      "minNormalFaceDot": 0.586259703879327,
+      "minimumTriangleAreaM2": 7.809839282946207e-06,
+      "maximumUnitNormalError": 3.087704392168433e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "b750798bb2d0c84c2551dc2abf4bdc0f244ee1ff260f8cb0ec31ed2022503628"
+    },
+    {
+      "model": "supported-tea-ceramic-shelf-assembly.glb",
+      "designFamily": "supported-tea-ceramic-shelf-assembly",
+      "geometrySHA256": "b4b76efa518dd9e1aac81c9c27b3ba45381480058fa0909501999762a9abb86d",
+      "actualLocalBounds": [
+        [
+          -0.45100000500679016,
+          0.0,
+          -0.11999999731779099
+        ],
+        [
+          0.45100000500679016,
+          0.4749999940395355,
+          0.11999999731779099
+        ]
+      ],
+      "triangles": 7288,
+      "materials": 10,
+      "embeddedImages": 20,
+      "minNormalFaceDot": 0.8848397089300283,
+      "minimumTriangleAreaM2": 3.549880520843703e-07,
+      "maximumUnitNormalError": 4.3250092840452226e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "86ce7f9113eeee50741212590a6dc68f8f927a633c4f8e09de28a79a1f923675"
+    }
+  ]
+}

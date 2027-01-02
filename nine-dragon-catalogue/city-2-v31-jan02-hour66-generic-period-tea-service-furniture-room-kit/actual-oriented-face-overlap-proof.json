@@ -1,0 +1,44 @@
+[
+  {
+    "file": "recessed-joinery-period-timber-service-counter.glb",
+    "sha256": "4abcd99571914691237eec42b07372aa3c5e5bb53deadf7764e3ce2a521d3557",
+    "sameFacingPlaneCandidatePairs": 2428,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "swept-aged-brass-tea-urn.glb",
+    "sha256": "9512a890ef1eb1dc02b11afec59bdb8ef65a5b7f407c49dc7ed37b783ba35b0d",
+    "sameFacingPlaneCandidatePairs": 10925,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "marbled-pedestal-cafe-table.glb",
+    "sha256": "b61525a5ee817a1ba09842d6291b5500d0ff755faa4b1aaa05424420a6056728",
+    "sameFacingPlaneCandidatePairs": 10945,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "rounded-splayed-timber-stool.glb",
+    "sha256": "300b9134277ff218dda9bd41693e863982af39efaaaef1441cc91810775a9007",
+    "sameFacingPlaneCandidatePairs": 2248,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "old-timber-slat-iron-frame-settle.glb",
+    "sha256": "b750798bb2d0c84c2551dc2abf4bdc0f244ee1ff260f8cb0ec31ed2022503628",
+    "sameFacingPlaneCandidatePairs": 1480,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "supported-tea-ceramic-shelf-assembly.glb",
+    "sha256": "86ce7f9113eeee50741212590a6dc68f8f927a633c4f8e09de28a79a1f923675",
+    "sameFacingPlaneCandidatePairs": 8860,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "models/marbled-pedestal-cafe-table.glb",
+    "bytes": 710772,
+    "sha256": "b61525a5ee817a1ba09842d6291b5500d0ff755faa4b1aaa05424420a6056728",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "models/old-timber-slat-iron-frame-settle.glb",
+    "bytes": 723136,
+    "sha256": "b750798bb2d0c84c2551dc2abf4bdc0f244ee1ff260f8cb0ec31ed2022503628",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "models/recessed-joinery-period-timber-service-counter.glb",
+    "bytes": 721044,
+    "sha256": "4abcd99571914691237eec42b07372aa3c5e5bb53deadf7764e3ce2a521d3557",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "models/rounded-splayed-timber-stool.glb",
+    "bytes": 251816,
+    "sha256": "300b9134277ff218dda9bd41693e863982af39efaaaef1441cc91810775a9007",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "models/supported-tea-ceramic-shelf-assembly.glb",
+    "bytes": 1501420,
+    "sha256": "86ce7f9113eeee50741212590a6dc68f8f927a633c4f8e09de28a79a1f923675",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "models/swept-aged-brass-tea-urn.glb",
+    "bytes": 803384,
+    "sha256": "9512a890ef1eb1dc02b11afec59bdb8ef65a5b7f407c49dc7ed37b783ba35b0d",
+    "byteExactFreshReplay": true
+  },
+  {
+    "file": "generic-model-manifest.json",
+    "bytes": 3229,
+    "sha256": "87e2b88b6fe681e9f3600fefafc20ff95762a75579e34f962ed63405863d7bb9",
+    "byteExactFreshReplay": true
+  }
+]

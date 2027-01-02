@@ -1,0 +1,125 @@
+{
+  "scope": "Five independent generic fixture designs; no source fit or room geometry.",
+  "models": [
+    {
+      "file": "recessed-joinery-period-timber-service-counter.glb",
+      "sha256": "4abcd99571914691237eec42b07372aa3c5e5bb53deadf7764e3ce2a521d3557",
+      "triangles": 3712,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.800000011920929,
+          0.0,
+          -0.3160000145435333
+        ],
+        [
+          0.800000011920929,
+          1.0,
+          0.3140000104904175
+        ]
+      ],
+      "bytes": 721044,
+      "designFamily": "recessed-joinery-period-timber-service-counter"
+    },
+    {
+      "file": "swept-aged-brass-tea-urn.glb",
+      "sha256": "9512a890ef1eb1dc02b11afec59bdb8ef65a5b7f407c49dc7ed37b783ba35b0d",
+      "triangles": 7804,
+      "materials": 4,
+      "localBounds": [
+        [
+          -0.25200000405311584,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          0.25200000405311584,
+          0.7889999747276306,
+          0.257999986410141
+        ]
+      ],
+      "bytes": 803384,
+      "designFamily": "swept-aged-brass-tea-urn"
+    },
+    {
+      "file": "marbled-pedestal-cafe-table.glb",
+      "sha256": "b61525a5ee817a1ba09842d6291b5500d0ff755faa4b1aaa05424420a6056728",
+      "triangles": 5664,
+      "materials": 4,
+      "localBounds": [
+        [
+          -0.44999998807907104,
+          -0.004870579112321138,
+          -0.44999998807907104
+        ],
+        [
+          0.44999998807907104,
+          0.75,
+          0.44999998807907104
+        ]
+      ],
+      "bytes": 710772,
+      "designFamily": "marbled-pedestal-cafe-table"
+    },
+    {
+      "file": "rounded-splayed-timber-stool.glb",
+      "sha256": "300b9134277ff218dda9bd41693e863982af39efaaaef1441cc91810775a9007",
+      "triangles": 1968,
+      "materials": 2,
+      "localBounds": [
+        [
+          -0.17399999499320984,
+          0.006335682701319456,
+          -0.17399999499320984
+        ],
+        [
+          0.17399999499320984,
+          0.44999998807907104,
+          0.17399999499320984
+        ]
+      ],
+      "bytes": 251816,
+      "designFamily": "rounded-splayed-timber-stool"
+    },
+    {
+      "file": "old-timber-slat-iron-frame-settle.glb",
+      "sha256": "b750798bb2d0c84c2551dc2abf4bdc0f244ee1ff260f8cb0ec31ed2022503628",
+      "triangles": 2680,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.800000011920929,
+          0.0,
+          -0.21899999678134918
+        ],
+        [
+          0.800000011920929,
+          0.7833969593048096,
+          0.22599999606609344
+        ]
+      ],
+      "bytes": 723136,
+      "designFamily": "old-timber-slat-iron-frame-settle"
+    },
+    {
+      "file": "supported-tea-ceramic-shelf-assembly.glb",
+      "sha256": "86ce7f9113eeee50741212590a6dc68f8f927a633c4f8e09de28a79a1f923675",
+      "triangles": 7288,
+      "materials": 10,
+      "localBounds": [
+        [
+          -0.45100000500679016,
+          0.0,
+          -0.11999999731779099
+        ],
+        [
+          0.45100000500679016,
+          0.4749999940395355,
+          0.11999999731779099
+        ]
+      ],
+      "bytes": 1501420,
+      "designFamily": "supported-tea-ceramic-shelf-assembly"
+    }
+  ]
+}
