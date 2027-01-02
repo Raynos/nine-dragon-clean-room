@@ -1,0 +1,21 @@
+{
+  "scope": "Actual generic GLB triangle ray local floor-contact and clearance/source-free net locus. Model-only visual QA, not source fit, engineering, physical collision, installation or native/gameplay.",
+  "models": {
+    "ornamental-open-passenger-cable-carriage-and-curved-canopy.glb": {
+      "centralPassengerDeckAndEntranceRays": 247,
+      "selectedClearBodySpaceM": 3.065
+    },
+    "large-cantilevered-kite-recovery-net-and-anchored-mast-terrace.glb": {
+      "clearOriginalGenericDeckRays": 105,
+      "actualSagLocusRopeIntersectionRays": 98,
+      "selectedClearBodySpaceM": 2.11,
+      "netStaticNoCollisionClaim": true
+    },
+    "dual-grade-open-washer-lift-landing-and-parked-service-cage.glb": {
+      "lowLandingAndActualParkedCageBodyRays": 264,
+      "upperSideRouteRays": 40,
+      "cageFloorContactsActualLocalDeck": true,
+      "selectedUpperSideClearM": 1.98
+    }
+  }
+}

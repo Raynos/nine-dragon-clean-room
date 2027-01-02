@@ -1,0 +1,7 @@
+# Independent rooftop transit and recovery model bank
+
+Three complete standalone generic glTF 2.0 static scenic environment designs in freely chosen local metres. An ornate open passenger carriage includes a curved ceramic-color canopy, suspended ornamental roof fittings, benches and side rails; a large cantilevered recovery terrace features a curved rope net, four locally braced masts, original kite shapes and open access deck; an industrial open dual-grade service landing has a braced upper deck, a parked service cage and independent lower platform.
+
+The designs are independent generic artwork, not functional infrastructure engineering. No copied source geometry, placements, source images, gameplay code, safety certification or physical mechanism is claimed. There is no game fit, game collision, rig, animation or installation claim.
+
+All GLBs embed independent PBR base-color, normal and roughness/metal/occlusion textures. With NumPy and Pillow, run `python create_models.py` to reproduce models; run `python verify_models.py` for standard binary structure, finite geometry, material textures, UVs, normals and geometric edge pairing. Run `python verify_generic_routes.py` for selected actual triangle-ray floor and clearance checks, and the modeled sagged net intersection checks. These are local visual model tests, not global solid-union or nonintersection tests. Five independent actual GLB embedded-PBR CPU views per model were rendered for visual review; numeric receipt included, images excluded. Not gameplay or native game screenshots.

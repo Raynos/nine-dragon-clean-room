@@ -1,0 +1,65 @@
+{
+  "scope": "Three completely independent static environment model designs with local scenic dimensions, no actual source copies/fit/placement, live mechanism, engineering or gameplay.",
+  "distinctDesignFamilies": 3,
+  "triangles": 28548,
+  "bytes": 4267980,
+  "models": [
+    {
+      "file": "ornamental-open-passenger-cable-carriage-and-curved-canopy.glb",
+      "sha256": "9f647345ad29794fb579f2b36fdbc8ae6b20672f5b9228adf18edd364ed240b1",
+      "triangles": 9916,
+      "bytes": 1448776,
+      "localBounds": [
+        [
+          -2.822000026702881,
+          -0.6399999856948853,
+          -3.562000036239624
+        ],
+        [
+          2.822000026702881,
+          6.110000133514404,
+          3.562000036239624
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "large-cantilevered-kite-recovery-net-and-anchored-mast-terrace.glb",
+      "sha256": "7d46d3b55136c1bb67a061e492219056c138431b1240ec9604949183f7918480",
+      "triangles": 16012,
+      "bytes": 2232020,
+      "localBounds": [
+        [
+          -8.399999618530273,
+          -0.47999998927116394,
+          -3.9000000953674316
+        ],
+        [
+          8.399999618530273,
+          7.550000190734863,
+          8.395000457763672
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "dual-grade-open-washer-lift-landing-and-parked-service-cage.glb",
+      "sha256": "72872d37370a029d7d9ef06ff1bbc327c7186a1df5e91ef2dce82a7e8b6b7378",
+      "triangles": 2620,
+      "bytes": 587184,
+      "localBounds": [
+        [
+          -4.800000190734863,
+          -0.5,
+          -9.5
+        ],
+        [
+          4.800000190734863,
+          14.289999961853027,
+          8.925000190734863
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}
