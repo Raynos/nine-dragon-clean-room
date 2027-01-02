@@ -1,0 +1,125 @@
+{
+  "scope": "Four original source-neutral freely authored local architecture modules. Scale plausibility guidance is not actual placement, source window reproduction or gameplay integration.",
+  "totals": {
+    "modelCount": 4,
+    "triangleCount": 6808,
+    "closedComponentCount": 564,
+    "clearApertureGuards": 49,
+    "fileBytes": 13059384,
+    "actualModelViewCount": 8
+  },
+  "models": [
+    {
+      "file": "01-tall-split-loggia-and-vertical-ceramic-spine.glb",
+      "name": "Tall split loggia and vertical ceramic spine",
+      "design": "Tall narrow eight-tier true housing fa\u00e7ade envelope with split-depth masonry planes, alternating deep loggia tiers, irregular paired real windows, continuous ceramic vertical spine and authentic steel balcony guardrail. Partial-depth shell, not whole tower.",
+      "sha256": "eb5a5f2df52725ce5b614c8bfcb1fd7e63a272f8595298b7c7d8afc12c9b3bb5",
+      "fileBytes": 3232232,
+      "triangles": 3600,
+      "closedComponents": 300,
+      "localClearApertureGuards": 24,
+      "actualGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -5.440000057220459,
+          -1.3450000286102295,
+          0.0
+        ],
+        [
+          5.440000057220459,
+          1.3899999856948853,
+          25.5049991607666
+        ]
+      ],
+      "embeddedPBRMapSize": 320,
+      "binaryGeometryAndTextureQA": "PASS",
+      "actualTwoViewVisualQA": "PASS"
+    },
+    {
+      "file": "02-two-tier-corner-dwelling-lean-to-roof-eave.glb",
+      "name": "Two-tier corner dwelling lean-to roof eave",
+      "design": "Small existing-housing role two-tier L-shaped exterior shell, true front and orthogonal side window openings, upper setback, solid lean-to hipped-edge roof, deep ochre and glazed eave band and sloped timber bearings. Not a separate roof or inserted standalone building.",
+      "sha256": "91d4243170cab59f06abfc1bf8698c11f5f7a85f6a26122d0de27b6e8b866695",
+      "fileBytes": 3265456,
+      "triangles": 828,
+      "closedComponents": 71,
+      "localClearApertureGuards": 8,
+      "actualGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -3.490000009536743,
+          -0.6650000214576721,
+          0.0
+        ],
+        [
+          3.490000009536743,
+          2.940000057220459,
+          5.704999923706055
+        ]
+      ],
+      "embeddedPBRMapSize": 320,
+      "binaryGeometryAndTextureQA": "PASS",
+      "actualTwoViewVisualQA": "PASS"
+    },
+    {
+      "file": "03-narrow-stepped-blind-rear-and-offset-service-return.glb",
+      "name": "Narrow stepped blind rear and offset service return",
+      "design": "Tall narrow sparse-opening backwall role with two actual staggered depth planes and short perpendicular connecting returns, largely opaque oxidized masonry and worn blue service strip, irregular tall service openings and raised stepped top silhouette. A partial rear shell, no invented rows of windows.",
+      "sha256": "d060ff661c6d9643b5b0977ee1e0a46762f5b19c9e77e2f09ab579d13dfd3d2f",
+      "fileBytes": 2933680,
+      "triangles": 736,
+      "closedComponents": 56,
+      "localClearApertureGuards": 5,
+      "actualGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -3.2899999618530273,
+          -0.6800000071525574,
+          0.0
+        ],
+        [
+          3.2899999618530273,
+          1.649999976158142,
+          17.479999542236328
+        ]
+      ],
+      "embeddedPBRMapSize": 320,
+      "binaryGeometryAndTextureQA": "PASS",
+      "actualTwoViewVisualQA": "PASS"
+    },
+    {
+      "file": "04-medium-projected-oriel-and-deep-side-gallery.glb",
+      "name": "Medium projected oriel and deep side gallery",
+      "design": "Four-tier medium housing side shell with a substantial three-sided projecting occupied oriel and a separately recessed tall side gallery. Actual perpendicular return opening, distinct mixed-width windows and real floor/deck shadows. Compact partial envelope.",
+      "sha256": "797fd68210cf1e18f454dbeaf1deceebb23bcb46ebc99866a397cd838c8cadd6",
+      "fileBytes": 3628016,
+      "triangles": 1644,
+      "closedComponents": 137,
+      "localClearApertureGuards": 12,
+      "actualGuardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -3.674999952316284,
+          -1.0800000429153442,
+          0.0
+        ],
+        [
+          3.4749999046325684,
+          1.3949999809265137,
+          13.0
+        ]
+      ],
+      "embeddedPBRMapSize": 320,
+      "binaryGeometryAndTextureQA": "PASS",
+      "actualTwoViewVisualQA": "PASS"
+    }
+  ]
+}
