@@ -1,0 +1,95 @@
+{
+  "scope": "Three independently authored original static rooftop architecture systems, no original source geometry/data or placement. Exact local geometry, local route guards, actual upwards exposed coplanar overlap and independent 3D bearing contact tests. No engineering/gameplay claim.",
+  "newDesignFamilies": 3,
+  "triangleTotal": 8304,
+  "closedPositiveConstructionComponents": 370,
+  "localOpeningAndRouteChecks": 24,
+  "actual3DBearingContactChecks": 176,
+  "totalGLBBytes": 1633032,
+  "models": [
+    {
+      "file": "01-open-bronze-crown-cage-and-static-roof-bearing-deck.glb",
+      "sha256": "254acbb31d957fc52cd63aeb08b6990e32ce4bfe02d95ad266a13d3e7a4c38b6",
+      "bytes": 416260,
+      "triangles": 3416,
+      "closedPositiveConstructionComponents": 114,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "genericActual3DGeometricContactChecks": 64,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 12,
+      "localBoundsM": [
+        [
+          -7.380000114440918,
+          0.10999999940395355,
+          -7.059999942779541
+        ],
+        [
+          7.380000114440918,
+          7.96999979019165,
+          7.059999942779541
+        ]
+      ],
+      "actualGeometryDigest": "92071f3f683c3921f820030c8e45770c44a958c7f2ebdc93805df3ecc6e8d6fe",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneFourAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-paired-orthogonal-cast-roof-stairs-and-squared-service-plinth.glb",
+      "sha256": "9f3371d28fd900f7469a1243c29ddcc38ab4d0b9273378212049b804415f1563",
+      "bytes": 289164,
+      "triangles": 1404,
+      "closedPositiveConstructionComponents": 61,
+      "genericLocalOpeningAndRouteChecks": 17,
+      "genericActual3DGeometricContactChecks": 51,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 12,
+      "localBoundsM": [
+        [
+          -8.239999771118164,
+          0.05000000074505806,
+          -7.940000057220459
+        ],
+        [
+          8.239999771118164,
+          1.9500000476837158,
+          7.940000057220459
+        ]
+      ],
+      "actualGeometryDigest": "f89bb1975c9901b0786089c1e69cb41672e67ef7f29178c5acc22714d0a4012e",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneFourAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-raised-pigeon-loft-and-roof-water-vent-and-protected-storage-strip.glb",
+      "sha256": "34f5f652399bbec3517234819489eadcb4b8dc6d9dde0882aa94b1e95546156c",
+      "bytes": 927608,
+      "triangles": 3484,
+      "closedPositiveConstructionComponents": 195,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "genericActual3DGeometricContactChecks": 61,
+      "actualExposedRoofLikeCoplanarOverlapPairs": 0,
+      "embeddedOriginalProceduralPBRMaps": 44,
+      "localBoundsM": [
+        [
+          -8.199999809265137,
+          0.1899999976158142,
+          -5.71999979019165
+        ],
+        [
+          8.199999809265137,
+          4.7099223136901855,
+          5.71999979019165
+        ]
+      ],
+      "actualGeometryDigest": "97a916289b57524feb41fd1281e69ef719002c049334302fb6a7308bd221b23b",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneFourAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
