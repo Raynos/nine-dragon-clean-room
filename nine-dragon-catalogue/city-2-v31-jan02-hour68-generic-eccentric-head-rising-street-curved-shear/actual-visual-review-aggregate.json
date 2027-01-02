@@ -1,0 +1,174 @@
+{
+  "scope": "Actual independent generic exported GLB CPU visual review only; no source placement, native or gameplay.",
+  "models": [
+    {
+      "file": "eccentric-stepped-mineral-cantilever-bearing-head.glb",
+      "sha256": "9ab3f3b093dbcde77f9d1ad0bd96d08513485122d341bc5598c2d89944396c74",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 54880,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 8361,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 56598,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 74026,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 53869,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "five-grade-curved-mineral-street-and-bearing-deck.glb",
+      "sha256": "aedb573d7fb1d1fed94e0728234c78020fcc685014d8eaacda1cee9fefb92007",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 118198,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 18062,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 108104,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 80812,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 134974,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "curved-five-bay-paired-pier-and-deep-shear-head-bank.glb",
+      "sha256": "b91c18d494149923e4107718c9863f4f085c4f3cd5e577fde6f8e1a507e0cf65",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 98223,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14975,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 103320,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 84202,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 92832,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanVisualInspection": "PASS fifteen views inspected: offset bearing head clear asymmetrical mineral stepped support; broad graded curved street with authentic treads, closed backing and open-column outer support; paired crescent high shear bays with actual deep transverse crossheads, separate longitudinal cap seats, muted color and roof drainage lane/plate seams."
+}

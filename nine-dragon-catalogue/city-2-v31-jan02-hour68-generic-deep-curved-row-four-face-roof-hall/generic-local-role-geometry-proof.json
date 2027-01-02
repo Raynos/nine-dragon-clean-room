@@ -1,0 +1,3794 @@
+{
+  "scope": "Actual exported GLB triangles, predeclared independent local room aperture closures, physical unobstructed arc and public-route volumes, major bearing surfaces. No source placement.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "deep-curved-occupied-lower-building-row-with-common-walkable-roof-and-offset-back-envelopes.glb",
+      "actualSHA256": "88f609a20d7967fe67799e51f5fc82fdca1296601cbdc31ab55686cb46ef31cd",
+      "tests": [
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.851393328156206,
+            3.1069999999999998,
+            2.3798655371162702
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -18.051730276499754,
+            3.1069999999999998,
+            3.8536148615586523
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.658397325487496,
+            3.1069999999999998,
+            -9.420852911349911
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.768015011300891,
+            3.1069999999999998,
+            -8.299780088575346
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.851393328156206,
+            7.120333333333332,
+            2.3798655371162702
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -18.051730276499754,
+            7.120333333333332,
+            3.8536148615586523
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.772414277645264,
+            7.120333333333332,
+            -9.465075886896187
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.768015011300891,
+            7.120333333333332,
+            -8.299780088575346
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.851393328156206,
+            11.133666666666667,
+            2.3798655371162702
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -18.051730276499754,
+            11.133666666666667,
+            3.8536148615586523
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.772414277645264,
+            11.133666666666667,
+            -9.465075886896187
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.768015011300891,
+            11.133666666666667,
+            -8.299780088575346
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -21.917095364646197,
+            2.9538666666666664,
+            -3.1415551263204033
+          ],
+          "localDirection": [
+            0.9032369609960516,
+            0.0,
+            0.42914215860320387
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -20.071946249672266,
+            7.060533333333334,
+            -7.0251327375673975
+          ],
+          "localDirection": [
+            0.9032369609960516,
+            0.0,
+            0.42914215860320387
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -22.239996459766637,
+            7.060533333333334,
+            -2.4619290443521793
+          ],
+          "localDirection": [
+            0.9032369609960516,
+            0.0,
+            0.42914215860320387
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -20.071946249672266,
+            11.167200000000001,
+            -7.0251327375673975
+          ],
+          "localDirection": [
+            0.9032369609960516,
+            0.0,
+            0.42914215860320387
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -22.239996459766637,
+            11.167200000000001,
+            -2.4619290443521793
+          ],
+          "localDirection": [
+            0.9032369609960516,
+            0.0,
+            0.42914215860320387
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.81498236305269,
+            15.683499999999999,
+            2.3457216998944412
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -18.05559585272642,
+            15.683499999999999,
+            3.803849237675937
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.762887609776076,
+            15.683499999999999,
+            -9.413114534110582
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.798764884761884,
+            15.683499999999999,
+            -8.263440522450626
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.81498236305269,
+            19.4235,
+            2.3457216998944412
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -18.05559585272642,
+            19.4235,
+            3.803849237675937
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.762887609776076,
+            19.4235,
+            -9.413114534110582
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.798764884761884,
+            19.4235,
+            -8.263440522450626
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -21.81498236305269,
+            23.1635,
+            2.3457216998944412
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -17.93516899414918,
+            23.1635,
+            3.8505583797919876
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -16.762887609776076,
+            23.1635,
+            -9.413114534110582
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -13.798764884761884,
+            23.1635,
+            -8.263440522450626
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -21.874089322330384,
+            15.535833333333333,
+            -3.1411342579927117
+          ],
+          "localDirection": [
+            0.902970553057721,
+            0.0,
+            0.42970243228382327
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -20.041958362907188,
+            19.369166666666665,
+            -6.99114808479789
+          ],
+          "localDirection": [
+            0.902970553057721,
+            0.0,
+            0.42970243228382327
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -22.194712240229443,
+            19.369166666666665,
+            -2.4673818383018062
+          ],
+          "localDirection": [
+            0.902970553057721,
+            0.0,
+            0.42970243228382327
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -20.041958362907188,
+            23.2025,
+            -6.99114808479789
+          ],
+          "localDirection": [
+            0.902970553057721,
+            0.0,
+            0.42970243228382327
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            -22.194712240229443,
+            23.2025,
+            -2.4673818383018062
+          ],
+          "localDirection": [
+            0.902970553057721,
+            0.0,
+            0.42970243228382327
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.447359865094382,
+            3.1069999999999998,
+            5.4973003662033095
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.4372463712683,
+            3.1069999999999998,
+            6.402464688782429
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.663327407420812,
+            3.1069999999999998,
+            -8.800407146532514
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.631648477944184,
+            3.1069999999999998,
+            -8.116095440965582
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.447359865094382,
+            7.120333333333332,
+            5.4973003662033095
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.4372463712683,
+            7.120333333333332,
+            6.402464688782429
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.663327407420812,
+            7.120333333333332,
+            -8.800407146532514
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.631648477944184,
+            7.120333333333332,
+            -8.116095440965582
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.447359865094382,
+            11.133666666666667,
+            5.4973003662033095
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.4372463712683,
+            11.133666666666667,
+            6.402464688782429
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.663327407420812,
+            11.133666666666667,
+            -8.800407146532514
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.631648477944184,
+            11.133666666666667,
+            -8.116095440965582
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.416381805751165,
+            15.683499999999999,
+            5.458160618639893
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.44840814239179,
+            15.683499999999999,
+            6.353813122873541
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.64624264901506,
+            15.683499999999999,
+            -8.750418641711736
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.656703550005138,
+            15.683499999999999,
+            -8.075618754490273
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.416381805751165,
+            19.4235,
+            5.458160618639893
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.322410049296337,
+            19.4235,
+            6.382253459726499
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.64624264901506,
+            19.4235,
+            -8.750418641711736
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.656703550005138,
+            19.4235,
+            -8.075618754490273
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -14.29038371265571,
+            23.1635,
+            5.486600955492851
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.44840814239179,
+            23.1635,
+            6.353813122873541
+          ],
+          "localDirection": [
+            0.22018098021923352,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -10.64624264901506,
+            23.1635,
+            -8.750418641711736
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -7.543250541197712,
+            23.1635,
+            -8.050010098770219
+          ],
+          "localDirection": [
+            -0.22018098021923352,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.4461705847210276,
+            3.1069999999999998,
+            6.158901279649997
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.4173077261921105,
+            3.1069999999999998,
+            6.4575825231465185
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.938709580575046,
+            3.1069999999999998,
+            -7.446884031731396
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.8235113929254108,
+            3.1069999999999998,
+            -7.215937657755032
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.4461705847210276,
+            7.120333333333332,
+            6.158901279649997
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.4173077261921105,
+            7.120333333333332,
+            6.4575825231465185
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.938709580575046,
+            7.120333333333332,
+            -7.446884031731396
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.8235113929254108,
+            7.120333333333332,
+            -7.215937657755032
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.4461705847210276,
+            11.133666666666667,
+            6.158901279649997
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.288493226817814,
+            11.133666666666667,
+            6.467132233872474
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.938709580575046,
+            11.133666666666667,
+            -7.446884031731396
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.8235113929254108,
+            11.133666666666667,
+            -7.215937657755032
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.421302736886016,
+            15.683499999999999,
+            6.115621375028398
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.3067071513487876,
+            15.683499999999999,
+            6.4206584460649365
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.914440273594853,
+            15.683499999999999,
+            -7.39996132589828
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.842323858311203,
+            15.683499999999999,
+            -7.172208835107854
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.29248823751172,
+            19.4235,
+            6.125171085754353
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.435521650723084,
+            19.4235,
+            6.411108735338981
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.914440273594853,
+            19.4235,
+            -7.39996132589828
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.7257370403511887,
+            19.4235,
+            -7.163565628082357
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -6.421302736886016,
+            23.1635,
+            6.115621375028398
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -2.435521650723084,
+            23.1635,
+            6.411108735338981
+          ],
+          "localDirection": [
+            0.07393248115597775,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -4.797853455634839,
+            23.1635,
+            -7.391318118872783
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            -1.842323858311203,
+            23.1635,
+            -7.172208835107854
+          ],
+          "localDirection": [
+            -0.07393248115597775,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.5132243050916807,
+            3.1069999999999998,
+            7.978586261819877
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.656295247480509,
+            3.1069999999999998,
+            7.671438159633336
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            0.9301848405792372,
+            3.1069999999999998,
+            -7.90176875806133
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            3.9863098814047815,
+            3.1069999999999998,
+            -8.128335722370442
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.5132243050916807,
+            7.120333333333332,
+            7.978586261819877
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.785109746854805,
+            7.120333333333332,
+            7.661888448907381
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            0.9301848405792372,
+            7.120333333333332,
+            -7.90176875806133
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            3.9863098814047815,
+            7.120333333333332,
+            -8.128335722370442
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.6420388044659775,
+            11.133666666666667,
+            7.969036551093922
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.656295247480509,
+            11.133666666666667,
+            7.671438159633336
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            0.9301848405792372,
+            11.133666666666667,
+            -7.90176875806133
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            4.102289826704111,
+            11.133666666666667,
+            -8.136933938665972
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.660252728996951,
+            15.683499999999999,
+            7.922562763286385
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.6314273996454975,
+            15.683499999999999,
+            7.628158255011738
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            0.9611080708634678,
+            15.683499999999999,
+            -7.858937771465311
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            4.088496331361068,
+            15.683499999999999,
+            -8.090787861017109
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.5314382296226547,
+            19.4235,
+            7.9321124740123405
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.6314273996454975,
+            19.4235,
+            7.628158255011738
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.0754530629015082,
+            19.4235,
+            -7.867414779893935
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            3.9741513393230274,
+            19.4235,
+            -8.082310852588485
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            1.5314382296226547,
+            23.1635,
+            7.9321124740123405
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            5.6314273996454975,
+            23.1635,
+            7.628158255011738
+          ],
+          "localDirection": [
+            -0.0739324811559777,
+            0.0,
+            -0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            0.9611080708634678,
+            23.1635,
+            -7.858937771465311
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            3.9741513393230274,
+            23.1635,
+            -8.082310852588485
+          ],
+          "localDirection": [
+            0.0739324811559777,
+            0.0,
+            0.9972632492126244
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.340433222213004,
+            3.1069999999999998,
+            5.727395229503575
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.407206926621585,
+            3.1069999999999998,
+            4.809441542930629
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            6.9331579618900445,
+            3.1069999999999998,
+            -7.035789364729505
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.034174773879627,
+            3.1069999999999998,
+            -7.7357520431555695
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.466431315308457,
+            7.120333333333332,
+            5.698954892650616
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.281208833526133,
+            7.120333333333332,
+            4.837881879783587
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            6.9331579618900445,
+            7.120333333333332,
+            -7.035789364729505
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.151858361894632,
+            7.120333333333332,
+            -7.762315626801838
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.340433222213004,
+            11.133666666666667,
+            5.727395229503575
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.281208833526133,
+            11.133666666666667,
+            4.837881879783587
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            7.05084154990505,
+            11.133666666666667,
+            -7.062352948375773
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.034174773879627,
+            11.133666666666667,
+            -7.7357520431555695
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.351594993336493,
+            15.683499999999999,
+            5.678743663594687
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.250230774182915,
+            15.683499999999999,
+            4.79874213222017
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            7.086143389964322,
+            15.683499999999999,
+            -7.024189166218037
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.028935990038404,
+            15.683499999999999,
+            -7.688437416158572
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.351594993336493,
+            19.4235,
+            5.678743663594687
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.250230774182915,
+            19.4235,
+            4.79874213222017
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            6.970059008515529,
+            19.4235,
+            -6.997986556077978
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.028935990038404,
+            19.4235,
+            -7.688437416158572
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            9.351594993336493,
+            23.1635,
+            5.678743663594687
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            13.250230774182915,
+            23.1635,
+            4.79874213222017
+          ],
+          "localDirection": [
+            -0.2201809802192335,
+            0.0,
+            -0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            6.970059008515529,
+            23.1635,
+            -6.997986556077978
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            10.028935990038404,
+            23.1635,
+            -7.688437416158572
+          ],
+          "localDirection": [
+            0.2201809802192335,
+            0.0,
+            0.9754590385811684
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.588664111721258,
+            3.1069999999999998,
+            5.052176586119422
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.33785406369366,
+            3.1069999999999998,
+            3.5980039176990655
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.624719603841731,
+            3.1069999999999998,
+            -8.875293334965559
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.670527318300687,
+            3.1069999999999998,
+            -10.056649944891383
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.468237253144018,
+            7.120333333333332,
+            5.098885728235472
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.33785406369366,
+            7.120333333333332,
+            3.5980039176990655
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.736081810849504,
+            7.120333333333332,
+            -8.918486632664566
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.559165111292915,
+            7.120333333333332,
+            -10.013456647192376
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.468237253144018,
+            11.133666666666667,
+            5.098885728235472
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.33785406369366,
+            11.133666666666667,
+            3.5980039176990655
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.624719603841731,
+            11.133666666666667,
+            -8.875293334965559
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.559165111292915,
+            11.133666666666667,
+            -10.013456647192376
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.047820079418088,
+            2.9538666666666664,
+            -2.866085406946053
+          ],
+          "localDirection": [
+            -0.9032720281194042,
+            0.0,
+            0.4290683432940007
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            19.876025636970645,
+            7.060533333333334,
+            -7.438133663006207
+          ],
+          "localDirection": [
+            -0.9032720281194042,
+            0.0,
+            0.4290683432940007
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.427884106846395,
+            7.060533333333334,
+            -2.065976962135525
+          ],
+          "localDirection": [
+            -0.9032720281194042,
+            0.0,
+            0.4290683432940007
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            19.876025636970645,
+            11.167200000000001,
+            -7.438133663006207
+          ],
+          "localDirection": [
+            -0.9032720281194042,
+            0.0,
+            0.4290683432940007
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.427884106846395,
+            11.167200000000001,
+            -2.065976962135525
+          ],
+          "localDirection": [
+            -0.9032720281194042,
+            0.0,
+            0.4290683432940007
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.472102829370684,
+            15.683499999999999,
+            5.049120104352757
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.301443098590145,
+            15.683499999999999,
+            3.563860080477237
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.666791660587766,
+            15.683499999999999,
+            -8.84334522664662
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.560960626708768,
+            15.683499999999999,
+            -9.965886752212551
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.472102829370684,
+            19.4235,
+            5.049120104352757
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.301443098590145,
+            19.4235,
+            3.563860080477237
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.666791660587766,
+            19.4235,
+            -8.84334522664662
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.560960626708768,
+            19.4235,
+            -9.965886752212551
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            17.472102829370684,
+            23.1635,
+            5.049120104352757
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            21.301443098590145,
+            23.1635,
+            3.563860080477237
+          ],
+          "localDirection": [
+            -0.361615431964962,
+            0.0,
+            -0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            12.666791660587766,
+            23.1635,
+            -8.84334522664662
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied facade aperture closure",
+          "localOrigin": [
+            15.560960626708768,
+            23.1635,
+            -9.965886752212551
+          ],
+          "localDirection": [
+            0.361615431964962,
+            0.0,
+            0.9323273456060345
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.00489125524977,
+            15.535833333333333,
+            -2.8655702722436724
+          ],
+          "localDirection": [
+            -0.9030463262487077,
+            0.0,
+            0.42954316738683296
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            19.846114968353064,
+            19.369166666666665,
+            -7.404054743862011
+          ],
+          "localDirection": [
+            -0.9030463262487077,
+            0.0,
+            0.42954316738683296
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.382677105456697,
+            19.369166666666665,
+            -2.071335489710463
+          ],
+          "localDirection": [
+            -0.9030463262487077,
+            0.0,
+            0.42954316738683296
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            19.846114968353064,
+            23.2025,
+            -7.404054743862011
+          ],
+          "localDirection": [
+            -0.9030463262487077,
+            0.0,
+            0.42954316738683296
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual exposed terminal side closure",
+          "localOrigin": [
+            22.382677105456697,
+            23.2025,
+            -2.071335489710463
+          ],
+          "localDirection": [
+            -0.9030463262487077,
+            0.0,
+            0.42954316738683296
+          ],
+          "localLength": 1.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "broad-deep-low-occupied-roof-hall-with-multifaced-mineral-rooms-and-layered-weather-terraces.glb",
+      "actualSHA256": "2fc962279ed37a93920834bb93ca438ff0294ed2f0b2d6bfb4984738dc6d0c45",
+      "tests": [
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.528,
+            3.6157500000000002,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -5.006,
+            3.6157500000000002,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -0.48400000000000004,
+            3.6157500000000002,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            4.038,
+            3.6157500000000002,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.56,
+            3.6157500000000002,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.528,
+            3.6157500000000002,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -5.006,
+            3.6157500000000002,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -0.48400000000000004,
+            3.6157500000000002,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            4.038,
+            3.6157500000000002,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.56,
+            3.6157500000000002,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            3.6359,
+            -5.2456000000000005
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            3.6359,
+            -1.9949333333333332
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            3.6359,
+            1.2557333333333338
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            3.6359,
+            4.5064
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            3.6359,
+            -5.2456000000000005
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            3.6359,
+            -1.9949333333333332
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            3.6359,
+            1.2557333333333338
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            3.6359,
+            4.5064
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.528,
+            7.6457500000000005,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -5.006,
+            7.6457500000000005,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -0.48400000000000004,
+            7.6457500000000005,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            4.038,
+            7.6457500000000005,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.56,
+            7.6457500000000005,
+            -11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.528,
+            7.6457500000000005,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -5.006,
+            7.6457500000000005,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -0.48400000000000004,
+            7.6457500000000005,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            4.038,
+            7.6457500000000005,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.56,
+            7.6457500000000005,
+            11.709999999999999
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            7.665900000000001,
+            -5.2456000000000005
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            7.665900000000001,
+            -1.9949333333333332
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            7.665900000000001,
+            1.2557333333333338
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -14.41,
+            7.665900000000001,
+            4.5064
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            7.665900000000001,
+            -5.2456000000000005
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            7.665900000000001,
+            -1.9949333333333332
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            7.665900000000001,
+            1.2557333333333338
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            14.41,
+            7.665900000000001,
+            4.5064
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.2765,
+            12.802500000000002,
+            -10.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -6.104,
+            12.802500000000002,
+            -10.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -2.9314999999999998,
+            12.802500000000002,
+            -10.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -9.2765,
+            12.802500000000002,
+            6.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -6.104,
+            12.802500000000002,
+            6.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            -2.9314999999999998,
+            12.802500000000002,
+            6.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -12.605,
+            12.821000000000002,
+            -5.3276
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -12.605,
+            12.821000000000002,
+            -1.9696
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            -12.605,
+            12.821000000000002,
+            1.3884000000000003
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            1.3649999999999993,
+            12.821000000000002,
+            -5.3276
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            1.3649999999999993,
+            12.821000000000002,
+            -1.9696
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            1.3649999999999993,
+            12.821000000000002,
+            1.3884000000000003
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            3.3033333333333332,
+            13.196250000000001,
+            -5.285
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            5.949333333333334,
+            13.196250000000001,
+            -5.285
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.595333333333334,
+            13.196250000000001,
+            -5.285
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            3.3033333333333332,
+            13.196250000000001,
+            7.585000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            5.949333333333334,
+            13.196250000000001,
+            7.585000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        },
+        {
+          "test": "actual occupied aperture center first closure",
+          "localOrigin": [
+            8.595333333333334,
+            13.196250000000001,
+            7.585000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            0.35000000000000053,
+            13.2185,
+            -1.6690999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-deep",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            0.35000000000000053,
+            13.2185,
+            3.2299
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            12.370000000000001,
+            13.2185,
+            -1.6690999999999998
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-sage",
+          "passed": true
+        },
+        {
+          "test": "actual side room aperture center closure",
+          "localOrigin": [
+            12.370000000000001,
+            13.2185,
+            3.2299
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "pane-warm",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

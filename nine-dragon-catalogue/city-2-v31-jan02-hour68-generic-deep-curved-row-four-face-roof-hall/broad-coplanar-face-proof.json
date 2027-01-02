@@ -1,0 +1,22 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "broad-deep-low-occupied-roof-hall-with-multifaced-mineral-rooms-and-layered-weather-terraces.glb",
+      "actualSHA256": "2fc962279ed37a93920834bb93ca438ff0294ed2f0b2d6bfb4984738dc6d0c45",
+      "exactCandidatePairChecks": 4104,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "deep-curved-occupied-lower-building-row-with-common-walkable-roof-and-offset-back-envelopes.glb",
+      "actualSHA256": "88f609a20d7967fe67799e51f5fc82fdca1296601cbdc31ab55686cb46ef31cd",
+      "exactCandidatePairChecks": 15314,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

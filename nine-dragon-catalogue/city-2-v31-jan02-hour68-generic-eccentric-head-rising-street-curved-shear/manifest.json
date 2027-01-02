@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architectural studies in freely chosen local metres; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 17188,
+  "bytes": 2457936,
+  "models": [
+    {
+      "file": "eccentric-stepped-mineral-cantilever-bearing-head.glb",
+      "sha256": "9ab3f3b093dbcde77f9d1ad0bd96d08513485122d341bc5598c2d89944396c74",
+      "triangles": 472,
+      "bytes": 483024,
+      "localBounds": [
+        [
+          -2.6500000953674316,
+          -0.30000001192092896,
+          -2.890000104904175
+        ],
+        [
+          5.820000171661377,
+          14.020000457763672,
+          2.890000104904175
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "five-grade-curved-mineral-street-and-bearing-deck.glb",
+      "sha256": "aedb573d7fb1d1fed94e0728234c78020fcc685014d8eaacda1cee9fefb92007",
+      "triangles": 12440,
+      "bytes": 1310340,
+      "localBounds": [
+        [
+          5.74367618560791,
+          -0.30000001192092896,
+          -12.517563819885254
+        ],
+        [
+          15.97987174987793,
+          6.28000020980835,
+          11.683710098266602
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "curved-five-bay-paired-pier-and-deep-shear-head-bank.glb",
+      "sha256": "b91c18d494149923e4107718c9863f4f085c4f3cd5e577fde6f8e1a507e0cf65",
+      "triangles": 4276,
+      "bytes": 664572,
+      "localBounds": [
+        [
+          5.987706184387207,
+          -0.30000001192092896,
+          -13.252524375915527
+        ],
+        [
+          19.100000381469727,
+          15.229999542236328,
+          13.252524375915527
+        ]
+      ],
+      "materials": 7
+    }
+  ]
+}

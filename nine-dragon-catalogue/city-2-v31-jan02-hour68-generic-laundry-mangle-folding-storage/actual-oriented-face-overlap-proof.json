@@ -1,0 +1,23 @@
+[
+  {
+    "file": "antique-cast-iron-laundry-mangle-and-feed-table.glb",
+    "sha256": "5348d8d75884745b0eb871ad578ceb45db95579b77cbf66ad916ab3eb0c1fa94",
+    "sameFacingPlaneCandidatePairs": 4972,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "long-mortised-timber-linen-folding-table.glb",
+    "sha256": "2d41206909c7db36158c3ca3dd662721cd58c015f28d0bfa10dd71b0cb577320",
+    "sameFacingPlaneCandidatePairs": 680,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "wide-four-tier-wooden-parcel-storage-wall.glb",
+    "sha256": "7a49fa60692c09d58f4eacd11df8d4761f6da4ef199026049bd20bfc856da194",
+    "sameFacingPlaneCandidatePairs": 1280,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

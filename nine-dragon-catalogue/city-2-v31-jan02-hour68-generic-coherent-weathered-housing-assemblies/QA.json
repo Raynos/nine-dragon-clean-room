@@ -1,0 +1,142 @@
+{
+  "scope": "Four original independently authored source-neutral housing architecture designs. Actual binary geometry and local clear aperture checks, independent real carried-room post/top deck/plinth contact and conservative independent mass AABB separation. Individual components are closed, assemblies may deliberately contain clear openings. No engineering/safety certificate, original source fit, world placements, source geometry, physics or live gameplay.",
+  "embeddedMaterialMaps": "Original muted weathered mineral, umber brick, olive ceramic, oxidized iron, aged side plaster. Each uses 192\u00d7192 PNG albedo, tangent normal and ORM texture, meter-scaled local UV.",
+  "models": [
+    {
+      "file": "01-tiered-shallow-occupied-cells-and-deep-support-terrace.glb",
+      "sha256": "0de0fe53592ba0e25e6fbfe1b59daa8d953be3c74adb6be3b101ffed0c601b5d",
+      "bytes": 1475288,
+      "actualTriangleCount": 3396,
+      "actualClosedPositiveVolumeComponents": 283,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 3.403121096035022e-08,
+      "localApertureGuards": 22,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -5.088321208953857,
+          -1.5581355094909668,
+          0.0
+        ],
+        [
+          5.194938659667969,
+          1.8929826021194458,
+          11.710000038146973
+        ]
+      ],
+      "status": "PASS",
+      "actualIndependentLocalMassGroups": 3,
+      "actualIndependentMassComponentPairChecks": 26051,
+      "positiveCrossMassAABBOverlapCandidates": 0,
+      "minimumIndependentMassAABBSeparationMeters": 0.11449122428894043,
+      "actualElevatedRoomBearingSlabPlinthContacts": 1,
+      "actualElevatedPostBaseAndTopContacts": 4,
+      "actualOffsetUpperVolumeBearingContacts": 0
+    },
+    {
+      "file": "02-deep-occupied-tower-and-staggered-carried-room-cassettes.glb",
+      "sha256": "895fb4a6e70f837c67d81020768a7c3e3f3f75d0c82c1df0cd5c18ae18fd211e",
+      "bytes": 1373772,
+      "actualTriangleCount": 3444,
+      "actualClosedPositiveVolumeComponents": 287,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 21,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.5299999713897705,
+          -3.5899999141693115,
+          0.0
+        ],
+        [
+          5.574999809265137,
+          3.9000000953674316,
+          17.860000610351562
+        ]
+      ],
+      "status": "PASS",
+      "actualIndependentLocalMassGroups": 2,
+      "actualIndependentMassComponentPairChecks": 20086,
+      "positiveCrossMassAABBOverlapCandidates": 0,
+      "minimumIndependentMassAABBSeparationMeters": 0.3799999952316284,
+      "actualElevatedRoomBearingSlabPlinthContacts": 2,
+      "actualElevatedPostBaseAndTopContacts": 8,
+      "actualOffsetUpperVolumeBearingContacts": 0
+    },
+    {
+      "file": "03-offset-stacked-solid-rear-returns-and-carried-side-home.glb",
+      "sha256": "b6d664f7d656007d71a95339f9516ff6636254a4ae137f8e65c72c77aee57720",
+      "bytes": 1351840,
+      "actualTriangleCount": 3216,
+      "actualClosedPositiveVolumeComponents": 268,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.4011215904451433e-08,
+      "localApertureGuards": 21,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -7.025000095367432,
+          -1.9500000476837158,
+          0.0
+        ],
+        [
+          4.840000152587891,
+          2.319999933242798,
+          22.719999313354492
+        ]
+      ],
+      "status": "PASS",
+      "actualIndependentLocalMassGroups": 2,
+      "actualIndependentMassComponentPairChecks": 8155,
+      "positiveCrossMassAABBOverlapCandidates": 0,
+      "minimumIndependentMassAABBSeparationMeters": 0.23999977111816406,
+      "actualElevatedRoomBearingSlabPlinthContacts": 1,
+      "actualElevatedPostBaseAndTopContacts": 4,
+      "actualOffsetUpperVolumeBearingContacts": 2
+    },
+    {
+      "file": "04-stepped-deep-opaque-service-spine-and-inset-side-wings.glb",
+      "sha256": "e0496a52d4b74d2b6334dcec642176724a18df55baacef916f90bc0157eeeea9",
+      "bytes": 1563844,
+      "actualTriangleCount": 5424,
+      "actualClosedPositiveVolumeComponents": 452,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 38,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -5.840000152587891,
+          -3.5399999618530273,
+          0.0
+        ],
+        [
+          6.139999866485596,
+          2.259999990463257,
+          25.459999084472656
+        ]
+      ],
+      "status": "PASS",
+      "actualIndependentLocalMassGroups": 3,
+      "actualIndependentMassComponentPairChecks": 65020,
+      "positiveCrossMassAABBOverlapCandidates": 0,
+      "minimumIndependentMassAABBSeparationMeters": 0.04500001668930054,
+      "actualElevatedRoomBearingSlabPlinthContacts": 0,
+      "actualElevatedPostBaseAndTopContacts": 0,
+      "actualOffsetUpperVolumeBearingContacts": 0
+    }
+  ],
+  "totalActualTriangles": 15480,
+  "totalActualClosedPositiveVolumeComponents": 1290,
+  "totalLocalApertureGuards": 102,
+  "totalActualElevatedRoomSupportSlabPlinthContacts": 4,
+  "totalActualElevatedSupportPostBaseAndTopContacts": 16,
+  "totalActualOffsetUpperVolumeBearingContacts": 2,
+  "totalActualIndependentMassComponentPairChecks": 119312,
+  "allActualBinaryGeometryAndLocalRoleGuardChecksPASS": true
+}

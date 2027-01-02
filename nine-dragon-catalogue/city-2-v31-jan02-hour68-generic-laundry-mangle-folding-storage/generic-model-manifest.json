@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static period laundry furniture furniture design families, empty and source-independent.",
+  "models": [
+    {
+      "file": "antique-cast-iron-laundry-mangle-and-feed-table.glb",
+      "sha256": "5348d8d75884745b0eb871ad578ceb45db95579b77cbf66ad916ab3eb0c1fa94",
+      "triangles": 4736,
+      "materials": 7,
+      "localBounds": [
+        [
+          -1.059999942779541,
+          0.0,
+          -0.4699999988079071
+        ],
+        [
+          1.0729999542236328,
+          1.5499999523162842,
+          0.625
+        ]
+      ],
+      "bytes": 743612,
+      "designFamily": "antique-cast-iron-laundry-mangle-and-feed-table"
+    },
+    {
+      "file": "long-mortised-timber-linen-folding-table.glb",
+      "sha256": "2d41206909c7db36158c3ca3dd662721cd58c015f28d0bfa10dd71b0cb577320",
+      "triangles": 1088,
+      "materials": 4,
+      "localBounds": [
+        [
+          -1.3250000476837158,
+          0.0,
+          -0.5
+        ],
+        [
+          1.3250000476837158,
+          0.8799999952316284,
+          0.5
+        ]
+      ],
+      "bytes": 311624,
+      "designFamily": "long-mortised-timber-linen-folding-table"
+    },
+    {
+      "file": "wide-four-tier-wooden-parcel-storage-wall.glb",
+      "sha256": "7a49fa60692c09d58f4eacd11df8d4761f6da4ef199026049bd20bfc856da194",
+      "triangles": 2048,
+      "materials": 4,
+      "localBounds": [
+        [
+          -2.1549999713897705,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          2.1549999713897705,
+          2.4000000953674316,
+          0.17000000178813934
+        ]
+      ],
+      "bytes": 294572,
+      "designFamily": "wide-four-tier-wooden-parcel-storage-wall"
+    }
+  ]
+}

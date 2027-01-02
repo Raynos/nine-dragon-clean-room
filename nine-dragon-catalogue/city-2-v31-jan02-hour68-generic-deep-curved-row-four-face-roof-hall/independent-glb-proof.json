@@ -1,0 +1,50 @@
+[
+  {
+    "file": "deep-curved-occupied-lower-building-row-with-common-walkable-roof-and-offset-back-envelopes.glb",
+    "sha256": "88f609a20d7967fe67799e51f5fc82fdca1296601cbdc31ab55686cb46ef31cd",
+    "triangles": 28524,
+    "bytes": 2566872,
+    "materialPrimitives": 16,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -23.86888885498047,
+        0.0,
+        -11.798184394836426
+      ],
+      [
+        23.86888885498047,
+        29.395000457763672,
+        8.439621925354004
+      ]
+    ]
+  },
+  {
+    "file": "broad-deep-low-occupied-roof-hall-with-multifaced-mineral-rooms-and-layered-weather-terraces.glb",
+    "sha256": "2fc962279ed37a93920834bb93ca438ff0294ed2f0b2d6bfb4984738dc6d0c45",
+    "triangles": 9256,
+    "bytes": 1072052,
+    "materialPrimitives": 17,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.024999618530273,
+        0.0,
+        -11.335000038146973
+      ],
+      [
+        14.024999618530273,
+        16.774999618530273,
+        11.979999542236328
+      ]
+    ]
+  }
+]

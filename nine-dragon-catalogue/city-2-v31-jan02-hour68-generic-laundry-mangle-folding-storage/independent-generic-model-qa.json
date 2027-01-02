@@ -1,0 +1,80 @@
+{
+  "scope": "Generic independently authored local model GLB geometry verification, no source placement/data.",
+  "models": [
+    {
+      "model": "antique-cast-iron-laundry-mangle-and-feed-table.glb",
+      "designFamily": "antique-cast-iron-laundry-mangle-and-feed-table",
+      "geometrySHA256": "0894a4856043f040043e018bbf2612a591f321da840b6bc4d64d95fdda048b6f",
+      "actualLocalBounds": [
+        [
+          -1.059999942779541,
+          0.0,
+          -0.4699999988079071
+        ],
+        [
+          1.0729999542236328,
+          1.5499999523162842,
+          0.625
+        ]
+      ],
+      "triangles": 4736,
+      "materials": 7,
+      "embeddedImages": 14,
+      "minNormalFaceDot": 0.9484019349820433,
+      "minimumTriangleAreaM2": 1.0561940537073342e-05,
+      "maximumUnitNormalError": 3.016465610627961e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "5348d8d75884745b0eb871ad578ceb45db95579b77cbf66ad916ab3eb0c1fa94"
+    },
+    {
+      "model": "long-mortised-timber-linen-folding-table.glb",
+      "designFamily": "long-mortised-timber-linen-folding-table",
+      "geometrySHA256": "0aff98d268d63f76e7830495c122ae6a11bd9b51c9973e174c113c73097e96ea",
+      "actualLocalBounds": [
+        [
+          -1.3250000476837158,
+          0.0,
+          -0.5
+        ],
+        [
+          1.3250000476837158,
+          0.8799999952316284,
+          0.5
+        ]
+      ],
+      "triangles": 1088,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999828579729,
+      "minimumTriangleAreaM2": 4.694035480598547e-06,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "2d41206909c7db36158c3ca3dd662721cd58c015f28d0bfa10dd71b0cb577320"
+    },
+    {
+      "model": "wide-four-tier-wooden-parcel-storage-wall.glb",
+      "designFamily": "wide-four-tier-wooden-parcel-storage-wall",
+      "geometrySHA256": "38b44475cdef0eda9594419f142c677dab914a7df6d001e5ec9cbdf38f9880db",
+      "actualLocalBounds": [
+        [
+          -2.1549999713897705,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          2.1549999713897705,
+          2.4000000953674316,
+          0.17000000178813934
+        ]
+      ],
+      "triangles": 2048,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999768105474,
+      "minimumTriangleAreaM2": 2.933724284461649e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "7a49fa60692c09d58f4eacd11df8d4761f6da4ef199026049bd20bfc856da194"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "file": "deep-curved-occupied-lower-building-row-with-common-walkable-roof-and-offset-back-envelopes.glb",
+    "sha256": "88f609a20d7967fe67799e51f5fc82fdca1296601cbdc31ab55686cb46ef31cd",
+    "components": 1933,
+    "componentClosedPositiveVolume": true,
+    "triangles": 28524,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -23.8688894626854,
+        0.0,
+        -11.798184049550848
+      ],
+      [
+        23.8688894626854,
+        29.395,
+        8.439621792325624
+      ]
+    ],
+    "bytes": 2566872,
+    "roles": {
+      "actual complete connected curved occupied bearing apron": 1,
+      "complete occupied mineral face with actual closed aperture cuts": 504,
+      "actual deeply recessed household aperture closure": 1008,
+      "continuous thin ceramic weather band across occupied face": 24,
+      "actual deep terminal side weathered room wall": 72,
+      "physically inset occupied terminal side opening": 140,
+      "actual closed narrow mineral side cheek return": 20,
+      "complete closed occupied facade cassette bottom plane": 12,
+      "complete closed occupied facade cassette upper plane": 12,
+      "real narrow projection concrete balcony bearing deck": 5,
+      "actual deep balcony underside bracket": 10,
+      "balcony upper handrail": 5,
+      "balcony lower rail": 5,
+      "balcony baluster": 23,
+      "balcony newel": 10,
+      "actual common grade deep local bearing deck": 6,
+      "broad mineral drip-line pilaster": 12,
+      "single connected common deep roof terrace": 1,
+      "common continuous roof edge weatherproof parapet": 56,
+      "stationary roof terrace shelter post": 6,
+      "actual fixed broad maintenance canopy over deep roof terrace": 1
+    }
+  },
+  {
+    "file": "broad-deep-low-occupied-roof-hall-with-multifaced-mineral-rooms-and-layered-weather-terraces.glb",
+    "sha256": "2fc962279ed37a93920834bb93ca438ff0294ed2f0b2d6bfb4984738dc6d0c45",
+    "components": 658,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9256,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -14.025,
+        0.0,
+        -11.335
+      ],
+      [
+        14.025,
+        16.775000000000002,
+        11.98
+      ]
+    ],
+    "bytes": 1072052,
+    "roles": {
+      "complete low inhabited building broad deep bearing platform": 1,
+      "continuous heavy opaque wall foot substrate": 3,
+      "genuine recessed rectilinear occupied front and rear wall ports": 104,
+      "actual framed deeply inset opaque window closure": 224,
+      "genuine closed side room walls with actual opening recesses": 86,
+      "separate opaque room-side glazing and sill": 182,
+      "broad weathered floor separation spandrel": 6,
+      "complete continuous closed upper occupied floor plate": 3,
+      "whole broad lower continuous weather terrace": 1,
+      "actual broad terrace deep underside knee bracket": 12,
+      "actual side terrace steel underside bearing": 10,
+      "real layered upper building rain roof whole ceramic slope": 4,
+      "real layered upper building rain roof exterior weathered soffit eave": 4,
+      "real layered upper building rain roof closed triangular gable end cheek": 4,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 2,
+      "closed terrace front rear mineral guard coping": 2,
+      "closed side terrace continuous mineral edge coping": 2,
+      "deep projecting weather eave with closed soffit": 2,
+      "short bearing iron bracket beneath hood": 4,
+      "distinct colored lintel hood edge": 2
+    }
+  }
+]

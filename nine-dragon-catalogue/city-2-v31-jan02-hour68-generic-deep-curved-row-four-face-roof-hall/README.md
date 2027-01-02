@@ -1,0 +1,10 @@
+# Two deep occupied architecture systems
+
+Two independently authored source-neutral models emphasizing substantial occupied depth and real back, side and roof silhouettes. These are reusable local artwork concepts, not copied source geometry or actual placements.
+
+1. **Deep curved lower row with one shared roof.** Six occupied full-depth segments of differing rear depth shape a coherent curved lower body. Front and rear openings are genuinely cut and closed by recessed material/frames; inner structural party cheeks remain solid while the outer two deep side returns have genuine recessed apertures. Lower mineral plinth, warm aged masonry and continuous grade weather ledges provide depth, while a physically complete connected roof terrace and small open-sided maintenance shelter unify the whole lower mass. This is not a set of separate tall skyline towers.
+2. **Broad deep roof hall.** One large low occupied body, four genuinely modeled aperture-bearing elevations, a complete projected roof terrace with deep iron underside supports and protective edge coping. Two smaller independently enclosed set-back rooftop volumes with complete different pitched weather roofs give clear roofline hierarchy without adding a new high-rise. Lower rain canopies and weathered masonry, muted ceramic and iron preserve material coherence.
+
+Embedded source-neutral base colour, tangent-space normal and roughness/metallic/occlusion material maps, local closed mesh construction and independent local dimensions are included. No source fit, original gameplay installation, collision approval, engineering certification, actual original actor visibility or source geometry reconstruction claim.
+
+Actual model checks cover decoded GLB validity, local physical aperture rays, complete projected roof/deck union, same-direction positive all-orientation coplanar conflicts, conservative component-neighbour AABB gaps, embedded repeat seams, exact fresh regeneration, six full-angle isolated views, and calibrated 100m/300m equivalent appearance.

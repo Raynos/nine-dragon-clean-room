@@ -1,0 +1,152 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using exported model vertices for camera fit; actual first-hit bounds including below and above roof. No source occlusion or runtime placement claim.",
+  "allModelsAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "deep-curved-occupied-lower-building-row-with-common-walkable-roof-and-offset-back-envelopes.glb",
+      "actualSHA256": "88f609a20d7967fe67799e51f5fc82fdca1296601cbdc31ab55686cb46ef31cd",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 774611,
+          "internalRasterBoundsXY": [
+            130,
+            228,
+            1309,
+            985
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 812167,
+          "internalRasterBoundsXY": [
+            130,
+            167,
+            1227,
+            1086
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 470111,
+          "internalRasterBoundsXY": [
+            425,
+            167,
+            1074,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 786220,
+          "internalRasterBoundsXY": [
+            130,
+            206,
+            1213,
+            1056
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 561070,
+          "internalRasterBoundsXY": [
+            231,
+            140,
+            1146,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 742377,
+          "internalRasterBoundsXY": [
+            163,
+            182,
+            1200,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "broad-deep-low-occupied-roof-hall-with-multifaced-mineral-rooms-and-layered-weather-terraces.glb",
+      "actualSHA256": "2fc962279ed37a93920834bb93ca438ff0294ed2f0b2d6bfb4984738dc6d0c45",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 811128,
+          "internalRasterBoundsXY": [
+            130,
+            252,
+            1309,
+            996
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 652481,
+          "internalRasterBoundsXY": [
+            141,
+            261,
+            1309,
+            1016
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 782050,
+          "internalRasterBoundsXY": [
+            153,
+            195,
+            1309,
+            1050
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 645652,
+          "internalRasterBoundsXY": [
+            139,
+            309,
+            1309,
+            993
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 526816,
+          "internalRasterBoundsXY": [
+            242,
+            187,
+            1207,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 672073,
+          "internalRasterBoundsXY": [
+            141,
+            240,
+            1309,
+            1056
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}
