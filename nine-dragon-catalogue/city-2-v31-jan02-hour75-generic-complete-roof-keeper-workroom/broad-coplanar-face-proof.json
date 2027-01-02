@@ -1,0 +1,14 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "complete-open-crossing-vented-rooftop-keeper-workroom.glb",
+      "actualSHA256": "9f97b085ebc097946ae0a3e1d8f007d5012c2be9af99a65269840725ca604402",
+      "exactCandidatePairChecks": 522,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

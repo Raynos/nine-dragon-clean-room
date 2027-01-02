@@ -1,0 +1,33 @@
+{
+  "scope": "Actual six local binary CPU views, five genuine perspective interiors and complete closed shell external validation. Not game or native source installed.",
+  "imageSHA256": "0f3636add9f966b1c512c8cc2a6e6c9f7442e1acba93112d1af8f5819a5f319c",
+  "visiblePixelCounts": [
+    {
+      "view": "CLOSED ENTRY / INTERIOR",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "CENTRAL RED FLOOR",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "PERIMETER TABLE ROW",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "REVERSE / CENTRAL OPEN FLOOR",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "BACK WALL + SIDE COURT",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "FULL CLOSED SHELL EXTERIOR",
+      "visiblePixels": 148109
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "5f73a5792d99ef6eb15cd730aeab4f5e644b4e3b442793078364ad510cf09311"
+}

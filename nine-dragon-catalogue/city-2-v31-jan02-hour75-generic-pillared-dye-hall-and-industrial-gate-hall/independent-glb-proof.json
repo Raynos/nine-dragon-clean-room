@@ -1,0 +1,50 @@
+[
+  {
+    "file": "monumental-pillared-dye-hall-with-open-southern-lightwell-and-long-suspended-cloth-galleries.glb",
+    "sha256": "0bb834dd4d3886200b568c671b2007f3d052cbabdf8a56837b22e0207771f442",
+    "triangles": 25280,
+    "bytes": 2274552,
+    "materialPrimitives": 25,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -31.200000762939453,
+        -2.200000047683716,
+        -25.649999618530273
+      ],
+      [
+        35.25,
+        16.109617233276367,
+        25.100000381469727
+      ]
+    ]
+  },
+  {
+    "file": "deep-industrial-gate-hall-with-six-column-lattice-and-open-damaged-roof-panels.glb",
+    "sha256": "f2e5f13c818c16c428f79e9ee438ba2588f4aacc71a86b11faa33484b43233fd",
+    "triangles": 5184,
+    "bytes": 747272,
+    "materialPrimitives": 8,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.0,
+        -1.2599999904632568,
+        -1.0149999856948853
+      ],
+      [
+        19.399999618530273,
+        18.110000610351562,
+        24.16900062561035
+      ]
+    ]
+  }
+]

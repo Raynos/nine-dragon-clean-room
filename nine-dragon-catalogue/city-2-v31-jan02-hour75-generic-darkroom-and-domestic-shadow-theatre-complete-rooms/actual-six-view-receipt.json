@@ -1,0 +1,119 @@
+{
+  "scope": "Actual two local embedded PBR room-model GLBs and six independent CPU interior camera views, not source fit/native/gameplay.",
+  "models": [
+    {
+      "file": "complete-red-safelight-photographic-workroom.glb",
+      "sha256": "7a09a63fb2d04c4b0bb7fb6a67a4e3f008f01eee10e2ab0ea2a492b2a0d4fe6b",
+      "views": [
+        {
+          "view": "01 Red safelight / entry",
+          "visiblePixels": 291400,
+          "eye": [
+            -0.55,
+            1.63,
+            1.64
+          ],
+          "aim": [
+            -0.25,
+            1.28,
+            -1.1
+          ],
+          "fov": 75,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Wet developing station",
+          "visiblePixels": 291400,
+          "eye": [
+            1.06,
+            1.58,
+            1.3
+          ],
+          "aim": [
+            -0.44,
+            1.25,
+            -1.08
+          ],
+          "fov": 77,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Optical enlarger and dry shelving",
+          "visiblePixels": 291400,
+          "eye": [
+            0.57,
+            1.55,
+            0.76
+          ],
+          "aim": [
+            -1.54,
+            1.24,
+            -0.23
+          ],
+          "fov": 77,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        }
+      ]
+    },
+    {
+      "file": "complete-domestic-shadow-puppet-theatre-room.glb",
+      "sha256": "3df74c71a1073ae4aee76b47aef07f22f084cfd6b8befa7d4d05c1c03440ba1f",
+      "views": [
+        {
+          "view": "02 Domestic shadow theatre / entry",
+          "visiblePixels": 291400,
+          "eye": [
+            0.05,
+            1.68,
+            2.08
+          ],
+          "aim": [
+            0,
+            1.26,
+            -1.27
+          ],
+          "fov": 75,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Low stage and audience seating",
+          "visiblePixels": 291400,
+          "eye": [
+            -1.75,
+            1.68,
+            1.74
+          ],
+          "aim": [
+            0.1,
+            1.24,
+            -1.1
+          ],
+          "fov": 80,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Opposite audience perspective",
+          "visiblePixels": 291400,
+          "eye": [
+            1.68,
+            1.62,
+            1.64
+          ],
+          "aim": [
+            -0.15,
+            1.18,
+            -1.15
+          ],
+          "fov": 80,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Actual static independent scenic recreational hall. Clear central floor, closed scenic entrance, opaque windowless exterior roof and four walls, actual 10 perimeter and 2 side-table surface and bearing checks; no gameplay/operation/source installation.",
+  "file": "complete-windowless-red-timber-recreation-salon-with-clear-center-and-perimeter-pool-tables.glb",
+  "sha256": "5f73a5792d99ef6eb15cd730aeab4f5e644b4e3b442793078364ad510cf09311",
+  "centralClearRays": 480,
+  "closedScenicEntranceRays": 117,
+  "fullRoofRays": 169,
+  "closedExteriorWallRays": 60,
+  "actualTableSurfaceAndLegRays": 138,
+  "intertableOpenGapRays": 20,
+  "totalActualRayCount": 984
+}

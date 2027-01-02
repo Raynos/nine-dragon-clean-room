@@ -1,0 +1,13 @@
+{
+  "scope": "Actual binary fixed interior static scenic hall. Actual four clear aisles, rear and front cross routes, open entry, 120 individual bed recesses/physical support, complete main and wash suite roofs. No source fit or gameplay.",
+  "file": "complete-four-aisle-triple-tier-cubby-residence-and-rear-tiled-wash-suite.glb",
+  "sha256": "7ea318018cca9d91700bf78b80e921a16c00cae835b41457e56c37b0f27315de",
+  "openAisleRays": 364,
+  "clearCrossHallRays": 52,
+  "openEntryRays": 77,
+  "actualBunkBedSurfaceRays": 240,
+  "closedIndividualBunkBackRays": 120,
+  "actualRoofRays": 121,
+  "washSuiteFloorRoofRays": 63,
+  "totalActualRayCount": 1037
+}

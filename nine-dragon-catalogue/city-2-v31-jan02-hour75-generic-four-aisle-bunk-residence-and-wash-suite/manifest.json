@@ -1,0 +1,27 @@
+{
+  "scope": "Independent local freely authored full static scenic residential hall, open entry and actual rear wash suite, no source fit or gameplay.",
+  "distinctDesignFamilies": 1,
+  "triangles": 21628,
+  "bytes": 2803532,
+  "models": [
+    {
+      "file": "complete-four-aisle-triple-tier-cubby-residence-and-rear-tiled-wash-suite.glb",
+      "sha256": "7ea318018cca9d91700bf78b80e921a16c00cae835b41457e56c37b0f27315de",
+      "triangles": 21628,
+      "bytes": 2803532,
+      "localBounds": [
+        [
+          -7.96999979019165,
+          -0.25999999046325684,
+          -11.100000381469727
+        ],
+        [
+          7.96999979019165,
+          5.840000152587891,
+          12.199999809265137
+        ]
+      ],
+      "materials": 20
+    }
+  ]
+}

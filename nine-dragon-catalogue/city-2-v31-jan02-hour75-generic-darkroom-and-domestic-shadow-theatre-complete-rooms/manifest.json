@@ -1,0 +1,46 @@
+{
+  "scope": "Independent local complete indoor architecture and fixed furniture, no original scene geometry or fitted placement. Two genuinely distinct complete models.",
+  "distinctDesignFamilies": 2,
+  "triangles": 20820,
+  "bytes": 3144932,
+  "models": [
+    {
+      "file": "complete-red-safelight-photographic-workroom.glb",
+      "sha256": "7a09a63fb2d04c4b0bb7fb6a67a4e3f008f01eee10e2ab0ea2a492b2a0d4fe6b",
+      "triangles": 14448,
+      "bytes": 2102128,
+      "localBounds": [
+        [
+          -2.1700000762939453,
+          -0.11999999731779099,
+          -1.9500000476837158
+        ],
+        [
+          2.1700000762939453,
+          2.859999895095825,
+          1.9950000047683716
+        ]
+      ],
+      "materials": 23
+    },
+    {
+      "file": "complete-domestic-shadow-puppet-theatre-room.glb",
+      "sha256": "3df74c71a1073ae4aee76b47aef07f22f084cfd6b8befa7d4d05c1c03440ba1f",
+      "triangles": 6372,
+      "bytes": 1042804,
+      "localBounds": [
+        [
+          -2.509999990463257,
+          -0.11999999731779099,
+          -2.434999942779541
+        ],
+        [
+          2.509999990463257,
+          3.0399999618530273,
+          2.4800000190734863
+        ]
+      ],
+      "materials": 14
+    }
+  ]
+}

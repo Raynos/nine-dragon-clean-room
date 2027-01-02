@@ -1,0 +1,446 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 3,
+  "newMaterialDesigns": 0,
+  "models": [
+    {
+      "model": {
+        "file": "01-twin-deep-vertical-occupied-slab-banks-with-central-tier-service-court-and-asymmetric-ribbed-roof-crowns.glb",
+        "sha256": "57b5cf1a1a4fa8f0f0b97b088d37397bd32c7e9693df8d48d0e324027f625188",
+        "bytes": 5066044,
+        "actualTriangleCount": 42988,
+        "geometryNormalizedByTranslationSHA256": "77d2e264f8bbf0274e98ce8039d759e268b96ed0c4358d175440010350653bb2",
+        "actualClosedPositiveVolumeComponents": 3583,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.5160413419378358e-08,
+        "localApertureGuards": 255,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -13.050000190734863,
+            -14.640000343322754,
+            0.0
+          ],
+          [
+            13.050000190734863,
+            14.640000343322754,
+            87.66999816894531
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "completeDeepSlabOccupiedFloorBearing": 34,
+        "outerTerraceActualTwoBeams": 7,
+        "terraceWallBeamActualTwoOuterColumns": 7,
+        "terraceKneesOuterColumnContact": 14,
+        "terraceKneeOuterBeamContact": 14,
+        "terraceOuterBeamTwoKnees": 7,
+        "actualSlabUpperRoofDeckBearingColumns": 2,
+        "lowerSlabRoofPostsToDeck": 8,
+        "lowerSlabRoofPostsToCap": 8,
+        "lowerSlabRoofCapsFourPosts": 2,
+        "actual high slab pitched ribbed metal roof roofPanelFiveRafters": 2,
+        "actual high slab pitched ribbed metal roof actualPanelRidge": 2,
+        "actual high slab pitched ribbed metal roof actualRaftersRidge": 10,
+        "actual high slab pitched ribbed metal roof actualRaftersEave": 10,
+        "actual high slab pitched ribbed metal roof actualRaftersPanel": 10,
+        "actual high slab pitched ribbed metal roof actualRoofRibsPanel": 30,
+        "highSlabGableEndDeck": 2,
+        "highSlabEaveDeck": 2,
+        "centralSpineFullOccupiedDecks": 15,
+        "centralSpineTopFourColumns": 1,
+        "crossCourtOccupiedBridgeDeckTwoGirders": 6,
+        "crossCourtBridgeGirdersTwoInnerSlabColumns": 12,
+        "crossCourtBridgeRoofSupportedBySlabColumns": 6
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 75,
+        "upwardFaceCount": 75,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "01-twin-deep-vertical-occupied-slab-banks-with-central-tier-service-court-and-asymmetric-ribbed-roof-crowns.glb",
+        "exactGLBSHA256": "57b5cf1a1a4fa8f0f0b97b088d37397bd32c7e9693df8d48d0e324027f625188",
+        "genericRole": "Generic local foundation bearing planes only, no source fit",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual independent deep slab foundation 0",
+            "minimumLocalXYZM": [
+              -12.65,
+              -13.13,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              12.65,
+              -2.7699999999999996,
+              0.6
+            ]
+          },
+          {
+            "label": "actual independent deep slab foundation 1",
+            "minimumLocalXYZM": [
+              -12.65,
+              2.7699999999999996,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              12.65,
+              13.13,
+              0.6
+            ]
+          },
+          {
+            "label": "actual central spine independent bearing foundation",
+            "minimumLocalXYZM": [
+              -3.98,
+              -2.69,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              3.98,
+              2.69,
+              0.6
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -13.050000190734863,
+            -14.640000343322754,
+            0.0
+          ],
+          [
+            13.050000190734863,
+            14.640000343322754,
+            87.66999816894531
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "02-nested-double-radial-occupied-banks-with-stepped-roof-and-outer-weather-galleries.glb",
+        "sha256": "99869b3a34f8c75180e07b8cca06716227de54925012eb40c47cca33143b04e5",
+        "bytes": 2408368,
+        "actualTriangleCount": 15228,
+        "geometryNormalizedByTranslationSHA256": "3899fbc8b9f608e0a3a685d898dfbecee2f0d3c91200b184558b821d2fe810a3",
+        "actualClosedPositiveVolumeComponents": 1269,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.87905081997053e-08,
+        "localApertureGuards": 91,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -14.818239212036133,
+            -9.5607271194458,
+            0.0
+          ],
+          [
+            14.818239212036133,
+            6.940001487731934,
+            23.03923225402832
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "nestedRadialOccupiedFloorBearing": 28,
+        "nestedRadialFoundationColumns": 24,
+        "eachNestedWeatherGalleryFloorTwoBeams": 5,
+        "galleryInnerBeamActualTwoOuterColumns": 5,
+        "galleryKneeActualColumnContact": 10,
+        "galleryKneeActualOuterBeamContact": 10,
+        "galleryOuterBeamActualTwoKnees": 5,
+        "nestedRoofDeckFourColumnContacts": 6,
+        "nestedRoofPostDeckContact": 24,
+        "nestedRoofPostActualCapContact": 24,
+        "nestedRoofCapFourPostContact": 6
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 45,
+        "upwardFaceCount": 45,
+        "exactSamePlaneOverlapCandidates": 26,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "02-nested-double-radial-occupied-banks-with-stepped-roof-and-outer-weather-galleries.glb",
+        "exactGLBSHA256": "99869b3a34f8c75180e07b8cca06716227de54925012eb40c47cca33143b04e5",
+        "genericRole": "Generic local foundation bearing planes only, no source fit",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual nested sector independent mounting foundation 0-0",
+            "minimumLocalXYZM": [
+              -10.658572899426233,
+              -9.326801477541231,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -2.782132921364098,
+              -1.8863451260357271,
+              0.46
+            ]
+          },
+          {
+            "label": "actual nested sector independent mounting foundation 0-1",
+            "minimumLocalXYZM": [
+              -14.371101295471593,
+              -4.235101290458238,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -3.832932601647401,
+              5.492089492324863,
+              0.46
+            ]
+          },
+          {
+            "label": "actual nested sector independent mounting foundation 1-0",
+            "minimumLocalXYZM": [
+              -3.6479437461874604,
+              -7.469493434166859,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              3.6479437461874604,
+              -1.8590607272892914,
+              0.46
+            ]
+          },
+          {
+            "label": "actual nested sector independent mounting foundation 1-1",
+            "minimumLocalXYZM": [
+              -4.907743071409268,
+              -1.692754923041404,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              4.907743071409268,
+              5.53437593370745,
+              0.46
+            ]
+          },
+          {
+            "label": "actual nested sector independent mounting foundation 2-0",
+            "minimumLocalXYZM": [
+              2.782132921364098,
+              -9.326801477541231,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              10.658572899426233,
+              -1.8863451260357273,
+              0.46
+            ]
+          },
+          {
+            "label": "actual nested sector independent mounting foundation 2-1",
+            "minimumLocalXYZM": [
+              3.832932601647401,
+              -4.235101290458238,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              14.371101295471593,
+              5.492089492324863,
+              0.46
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -14.818239212036133,
+            -9.5607271194458,
+            0.0
+          ],
+          [
+            14.818239212036133,
+            6.940001487731934,
+            23.03923225402832
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "03-three-adjacent-bracket-mounted-timber-room-stacks-and-irregular-ribbed-metal-crowns.glb",
+        "sha256": "667f7da4ec52e5476748edbe6c9de5c1c2093ffc53c539c3937d4141d4a7953e",
+        "bytes": 1375808,
+        "actualTriangleCount": 7780,
+        "geometryNormalizedByTranslationSHA256": "f28601ce161a59ae1d1dbeda92bdca95beb3ef15ae6f7a0245ad8238c250c30c",
+        "actualClosedPositiveVolumeComponents": 651,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 3.022436301236553e-08,
+        "localApertureGuards": 38,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -7.974999904632568,
+            -3.2249999046325684,
+            0.019999999552965164
+          ],
+          [
+            7.974999904632568,
+            2.9149999618530273,
+            14.385000228881836
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualHorizontalBracketToRearMount": 6,
+        "actualDiagonalBracketRearMount": 6,
+        "actualDiagonalBracketOuterHorizontalContact": 6,
+        "actualMountingDeckTwoRealGirders": 3,
+        "allCabinStableColumnsToActualMountingDeck": 16,
+        "actualCabinOccupiedFloors": 10,
+        "actualCabinRoofDeckFourPosts": 4,
+        "actual small timber cabin roof crown 0-0 roofPanelFiveRafters": 2,
+        "actual small timber cabin roof crown 0-0 actualPanelRidge": 2,
+        "actual small timber cabin roof crown 0-0 actualRaftersRidge": 10,
+        "actual small timber cabin roof crown 0-0 actualRaftersEave": 10,
+        "actual small timber cabin roof crown 0-0 actualRaftersPanel": 10,
+        "actual small timber cabin roof crown 0-0 actualRoofRibsPanel": 12,
+        "actual small timber cabin roof crown 0-0 gableEndActualDeck": 2,
+        "actual small timber cabin roof crown 0-0 eaveActualDeck": 2,
+        "actual small timber cabin roof crown 1-0 roofPanelFiveRafters": 2,
+        "actual small timber cabin roof crown 1-0 actualPanelRidge": 2,
+        "actual small timber cabin roof crown 1-0 actualRaftersRidge": 10,
+        "actual small timber cabin roof crown 1-0 actualRaftersEave": 10,
+        "actual small timber cabin roof crown 1-0 actualRaftersPanel": 10,
+        "actual small timber cabin roof crown 1-0 actualRoofRibsPanel": 12,
+        "actual small timber cabin roof crown 1-0 gableEndActualDeck": 2,
+        "actual small timber cabin roof crown 1-0 eaveActualDeck": 2,
+        "actual small timber cabin roof crown 1-1 roofPanelFiveRafters": 2,
+        "actual small timber cabin roof crown 1-1 actualPanelRidge": 2,
+        "actual small timber cabin roof crown 1-1 actualRaftersRidge": 10,
+        "actual small timber cabin roof crown 1-1 actualRaftersEave": 10,
+        "actual small timber cabin roof crown 1-1 actualRaftersPanel": 10,
+        "actual small timber cabin roof crown 1-1 actualRoofRibsPanel": 10,
+        "actual small timber cabin roof crown 1-1 gableEndActualDeck": 2,
+        "actual small timber cabin roof crown 1-1 eaveActualDeck": 2,
+        "actual small timber cabin roof crown 2-0 roofPanelFiveRafters": 2,
+        "actual small timber cabin roof crown 2-0 actualPanelRidge": 2,
+        "actual small timber cabin roof crown 2-0 actualRaftersRidge": 10,
+        "actual small timber cabin roof crown 2-0 actualRaftersEave": 10,
+        "actual small timber cabin roof crown 2-0 actualRaftersPanel": 10,
+        "actual small timber cabin roof crown 2-0 actualRoofRibsPanel": 12,
+        "actual small timber cabin roof crown 2-0 gableEndActualDeck": 2,
+        "actual small timber cabin roof crown 2-0 eaveActualDeck": 2
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 49,
+        "upwardFaceCount": 49,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "03-three-adjacent-bracket-mounted-timber-room-stacks-and-irregular-ribbed-metal-crowns.glb",
+        "exactGLBSHA256": "667f7da4ec52e5476748edbe6c9de5c1c2093ffc53c539c3937d4141d4a7953e",
+        "genericRole": "Generic local rear wall mounting datums only, deliberately not freestanding",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual vertical rear wall mounting bearing plate 0",
+            "minimumLocalXYZM": [
+              -7.7250000000000005,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              -7.245,
+              2.915,
+              5.220000000000001
+            ]
+          },
+          {
+            "label": "actual vertical rear wall mounting bearing plate 0",
+            "minimumLocalXYZM": [
+              -4.954999999999999,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              -4.474999999999999,
+              2.915,
+              5.220000000000001
+            ]
+          },
+          {
+            "label": "actual vertical rear wall mounting bearing plate 1",
+            "minimumLocalXYZM": [
+              -2.45,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              -1.97,
+              2.915,
+              5.220000000000001
+            ]
+          },
+          {
+            "label": "actual vertical rear wall mounting bearing plate 1",
+            "minimumLocalXYZM": [
+              1.97,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              2.45,
+              2.915,
+              5.220000000000001
+            ]
+          },
+          {
+            "label": "actual vertical rear wall mounting bearing plate 2",
+            "minimumLocalXYZM": [
+              4.474999999999999,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              4.954999999999999,
+              2.915,
+              5.220000000000001
+            ]
+          },
+          {
+            "label": "actual vertical rear wall mounting bearing plate 2",
+            "minimumLocalXYZM": [
+              7.245,
+              2.365,
+              0.020000000000000018
+            ],
+            "maximumLocalXYZM": [
+              7.7250000000000005,
+              2.915,
+              5.220000000000001
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -7.974999904632568,
+            -3.2249999046325684,
+            0.019999999552965164
+          ],
+          [
+            7.974999904632568,
+            2.9149999618530273,
+            14.385000228881836
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    }
+  ]
+}

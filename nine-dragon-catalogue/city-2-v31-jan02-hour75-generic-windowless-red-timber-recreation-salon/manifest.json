@@ -1,0 +1,27 @@
+{
+  "scope": "Independent local static scenic recreational hall, decorative billiard tables, clear central strip, permanently closed scenic entrance, fixed tables with no gameplay/operating objects or source fit.",
+  "distinctDesignFamilies": 1,
+  "triangles": 15920,
+  "bytes": 1957176,
+  "models": [
+    {
+      "file": "complete-windowless-red-timber-recreation-salon-with-clear-center-and-perimeter-pool-tables.glb",
+      "sha256": "5f73a5792d99ef6eb15cd730aeab4f5e644b4e3b442793078364ad510cf09311",
+      "triangles": 15920,
+      "bytes": 1957176,
+      "localBounds": [
+        [
+          -10.5,
+          -0.2800000011920929,
+          -8.199999809265137
+        ],
+        [
+          10.5,
+          5.090000152587891,
+          8.199999809265137
+        ]
+      ],
+      "materials": 18
+    }
+  ]
+}

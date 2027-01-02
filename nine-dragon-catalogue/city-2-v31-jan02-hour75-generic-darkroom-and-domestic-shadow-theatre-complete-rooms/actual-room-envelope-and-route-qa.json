@@ -1,0 +1,431 @@
+{
+  "scope": "Actual binary local closed-wall shell, ceiling/floor and genuine passable portal/clear central access. No original source fit or gameplay collision claim.",
+  "models": [
+    {
+      "file": "complete-red-safelight-photographic-workroom.glb",
+      "actualPositiveSupportContacts": 14,
+      "contactTests": [
+        {
+          "label": "shelf into actual wall",
+          "materials": [
+            "dark_wood",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.312,
+            -0.94
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.25,
+            -1.58
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.25,
+            -0.33
+          ]
+        },
+        {
+          "label": "shelf into actual wall",
+          "materials": [
+            "dark_wood",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.762,
+            -0.94
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.7,
+            -1.58
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.7,
+            -0.33
+          ]
+        },
+        {
+          "label": "shelf into actual wall",
+          "materials": [
+            "dark_wood",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            2.182,
+            -0.94
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            2.12,
+            -1.58
+          ]
+        },
+        {
+          "label": "shelf bracket into actual wall",
+          "materials": [
+            "iron_black",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            2.12,
+            -0.33
+          ]
+        },
+        {
+          "label": "drying line anchored into physical wall",
+          "materials": [
+            "bronze_worn",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            1.68,
+            -1.61
+          ]
+        },
+        {
+          "label": "drying line anchored into physical wall",
+          "materials": [
+            "bronze_worn",
+            "darkroom_board"
+          ],
+          "witness": [
+            2.075,
+            1.68,
+            -1.61
+          ]
+        },
+        {
+          "label": "drying line anchored into physical wall",
+          "materials": [
+            "bronze_worn",
+            "darkroom_board"
+          ],
+          "witness": [
+            -2.075,
+            2.1,
+            -0.95
+          ]
+        },
+        {
+          "label": "drying line anchored into physical wall",
+          "materials": [
+            "bronze_worn",
+            "darkroom_board"
+          ],
+          "witness": [
+            2.075,
+            2.1,
+            -0.95
+          ]
+        },
+        {
+          "label": "enlarger supporting shaft into mounted base",
+          "materials": [
+            "steel_brushed",
+            "iron_black"
+          ],
+          "witness": [
+            -1.85,
+            0.825,
+            0.31
+          ]
+        }
+      ],
+      "checks": 369,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 56,
+        "clear-front-access-and-central-walkway": 63,
+        "closed-front-exterior": 30,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 45,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 56
+      },
+      "sampleChecksSHA256": "d38cab921fe2c2305969a26c6b98e184e111341960e2824280c478623def896a"
+    },
+    {
+      "file": "complete-domestic-shadow-puppet-theatre-room.glb",
+      "actualPositiveSupportContacts": 18,
+      "contactTests": [
+        {
+          "label": "load shelf into actual wall",
+          "materials": [
+            "wood_rich",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.42,
+            1.44,
+            -0.61
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.41,
+            1.38,
+            -1.09
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.41,
+            1.38,
+            -0.16
+          ]
+        },
+        {
+          "label": "load shelf into actual wall",
+          "materials": [
+            "wood_rich",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.42,
+            2.07,
+            -0.61
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.41,
+            2.01,
+            -1.09
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.41,
+            2.01,
+            -0.16
+          ]
+        },
+        {
+          "label": "load shelf into actual wall",
+          "materials": [
+            "wood_rich",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.42,
+            1.44,
+            -0.61
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.41,
+            1.38,
+            -1.09
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.41,
+            1.38,
+            -0.16
+          ]
+        },
+        {
+          "label": "load shelf into actual wall",
+          "materials": [
+            "wood_rich",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.42,
+            2.07,
+            -0.61
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.41,
+            2.01,
+            -1.09
+          ]
+        },
+        {
+          "label": "actual shelf bracket to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.41,
+            2.01,
+            -0.16
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            -1.535,
+            2.405,
+            -1.2492739939909174
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            -1.71,
+            2.405,
+            -1.212976045890117
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            -1.955,
+            2.405,
+            -1.237831447406538
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            1.535,
+            2.405,
+            -1.2492739939909174
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            1.71,
+            2.405,
+            -1.212976045890117
+          ]
+        },
+        {
+          "label": "curtain top physically overlaps wooden pelmet",
+          "materials": [
+            "curtain_rust",
+            "wood_lacquer"
+          ],
+          "witness": [
+            1.955,
+            2.405,
+            -1.237831447406538
+          ]
+        }
+      ],
+      "checks": 374,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 56,
+        "clear-front-access-and-central-walkway": 63,
+        "closed-front-exterior": 35,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 45,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 56
+      },
+      "sampleChecksSHA256": "e251d361968f23ec486ff62ed17271fccde17d4c9988be93680358df49176f4f"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "file": "monumental-pillared-dye-hall-with-open-southern-lightwell-and-long-suspended-cloth-galleries.glb",
+    "sha256": "0bb834dd4d3886200b568c671b2007f3d052cbabdf8a56837b22e0207771f442",
+    "components": 1316,
+    "componentClosedPositiveVolume": true,
+    "triangles": 25280,
+    "materialPrimitives": 25,
+    "bounds": [
+      [
+        -31.2,
+        -2.2,
+        -25.65
+      ],
+      [
+        35.25,
+        16.109616931503247,
+        25.1
+      ]
+    ],
+    "bytes": 2274552,
+    "roles": {
+      "large wet tiled multibay industrial hall floor": 4,
+      "south floor opening vertical return wall": 2,
+      "actual separate lightwell fixed guard rail": 8,
+      "independent lightwell guard post": 24,
+      "twenty five complete independent heavy concrete pier shafts": 25,
+      "deep glazed jade tiled pillar base": 25,
+      "gold bronze junction band at pier transition": 25,
+      "wide stone upper capital": 25,
+      "full continuous thick upper ceiling structural slab": 1,
+      "full-width weathered steel ceiling beam": 5,
+      "heavy steel leading column reinforcement node": 35,
+      "independent transverse ceiling secondary stringer": 5,
+      "opaque industrial rear street divider": 5,
+      "full stationary trade bay shutter lintel": 5,
+      "five broad physical trade door jambs": 10,
+      "fixed low service counter inside bay": 5,
+      "recessed glass pane": 21,
+      "glazing rails": 42,
+      "window mullion": 68,
+      "last opaque north street divider": 1,
+      "masonry sill course": 8,
+      "masonry lintel course": 8,
+      "masonry reveal": 32,
+      "window transom": 16,
+      "projected sill": 16,
+      "continuous raised round vat shell": 212,
+      "separate broad bronze rim coping": 212,
+      "opaque inset motionless dyed basin surface": 13,
+      "fixed independent quadrant divider": 4,
+      "twelve fixed overhead radial cane suspension frame": 12,
+      "separate actual folded hanging textile panel": 336,
+      "stacked independent fixed service scaffold deck": 3,
+      "four tall independent bamboo scaffold legs": 12,
+      "cross scaffold braces": 3,
+      "eighty-four independent exterior descending stair treads": 84,
+      "long continuous exterior stair sloped support": 2,
+      "long exterior stair handrail": 2
+    }
+  },
+  {
+    "file": "deep-industrial-gate-hall-with-six-column-lattice-and-open-damaged-roof-panels.glb",
+    "sha256": "f2e5f13c818c16c428f79e9ee438ba2588f4aacc71a86b11faa33484b43233fd",
+    "components": 208,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5184,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -20.0,
+        -1.26,
+        -1.0150000000000001
+      ],
+      [
+        19.4,
+        18.11,
+        24.168999999999997
+      ]
+    ],
+    "bytes": 747272,
+    "roles": {
+      "actual broad wet industrial floor slab": 4,
+      "visible recessed bottom of side casting pit": 1,
+      "casting pit long true raised side curb": 2,
+      "casting pit short true rim": 2,
+      "massive broad lateral cast gate retaining wall": 2,
+      "upper gate wall continuous stone lower surround": 1,
+      "upper gate wall continuous stone lintel over eight window apertures": 1,
+      "eight upper gate wall exact distinct aperture solid shoulders": 8,
+      "upper gate outer last solid shoulder": 1,
+      "separate fixed closed weathered industrial gate visual leaf": 1,
+      "deep static gate stiffener rib": 8,
+      "closed gate horizontal reinforcement line": 4,
+      "massive gate fixed box jamb": 2,
+      "tall gate upper drive housing visual side wing": 2,
+      "fixed winch-side housing roof": 2,
+      "deep soot dark fixed empty gate housing": 1,
+      "eight distinct recessed visually lit upper glass slots": 8,
+      "eight actual exterior upper window jamb steel rails": 16,
+      "upper window horizontal retaining bar": 8,
+      "six broad full height structural steel columns": 6,
+      "paired visibly rolled column flange": 12,
+      "individual concrete footing and collar": 6,
+      "four full transverse lattice roof chord lines": 8,
+      "individual real alternating closed Warren roof lattice braces": 40,
+      "fixed weathered upper side wall below open lateral clerestory": 2,
+      "independent fixed upper roof-side sheet band": 2,
+      "separate upper cladding narrow structural stiffener": 26,
+      "individual original narrative damaged roof surviving sheet": 29,
+      "full longitudinal roof sheet runner": 3
+    }
+  }
+]

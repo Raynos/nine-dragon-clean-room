@@ -1,0 +1,33 @@
+{
+  "scope": "Actual six local binary CPU views, five genuine perspective interiors and complete closed shell external validation. Not game or native source installed.",
+  "imageSHA256": "46ebc643ef35624b6b59dff49a729fd0c6d3fa038e0f09a53a33c4dcdd5445f4",
+  "visiblePixelCounts": [
+    {
+      "view": "ACTUAL OPEN ENTRY",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "CUBBIES / AISLE ONE",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "CENTRAL AISLES / CROSS HALL",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "REVERSE AISLE",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "REAR WASH SUITE",
+      "visiblePixels": 331200
+    },
+    {
+      "view": "FULL CLOSED SHELL EXTERIOR",
+      "visiblePixels": 179809
+    }
+  ],
+  "actualIndependentCameraCount": 6,
+  "visuallyChecked": true,
+  "binarySHA256": "7ea318018cca9d91700bf78b80e921a16c00cae835b41457e56c37b0f27315de"
+}

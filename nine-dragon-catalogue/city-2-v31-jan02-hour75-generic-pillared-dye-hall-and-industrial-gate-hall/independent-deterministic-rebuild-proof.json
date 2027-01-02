@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh separately rebuilt source-neutral architecture GLBs exact bytes",
+  "allModelBytesExact": true,
+  "models": [
+    {
+      "file": "monumental-pillared-dye-hall-with-open-southern-lightwell-and-long-suspended-cloth-galleries.glb",
+      "bytes": 2274552,
+      "sha256": "0bb834dd4d3886200b568c671b2007f3d052cbabdf8a56837b22e0207771f442",
+      "independentRebuildSHA256": "0bb834dd4d3886200b568c671b2007f3d052cbabdf8a56837b22e0207771f442",
+      "exactByteParity": true
+    },
+    {
+      "file": "deep-industrial-gate-hall-with-six-column-lattice-and-open-damaged-roof-panels.glb",
+      "bytes": 747272,
+      "sha256": "f2e5f13c818c16c428f79e9ee438ba2588f4aacc71a86b11faa33484b43233fd",
+      "independentRebuildSHA256": "f2e5f13c818c16c428f79e9ee438ba2588f4aacc71a86b11faa33484b43233fd",
+      "exactByteParity": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "complete-open-crossing-vented-rooftop-keeper-workroom.glb",
+    "sha256": "9f97b085ebc097946ae0a3e1d8f007d5012c2be9af99a65269840725ca604402",
+    "triangles": 4636,
+    "bytes": 738292,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -2.2070000171661377,
+        -0.09000000357627869,
+        -2.5220000743865967
+      ],
+      [
+        2.3469998836517334,
+        5.119999885559082,
+        2.5432376861572266
+      ]
+    ]
+  }
+]

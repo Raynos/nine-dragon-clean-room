@@ -1,0 +1,11 @@
+{
+  "scope": "Independent clean generic authoring regeneration; byte-identical deterministic GLB SHA comparison after complete run.",
+  "allByteIdentical": true,
+  "models": [
+    {
+      "file": "complete-open-crossing-vented-rooftop-keeper-workroom.glb",
+      "sha256": "9f97b085ebc097946ae0a3e1d8f007d5012c2be9af99a65269840725ca604402",
+      "bytes": 738292
+    }
+  ]
+}

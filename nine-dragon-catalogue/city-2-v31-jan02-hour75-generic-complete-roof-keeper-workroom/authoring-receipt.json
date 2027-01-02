@@ -1,0 +1,72 @@
+[
+  {
+    "file": "complete-open-crossing-vented-rooftop-keeper-workroom.glb",
+    "sha256": "9f97b085ebc097946ae0a3e1d8f007d5012c2be9af99a65269840725ca604402",
+    "components": 167,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4636,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -2.207,
+        -0.09,
+        -2.5220000000000002
+      ],
+      [
+        2.347,
+        5.12,
+        2.5432376341704845
+      ]
+    ],
+    "bytes": 738292,
+    "roles": {
+      "neutral removable timber threshold and workroom floor": 1,
+      "weathered full north wall": 1,
+      "deep lower window tiled sill": 1,
+      "broad upper window lintel": 1,
+      "timber projecting continuous deep open-window sill": 1,
+      "upper window metal lintel edge": 1,
+      "five original-role structural mullions in open window": 5,
+      "mullion riveted heel and head bracket": 10,
+      "open passage head block": 2,
+      "open passage south pier return": 2,
+      "west vent lower guard wall": 1,
+      "west vent upper head lining": 1,
+      "west vent north bearing pier": 1,
+      "west vent south bearing pier": 1,
+      "five separated fixed feathered vent slats": 5,
+      "vent slat side bearing axle": 10,
+      "vent fixed external copper drawbar": 1,
+      "open door metal jamb post": 4,
+      "jamb heel steel protection shoe": 4,
+      "door overhead hanger weather guard": 2,
+      "east sliding pocket north solid wall": 1,
+      "pinned-open sliding door panel at north pocket": 1,
+      "vertical raised pressed tin channels on sliding leaf": 8,
+      "three horizontal zinc door reinforcement bars": 3,
+      "continuous east overhead pocket track": 1,
+      "pinned-open trolley casing": 2,
+      "fixed visual door grip": 1,
+      "door grip return": 2,
+      "single continuous weathered roof deck slab": 1,
+      "actual twenty-four standing tin roof ribs": 24,
+      "under roof longitudinal timber rafters": 2,
+      "side eave shallow cap and drip rail": 2,
+      "static eave drainpipe sections": 5,
+      "static copper pipe wall straps": 2,
+      "fixed chimney masonry socket": 1,
+      "weathered short chimney trunk": 1,
+      "sloped rain hood enclosed thin sectors": 12,
+      "thin fixed weather mast beside chimney": 1,
+      "workroom aged timber cabinet case": 1,
+      "smoked heavy keeper worktop": 1,
+      "nine distinct ribbed lower cabinet fronts": 9,
+      "small cabinet fixed pull": 9,
+      "closed dark guarded wall stove housing": 1,
+      "protective stove heat baffle vertical rods": 8,
+      "continuous protective fixed stove guard": 9,
+      "eave lamp hanging brace": 2,
+      "eave opaque warm lamp globe": 2
+    }
+  }
+]

@@ -1,0 +1,3 @@
+# Complete open-crossing vented rooftop keeper workroom
+
+One fully authored original architecture model in generic local metres. A roof service room with opposed physically open door passages, a structural open south window, five separated angled fixed west vent leaves, fixed open-pocket metal door, weathered standing-seam roof and static attached copper drain, chimney, workbench, and guarded stove housing. Includes embedded deterministic albedo/normal/rough-metal texture sets. Static art and local optical geometry only; no source files, project coordinates, source geometry or interactive mechanics. Build with `python generate.py`. Independent binary and material validation in `verify_glbs.py`, `verify_embedded_pbr.py`, `verify_all_orientation_coplanar.py`.
