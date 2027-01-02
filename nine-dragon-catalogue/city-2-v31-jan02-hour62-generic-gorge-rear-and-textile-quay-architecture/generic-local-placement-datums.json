@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -9.674999999999999,
+          0.0,
+          -7.26
+        ],
+        [
+          9.674999999999999,
+          30.854,
+          8.059999999999999
+        ]
+      ]
+    },
+    {
+      "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -21.025,
+          -0.505,
+          -7.45
+        ],
+        [
+          21.025,
+          10.885,
+          7.45
+        ]
+      ]
+    },
+    {
+      "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -21.55,
+          -1.005,
+          -11.05
+        ],
+        [
+          21.55,
+          11.295,
+          11.05
+        ]
+      ]
+    },
+    {
+      "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -18.7,
+          0.0,
+          -10.0
+        ],
+        [
+          20.1,
+          33.6,
+          10.8
+        ]
+      ]
+    },
+    {
+      "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -21.2,
+          0.0,
+          -9.1
+        ],
+        [
+          21.8,
+          23.64,
+          9.8
+        ]
+      ]
+    }
+  ]
+}

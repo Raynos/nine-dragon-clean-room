@@ -1,0 +1,459 @@
+{
+  "scope": "Exact exported GLB roof triangle projected polygon union over predeclared local interior rectangular footprints (96% width/depth primary slab, 94% slopes, independent raised caps). Full upward cap planes and pitched weather-sheet coverage separately. Numerical tolerance 1e-5 m\u00b2 or 1e-7 relative; no source geometry or game claim. Does not assert external eave coverage beyond measured scope.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+      "actualSHA256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            17.471999999999998,
+            13.056
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 28.75,
+          "mode": "flat",
+          "expectedAreaM2": 228.11443199999997,
+          "actualUnionCoverageM2": 228.1144319999998,
+          "uncoveredAreaM2": 1.7053025658242404e-13,
+          "passed": true
+        },
+        {
+          "label": "actual complete upper fixed roof service enclosure cap",
+          "localCenter": [
+            0,
+            -1.8
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            8.95,
+            5.35
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 30.854,
+          "mode": "flat",
+          "expectedAreaM2": 47.88249999999999,
+          "actualUnionCoverageM2": 47.88249999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+      "actualSHA256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+      "roofFootprintTests": [
+        {
+          "label": "actual whole broad textile gallery roof slab upper face",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            41.5,
+            14.35
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 10.675,
+          "mode": "flat",
+          "expectedAreaM2": 595.525,
+          "actualUnionCoverageM2": 595.525,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+      "actualSHA256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -14.5,
+            6.9
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            7.4879999999999995,
+            5.3759999999999994
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.75,
+          "mode": "flat",
+          "expectedAreaM2": 40.25548799999999,
+          "actualUnionCoverageM2": 40.255487999999964,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            -14.5,
+            6.9
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            7.332,
+            5.263999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 8.745000000000001,
+          "mode": "slope",
+          "expectedAreaM2": 38.595648,
+          "actualUnionCoverageM2": 38.59564799999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -5.6,
+            7.05
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            8.16,
+            6.335999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.45,
+          "mode": "flat",
+          "expectedAreaM2": 51.70175999999999,
+          "actualUnionCoverageM2": 51.701759999999965,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            6.05,
+            7.0
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            7.871999999999999,
+            6.048
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 10.4,
+          "mode": "flat",
+          "expectedAreaM2": 47.60985599999999,
+          "actualUnionCoverageM2": 47.60985599999997,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            6.05,
+            7.0
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            7.707999999999999,
+            5.922
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 10.395000000000001,
+          "mode": "slope",
+          "expectedAreaM2": 45.646775999999996,
+          "actualUnionCoverageM2": 45.64677599999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            15.2,
+            6.85
+          ],
+          "localAngleRad": 3.141592653589793,
+          "closedInteriorFootprint": [
+            7.68,
+            5.856
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.75,
+          "mode": "flat",
+          "expectedAreaM2": 44.97408,
+          "actualUnionCoverageM2": 44.97407999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -8.1,
+            -7.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            9.6,
+            5.568
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.25,
+          "mode": "flat",
+          "expectedAreaM2": 53.452799999999996,
+          "actualUnionCoverageM2": 53.45279999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            -8.1,
+            -7.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            9.399999999999999,
+            5.452
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 9.245000000000001,
+          "mode": "slope",
+          "expectedAreaM2": 51.24879999999999,
+          "actualUnionCoverageM2": 51.248799999999996,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            5.9,
+            -7.5
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            10.368,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 10.85,
+          "mode": "flat",
+          "expectedAreaM2": 64.69632,
+          "actualUnionCoverageM2": 64.69631999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separate niche protective canopy cap",
+          "localCenter": [
+            -0.1,
+            8.55
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.98,
+            1.7
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.965,
+          "mode": "flat",
+          "expectedAreaM2": 6.766,
+          "actualUnionCoverageM2": 6.765999999999997,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+      "actualSHA256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -9.35,
+            1.12
+          ],
+          "localAngleRad": -0.19,
+          "closedInteriorFootprint": [
+            12.959999999999999,
+            11.424
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.25,
+          "mode": "flat",
+          "expectedAreaM2": 148.05504,
+          "actualUnionCoverageM2": 148.05503999999996,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual raised rear roof enclosure continuous independent cap",
+          "localCenter": [
+            -9.6144024529671,
+            -0.2548059291641782
+          ],
+          "localAngleRad": -0.19,
+          "closedInteriorFootprint": [
+            5.805,
+            4.522
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 28.95,
+          "mode": "flat",
+          "expectedAreaM2": 26.25021,
+          "actualUnionCoverageM2": 26.25020999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            7.75,
+            -0.75
+          ],
+          "localAngleRad": 0.13,
+          "closedInteriorFootprint": [
+            16.703999999999997,
+            12.768
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 31.900000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 213.27667199999996,
+          "actualUnionCoverageM2": 213.27667199999988,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "actual raised rear roof enclosure continuous independent cap",
+          "localCenter": [
+            7.931487799667573,
+            -2.1381866512007033
+          ],
+          "localAngleRad": 0.13,
+          "closedInteriorFootprint": [
+            7.481999999999999,
+            5.054
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 33.6,
+          "mode": "flat",
+          "expectedAreaM2": 37.814028,
+          "actualUnionCoverageM2": 37.81402799999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+      "actualSHA256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -13.45,
+            1.22
+          ],
+          "localAngleRad": -0.12,
+          "closedInteriorFootprint": [
+            10.271999999999998,
+            9.696
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.05,
+          "mode": "flat",
+          "expectedAreaM2": 99.59731199999999,
+          "actualUnionCoverageM2": 99.59731199999993,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            -13.45,
+            1.22
+          ],
+          "localAngleRad": -0.12,
+          "closedInteriorFootprint": [
+            10.057999999999998,
+            9.494
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 19.044999999999998,
+          "mode": "slope",
+          "expectedAreaM2": 95.49065199999998,
+          "actualUnionCoverageM2": 95.49065199999995,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            0.0,
+            -0.98
+          ],
+          "localAngleRad": 0.06,
+          "closedInteriorFootprint": [
+            11.808,
+            11.232
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 23.3,
+          "mode": "flat",
+          "expectedAreaM2": 132.627456,
+          "actualUnionCoverageM2": 132.62745599999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            14.25,
+            1.23
+          ],
+          "localAngleRad": 0.16,
+          "closedInteriorFootprint": [
+            10.559999999999999,
+            10.464
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 21.200000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 110.49983999999999,
+          "actualUnionCoverageM2": 110.49983999999996,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            14.25,
+            1.23
+          ],
+          "localAngleRad": 0.16,
+          "closedInteriorFootprint": [
+            10.34,
+            10.246
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 21.195,
+          "mode": "slope",
+          "expectedAreaM2": 105.94364,
+          "actualUnionCoverageM2": 105.94363999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

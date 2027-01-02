@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded components AABB nearest gap, strict reporting threshold 0.0005m. AABB separation lower bound detects potential detached pieces, not exact contact or structural engineering. Actual multi-angle and analytic roof QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+      "actualSHA256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+      "positionWeldedActualMeshComponentCount": 648,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+      "actualSHA256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+      "positionWeldedActualMeshComponentCount": 150,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+      "actualSHA256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+      "positionWeldedActualMeshComponentCount": 501,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+      "actualSHA256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+      "positionWeldedActualMeshComponentCount": 940,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+      "actualSHA256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+      "positionWeldedActualMeshComponentCount": 1189,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

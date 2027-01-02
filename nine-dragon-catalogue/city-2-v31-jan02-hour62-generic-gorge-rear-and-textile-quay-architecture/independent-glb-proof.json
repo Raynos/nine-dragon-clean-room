@@ -1,0 +1,122 @@
+[
+  {
+    "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+    "sha256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+    "triangles": 13188,
+    "bytes": 1436304,
+    "materialPrimitives": 15,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.675000190734863,
+        0.0,
+        -7.260000228881836
+      ],
+      [
+        9.675000190734863,
+        30.854000091552734,
+        8.0600004196167
+      ]
+    ]
+  },
+  {
+    "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+    "sha256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+    "triangles": 4536,
+    "bytes": 750268,
+    "materialPrimitives": 13,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.024999618530273,
+        -0.5049999952316284,
+        -7.449999809265137
+      ],
+      [
+        21.024999618530273,
+        10.885000228881836,
+        7.449999809265137
+      ]
+    ]
+  },
+  {
+    "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+    "sha256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+    "triangles": 10204,
+    "bytes": 1233808,
+    "materialPrimitives": 18,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.549999237060547,
+        -1.0049999952316284,
+        -11.050000190734863
+      ],
+      [
+        21.549999237060547,
+        11.295000076293945,
+        11.050000190734863
+      ]
+    ]
+  },
+  {
+    "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+    "sha256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+    "triangles": 18648,
+    "bytes": 1923192,
+    "materialPrimitives": 15,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -18.700000762939453,
+        0.0,
+        -10.0
+      ],
+      [
+        20.100000381469727,
+        33.599998474121094,
+        10.800000190734863
+      ]
+    ]
+  },
+  {
+    "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+    "sha256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+    "triangles": 22580,
+    "bytes": 2160268,
+    "materialPrimitives": 16,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.200000762939453,
+        0.0,
+        -9.100000381469727
+      ],
+      [
+        21.799999237060547,
+        23.639999389648438,
+        9.800000190734863
+      ]
+    ]
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+    "sha256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+    "components": 791,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13188,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -9.674999999999999,
+        0.0,
+        -7.26
+      ],
+      [
+        9.674999999999999,
+        30.854,
+        8.059999999999999
+      ]
+    ],
+    "bytes": 1436304,
+    "roles": {
+      "broad actual mineral footing under occupied corner shell": 1,
+      "building bearing plinth": 1,
+      "lower true cut wall": 7,
+      "closed ground trade closure": 8,
+      "painted street head and canopy tie": 1,
+      "rear occupied lower wall": 7,
+      "recessed rear service opening": 8,
+      "upper wall with physical isolated window holes": 120,
+      "inset house glazing and independent wooden sash": 252,
+      "continuous storey separation mineral band": 12,
+      "actual balcony slab": 1,
+      "angled balcony support": 2,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 17,
+      "balcony newel": 2,
+      "side wall physical aperture structure": 34,
+      "real separately framed side elevation glazing": 168,
+      "whole roof bearing slab": 1,
+      "solid roof colored coping": 2,
+      "short side parapet": 2,
+      "static weathered drain riser": 7,
+      "static upper pipe return": 7,
+      "closed attached riser bracket": 70,
+      "fixed opaque exterior ventilation housing": 8,
+      "fixed dark ventilation panel": 8,
+      "fixed horizontal exterior grille": 24,
+      "actual supporting bracket attached into weather wall": 16,
+      "full raised roof service enclosure core": 1,
+      "opaque separate closed louver ribbon on rooftop enclosure": 1,
+      "whole closed roof service cap": 1
+    }
+  },
+  {
+    "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+    "sha256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+    "components": 150,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4536,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -21.025,
+        -0.505,
+        -7.45
+      ],
+      [
+        21.025,
+        10.885,
+        7.45
+      ]
+    ],
+    "bytes": 750268,
+    "roles": {
+      "continuous heavy mineral drying gallery base plate": 1,
+      "continuous deep stone underside gallery bearing": 2,
+      "actual structural large cast gallery column bearing base": 12,
+      "actual broad vertical gallery column shaft": 12,
+      "actual enlarged colored column capital below roof": 12,
+      "physically closed full upper longitudinal load-bearing lintel": 2,
+      "full separate deep cross roof-support beam": 6,
+      "whole closed continuous concrete upper roof deck cap": 1,
+      "heavy colorful exposed roof rim fascia": 2,
+      "closed low shorter side roof coping": 2,
+      "continuous stationary textile bank carrier": 2,
+      "separate fixed finite-thickness folded textile panel": 10,
+      "continuous static upper cloth carrier clamp": 10,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 56,
+      "balcony newel": 8,
+      "attached static inclined gallery corner knee brace": 4
+    }
+  },
+  {
+    "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+    "sha256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+    "components": 703,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10204,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -21.55,
+        -1.005,
+        -11.05
+      ],
+      [
+        21.55,
+        11.295,
+        11.05
+      ]
+    ],
+    "bytes": 1233808,
+    "roles": {
+      "whole local waterfront occupation bearing deck": 1,
+      "deep runoff-dark waterline exterior stone plinth": 2,
+      "building bearing plinth": 6,
+      "lower true cut wall": 42,
+      "closed ground trade closure": 48,
+      "painted street head and canopy tie": 6,
+      "projecting weather canopy": 6,
+      "canopy colored lip": 6,
+      "rear occupied lower wall": 42,
+      "recessed rear service opening": 48,
+      "upper wall with physical isolated window holes": 112,
+      "inset house glazing and independent wooden sash": 224,
+      "continuous storey separation mineral band": 16,
+      "solid side wall": 8,
+      "side wall physical aperture structure": 30,
+      "real separately framed side elevation glazing": 70,
+      "whole roof bearing slab": 6,
+      "whole raised single-pitch weather roof": 3,
+      "closed sloping roof cheek": 6,
+      "long colored high roof edge": 3,
+      "solid roof colored coping": 6,
+      "short side parapet": 6,
+      "heavy wet quay niche jamb": 2,
+      "closed thick mineral niche head over open space": 1,
+      "separate protective fixed quay niche roof": 1,
+      "continuous shallow stone loading curb under street edge": 2
+    }
+  },
+  {
+    "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+    "sha256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+    "components": 1234,
+    "componentClosedPositiveVolume": true,
+    "triangles": 18648,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -18.7,
+        0.0,
+        -10.0
+      ],
+      [
+        20.1,
+        33.6,
+        10.8
+      ]
+    ],
+    "bytes": 1923192,
+    "roles": {
+      "actual whole angled local lane foundation": 1,
+      "building bearing plinth": 2,
+      "lower true cut wall": 14,
+      "closed ground trade closure": 16,
+      "painted street head and canopy tie": 2,
+      "projecting weather canopy": 2,
+      "canopy colored lip": 2,
+      "rear occupied lower wall": 14,
+      "recessed rear service opening": 16,
+      "upper wall with physical isolated window holes": 260,
+      "inset house glazing and independent wooden sash": 546,
+      "continuous storey separation mineral band": 26,
+      "actual balcony slab": 2,
+      "angled balcony support": 4,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 29,
+      "balcony newel": 4,
+      "side wall physical aperture structure": 36,
+      "real separately framed side elevation glazing": 182,
+      "solid side wall": 2,
+      "whole roof bearing slab": 2,
+      "solid roof colored coping": 4,
+      "short side parapet": 4,
+      "static weathered drain riser": 4,
+      "static upper pipe return": 4,
+      "closed attached riser bracket": 40,
+      "actual stepped upper rear-lane roof housing shell": 2,
+      "actual physically closed independent roof housing cap": 2,
+      "actual continuous thick vertical rear lane pilaster": 8
+    }
+  },
+  {
+    "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+    "sha256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+    "components": 1519,
+    "componentClosedPositiveVolume": true,
+    "triangles": 22580,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -21.2,
+        0.0,
+        -9.1
+      ],
+      [
+        21.8,
+        23.64,
+        9.8
+      ]
+    ],
+    "bytes": 2160268,
+    "roles": {
+      "whole continuous angled waterside mounting shelf": 1,
+      "building bearing plinth": 3,
+      "lower true cut wall": 21,
+      "closed ground trade closure": 24,
+      "painted street head and canopy tie": 3,
+      "rear occupied lower wall": 21,
+      "recessed rear service opening": 24,
+      "upper wall with physical isolated window holes": 260,
+      "inset house glazing and independent wooden sash": 546,
+      "continuous storey separation mineral band": 26,
+      "actual balcony slab": 3,
+      "angled balcony support": 6,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 32,
+      "balcony newel": 6,
+      "side wall physical aperture structure": 82,
+      "real separately framed side elevation glazing": 364,
+      "whole roof bearing slab": 3,
+      "whole raised single-pitch weather roof": 1,
+      "closed sloping roof cheek": 2,
+      "long colored high roof edge": 1,
+      "static weathered drain riser": 6,
+      "static upper pipe return": 6,
+      "closed attached riser bracket": 42,
+      "thick mineral rear waterline bearing buttress foot": 9,
+      "attached tapered rear lower masonry buttress": 9,
+      "actual heavy horizontal weathered lower basement drip course": 3,
+      "solid roof colored coping": 2,
+      "short side parapet": 2,
+      "full closed pitched roof sheet": 2,
+      "pitched gable end infill": 2,
+      "roof ridge colored flashing": 1
+    }
+  }
+]

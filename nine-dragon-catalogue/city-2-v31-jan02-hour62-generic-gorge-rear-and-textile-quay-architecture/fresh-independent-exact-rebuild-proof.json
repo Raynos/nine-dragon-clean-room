@@ -1,0 +1,42 @@
+{
+  "scope": "Independent deterministic fresh source-neutral actual GLB reproduction, all entire file bytes exact. No source or runtime placement.",
+  "allFiveExact": true,
+  "totalGLBBytes": 7503840,
+  "models": [
+    {
+      "file": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+      "canonicalSHA256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+      "independentFreshSHA256": "bc58eb277bb24cd212d8429b675da38075a930ddcbf8bcdf8959fb62a4d4cf49",
+      "bytes": 1233808,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+      "canonicalSHA256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+      "independentFreshSHA256": "f906a67ca09dda274941245297369d7154b01ac09fdfda157ae411fb2803cbb5",
+      "bytes": 750268,
+      "bitwiseExact": true
+    },
+    {
+      "file": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+      "canonicalSHA256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+      "independentFreshSHA256": "87e8a1236f867f7a7d43a338e04ef0869f54b624099d62d2f9b6cc0684a2b943",
+      "bytes": 1923192,
+      "bitwiseExact": true
+    },
+    {
+      "file": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+      "canonicalSHA256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+      "independentFreshSHA256": "0117dd5a891700c3e7d104ef60ef71d32e8ac938768d9a6a0094e9dde4062d1f",
+      "bytes": 1436304,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+      "canonicalSHA256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+      "independentFreshSHA256": "8dce44043e337ba0cfe90224303803b2a2a701ddca5a871a9c6d60941b55d427",
+      "bytes": 2160268,
+      "bitwiseExact": true
+    }
+  ]
+}
