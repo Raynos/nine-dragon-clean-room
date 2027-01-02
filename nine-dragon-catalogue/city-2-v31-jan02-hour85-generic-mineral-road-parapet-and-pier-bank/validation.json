@@ -1,0 +1,303 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 1,
+  "triangleTotal": 1296,
+  "byteTotal": 329244,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank.glb",
+      "sha256": "83e13d908d9a087bfa32c3d349fef2d2d95f71a726502511ae6b18f520115a53",
+      "triangles": 1296,
+      "vertices": 2592,
+      "textureDimensions": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "parapet_core-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005823586744639376,
+            0.00450177731911478
+          ]
+        },
+        {
+          "name": "parapet_core-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0013089095287237662,
+            0.001142070863433089
+          ],
+          "normalDecodeMaxUnitError": 0.00044588290871039327
+        },
+        {
+          "name": "parapet_core-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0059502923976608195,
+            0.006659500057332875
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8823529411764706,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "parapet_foot-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.009387383562348823,
+            0.008107051875868458
+          ]
+        },
+        {
+          "name": "parapet_foot-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0021273995162369394,
+            0.002036533117183879
+          ],
+          "normalDecodeMaxUnitError": 0.0024115481961186624
+        },
+        {
+          "name": "parapet_foot-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005104600895476301,
+            0.0059207902321033404
+          ],
+          "occlusionMin": 0.8352941176470589,
+          "roughnessRange": [
+            0.8549019607843137,
+            0.984313725490196
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "parapet_face-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.012491797900262468,
+            0.011586511244917913
+          ]
+        },
+        {
+          "name": "parapet_face-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0025791583037414407,
+            0.00256500566105707
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "parapet_face-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005115537028459678,
+            0.005945235705830889
+          ],
+          "occlusionMin": 0.8392156862745098,
+          "roughnessRange": [
+            0.8901960784313725,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "parapet_repair-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.011595517472080695,
+            0.011747336729967577
+          ]
+        },
+        {
+          "name": "parapet_repair-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002556642735834488,
+            0.0027422353455817993
+          ],
+          "normalDecodeMaxUnitError": 0.002779681475911344
+        },
+        {
+          "name": "parapet_repair-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005126794812413154,
+            0.005950221295867428
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8823529411764706,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "parapet_pier-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008460385466522568,
+            0.008466336009469404
+          ]
+        },
+        {
+          "name": "parapet_pier-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0025748160156451,
+            0.0026893237610004592
+          ],
+          "normalDecodeMaxUnitError": 0.0013677689485345201
+        },
+        {
+          "name": "parapet_pier-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005158477432967937,
+            0.006003937007874015
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.8745098039215686,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999998047950265,
+      "minimumAbsoluteUVTriangleDeterminant": 0.0007436000282630287,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 329244,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}

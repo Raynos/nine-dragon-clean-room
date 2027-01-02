@@ -1,0 +1,28 @@
+{
+  "scope": "Independent source-neutral visual static local-metre roadside mineral retaining wall and pier bank; no source placement or install.",
+  "distinctDesignFamilies": 1,
+  "models": [
+    {
+      "file": "period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank.glb",
+      "sha256": "83e13d908d9a087bfa32c3d349fef2d2d95f71a726502511ae6b18f520115a53",
+      "triangles": 1296,
+      "bytes": 329244,
+      "localBounds": [
+        [
+          1.4364368915557861,
+          -0.5979999899864197,
+          -0.11296500265598297
+        ],
+        [
+          12.408692359924316,
+          1.2170000076293945,
+          93.57711791992188
+        ]
+      ],
+      "materials": 5,
+      "role": "wall"
+    }
+  ],
+  "triangles": 1296,
+  "bytes": 329244
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "curved-patinated-jade-metal-canopy-and-warm-boarded-soffit.glb",
+    "bytes": 707492,
+    "triangles": 4704,
+    "sha256": "028de6fb71254c52e609aaa82e5186733a439b8a0c29c2af46d08a3a7f5fd243",
+    "materials": [
+      "dark-timber-board-joins",
+      "patinated-jade-metal-panels",
+      "warm-sawn-cedar-soffit",
+      "weathered-jade-metal-seam"
+    ]
+  }
+]

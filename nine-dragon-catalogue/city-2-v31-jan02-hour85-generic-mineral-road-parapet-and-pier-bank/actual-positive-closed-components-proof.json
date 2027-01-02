@@ -1,0 +1,10 @@
+[
+  {
+    "file": "period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank.glb",
+    "sha256": "83e13d908d9a087bfa32c3d349fef2d2d95f71a726502511ae6b18f520115a53",
+    "exactConnectedWeldedClosedComponents": 108,
+    "minimumPositiveVolumeM3": 0.010347272279236262,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

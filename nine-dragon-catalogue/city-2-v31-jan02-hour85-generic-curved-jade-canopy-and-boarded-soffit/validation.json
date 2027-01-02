@@ -1,0 +1,23 @@
+{
+  "file": "curved-patinated-jade-metal-canopy-and-warm-boarded-soffit.glb",
+  "sha256": "028de6fb71254c52e609aaa82e5186733a439b8a0c29c2af46d08a3a7f5fd243",
+  "validGLB": true,
+  "allFiniteUnitNormalsAndNondegenerateTriangles": true,
+  "uniqueSourceNeutralSkinFamily": 1,
+  "triangleCount": 4704,
+  "boundsLocalMetres": [
+    [
+      -3.999999989900971e-06,
+      3.162332057952881,
+      -3.4500041007995605
+    ],
+    [
+      13.400003433227539,
+      4.479989051818848,
+      3.4500019550323486
+    ]
+  ],
+  "materialCount": 4,
+  "embeddedImageCount": 8,
+  "geometryPolicy": "Open double-layer roof skin only; external supporting frame, eave caps, ridge and lights intentionally supplied separately."
+}
