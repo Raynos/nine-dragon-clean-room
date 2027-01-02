@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored generic static major environment assemblies in independent local metres. No source geometry, source fit, source collision, functional machinery, route activation or game install.",
+  "distinctDesignFamilies": 3,
+  "triangles": 73004,
+  "bytes": 8141744,
+  "models": [
+    {
+      "file": "nine-tier-occupied-timber-sleeping-bank-with-privacy-folds-and-fixed-ladder-lines.glb",
+      "sha256": "ffec97e7753af58c761d0a437ffd3ef163f88fe780ff38f2f2ecc540f640398c",
+      "triangles": 37668,
+      "bytes": 3971676,
+      "localBounds": [
+        [
+          -7.105000019073486,
+          -0.3700000047683716,
+          -0.5199999809265137
+        ],
+        [
+          7.105000019073486,
+          11.029999732971191,
+          3.0999999046325684
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "radial-reclaimed-industrial-hill-with-ascending-packed-steps-and-fixed-summit-rim.glb",
+      "sha256": "cc6e1ab2ca78c829d17a9fde32247b574eff4853e2dafaeb21aa2ca9f7562023",
+      "triangles": 20476,
+      "bytes": 2448236,
+      "localBounds": [
+        [
+          -5.546789646148682,
+          -0.37888625264167786,
+          -7.135013103485107
+        ],
+        [
+          5.534666061401367,
+          9.324419975280762,
+          5.367476940155029
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "long-triple-slotted-steel-runway-with-offset-elevated-service-grating.glb",
+      "sha256": "176bc137366a640ac0feb3dab6301dd7b207d283f38626c7e583dd1a2cc3613c",
+      "triangles": 14860,
+      "bytes": 1721832,
+      "localBounds": [
+        [
+          -11.649999618530273,
+          -1.899999976158142,
+          -14.53499984741211
+        ],
+        [
+          2.4700000286102295,
+          14.282999992370605,
+          14.53499984741211
+        ]
+      ],
+      "materials": 7
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "scope": "Nine actual full exported GLB independent CPU studio views, six directional-shadow and three local perspective diagnostics, embedded PBR map approximations. No source placement or gameplay.",
+  "models": [
+    {
+      "file": "nine-tier-occupied-timber-sleeping-bank-with-privacy-folds-and-fixed-ladder-lines.glb",
+      "sha256": "ffec97e7753af58c761d0a437ffd3ef163f88fe780ff38f2f2ecc540f640398c",
+      "views": [
+        {
+          "view": "COMPLETE NINE-LEVEL BANK",
+          "visiblePixels": 253100,
+          "cameraLook": [
+            0.23,
+            0.16,
+            1
+          ],
+          "fit": 0.87,
+          "perspective": false
+        },
+        {
+          "view": "OBLIQUE / REAL RECESSES",
+          "visiblePixels": 215299,
+          "cameraLook": [
+            0.66,
+            0.23,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "LOCAL BERTHS / LADDER VIEW",
+          "visiblePixels": 389540,
+          "eye": [
+            0.55,
+            2.12,
+            3.4
+          ],
+          "aim": [
+            -1.9,
+            2.44,
+            0.2
+          ],
+          "fov": 75,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "radial-reclaimed-industrial-hill-with-ascending-packed-steps-and-fixed-summit-rim.glb",
+      "sha256": "cc6e1ab2ca78c829d17a9fde32247b574eff4853e2dafaeb21aa2ca9f7562023",
+      "views": [
+        {
+          "view": "ASCENDING SALVAGE ROUTE",
+          "visiblePixels": 140857,
+          "cameraLook": [
+            0.85,
+            0.44,
+            -1
+          ],
+          "fit": 0.89,
+          "perspective": false
+        },
+        {
+          "view": "SUMMIT / STATIONARY RIM",
+          "visiblePixels": 167735,
+          "cameraLook": [
+            0.35,
+            0.7,
+            1
+          ],
+          "fit": 0.88,
+          "perspective": false
+        },
+        {
+          "view": "LOWER CLIMB APPROACH",
+          "visiblePixels": 186149,
+          "eye": [
+            -0.7,
+            2.0,
+            -9.4
+          ],
+          "aim": [
+            0.1,
+            3.6,
+            -1.0
+          ],
+          "fov": 70,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "long-triple-slotted-steel-runway-with-offset-elevated-service-grating.glb",
+      "sha256": "176bc137366a640ac0feb3dab6301dd7b207d283f38626c7e583dd1a2cc3613c",
+      "views": [
+        {
+          "view": "LOWER AND OFFSET UPPER ROUTE",
+          "visiblePixels": 116806,
+          "cameraLook": [
+            0.9,
+            0.43,
+            0.68
+          ],
+          "fit": 0.92,
+          "perspective": false
+        },
+        {
+          "view": "TOP / THREE TRUE GRATES",
+          "visiblePixels": 106421,
+          "cameraLook": [
+            0.48,
+            1,
+            0.15
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "LOWER RUNWAY PERSON-HEIGHT",
+          "visiblePixels": 191450,
+          "eye": [
+            0.3,
+            1.7,
+            -13.6
+          ],
+          "aim": [
+            -0.3,
+            1.0,
+            2.8
+          ],
+          "fov": 77,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}
