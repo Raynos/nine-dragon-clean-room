@@ -1,0 +1,11 @@
+[
+  {
+    "file": "three-sided-aged-painted-timber-craft-hall-lining.glb",
+    "triangles": 3264,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 4.818453546220143,
+    "sha256": "dcc0052ecd3bb3dab674e2b11d24e8ab891fe378f2d07b30bbaec5fa2908f4b1",
+    "embeddedMaterialCount": 6
+  }
+]
