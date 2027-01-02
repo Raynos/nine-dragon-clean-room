@@ -1,0 +1,129 @@
+{
+  "scope": "Original independently authored source-neutral generic housing role envelope modules. No original source positions or real property apertures; no fit or gameplay claim.",
+  "totals": {
+    "modelCount": 4,
+    "triangleCount": 4020,
+    "closedComponentCount": 326,
+    "clearApertureGuards": 30,
+    "fileBytes": 8726316,
+    "actualModelViewCount": 8
+  },
+  "models": [
+    {
+      "file": "01-asymmetric-blind-dark-wet-masonry-backwall.glb",
+      "name": "Asymmetric blind dark wet masonry backwall",
+      "design": "Broad deep dark housing party-wall envelope, large asymmetric repair fields, four literal service ventilation apertures, and architectural wet-stained vertical structural bands; not an apartment grid.",
+      "sha256": "fb471c3be36048126beeb41d84618524475edaeb55b82d6172b4353b97a54983",
+      "fileBytes": 2358184,
+      "actualTriangles": 764,
+      "closedComponentCount": 53,
+      "localClearApertureGuards": 4,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -8.8149995803833,
+          -0.7099999785423279,
+          0.0
+        ],
+        [
+          8.8149995803833,
+          0.6299999952316284,
+          14.220000267028809
+        ]
+      ],
+      "actualMaterialCount": 8,
+      "embeddedPBRMapSize": 320,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "02-setback-apartment-roof-edge-and-massive-coping.glb",
+      "name": "Setback apartment roof edge and massive coping",
+      "design": "Two-tier actual upper housing enclosure portion with lower deep shaded window bank, setback upper window plane, full projecting roof edge and small side returns, dark weathered soffit and contrasting terracotta/teal parapet.",
+      "sha256": "e48286a590309733712df74f90a8e8cf5de8bf5f8cbc71ac33dd076a880867f0",
+      "fileBytes": 2084340,
+      "actualTriangles": 688,
+      "closedComponentCount": 59,
+      "localClearApertureGuards": 7,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -7.630000114440918,
+          -0.8199999928474426,
+          0.0
+        ],
+        [
+          7.630000114440918,
+          1.8600000143051147,
+          7.889999866485596
+        ]
+      ],
+      "actualMaterialCount": 7,
+      "embeddedPBRMapSize": 320,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "03-stepped-opaque-endwall-deep-buttress-stack.glb",
+      "name": "Stepped opaque endwall deep buttress stack",
+      "design": "Three substantial linked opaque housing backwall wings with different heights, genuinely tapered deep battered structural piers, recessed vertical vent slots, broad dark concrete/mineral contrast and closed masonry top caps.",
+      "sha256": "85cc89c605a7bf587a7ac092349da8c12c226b2b2ab6edbc89a6f77d645bf86d",
+      "fileBytes": 1814632,
+      "actualTriangles": 936,
+      "closedComponentCount": 78,
+      "localClearApertureGuards": 7,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -8.710000038146973,
+          -1.2799999713897705,
+          0.0
+        ],
+        [
+          8.710000038146973,
+          0.6850000023841858,
+          14.630000114440918
+        ]
+      ],
+      "actualMaterialCount": 6,
+      "embeddedPBRMapSize": 320,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    },
+    {
+      "file": "04-skewed-split-level-recessed-housing-strip.glb",
+      "name": "Skewed split-level recessed housing strip",
+      "design": "Four-storey facade strip with three genuinely different plan depths and actual connected vertical returns; varied broad and narrow real apertures, paired floor-scale dark overhangs and weathered contrast. Not a flat grid or whole standalone building.",
+      "sha256": "cfe1ba8bdad906c1a967269e8ce499e99eea3a9ca6801d6273b907d7c94bb4ce",
+      "fileBytes": 2469160,
+      "actualTriangles": 1632,
+      "closedComponentCount": 136,
+      "localClearApertureGuards": 12,
+      "guardViolations": 0,
+      "invalidNormals": 0,
+      "nonmanifoldComponentEdges": 0,
+      "localBoundsMetersXYZ": [
+        [
+          -8.824999809265137,
+          -1.1299999952316284,
+          0.0
+        ],
+        [
+          8.824999809265137,
+          1.149999976158142,
+          12.895000457763672
+        ]
+      ],
+      "actualMaterialCount": 8,
+      "embeddedPBRMapSize": 320,
+      "binaryVerification": "PASS",
+      "actualFrontRearVisualReview": "PASS"
+    }
+  ]
+}
