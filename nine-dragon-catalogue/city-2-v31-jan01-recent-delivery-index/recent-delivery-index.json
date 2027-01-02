@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1137,
+  "canonicalDesignFamilies": 1138,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1299,
+  "standardGLBFilesInThisDeliveryIndex": 1300,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2076062460,
-  "totalCanonicalSceneInstanceTriangles": 19805084,
+  "totalCanonicalBytes": 2076657280,
+  "totalCanonicalSceneInstanceTriangles": 19806692,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -11312,6 +11312,20 @@
       "firstPublishedCommit": "2f2e132f4cb7395b97196a5d5d00e97168a6af0f",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-occupied-transfer-hall-tapered-gallery-paired-truss/README.md"
+    },
+    {
+      "name": "tall-ochre-and-mineral-banded-blind-lift-well-wall",
+      "category": "ochre-mineral-lift-well-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour89-generic-ochre-mineral-lift-well-wall/models/tall-ochre-and-mineral-banded-blind-lift-well-wall.glb",
+      "gitBlobSHA": "884604fbf5cc9472c1a1b7829dad36fcdc849735",
+      "bytes": 594820,
+      "indexedMeshTriangles": 1608,
+      "sceneInstanceTriangles": 1608,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "1969faa83b9c749f6bf4e6f612c4091e69b42a09",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour89-generic-ochre-mineral-lift-well-wall/README.md"
     },
     {
       "name": "curved-opaque-mineral-parapet-coping",
