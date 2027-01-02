@@ -137,12 +137,18 @@ window.MEDIA_ADAPTER = {
     const sight = g.sight, sees = sight.update.bind(sight);
     sight.update = (...a) => { const r = sees(...a); if (document.body.classList.contains('media-bare') || (A._hold && A._hold.pos && !A._hold.rings)) sight.group.visible = false; return r; };
     // nobody of the street stands between the lens and him, for a picture that asks for it (_clear)
+    let shade = [], load = [], shadeAt = -1e9; const shades = () => { const f = window.__media.frame; if (Math.abs(f - shadeAt) > 60) { shadeAt = f; shade = []; load = []; g.scene.traverse((o) => { if (o.name === 'floor shade' && o.geometry?.attributes?.iAt?.data) shade.push(o); if (o.name === 'things' && o.isGroup) load.push(...o.children.filter((m) => m.geometry?.attributes?.iAt?.data)); }); } return shade; };
     const clears = () => {
       const c = g.camera.position, h = g.hero.pos, dx = h.x - c.x, dz = h.z - c.z, d = Math.hypot(dx, dz); if (d < 1) return;
+      const gone = [];
       for (const o of g.scene.children) if (o.isGroup) for (const b of o.children) if (b.isGroup && b.visible && Math.abs(b.position.y - h.y) < 1.5) {
         const x = b.position.x - c.x, z = b.position.z - c.z, along = (x * dx + z * dz) / d, off = Math.abs(x * dz - z * dx) / d;
-        if (along > -0.5 && along < d - 0.1 && off < 0.75) b.visible = false;
+        if (along > -0.5 && along < d - 0.1 && off < 0.75) { b.visible = false; gone.push(b.position); }
       }
+      // (and their shadow on the floor goes with them, or two dark feet stand there alone)
+      if (gone.length) for (const m of shades()) { const buf = m.geometry.attributes.iAt.data, a = buf.array; for (let i = 0; i < m.geometry.instanceCount * 8; i += 8) if (gone.some((p) => Math.abs(p.y - a[i + 1]) < 1 && Math.hypot(p.x - a[i], p.z - a[i + 2]) < 0.6)) a[i + 3] = 0; buf.needsUpdate = true; }
+      // (so does what they carry: a sack or an umbrella hangs in the air otherwise. 20 numbers each, the last four where its bearer's feet are)
+      if (gone.length) for (const m of load) { const buf = m.geometry.attributes.iAt.data, a = buf.array; let n = 0; for (let i = 0; i < m.geometry.instanceCount * 20; i += 20) if (gone.some((p) => Math.abs(p.y - a[i + 17]) < 1 && Math.hypot(p.x - a[i + 16], p.z - a[i + 18]) < 0.6)) { a.fill(0, i, i + 12); n++; } if (n) buf.needsUpdate = true; }
     };
     // the rings and shafts of light over lookouts and hidden things lead the player: without the HUD they are gone too
     const lights = (o) => o.isGroup && o.children.length === 3 && o.children.every((m) => m.isInstancedMesh && m.renderOrder === 4);

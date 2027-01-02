@@ -1,6 +1,6 @@
 # The city, from top to bottom
 
-One cube, 500 m a side, that holds 24 districts one over the other. These go through it from the wind engines at 450 m down to the power station under the river: half of them above the start square, half below it.
+One cube, 500 m a side, that holds 24 districts one over the other. First 47 places, from the wind engines at 450 m down to the power station under the river: half of them above the start square, half below it. Then one ordinary street from each of the 24 districts, in the same order, for how the city looks where nobody put a view.
 
 Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live in `tools/media/shots.js`; regenerate this file with `node tools/media/readme.mjs`.
 
@@ -53,6 +53,30 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [The Drowned Market](#the-drowned-market)
 - [Black Streets](#black-streets)
 - [First Station](#first-station)
+- [Engine Row, an ordinary corner](#engine-row-an-ordinary-corner)
+- [Cloud Gardens, by the stair](#cloud-gardens-by-the-stair)
+- [Kite Roofs, the plain end](#kite-roofs-the-plain-end)
+- [White Wards, at the stop](#white-wards-at-the-stop)
+- [The Hanging Village, a counter](#the-hanging-village-a-counter)
+- [Goodnight Bridge, the long lane](#goodnight-bridge-the-long-lane)
+- [The Four Towers, round the back](#the-four-towers-round-the-back)
+- [Dragon Gate Square, the south edge](#dragon-gate-square-the-south-edge)
+- [West Market, among the houses](#west-market-among-the-houses)
+- [Kitchen Line in the rain](#kitchen-line-in-the-rain)
+- [Station Road in the rain](#station-road-in-the-rain)
+- [Behind the Night Market](#behind-the-night-market)
+- [Hum Street in the rain](#hum-street-in-the-rain)
+- [The New Tower, its yard](#the-new-tower-its-yard)
+- [The Well, the western deck](#the-well-the-western-deck)
+- [Red Door, a back lane](#red-door-a-back-lane)
+- [Coffin Row, on the climb](#coffin-row-on-the-climb)
+- [Sparrow Town, where they sleep](#sparrow-town-where-they-sleep)
+- [Temple Street, outside the hollow](#temple-street-outside-the-hollow)
+- [The Foundry, where they live](#the-foundry-where-they-live)
+- [Riverside, by the wash steps](#riverside-by-the-wash-steps)
+- [Drowned Market, the ring street](#drowned-market-the-ring-street)
+- [Black Streets, the lamp bank](#black-streets-the-lamp-bank)
+- [First Station, the bunks](#first-station-the-bunks)
 
 ## The Mill Roofs
 
@@ -230,7 +254,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A mender bends over a torn kite on his table; finished ones hang on the wall behind.
+- **What:** Menders at their tables with torn kites before them; finished ones hang on the wall and on a line across the yard.
 - **Where:** Under Kite Roofs, 330 m up.
 - **Why:** All evening one comes down, somebody mends it, and it is let go again.
 
@@ -510,7 +534,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Boards over a buried river, a pool table that serves as a kitchen with a pot steaming on it, and lights on the other bank.
+- **What:** A plank landing over the buried river, blue house fronts with one lit door, boats below, and the pink lights of the other bank in the water.
 - **Where:** Black Streets, 18 m up, under the river street.
 - **Why:** Left in one night. A window that he lights stays lit.
 
@@ -523,3 +547,243 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** Stone piers like a cathedral's, and between them a hall of long tables under strings of bulbs and hanging sheets.
 - **Where:** Under the river, 7 m up: the lowest place in the city.
 - **Why:** Everybody above says this power station has drowned. A town eats in its light.
+
+## Engine Row, an ordinary corner
+
+<a href="street-engine-row-p.jpg"><img src="street-engine-row-p.jpg" height="180" alt="Engine Row, an ordinary corner, portrait 402x874"></a> <a href="street-engine-row-l.jpg"><img src="street-engine-row-l.jpg" height="180" alt="Engine Row, an ordinary corner, landscape 874x402"></a> <a href="street-engine-row-d.jpg"><img src="street-engine-row-d.jpg" height="180" alt="Engine Row, an ordinary corner, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The foot of a wind engine fills one side of the lane; on the other a door with a red new-year paper, bins, and two people at a cart.
+- **Where:** Engine Row, the southern end.
+- **Why:** Under the biggest machines in the city there are front doors and somebody's rubbish.
+
+## Cloud Gardens, by the stair
+
+<a href="street-cloud-gardens-p.jpg"><img src="street-cloud-gardens-p.jpg" height="180" alt="Cloud Gardens, by the stair, portrait 402x874"></a> <a href="street-cloud-gardens-l.jpg"><img src="street-cloud-gardens-l.jpg" height="180" alt="Cloud Gardens, by the stair, landscape 874x402"></a> <a href="street-cloud-gardens-d.jpg"><img src="street-cloud-gardens-d.jpg" height="180" alt="Cloud Gardens, by the stair, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Flagstones along the balustrade, flower pots, and two company men who talk under a lamp while others exercise on the lawn.
+- **Where:** Cloud Gardens, at the head of the stair.
+- **Why:** The company's people stand about here as if it were theirs.
+
+## Kite Roofs, the plain end
+
+<a href="street-kite-roofs-p.jpg"><img src="street-kite-roofs-p.jpg" height="180" alt="Kite Roofs, the plain end, portrait 402x874"></a> <a href="street-kite-roofs-l.jpg"><img src="street-kite-roofs-l.jpg" height="180" alt="Kite Roofs, the plain end, landscape 874x402"></a> <a href="street-kite-roofs-d.jpg"><img src="street-kite-roofs-d.jpg" height="180" alt="Kite Roofs, the plain end, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Bare flagstones, a rope fence and washing on a line, with the low sun under the round house.
+- **Where:** Kite Roofs, the southern lane.
+- **Why:** No kites here. Most of this roof is somebody's way home.
+
+## White Wards, at the stop
+
+<a href="street-white-wards-p.jpg"><img src="street-white-wards-p.jpg" height="180" alt="White Wards, at the stop, portrait 402x874"></a> <a href="street-white-wards-l.jpg"><img src="street-white-wards-l.jpg" height="180" alt="White Wards, at the stop, landscape 874x402"></a> <a href="street-white-wards-d.jpg"><img src="street-white-wards-d.jpg" height="180" alt="White Wards, at the stop, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Grey tiles, a travel sign, an empty wheelchair, and a porter who comes down the steps.
+- **Where:** White Wards, on the ring street.
+- **Why:** It is a street that people are pushed along.
+
+## The Hanging Village, a counter
+
+<a href="street-hanging-village-p.jpg"><img src="street-hanging-village-p.jpg" height="180" alt="The Hanging Village, a counter, portrait 402x874"></a> <a href="street-hanging-village-l.jpg"><img src="street-hanging-village-l.jpg" height="180" alt="The Hanging Village, a counter, landscape 874x402"></a> <a href="street-hanging-village-d.jpg"><img src="street-hanging-village-d.jpg" height="180" alt="The Hanging Village, a counter, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A mender leans at his counter with his back to the bare rock, hooks on a rail over him, and the walkway goes on past the drop.
+- **Where:** The Hanging Village, on the third gallery.
+- **Why:** Shops here are as deep as the ledge is wide.
+
+## Goodnight Bridge, the long lane
+
+<a href="street-goodnight-bridge-p.jpg"><img src="street-goodnight-bridge-p.jpg" height="180" alt="Goodnight Bridge, the long lane, portrait 402x874"></a> <a href="street-goodnight-bridge-l.jpg"><img src="street-goodnight-bridge-l.jpg" height="180" alt="Goodnight Bridge, the long lane, landscape 874x402"></a> <a href="street-goodnight-bridge-d.jpg"><img src="street-goodnight-bridge-d.jpg" height="180" alt="Goodnight Bridge, the long lane, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Shutters, awnings and a fruit stall down a straight deck with lanterns over it, and hardly anybody about.
+- **Where:** The eastern third of Goodnight Bridge.
+- **Why:** Between two takes the film street is just a street.
+
+## The Four Towers, round the back
+
+<a href="street-four-towers-p.jpg"><img src="street-four-towers-p.jpg" height="180" alt="The Four Towers, round the back, portrait 402x874"></a> <a href="street-four-towers-l.jpg"><img src="street-four-towers-l.jpg" height="180" alt="The Four Towers, round the back, landscape 874x402"></a> <a href="street-four-towers-d.jpg"><img src="street-four-towers-d.jpg" height="180" alt="The Four Towers, round the back, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A yard behind the kitchens: gas bottles, a plate on the ground, a man on a stool over his bowl and another bent over a sink.
+- **Where:** Behind the fronts of The Four Towers.
+- **Why:** This is where the hundred and forty who look after nine people eat.
+
+## Dragon Gate Square, the south edge
+
+<a href="street-dragon-gate-p.jpg"><img src="street-dragon-gate-p.jpg" height="180" alt="Dragon Gate Square, the south edge, portrait 402x874"></a> <a href="street-dragon-gate-l.jpg"><img src="street-dragon-gate-l.jpg" height="180" alt="Dragon Gate Square, the south edge, landscape 874x402"></a> <a href="street-dragon-gate-d.jpg"><img src="street-dragon-gate-d.jpg" height="180" alt="Dragon Gate Square, the south edge, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Tables under an awning, a shop with its shutters up, a shed full of jars, and plants on the boards in front.
+- **Where:** Dragon Gate Square, away from the gate.
+- **Why:** The edge of the square, where the people who sell on it live.
+
+## West Market, among the houses
+
+<a href="street-west-market-p.jpg"><img src="street-west-market-p.jpg" height="180" alt="West Market, among the houses, portrait 402x874"></a> <a href="street-west-market-l.jpg"><img src="street-west-market-l.jpg" height="180" alt="West Market, among the houses, landscape 874x402"></a> <a href="street-west-market-d.jpg"><img src="street-west-market-d.jpg" height="180" alt="West Market, among the houses, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Grain in sacks at one stall, bowls at another, a blue sign for ice, and people on their way through.
+- **Where:** West Market, between the houses.
+- **Why:** The market goes on long after its famous part.
+
+## Kitchen Line in the rain
+
+<a href="street-kitchen-line-p.jpg"><img src="street-kitchen-line-p.jpg" height="180" alt="Kitchen Line in the rain, portrait 402x874"></a> <a href="street-kitchen-line-l.jpg"><img src="street-kitchen-line-l.jpg" height="180" alt="Kitchen Line in the rain, landscape 874x402"></a> <a href="street-kitchen-line-d.jpg"><img src="street-kitchen-line-d.jpg" height="180" alt="Kitchen Line in the rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain on a yard with washing still out, a standpipe, gas bottles, and the lights of the kitchens in the puddles.
+- **Where:** Kitchen Line, the southern yard.
+- **Why:** A shower comes over the city now and then, and nobody takes the washing in.
+
+## Station Road in the rain
+
+<a href="street-station-road-p.jpg"><img src="street-station-road-p.jpg" height="180" alt="Station Road in the rain, portrait 402x874"></a> <a href="street-station-road-l.jpg"><img src="street-station-road-l.jpg" height="180" alt="Station Road in the rain, landscape 874x402"></a> <a href="street-station-road-d.jpg"><img src="street-station-road-d.jpg" height="180" alt="Station Road in the rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A curve of wet road with its white lines, a board fence, sacks under a lean-to, and a street gang waiting farther on.
+- **Where:** Station Road, the northern bend.
+- **Why:** The same road at its emptiest: lamps, a railing, and trouble one can see from far off.
+
+## Behind the Night Market
+
+<a href="street-night-market-p.jpg"><img src="street-night-market-p.jpg" height="180" alt="Behind the Night Market, portrait 402x874"></a> <a href="street-night-market-l.jpg"><img src="street-night-market-l.jpg" height="180" alt="Behind the Night Market, landscape 874x402"></a> <a href="street-night-market-d.jpg"><img src="street-night-market-d.jpg" height="180" alt="Behind the Night Market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A concrete court with a red gate, a handcart, melons by the wall, and a porter with a crate of fruit.
+- **Where:** The yard behind the Night Market, 226 m up.
+- **Why:** Everything on the stalls comes in through this gate.
+
+## Hum Street in the rain
+
+<a href="street-hum-street-p.jpg"><img src="street-hum-street-p.jpg" height="180" alt="Hum Street in the rain, portrait 402x874"></a> <a href="street-hum-street-l.jpg"><img src="street-hum-street-l.jpg" height="180" alt="Hum Street in the rain, landscape 874x402"></a> <a href="street-hum-street-d.jpg"><img src="street-hum-street-d.jpg" height="180" alt="Hum Street in the rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Transformers in a row against the wall, flowers on a fence, people under a canopy out of the rain, and lost things that gleam on the ground.
+- **Where:** Hum Street, the landing.
+- **Why:** The electricians' street by its back door, where the hum comes from.
+
+## The New Tower, its yard
+
+<a href="street-new-tower-p.jpg"><img src="street-new-tower-p.jpg" height="180" alt="The New Tower, its yard, portrait 402x874"></a> <a href="street-new-tower-l.jpg"><img src="street-new-tower-l.jpg" height="180" alt="The New Tower, its yard, landscape 874x402"></a> <a href="street-new-tower-d.jpg"><img src="street-new-tower-d.jpg" height="180" alt="The New Tower, its yard, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A bare yard under yellow lamps, a handcart of sacks, an outside stair, and the shops of the next floor lit over it.
+- **Where:** The yard at the foot of the New Tower's stair.
+- **Why:** From here on everything goes up.
+
+## The Well, the western deck
+
+<a href="street-the-well-p.jpg"><img src="street-the-well-p.jpg" height="180" alt="The Well, the western deck, portrait 402x874"></a> <a href="street-the-well-l.jpg"><img src="street-the-well-l.jpg" height="180" alt="The Well, the western deck, landscape 874x402"></a> <a href="street-the-well-d.jpg"><img src="street-the-well-d.jpg" height="180" alt="The Well, the western deck, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A plank deck under bamboo arches, porters with sacks on their shoulders, and people who sit along the rail.
+- **Where:** The Well, its western deck, 211 m up.
+- **Why:** The basket line does the carrying for whoever can pay, and these people do it for the rest.
+
+## Red Door, a back lane
+
+<a href="street-red-door-p.jpg"><img src="street-red-door-p.jpg" height="180" alt="Red Door, a back lane, portrait 402x874"></a> <a href="street-red-door-l.jpg"><img src="street-red-door-l.jpg" height="180" alt="Red Door, a back lane, landscape 874x402"></a> <a href="street-red-door-d.jpg"><img src="street-red-door-d.jpg" height="180" alt="Red Door, a back lane, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A barred shop window with lamps in it, washing over a wet lane, and three men of a gang who talk under a lantern.
+- **Where:** Red Door, the lane behind the barbers.
+- **Why:** From the colour of their numbers he knows that these are no danger to him any more.
+
+## Coffin Row, on the climb
+
+<a href="street-coffin-row-p.jpg"><img src="street-coffin-row-p.jpg" height="180" alt="Coffin Row, on the climb, portrait 402x874"></a> <a href="street-coffin-row-l.jpg"><img src="street-coffin-row-l.jpg" height="180" alt="Coffin Row, on the climb, landscape 874x402"></a> <a href="street-coffin-row-d.jpg"><img src="street-coffin-row-d.jpg" height="180" alt="Coffin Row, on the climb, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A plank walk past numbered bunks and a wall hung with cloth, a lit basket lift at its end, the drop beside it.
+- **Where:** Coffin Row, half-way up.
+- **Why:** The street is one plank wide, and it is everybody's front step.
+
+## Sparrow Town, where they sleep
+
+<a href="street-sparrow-town-p.jpg"><img src="street-sparrow-town-p.jpg" height="180" alt="Sparrow Town, where they sleep, portrait 402x874"></a> <a href="street-sparrow-town-l.jpg"><img src="street-sparrow-town-l.jpg" height="180" alt="Sparrow Town, where they sleep, landscape 874x402"></a> <a href="street-sparrow-town-d.jpg"><img src="street-sparrow-town-d.jpg" height="180" alt="Sparrow Town, where they sleep, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Hammocks under a pipe, birdcages, boots by the wall, and a food cart with its first guests.
+- **Where:** Sparrow Town, the sleeping bay.
+- **Why:** The night shift of the New Tower lives here: one sleeps while the other eats.
+
+## Temple Street, outside the hollow
+
+<a href="street-temple-street-p.jpg"><img src="street-temple-street-p.jpg" height="180" alt="Temple Street, outside the hollow, portrait 402x874"></a> <a href="street-temple-street-l.jpg"><img src="street-temple-street-l.jpg" height="180" alt="Temple Street, outside the hollow, landscape 874x402"></a> <a href="street-temple-street-d.jpg"><img src="street-temple-street-d.jpg" height="180" alt="Temple Street, outside the hollow, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A concrete lane with barrels under a cloth, bundles of incense sticks that dry on the ground like red fans, and lanterns past the corner.
+- **Where:** Temple Street, the lane to the gorge.
+- **Why:** The incense for the whole city dries on these stones.
+
+## The Foundry, where they live
+
+<a href="street-foundry-p.jpg"><img src="street-foundry-p.jpg" height="180" alt="The Foundry, where they live, portrait 402x874"></a> <a href="street-foundry-l.jpg"><img src="street-foundry-l.jpg" height="180" alt="The Foundry, where they live, landscape 874x402"></a> <a href="street-foundry-d.jpg"><img src="street-foundry-d.jpg" height="180" alt="The Foundry, where they live, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A brick street with shutters and yellow blinds, a canteen, and people on the steps after the shift.
+- **Where:** The Foundry, away from the melt.
+- **Why:** Behind the furnace street there is a quiet one, and it smells of supper.
+
+## Riverside, by the wash steps
+
+<a href="street-riverside-p.jpg"><img src="street-riverside-p.jpg" height="180" alt="Riverside, by the wash steps, portrait 402x874"></a> <a href="street-riverside-l.jpg"><img src="street-riverside-l.jpg" height="180" alt="Riverside, by the wash steps, landscape 874x402"></a> <a href="street-riverside-d.jpg"><img src="street-riverside-d.jpg" height="180" alt="Riverside, by the wash steps, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Round lanterns over a stone quay, laundry on a line, baskets against a wall, and the stop for the wash steps.
+- **Where:** Riverside, the far end of the quay.
+- **Why:** The river is for washing before it is for anything else.
+
+## Drowned Market, the ring street
+
+<a href="street-drowned-market-p.jpg"><img src="street-drowned-market-p.jpg" height="180" alt="Drowned Market, the ring street, portrait 402x874"></a> <a href="street-drowned-market-l.jpg"><img src="street-drowned-market-l.jpg" height="180" alt="Drowned Market, the ring street, landscape 874x402"></a> <a href="street-drowned-market-d.jpg"><img src="street-drowned-market-d.jpg" height="180" alt="Drowned Market, the ring street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Green light from a tea sign and pink from a wine shop on a curved pavement, cooks at their windows, and the travel stop.
+- **Where:** The ring street of the Drowned Market, above the water.
+- **Why:** The water took the hall. The street round it has dry feet and stayed open.
+
+## Black Streets, the lamp bank
+
+<a href="street-black-streets-p.jpg"><img src="street-black-streets-p.jpg" height="180" alt="Black Streets, the lamp bank, portrait 402x874"></a> <a href="street-black-streets-l.jpg"><img src="street-black-streets-l.jpg" height="180" alt="Black Streets, the lamp bank, landscape 874x402"></a> <a href="street-black-streets-d.jpg"><img src="street-black-streets-d.jpg" height="180" alt="Black Streets, the lamp bank, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Shutters down one side, gas bottles, a crate of oranges and melons, and a few people round the lit stalls farther on.
+- **Where:** Black Streets, the western bank.
+- **Why:** People come back street by street, and the fruit seller is always first.
+
+## First Station, the bunks
+
+<a href="street-first-station-p.jpg"><img src="street-first-station-p.jpg" height="180" alt="First Station, the bunks, portrait 402x874"></a> <a href="street-first-station-l.jpg"><img src="street-first-station-l.jpg" height="180" alt="First Station, the bunks, landscape 874x402"></a> <a href="street-first-station-d.jpg"><img src="street-first-station-d.jpg" height="180" alt="First Station, the bunks, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Bunk beds three high along one wall, pans and crockery on the other, a sign that warns of high voltage, and a bulb for every few metres.
+- **Where:** First Station, where the shift sleeps.
+- **Why:** People moved into a power station and hung their pans beside the warnings.
