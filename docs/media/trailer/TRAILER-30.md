@@ -1,6 +1,7 @@
 # The 30 s trailer: storyboard
 
-**State: made.** Recorded in the running game, one take a shot. The edit
+**State: made**, every shot recorded again on the build of commit
+`aca740f31`. Recorded in the running game, one take a shot. The edit
 is `trailer-30` in `tools/media/trailer/cuts.json`, the takes are the
 `t30-*` scenes in `tools/media/trailer/shots.js`, and the sound design is
 `tools/media/trailer/design-30.json`. What was staged otherwise than first
@@ -23,7 +24,8 @@ Times are seconds. 16 shots and the card.
 ### 0-6.7 s, the city
 
 1. 0.0, 4 beats, **city**. The whole cube from outside its edge, dusk
-   above, the lamps of the plain below. The lens comes in and down. Boom
+   above, the harbour round its foot, the far shore and its mountains
+   behind. The lens comes in and down. Boom
    on frame 0, `high`. A voice: "Nine engines turning. There used to be
    ten."
 2. 2.2, 4 beats, **dragon**. Dragon Gate Square: the 20 m paper dragon
@@ -34,30 +36,34 @@ Times are seconds. 16 shots and the card.
 
 ### 6.7-18.9 s, the play
 
-4. 6.7, 3 beats, **glide**. He falls from the roofs over the square, the
-   umbrella opens, the city falls away below. Boom, `fight` drums and
-   bass.
+4. 6.7, 3 beats, **wind**. The lantern wind carries him up out of the
+   light well under the umbrella, his face to the lens; the walls of the
+   flats sink past, two paper fish swim through, and the square, the
+   temple roof and the evening sky open behind him. Boom, `fight` drums
+   and bass.
 5. 8.3, 3 beats, **hook**. Three hooks in a row from roof edge to roof
-   edge beside the square, the lens flying at his side.
+   edge beside the square. The lens flies ahead at his side: his face,
+   the lit towers and the great bridge behind. A bite on each edge.
 6. 10.0, 3 beats, **train**. The Rail King on the roof of the 6:10.
    The lens stands over the edge of the roof, on the King's side: Ren
    Tao's face, the King in profile, the lit windows under them, the next
    coach behind, the city going by. Three cuts, on the three blows of the
    sound.
-7. 11.7, 3 beats, **roofs**. He runs off the edge of Kite Roofs, leaps,
-   dashes in the air over the gap and lands running on the next one, past
-   a line of flags. The lens runs ahead of him.
+7. 11.7, 3 beats, **roofs**. He lands on a roof of the Kite Roofs, runs,
+   leaps, dashes in the air over the gap close to the lens and lands on
+   the next one. The lens runs ahead of him.
 8. 13.3, 3 beats, **jian**. A man with a cleaver in the green neon of
    the Drowned Market: parry, cut, heavy blow. `fight` tune in.
 9. 15.0, 4 beats, **iron**. The iron flower: a founder flings molten
    iron up, it opens over the yard, Tao walks out under the sparks.
-10. 17.2, 3 beats, **ring**. Six men close round him before the lit
-    carousel: Lantern Sweep throws them back, then the blade comes down
-    for Nine Dragons. Riser.
+10. 17.2, 3 beats, **catch**. The roof of the cable car: the boy Ho tips
+    over the rail, Ren Tao's hand doesn't reach him, and Zhen comes down
+    from above. Cut on the beat, the game's own: her hand on his collar.
+    Riser.
 
 ### 18.9-26.4 s, the spectacle
 
-11. 18.9, 3 beats, **dive**. Head first between the towers, past an
+11. 18.9, 3 beats, **dive**. Feet first between the towers, past an
     awning of the Night Market, the bottom streets far below. Boom. The
     one shot that sees him from behind.
 12. 20.6, 2 beats, **szeto**. Sparrow Town in the dark: a white-hot
@@ -78,22 +84,32 @@ Times are seconds. 16 shots and the card.
 
 ## Changed while filming
 
-- **ring**: before the carousel, not in a street, and six men, not four:
-  the round lit roof makes the picture and stands behind him.
 - **dive**: not from the open light at the top. Beside the Night Market
   the fall passes near walls, which makes its speed felt, and all of it
   stands at full detail when the shot begins.
 - **luk** stands where the Golden Carp's kitchen was planned: Kwok's two
   cleavers weren't in his hands when it was filmed. Luk's cans fill the
   slot better, and the length is the same.
-- **train**: filmed a second time. In the first take the coaches were
-  not drawn, so the two stood over open luggage. The new take was set
-  into the finished master: every other frame, and the sound, are the
-  first cut's.
 - **hook**: beside Dragon Gate Square, not in The Well: the lanterns of
   the street lie under him there.
 - **szeto, tsui, tsang**: taken from the fights as they really go. No
   rivet turned aside, no chair broken, nobody lifted off his feet.
+
+## Changed in this recording
+
+- **wind** stands where a fall under the umbrella stood. It is the same
+  umbrella over the same square, but it goes up, and he faces the lens.
+- **catch** stands where the fight before the carousel stood. Five fights
+  follow it; this one is a rescue, and it says who Zhen is before the two
+  cross blades in shot 16. The fight is in the clips, as `lantern-sweep`.
+- **hook**: a new lens, lower and ahead of him. The old one looked down
+  on dark roofs.
+- **roofs** is taken up earlier, so the line of flags no longer covers him.
+- **szeto** is taken up three frames earlier, so it ends before he is far
+  off in the dark.
+- **dragon, market**: people right before the lens are left out.
+- The sounds of these shots were moved with the pictures. Music, grid and
+  lengths are the same.
 
 ## What it doesn't show
 
@@ -109,7 +125,7 @@ one shot here, so its edit can stay as it is:
 | Window (s)  | It expects         | Shot here |
 |-------------|--------------------|-----------|
 | 4.60-5.80   | the night market   | market    |
-| 6.80-7.70   | the umbrella glide | glide     |
+| 6.80-7.70   | the umbrella glide | wind      |
 | 13.40-14.60 | the jian           | jian      |
 | 15.60-16.80 | the fireworks      | iron      |
 | 24.90-25.30 | the dragon         | luk       |

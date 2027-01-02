@@ -13,14 +13,14 @@
     name: 't30-city', dur: 3.2,
     async setup(M, A, _T, c) {
       const S = window.STAGE; await at(M, A, [-430, 300, 460, 140], { flies: true, still: 30 });
-      c.lens = S.move(M, [{ pos: [-612, 352, 528], at: [-4, 232, 6], fov: 43 }, { pos: [-440, 290, 430], at: [0, 240, 0], fov: 43 }], 4.2, { far: 2400, hero: false }); await M.secs(1);
+      c.lens = S.move(M, [{ pos: [-612, 352, 528], at: [-4, 232, 6], fov: 43 }, { pos: [-470, 300, 450], at: [0, 252, 0], fov: 44 }], 4.2, { far: 2400, hero: false }); await M.secs(1);
     },
     action(M, A, _T, c) { c.lens.go(); },
   });
   shot({
     name: 't30-dragon', dur: 3.4,
     async setup(M, A, _T, c) {
-      const S = window.STAGE; await at(M, A, [13.6, 250.05, 108, 200]); S.dragon.t = 51 + 54 / 1.02;
+      const S = window.STAGE; await at(M, A, [13.6, 250.05, 108, 200]); S.alone(2.6); S.dragon.t = 51 + 54 / 1.02;
       c.lens = S.rig(M, (t) => { const p = S.dragon.head.pos, k = S.even(t / 3.6); return { pos: [p.x + S.mix(5.2, 2.5, k), S.mix(251.3, 251.8, k), p.z - S.mix(2.7, 1.5, k)], at: [p.x - 0.5, 252.1, p.z], fov: 50 }; }, { quick: 0.2 }); await M.secs(2.5);
     },
     action(M, A, _T, c) { c.lens.go(); },
@@ -28,27 +28,26 @@
   shot({
     name: 't30-market', dur: 3.2,
     async setup(M, A) {
-      const S = window.STAGE; await at(M, A, [4.5, 226.05, 88.6, -90]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] - 3.3, p[1] + 1.5, p[2] + 0.9], at: [p[0], p[1] + 1.3, p[2]], fov: 44 }; }, { live: true, quick: 0.1 });
+      const S = window.STAGE; await at(M, A, [4.5, 226.05, 88.6, -90]); S.alone(1.6); S.rig(M, () => { const p = S.feet; return { pos: [p[0] - 3.3, p[1] + 1.5, p[2] + 0.9], at: [p[0], p[1] + 1.3, p[2]], fov: 44 }; }, { live: true, quick: 0.1 });
       S.pace = 0.45; S.path([[-14, 88.6]]); await M.secs(1);
     },
   });
 
   // ------------------------------------------------------------ the play
   shot({
-    name: 't30-glide', dur: 2.8,
+    // the lantern wind: out over the well, head first down into it, and the umbrella open again in the draught; filmed is the second way up
+    name: 't30-wind', dur: 3.2,
     async setup(M, A) {
-      const S = window.STAGE; await at(M, A, [-2, 268, 86, 180], { flies: true });
-      S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 2.4); return { pos: [p[0] + S.mix(-0.9, 1.7, k), p[1] + S.mix(0.5, 1.5, k), p[2] - S.mix(5, 4.1, k)], at: [p[0], p[1] + 1.5, p[2]], fov: 50 }; }, { live: true, quick: 0.2 });
+      const S = window.STAGE; await at(M, A, [-10.3, 250.1, 117.6, 110]); const word = () => A.one.playing?.use?.()?.word || '';
+      const press = async (re, secs) => { if (!await M.until(() => re.test(word()), secs * 60)) throw new Error('not offered: ' + re); A.one.playing.use().press(); };
+      await press(/look out/i, 5); await press(/lantern wind/i, 15); S.play([[3.0, () => S.tap('dodge', 0.1)], [3.62, () => S.tap('jump', 0.15)]]); await M.secs(4.6);
+      S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 3.4), w = A.g.hero.facing + S.mix(0.75, 0.3, k), f = S.mix(4.5, 3.9, k); return { pos: [p[0] + Math.sin(w) * f, p[1] + S.mix(1.3, 0.1, k), p[2] + Math.cos(w) * f], at: [p[0], p[1] + 1.55, p[2]], fov: 54 }; }, { live: true, quick: 0.3 }); await M.secs(0.5);
     },
-    action(M, A) { const S = window.STAGE; S.drop('move', 0); S.steer(N); S.play([[0.45, () => A.press('jump', true)]]); },
-    after(M, A) { A.press('jump', false); },
   });
   shot({
     name: 't30-hook', dur: 3.2,
-    async setup(M, A) {
-      const S = window.STAGE; await at(M, A, [12, 250.1, 90, 45]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.7, p[1] + 2.5, p[2] + 0.72], at: [p[0], p[1] + 1.15, p[2]], fov: 50 }; }, { live: true, quick: 0.24 });
-      S.hooks([[20.5, 258, 98.4], [25.6, 267, 104.2], [25.6, 273, 114.2], [25.6, 272.9, 124.1]]); await M.secs(0.6);
-    },
+    async setup(M, A) { const S = window.STAGE; await at(M, A, [19.6, 256.6, 97.6, 45], { flies: true }); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.3, p[1] + 1.7, p[2] + 2.4], at: [p[0], p[1] + 1.35, p[2]], fov: 52 }; }, { live: true, quick: 0.22 }); },
+    action() { window.STAGE.drop('move', 0); window.STAGE.hooks([[25.6, 267, 104.2], [25.6, 273, 114.2], [25.6, 272.9, 124.1]]); },
   });
   shot({
     name: 't30-train', dur: 3.2, from: 'm2.king.king', stand: [187, 285.05, -3.4],
@@ -83,16 +82,6 @@
     action(M, A, _T, c) { const S = window.STAGE; c.lens.go(); S.pace = 0.4; S.path([[-164.2, 231.2]]); },
   });
   shot({
-    name: 't30-ring', dur: 3.4,
-    async setup(M, A, _T, c) {
-      const S = window.STAGE; await at(M, A, [30.5, 64.05, -45.5, 20]); S.learned(5); const h = A.g.hero.pos;
-      c.f = [[1.9, 0.7, 'cleaver_boy'], [-1.9, 0.5, 'cleaver_boy'], [-0.9, -1.4, 'painted_knife'], [3.4, -0.6, 'cleaver_boy'], [-3.5, -0.3, 'runner'], [1.5, -1.5, 'cleaver_boy']].map(([x, z, k]) => S.foe(k, [h.x + x, h.y + 0.05, h.z + z], { face: Math.atan2(-x, -z), level: 6, hold: 1e9 }));
-      c.lens = S.move(M, [{ pos: [32.2, 64.8, -42.1], at: [30.5, 65.1, -45.9], fov: 60 }, { pos: [30, 64.9, -42.1], at: [30.5, 65.1, -45.9], fov: 58 }], 3.4); await M.secs(0.6);
-    },
-    action(M, A, _T, c) { const S = window.STAGE, F = A.g.fight.fighter; c.lens.go(); S.play([[0.2, () => c.f.slice(0, 3).forEach((f, i) => S.strike(f, '', 1.4 + i * 0.2))], [0.5, () => F.useSkill('sweep')], [0.85, () => c.f.slice(3).forEach((f) => { if (f.alive) S.strike(f, '', 1.5); })], [1.15, () => { F.arts.charge = 1; F.useSkill('ultimate'); }]]); },
-  });
-
-  shot({
     name: 't30-dive', dur: 4.4,
     async setup(M, A) {
       const S = window.STAGE; await at(M, A, [-52, 326, 62, 180], { flies: true, still: 30 });
@@ -114,6 +103,15 @@
   head({ name: 't30-tsang', lens: { far: 3.2, most: 3.4, up: 2, low: 0.9 }, fights: { reach: 1.7 } }, 'station-road', 'tsang');
   head({ name: 't30-luk', lens: { far: 3.1 } }, 'west-market', 'luk');
 
+  shot({
+    // the game's own film on the roof of the cable car, and its own two lenses
+    name: 't30-catch', dur: 3.2, from: 'm1.ten.ho',
+    async setup(M, A) {
+      const S = window.STAGE; S.loud(); S.clear(); M.camFree(); const eye = () => { const c = A.g.camera.position; return [c.x, c.y, c.z]; }; let near = false, was = eye();
+      // (taken up where the film goes from the two of them to the whole rail: the lens stands near, and then leaps away)
+      if (!await M.until(() => { const e = eye(), h = A.g.hero.pos, leap = Math.hypot(...e.map((v, i) => v - was[i])); was = e; if (near && leap > 1.5) return true; near = Math.hypot(e[0] - h.x, e[1] - h.y - 1.4, e[2] - h.z) < 3.2; return false; }, 2400)) throw new Error('the film goes on without it');
+    },
+  });
   shot({
     name: 't30-zhen', dur: 5, from: 'm1.zhen.fight',
     async setup(M, A) {
