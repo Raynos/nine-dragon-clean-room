@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1143,
+  "canonicalDesignFamilies": 1144,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1305,
+  "standardGLBFilesInThisDeliveryIndex": 1306,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2080609264,
-  "totalCanonicalSceneInstanceTriangles": 19837628,
+  "totalCanonicalBytes": 2081407452,
+  "totalCanonicalSceneInstanceTriangles": 19844108,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -16396,6 +16396,20 @@
       "firstPublishedCommit": "ef389c7682623db2b6e887489c13fe4d68adb47a",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour66-generic-wrap-courtyard-housing-architecture/README.md"
+    },
+    {
+      "name": "long-span-two-level-weathered-zinc-ribbed-soffit-skin",
+      "category": "zinc-ribbed-soffit-skin",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour92-generic-zinc-ribbed-soffit-skin/models/long-span-two-level-weathered-zinc-ribbed-soffit-skin.glb",
+      "gitBlobSHA": "855dd808815e67bf239ba1d4b7bd89bb9455d8c5",
+      "bytes": 798188,
+      "indexedMeshTriangles": 6480,
+      "sceneInstanceTriangles": 6480,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "cb960294c8eefff5707eb56a4b0ffff6bc87932e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour92-generic-zinc-ribbed-soffit-skin/README.md"
     }
   ],
   "genericReferences": [
