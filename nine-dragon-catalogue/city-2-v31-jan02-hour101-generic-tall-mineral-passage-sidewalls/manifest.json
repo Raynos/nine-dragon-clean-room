@@ -1,0 +1,17 @@
+{
+  "file": "twin-tall-weathered-mineral-passage-sidewall-facings.glb",
+  "sha256": "cfe12df7fad7ab4a33770bb4badfc3c6177db5666f01db9d9f11e35b6b70b903",
+  "bytes": 302428,
+  "triangles": 1248,
+  "closedPositiveComponents": 104,
+  "materials": [
+    "dark-aged-stone",
+    "warm-mineral",
+    "old-lime-render",
+    "oxide-fired-brick",
+    "deep-turquoise-glaze",
+    "worn-ochre-stone"
+  ],
+  "sourceNeutral": true,
+  "distinctDesignFamilies": 1
+}

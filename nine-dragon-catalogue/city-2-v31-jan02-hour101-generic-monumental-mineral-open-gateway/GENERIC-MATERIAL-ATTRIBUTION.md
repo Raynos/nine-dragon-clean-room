@@ -1,0 +1,2 @@
+# Material attribution
+The visual mesh is independently authored. The embedded mineral surface texture is a mildly color-adjusted derivative of **Dirty Concrete** by Rob Tuytel / Poly Haven, CC0 1.0: https://polyhaven.com/a/dirty_concrete . The authorized local CC0 material edition was decoded and embedded as a derived PNG. The original texture is not an independently authored work. License: https://creativecommons.org/publicdomain/zero/1.0/ .

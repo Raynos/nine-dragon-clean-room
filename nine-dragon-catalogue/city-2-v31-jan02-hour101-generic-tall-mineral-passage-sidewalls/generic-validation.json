@@ -1,0 +1,10 @@
+{
+  "sha256": "cfe12df7fad7ab4a33770bb4badfc3c6177db5666f01db9d9f11e35b6b70b903",
+  "sourceNeutral": true,
+  "triangles": 1248,
+  "allFinite": true,
+  "globalWeldedEdgeIncidence": 2,
+  "closedPositiveComponents": 104,
+  "allCandidateVerticesWithinGenericModuleEnvelopeAndWithin61mmOfSurface": true,
+  "embeddedPBRMaps": 18
+}

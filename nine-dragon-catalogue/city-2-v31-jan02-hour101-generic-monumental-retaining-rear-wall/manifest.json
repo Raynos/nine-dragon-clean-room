@@ -1,0 +1,17 @@
+{
+  "file": "monumental-weathered-mineral-retaining-rear-wall-facing.glb",
+  "sha256": "09a2096d72124184407c405a255ad1e3b81fc80d122cf8402985a14f6ca27ab1",
+  "bytes": 226496,
+  "triangles": 504,
+  "closedPositiveComponents": 42,
+  "materials": [
+    "dark-aged-stone",
+    "warm-mineral",
+    "old-lime-render",
+    "oxide-fired-brick",
+    "deep-turquoise-glaze",
+    "worn-ochre-stone"
+  ],
+  "sourceNeutral": true,
+  "distinctDesignFamilies": 1
+}
