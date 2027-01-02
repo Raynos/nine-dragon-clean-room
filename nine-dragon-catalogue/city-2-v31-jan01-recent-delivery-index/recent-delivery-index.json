@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1097,
+  "canonicalDesignFamilies": 1104,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1259,
+  "standardGLBFilesInThisDeliveryIndex": 1266,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2053281200,
-  "totalCanonicalSceneInstanceTriangles": 19698424,
+  "totalCanonicalBytes": 2057102832,
+  "totalCanonicalSceneInstanceTriangles": 19708108,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -3953,6 +3953,20 @@
       "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "stationary-lacquered-iron-landing-frame-and-recessed-cast-brass-header",
+      "category": "fixed-lift-landing-brass-header",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-fixed-lift-landing-brass-header/models/stationary-lacquered-iron-landing-frame-and-recessed-cast-brass-header.glb",
+      "gitBlobSHA": "7121cd120287269d04a6afed38bef7447e34fa56",
+      "bytes": 658080,
+      "indexedMeshTriangles": 260,
+      "sceneInstanceTriangles": 260,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "dd94a4d0cfce41624f3e87d76e4c8b9b07a19877",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-fixed-lift-landing-brass-header/README.md"
     },
     {
       "name": "monumental-fluted-mineral-structural-core",
@@ -13529,6 +13543,48 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour45-generic-stair-foundry-gateway-architecture/README.md"
     },
     {
+      "name": "complete-period-luggage-stall-double-trunk-counter-and-stock-frame",
+      "category": "station-glazed-columns-and-retail-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/models/complete-period-luggage-stall-double-trunk-counter-and-stock-frame.glb",
+      "gitBlobSHA": "f8d25f13a89bda95b89d9cb4a62528c177d61409",
+      "bytes": 238232,
+      "indexedMeshTriangles": 1008,
+      "sceneInstanceTriangles": 1008,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "616fa9283a18c6f6702cb65345a4c3929232b36c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/README.md"
+    },
+    {
+      "name": "complete-warm-ceramic-transit-lobby-side-dado-and-wall-lining",
+      "category": "station-glazed-columns-and-retail-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/models/complete-warm-ceramic-transit-lobby-side-dado-and-wall-lining.glb",
+      "gitBlobSHA": "254b203d82ff082b4b486fb162d98f0d514583ba",
+      "bytes": 112160,
+      "indexedMeshTriangles": 168,
+      "sceneInstanceTriangles": 168,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "616fa9283a18c6f6702cb65345a4c3929232b36c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/README.md"
+    },
+    {
+      "name": "three-period-glazed-ceramic-bearing-columns-and-moulded-capitals",
+      "category": "station-glazed-columns-and-retail-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/models/three-period-glazed-ceramic-bearing-columns-and-moulded-capitals.glb",
+      "gitBlobSHA": "a9bf5102cc1c647851ce5d03209b066382082705",
+      "bytes": 316480,
+      "indexedMeshTriangles": 2112,
+      "sceneInstanceTriangles": 2112,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "616fa9283a18c6f6702cb65345a4c3929232b36c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-station-glazed-columns-and-retail-architecture/README.md"
+    },
+    {
       "name": "rock-cut-boxing-hall-with-three-deep-barred-window-shafts-and-raised-ring",
       "category": "station-service-motor-bank-freight-lorry-and-boxing-hall",
       "assetKind": "structural",
@@ -13757,6 +13813,48 @@
       "firstPublishedCommit": "631ed30e5364b92fa287ce4d924f08fcbd17ab90",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour73-generic-stepped-tower-curved-crown-and-drying-gallery/README.md"
+    },
+    {
+      "name": "long-open-bay-painted-timber-dish-stock-wall",
+      "category": "stock-wall-wash-bank-spiral-return-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/models/long-open-bay-painted-timber-dish-stock-wall.glb",
+      "gitBlobSHA": "51e9c7e8714670b4d230f43910f49cc94f183bac",
+      "bytes": 886824,
+      "indexedMeshTriangles": 2412,
+      "sceneInstanceTriangles": 2412,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "5727a75fb621a814b12e27e1768d391eee3c2d55",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/README.md"
+    },
+    {
+      "name": "paired-aged-timber-and-tin-open-scullery-trough-bank",
+      "category": "stock-wall-wash-bank-spiral-return-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/models/paired-aged-timber-and-tin-open-scullery-trough-bank.glb",
+      "gitBlobSHA": "594a22279a38179d21157620536206dcb7b16110",
+      "bytes": 724320,
+      "indexedMeshTriangles": 1008,
+      "sceneInstanceTriangles": 1008,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "5727a75fb621a814b12e27e1768d391eee3c2d55",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/README.md"
+    },
+    {
+      "name": "tall-open-tin-and-copper-spiral-return-channel-static",
+      "category": "stock-wall-wash-bank-spiral-return-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/models/tall-open-tin-and-copper-spiral-return-channel-static.glb",
+      "gitBlobSHA": "1b32deb86a54efd8249901f824275d9b174d1784",
+      "bytes": 885536,
+      "indexedMeshTriangles": 2716,
+      "sceneInstanceTriangles": 2716,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "5727a75fb621a814b12e27e1768d391eee3c2d55",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour80-generic-stock-wall-wash-bank-spiral-return-architecture/README.md"
     },
     {
       "name": "straight-six-transverse-bamboo-bell-lane-with-forty-five-glass-chimes-and-two-open-gates",
