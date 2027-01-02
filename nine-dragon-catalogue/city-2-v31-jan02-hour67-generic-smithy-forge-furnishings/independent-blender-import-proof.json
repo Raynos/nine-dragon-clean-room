@@ -1,0 +1,34 @@
+[
+  {
+    "file": "period-refractory-brick-forge-hearth-bearing-base.glb",
+    "sha256": "9e83fd753cfb4a3ecdba2d12d454dbc68ce4ce95c7c7d08db916a10b339c453d",
+    "triangles": 11776,
+    "materials": 6,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "open-three-sided-tapered-smithy-extraction-hood-and-duct.glb",
+    "sha256": "e80b9403bd28a18d804ef993dd5a69bf6d4df568a9f04070e233084ce3b251da",
+    "triangles": 808,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "riveted-round-quench-vat-with-inset-water.glb",
+    "sha256": "0700b96bf934a735ba42ba867df440a811ce7ce7ba44387b7aaac94ef78e6327",
+    "triangles": 2608,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "period-smithy-trestle-tool-counter-with-dark-timber-apron.glb",
+    "sha256": "aca3c2c932f7df91833498193e8980d5580bc4a1080d2ee46979aa51e3a4344a",
+    "triangles": 1936,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

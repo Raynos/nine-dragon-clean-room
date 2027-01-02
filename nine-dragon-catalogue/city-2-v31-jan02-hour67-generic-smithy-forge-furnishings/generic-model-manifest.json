@@ -1,0 +1,85 @@
+{
+  "scope": "Four independently authored source-neutral period forge furnishing design families. No source fit, source geometry or placement information.",
+  "models": [
+    {
+      "file": "period-refractory-brick-forge-hearth-bearing-base.glb",
+      "sha256": "9e83fd753cfb4a3ecdba2d12d454dbc68ce4ce95c7c7d08db916a10b339c453d",
+      "triangles": 11776,
+      "materials": 6,
+      "localBounds": [
+        [
+          -0.75,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.75,
+          0.8199999928474426,
+          0.5249999761581421
+        ]
+      ],
+      "bytes": 1355400,
+      "designFamily": "period-refractory-brick-forge-hearth-bearing-base"
+    },
+    {
+      "file": "open-three-sided-tapered-smithy-extraction-hood-and-duct.glb",
+      "sha256": "e80b9403bd28a18d804ef993dd5a69bf6d4df568a9f04070e233084ce3b251da",
+      "triangles": 808,
+      "materials": 4,
+      "localBounds": [
+        [
+          -0.8479999899864197,
+          0.0,
+          -0.5649999976158142
+        ],
+        [
+          0.8479999899864197,
+          1.5499999523162842,
+          0.578000009059906
+        ]
+      ],
+      "bytes": 286472,
+      "designFamily": "open-three-sided-tapered-smithy-extraction-hood-and-duct"
+    },
+    {
+      "file": "riveted-round-quench-vat-with-inset-water.glb",
+      "sha256": "0700b96bf934a735ba42ba867df440a811ce7ce7ba44387b7aaac94ef78e6327",
+      "triangles": 2608,
+      "materials": 4,
+      "localBounds": [
+        [
+          -0.30000001192092896,
+          0.0,
+          -0.30000001192092896
+        ],
+        [
+          0.30000001192092896,
+          0.6200000047683716,
+          0.30000001192092896
+        ]
+      ],
+      "bytes": 379320,
+      "designFamily": "riveted-round-quench-vat-with-inset-water"
+    },
+    {
+      "file": "period-smithy-trestle-tool-counter-with-dark-timber-apron.glb",
+      "sha256": "aca3c2c932f7df91833498193e8980d5580bc4a1080d2ee46979aa51e3a4344a",
+      "triangles": 1936,
+      "materials": 4,
+      "localBounds": [
+        [
+          -1.0,
+          0.0,
+          -0.2800000011920929
+        ],
+        [
+          1.0,
+          0.949999988079071,
+          0.2800000011920929
+        ]
+      ],
+      "bytes": 384240,
+      "designFamily": "period-smithy-trestle-tool-counter-with-dark-timber-apron"
+    }
+  ]
+}

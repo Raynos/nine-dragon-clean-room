@@ -1,0 +1,74 @@
+[
+  {
+    "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+    "sha256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+    "triangles": 4872,
+    "bytes": 673116,
+    "materialPrimitives": 12,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -29.700000762939453,
+        0.0,
+        -8.199999809265137
+      ],
+      [
+        29.700000762939453,
+        40.900001525878906,
+        8.199999809265137
+      ]
+    ]
+  },
+  {
+    "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+    "sha256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+    "triangles": 23776,
+    "bytes": 2307844,
+    "materialPrimitives": 29,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.819999694824219,
+        0.0,
+        -18.895000457763672
+      ],
+      [
+        17.389999389648438,
+        36.505001068115234,
+        20.489999771118164
+      ]
+    ]
+  },
+  {
+    "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+    "sha256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+    "triangles": 8720,
+    "bytes": 1053700,
+    "materialPrimitives": 23,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.899999618530273,
+        0.0,
+        -5.965000152587891
+      ],
+      [
+        21.899999618530273,
+        13.0649995803833,
+        5.965000152587891
+      ]
+    ]
+  }
+]

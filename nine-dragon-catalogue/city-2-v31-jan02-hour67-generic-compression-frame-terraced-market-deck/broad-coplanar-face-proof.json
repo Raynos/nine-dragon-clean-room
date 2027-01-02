@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+      "actualSHA256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+      "exactCandidatePairChecks": 3510,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+      "actualSHA256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+      "exactCandidatePairChecks": 2516,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+      "actualSHA256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+      "exactCandidatePairChecks": 10080,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

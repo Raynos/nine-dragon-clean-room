@@ -1,0 +1,159 @@
+[
+  {
+    "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+    "sha256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+    "components": 286,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4872,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -29.7,
+        0.0,
+        -8.2
+      ],
+      [
+        29.7,
+        40.9,
+        8.2
+      ]
+    ],
+    "bytes": 673116,
+    "roles": {
+      "broad mineral anchorage mat": 2,
+      "battered compression leg concrete footing": 4,
+      "thick upper dressed stone anchor plinth": 4,
+      "whole exposed ferric anchor shoe": 4,
+      "full diagonal closed thick exterior web side skin": 8,
+      "full diagonal closed broad flange sheet": 8,
+      "closed diagonal leg end bearing plate": 8,
+      "actual external longitudinal web-fold stiffener": 56,
+      "thick external steel compression collar rib": 56,
+      "thick external orthogonal collar flange": 56,
+      "large visible anchor bolt head": 16,
+      "actual broad transverse paired stay lateral tie": 4,
+      "thick central paired stay visible tie end saddle": 8,
+      "thick cross head load transfer deck": 2,
+      "shear cross head continuous weather roof": 2,
+      "actual squat transverse head bearing saddle": 4,
+      "cross head broad exterior cheek rib": 8,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 20,
+      "balcony newel": 8
+    }
+  },
+  {
+    "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+    "sha256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+    "components": 1430,
+    "componentClosedPositiveVolume": true,
+    "triangles": 23776,
+    "materialPrimitives": 29,
+    "bounds": [
+      [
+        -15.82,
+        0.0,
+        -18.895
+      ],
+      [
+        17.39,
+        36.505,
+        20.490000000000002
+      ]
+    ],
+    "bytes": 2307844,
+    "roles": {
+      "complete terrace mineral top and bearing body": 3,
+      "actual continuous recessed mineral retaining weather course": 12,
+      "deep vertical retaining masonry buttress": 12,
+      "continuous cast return horizontal weather course": 18,
+      "real battered mineral side return buttress": 24,
+      "continuous rear retaining stone coping": 3,
+      "actual rear retaining structural masonry pilaster": 9,
+      "continuous broad cantilever hillside street deck": 2,
+      "whole long mineral street underside fascia": 2,
+      "actual diagonal lower metal street bearing corbel": 10,
+      "balcony upper handrail": 8,
+      "balcony lower rail": 8,
+      "balcony baluster": 72,
+      "balcony newel": 16,
+      "actual transverse stone stair arrival terrace": 3,
+      "real projecting landing supporting seat": 6,
+      "actual landing diagonal attachment bracket": 3,
+      "real individually formed stone rising exterior stair tread": 78,
+      "continuous diagonal visible stair side stringer": 4,
+      "continuous stair sloping top guard": 4,
+      "continuous stair sloping lower guard": 4,
+      "physical projecting stair upright baluster": 48,
+      "actual inclined stair side retaining attachment support": 6,
+      "continuous heavy opaque wall foot substrate": 6,
+      "genuine recessed rectilinear occupied front and rear wall ports": 210,
+      "actual framed deeply inset opaque window closure": 420,
+      "genuine closed side room walls with actual opening recesses": 120,
+      "separate opaque room-side glazing and sill": 210,
+      "broad weathered floor separation spandrel": 14,
+      "complete continuous closed upper occupied floor plate": 6,
+      "long roof weather coping": 6,
+      "side roof weather coping": 6,
+      "real layered upper building rain roof whole ceramic slope": 6,
+      "real layered upper building rain roof exterior weathered soffit eave": 6,
+      "real layered upper building rain roof closed triangular gable end cheek": 6,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 3,
+      "continuous shallow shop bearing sill": 8,
+      "small shop solid side wall": 16,
+      "shallow shop actual retaining-side rear wall": 8,
+      "actual centrally recessed shutter head": 8,
+      "aged colored recessed closed shop panel": 8,
+      "full narrow tin weather roof above shop": 8
+    }
+  },
+  {
+    "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+    "sha256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+    "components": 392,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8720,
+    "materialPrimitives": 23,
+    "bounds": [
+      [
+        -21.9,
+        0.0,
+        -5.965000000000001
+      ],
+      [
+        21.9,
+        13.065,
+        5.965000000000001
+      ]
+    ],
+    "bytes": 1053700,
+    "roles": {
+      "wide actual mineral elevated-deck bearing foundation": 3,
+      "sturdy individual cast bearing foot": 6,
+      "substantial tall mineral bearing pier": 6,
+      "real deep bearing corbel head": 6,
+      "deep real transverse support beam between pier head pairs": 3,
+      "continuous deep long rolled longitudinal deck bearing": 2,
+      "full repeated visible underdeck cross runner": 15,
+      "whole broad continuous raised public walking deck": 1,
+      "continuous long painted deck outside fascia": 2,
+      "balcony upper handrail": 6,
+      "balcony lower rail": 6,
+      "balcony baluster": 90,
+      "balcony newel": 12,
+      "occupied market room real low mineral step": 6,
+      "actual rear wall frame and windows": 42,
+      "actual rear market room recessed shutter": 84,
+      "complete separate room side weather cheek": 12,
+      "open market bay fixed timber bearing column": 18,
+      "actual long fixed recessed trade counter body": 12,
+      "actual worn counter upper board": 12,
+      "broad long structural roof bearing head beam": 6,
+      "full separate atmospheric market canopy roof whole ceramic slope": 12,
+      "full separate atmospheric market canopy roof exterior weathered soffit eave": 12,
+      "full separate atmospheric market canopy roof closed triangular gable end cheek": 12,
+      "full separate atmospheric market canopy roof long fitted ceramic ridge seam": 6
+    }
+  }
+]

@@ -1,0 +1,1072 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+      "actualSHA256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+      "roofFootprintTests": [
+        {
+          "label": "broad mineral anchorage mat",
+          "localCenter": [
+            -24.0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.22,
+            16.22
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.2,
+          "mode": "flat",
+          "expectedAreaM2": 181.98839999999998,
+          "actualUnionCoverageM2": 181.9883999999999,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "battered compression leg concrete footing",
+          "localCenter": [
+            -24.0,
+            -5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.32,
+            5.62
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4,
+          "mode": "flat",
+          "expectedAreaM2": 41.138400000000004,
+          "actualUnionCoverageM2": 41.138399999999976,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "thick upper dressed stone anchor plinth",
+          "localCenter": [
+            -24.0,
+            -5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.92,
+            4.67
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.6900000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 27.6464,
+          "actualUnionCoverageM2": 27.646399999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "battered compression leg concrete footing",
+          "localCenter": [
+            -24.0,
+            5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.32,
+            5.62
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4,
+          "mode": "flat",
+          "expectedAreaM2": 41.138400000000004,
+          "actualUnionCoverageM2": 41.138399999999976,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "thick upper dressed stone anchor plinth",
+          "localCenter": [
+            -24.0,
+            5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.92,
+            4.67
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.6900000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 27.6464,
+          "actualUnionCoverageM2": 27.646399999999982,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "thick cross head load transfer deck",
+          "localCenter": [
+            -8.9,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.5200000000000005,
+            12.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.35,
+          "mode": "flat",
+          "expectedAreaM2": 66.35040000000001,
+          "actualUnionCoverageM2": 66.3504,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "shear cross head continuous weather roof",
+          "localCenter": [
+            -8.9,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.17,
+            12.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.794999999999995,
+          "mode": "flat",
+          "expectedAreaM2": 76.6314,
+          "actualUnionCoverageM2": 76.6314,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "broad mineral anchorage mat",
+          "localCenter": [
+            24.0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.22,
+            16.22
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.2,
+          "mode": "flat",
+          "expectedAreaM2": 181.98839999999998,
+          "actualUnionCoverageM2": 181.9883999999999,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "battered compression leg concrete footing",
+          "localCenter": [
+            24.0,
+            -5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.32,
+            5.62
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4,
+          "mode": "flat",
+          "expectedAreaM2": 41.138400000000004,
+          "actualUnionCoverageM2": 41.138399999999976,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "thick upper dressed stone anchor plinth",
+          "localCenter": [
+            24.0,
+            -5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.92,
+            4.67
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.6900000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 27.6464,
+          "actualUnionCoverageM2": 27.646399999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "battered compression leg concrete footing",
+          "localCenter": [
+            24.0,
+            5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.32,
+            5.62
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.4,
+          "mode": "flat",
+          "expectedAreaM2": 41.138400000000004,
+          "actualUnionCoverageM2": 41.138399999999976,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "thick upper dressed stone anchor plinth",
+          "localCenter": [
+            24.0,
+            5.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.92,
+            4.67
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 3.6900000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 27.6464,
+          "actualUnionCoverageM2": 27.646399999999982,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "thick cross head load transfer deck",
+          "localCenter": [
+            8.9,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.5200000000000005,
+            12.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.35,
+          "mode": "flat",
+          "expectedAreaM2": 66.35040000000001,
+          "actualUnionCoverageM2": 66.3504,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "shear cross head continuous weather roof",
+          "localCenter": [
+            8.9,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.17,
+            12.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 39.794999999999995,
+          "mode": "flat",
+          "expectedAreaM2": 76.6314,
+          "actualUnionCoverageM2": 76.63139999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+      "actualSHA256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+      "roofFootprintTests": [
+        {
+          "label": "complete terrace mineral top and bearing body",
+          "localCenter": [
+            0,
+            -1.0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            29.82,
+            34.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.2,
+          "mode": "flat",
+          "expectedAreaM2": 1038.3324,
+          "actualUnionCoverageM2": 1038.3323999999996,
+          "uncoveredAreaM2": 4.547473508864641e-13,
+          "passed": true
+        },
+        {
+          "label": "continuous broad cantilever hillside street deck",
+          "localCenter": [
+            0,
+            18.35
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            28.72,
+            3.97
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.89,
+          "mode": "flat",
+          "expectedAreaM2": 114.0184,
+          "actualUnionCoverageM2": 114.01839999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "complete terrace mineral top and bearing body",
+          "localCenter": [
+            0,
+            -6.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            27.32,
+            24.02
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.5,
+          "mode": "flat",
+          "expectedAreaM2": 656.2264,
+          "actualUnionCoverageM2": 656.2263999999998,
+          "uncoveredAreaM2": 2.2737367544323206e-13,
+          "passed": true
+        },
+        {
+          "label": "continuous broad cantilever hillside street deck",
+          "localCenter": [
+            0,
+            7.85
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            26.22,
+            3.97
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 13.19,
+          "mode": "flat",
+          "expectedAreaM2": 104.0934,
+          "actualUnionCoverageM2": 104.09339999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "complete terrace mineral top and bearing body",
+          "localCenter": [
+            0,
+            -11.1
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            24.22,
+            13.72
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 21.1,
+          "mode": "flat",
+          "expectedAreaM2": 332.2984,
+          "actualUnionCoverageM2": 332.2983999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "actual transverse stone stair arrival terrace",
+          "localCenter": [
+            15.955,
+            14.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            2.690000000000001,
+            2.4699999999999998
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.260000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 6.644300000000001,
+          "actualUnionCoverageM2": 6.644299999999997,
+          "uncoveredAreaM2": 4.440892098500626e-15,
+          "passed": true
+        },
+        {
+          "label": "actual transverse stone stair arrival terrace",
+          "localCenter": [
+            15.355,
+            0.54
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.89,
+            2.4699999999999998
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.56,
+          "mode": "flat",
+          "expectedAreaM2": 9.6083,
+          "actualUnionCoverageM2": 9.608299999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual transverse stone stair arrival terrace",
+          "localCenter": [
+            14.655000000000001,
+            -15.4
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.290000000000001,
+            2.4699999999999998
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 21.16,
+          "mode": "flat",
+          "expectedAreaM2": 13.066300000000002,
+          "actualUnionCoverageM2": 13.066299999999993,
+          "uncoveredAreaM2": 8.881784197001252e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -7.15,
+            11.2
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            5.37,
+            5.180000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.049999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 27.816600000000005,
+          "actualUnionCoverageM2": 27.816599999999994,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            6.3,
+            11.2
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.010000000000001,
+            5.680000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.2,
+          "mode": "flat",
+          "expectedAreaM2": 34.13680000000001,
+          "actualUnionCoverageM2": 34.13679999999999,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            6.3,
+            11.2
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.26,
+            5.9
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 14,
+          "planeHeightOrSlopeMinimum": 11.91,
+          "mode": "slope",
+          "expectedAreaM2": 36.934,
+          "actualUnionCoverageM2": 36.934,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -7.18,
+            1.1
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.1000000000000005,
+            5.180000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.549999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 31.598000000000006,
+          "actualUnionCoverageM2": 31.597999999999992,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            5.55,
+            1.1
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.880000000000001,
+            5.53
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.2,
+          "mode": "flat",
+          "expectedAreaM2": 38.046400000000006,
+          "actualUnionCoverageM2": 38.0464,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            5.55,
+            1.1
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            7.13,
+            5.75
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 19.91,
+          "mode": "slope",
+          "expectedAreaM2": 40.9975,
+          "actualUnionCoverageM2": 40.99749999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -6.0,
+            -10.4
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            7.53,
+            7.08
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 31.599999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 53.312400000000004,
+          "actualUnionCoverageM2": 53.31239999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            3.9,
+            -10.7
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            7.33,
+            6.880000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 35.5,
+          "mode": "flat",
+          "expectedAreaM2": 50.430400000000006,
+          "actualUnionCoverageM2": 50.43039999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            3.9,
+            -10.7
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            7.579999999999999,
+            7.1000000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 35.21,
+          "mode": "slope",
+          "expectedAreaM2": 53.818,
+          "actualUnionCoverageM2": 53.818000000000005,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            -9.5,
+            16.97
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.52,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.2669999999999995,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            -3.35,
+            16.97
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.52,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999997,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            3.2,
+            16.97
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.52,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999997,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            9.25,
+            16.97
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.52,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.2669999999999995,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            -9.5,
+            6.47
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.819999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999998,
+          "uncoveredAreaM2": 4.440892098500626e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            -3.35,
+            6.47
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.819999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999999,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            3.2,
+            6.47
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.819999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999999,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "full narrow tin weather roof above shop",
+          "localCenter": [
+            9.25,
+            6.47
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.300000000000001,
+            1.6900000000000002
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 15.819999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 7.267000000000002,
+          "actualUnionCoverageM2": 7.266999999999997,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+      "actualSHA256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+      "roofFootprintTests": [
+        {
+          "label": "wide actual mineral elevated-deck bearing foundation",
+          "localCenter": [
+            -17.2,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.7700000000000005,
+            10.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.94,
+          "mode": "flat",
+          "expectedAreaM2": 80.96340000000001,
+          "actualUnionCoverageM2": 80.96339999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            -17.2,
+            -3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999996,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            -17.2,
+            3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999996,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "wide actual mineral elevated-deck bearing foundation",
+          "localCenter": [
+            0.0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.7700000000000005,
+            10.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.94,
+          "mode": "flat",
+          "expectedAreaM2": 80.96340000000001,
+          "actualUnionCoverageM2": 80.96339999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            0.0,
+            -3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999994,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            0.0,
+            3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999994,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "wide actual mineral elevated-deck bearing foundation",
+          "localCenter": [
+            17.2,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.7700000000000005,
+            10.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.94,
+          "mode": "flat",
+          "expectedAreaM2": 80.96340000000001,
+          "actualUnionCoverageM2": 80.96339999999996,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            17.2,
+            -3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999989,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "sturdy individual cast bearing foot",
+          "localCenter": [
+            17.2,
+            3.7
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            3.0799999999999996,
+            2.77
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.7000000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 8.5316,
+          "actualUnionCoverageM2": 8.531599999999992,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "whole broad continuous raised public walking deck",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            43.62,
+            11.620000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.76,
+          "mode": "flat",
+          "expectedAreaM2": 506.8644,
+          "actualUnionCoverageM2": 506.8643999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -15.1,
+            -3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            12.030000000000001,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 42.9471,
+          "actualUnionCoverageM2": 42.947099999999985,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0,
+            -3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            12.83,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 45.8031,
+          "actualUnionCoverageM2": 45.80309999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            15.0,
+            -3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.73,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 41.8761,
+          "actualUnionCoverageM2": 41.8761,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -15.1,
+            3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            12.030000000000001,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 42.9471,
+          "actualUnionCoverageM2": 42.947099999999985,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            0,
+            3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            12.83,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 45.8031,
+          "actualUnionCoverageM2": 45.80309999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "full separate atmospheric market canopy roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            15.0,
+            3.56
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.73,
+            3.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 11.709999999999999,
+          "mode": "slope",
+          "expectedAreaM2": 41.8761,
+          "actualUnionCoverageM2": 41.8761,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

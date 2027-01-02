@@ -1,0 +1,7 @@
+# Period open-smithy furnishing bank
+
+Four independently authored original source-neutral generic scenery designs: refractory masonry hearth bearing base with separate patterned brick courses and a continuous level coal-bearing top; open three-sided thin-sheet tapered extraction hood with folded seams, rolled lower edge, rivet details and duct continuation; dark aged riveted iron quench vat with true hollow annular wall, rolled hoops and inset circular opaque wet-surface material; and complete trestle tool counter with dark timber apron and worn wood grain.
+
+These four assemblies are independent visual game-art candidates, not functional machinery or installed gameplay. Metres, Y-up, generic local coordinates. Original independently generated embedded procedural PBR textures; no original game source code, placement, IDs, room or game geometry, original scans or media are included. The masonry and counter are intentionally flat bearing surfaces, allowing separately supplied stock art to rest on them; the hood has genuine open underside rather than a solid wedge.
+
+Four complete design families / four glTF binaries, 17,128 triangles, 251 independently closed positive-volume components, every welded edge exactly two-face incidence, zero positive-area same-facing coplanar triangle overlap. Actual model-only QA covers normals, UVs and closed geometry, independent Blender import and deterministic clean-directory byte-exact rebuild.

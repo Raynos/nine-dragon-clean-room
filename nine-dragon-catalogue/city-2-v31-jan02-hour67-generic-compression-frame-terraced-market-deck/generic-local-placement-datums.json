@@ -1,0 +1,53 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+      "actualSHA256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+      "localBoundsMetres": [
+        [
+          -29.7,
+          0.0,
+          -8.2
+        ],
+        [
+          29.7,
+          40.9,
+          8.2
+        ]
+      ]
+    },
+    {
+      "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+      "actualSHA256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+      "localBoundsMetres": [
+        [
+          -15.82,
+          0.0,
+          -18.895
+        ],
+        [
+          17.39,
+          36.505,
+          20.490000000000002
+        ]
+      ]
+    },
+    {
+      "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+      "actualSHA256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+      "localBoundsMetres": [
+        [
+          -21.9,
+          0.0,
+          -5.965000000000001
+        ],
+        [
+          21.9,
+          13.065,
+          5.965000000000001
+        ]
+      ]
+    }
+  ]
+}

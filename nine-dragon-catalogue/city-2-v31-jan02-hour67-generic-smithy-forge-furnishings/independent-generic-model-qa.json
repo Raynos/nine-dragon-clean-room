@@ -1,0 +1,105 @@
+{
+  "scope": "Generic independently authored model GLB geometry verification. No original source identities or room data.",
+  "models": [
+    {
+      "model": "period-refractory-brick-forge-hearth-bearing-base.glb",
+      "designFamily": "period-refractory-brick-forge-hearth-bearing-base",
+      "geometrySHA256": "be218bce40b4f1d107e2e48ff524aedabf077ef63e87a13218effefebe6e79b6",
+      "actualLocalBounds": [
+        [
+          -0.75,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.75,
+          0.8199999928474426,
+          0.5249999761581421
+        ]
+      ],
+      "triangles": 11776,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.9999999786441305,
+      "minimumTriangleAreaM2": 2.2718594803634733e-07,
+      "maximumUnitNormalError": 1.711427100037355e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "9e83fd753cfb4a3ecdba2d12d454dbc68ce4ce95c7c7d08db916a10b339c453d"
+    },
+    {
+      "model": "open-three-sided-tapered-smithy-extraction-hood-and-duct.glb",
+      "designFamily": "open-three-sided-tapered-smithy-extraction-hood-and-duct",
+      "geometrySHA256": "6f6b935450d5f444561ebc3c4e66a54316c3f69cd47f88fb40cf0bf097782f88",
+      "actualLocalBounds": [
+        [
+          -0.8479999899864197,
+          0.0,
+          -0.5649999976158142
+        ],
+        [
+          0.8479999899864197,
+          1.5499999523162842,
+          0.578000009059906
+        ]
+      ],
+      "triangles": 808,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.999999982872781,
+      "minimumTriangleAreaM2": 8.89011896365588e-06,
+      "maximumUnitNormalError": 2.6632970939743927e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "e80b9403bd28a18d804ef993dd5a69bf6d4df568a9f04070e233084ce3b251da"
+    },
+    {
+      "model": "riveted-round-quench-vat-with-inset-water.glb",
+      "designFamily": "riveted-round-quench-vat-with-inset-water",
+      "geometrySHA256": "35297314dbea3ae00beaa15227ca8b21148b15cebbcbe51abe1e1baf728bef6a",
+      "actualLocalBounds": [
+        [
+          -0.30000001192092896,
+          0.0,
+          -0.30000001192092896
+        ],
+        [
+          0.30000001192092896,
+          0.6200000047683716,
+          0.30000001192092896
+        ]
+      ],
+      "triangles": 2608,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999683720082,
+      "minimumTriangleAreaM2": 1.946804809629916e-05,
+      "maximumUnitNormalError": 3.473444931678671e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "0700b96bf934a735ba42ba867df440a811ce7ce7ba44387b7aaac94ef78e6327"
+    },
+    {
+      "model": "period-smithy-trestle-tool-counter-with-dark-timber-apron.glb",
+      "designFamily": "period-smithy-trestle-tool-counter-with-dark-timber-apron",
+      "geometrySHA256": "ef6748508fedbffee2e0fab5fc9b70b3c3f2bd6e4f72e0823c9b31d5c5cd5a11",
+      "actualLocalBounds": [
+        [
+          -1.0,
+          0.0,
+          -0.2800000011920929
+        ],
+        [
+          1.0,
+          0.949999988079071,
+          0.2800000011920929
+        ]
+      ],
+      "triangles": 1936,
+      "materials": 4,
+      "embeddedImages": 8,
+      "minNormalFaceDot": 0.9999999811024214,
+      "minimumTriangleAreaM2": 6.8726737505215564e-06,
+      "maximumUnitNormalError": 3.362254941130516e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "aca3c2c932f7df91833498193e8980d5580bc4a1080d2ee46979aa51e3a4344a"
+    }
+  ]
+}

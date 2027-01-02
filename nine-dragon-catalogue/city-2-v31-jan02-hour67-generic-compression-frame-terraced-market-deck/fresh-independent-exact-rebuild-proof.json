@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+      "exactActualBinarySHA256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+      "bytes": 673116,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+      "exactActualBinarySHA256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+      "bytes": 2307844,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+      "exactActualBinarySHA256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+      "bytes": 1053700,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal framing, including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "four-raking-closed-steel-compression-members-with-paired-anchor-shoes-and-high-crossheads.glb",
+      "actualSHA256": "cf9bdc88a071225911d14575f9e64934b0e915f78b414fc3ee438753c3cc73d3",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 145850,
+          "internalRasterBoundsXY": [
+            130,
+            183,
+            1309,
+            1020
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 269512,
+          "internalRasterBoundsXY": [
+            162,
+            168,
+            1277,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 233137,
+          "internalRasterBoundsXY": [
+            442,
+            168,
+            997,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 276358,
+          "internalRasterBoundsXY": [
+            130,
+            161,
+            1309,
+            1082
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 175478,
+          "internalRasterBoundsXY": [
+            258,
+            252,
+            1181,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 247204,
+          "internalRasterBoundsXY": [
+            190,
+            182,
+            1249,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "three-receding-occupied-mineral-terraces-with-two-structural-shop-streets-and-stepped-roof-homes.glb",
+      "actualSHA256": "7c6ac7db22d44fabd7cc8f8a0345bc9af9dc562dd88e29a7a36bf0ed13c8b286",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 580043,
+          "internalRasterBoundsXY": [
+            306,
+            118,
+            1133,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 540432,
+          "internalRasterBoundsXY": [
+            231,
+            171,
+            1209,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 544937,
+          "internalRasterBoundsXY": [
+            192,
+            165,
+            1235,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 492188,
+          "internalRasterBoundsXY": [
+            257,
+            268,
+            1207,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 423763,
+          "internalRasterBoundsXY": [
+            302,
+            196,
+            1137,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 409445,
+          "internalRasterBoundsXY": [
+            276,
+            314,
+            1163,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "elevated-two-sided-covered-market-deck-with-open-central-route-and-deep-bearing-underside.glb",
+      "actualSHA256": "1329ba134b36671966b7ff876b3ed6d4cd9bceff73fbd74d90babed28c82dae1",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 246240,
+          "internalRasterBoundsXY": [
+            130,
+            415,
+            1309,
+            788
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 357732,
+          "internalRasterBoundsXY": [
+            130,
+            325,
+            1309,
+            891
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 650839,
+          "internalRasterBoundsXY": [
+            214,
+            123,
+            1225,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 330021,
+          "internalRasterBoundsXY": [
+            130,
+            359,
+            1309,
+            855
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 450510,
+          "internalRasterBoundsXY": [
+            130,
+            152,
+            1309,
+            1061
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 378818,
+          "internalRasterBoundsXY": [
+            130,
+            292,
+            1309,
+            921
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}
