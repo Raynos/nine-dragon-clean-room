@@ -1,0 +1,68 @@
+{
+  "scope": "Independent generic fixture systems, local metres; no source stock goods, prop binaries, dynamic effects or personal identifiers exported. Source room fit proven separately.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "complete-period-wig-stock-retail-fixture-system.glb",
+      "sha256": "f68ba47e4a995a334d241f087353ae42460564a0cd81d65ef16c66ba9753ba85",
+      "triangles": 2660,
+      "bytes": 363620,
+      "localBounds": [
+        [
+          -2.743669271469116,
+          0.0020000000949949026,
+          -5.888000011444092
+        ],
+        [
+          2.743669271469116,
+          2.4570000171661377,
+          -0.9893199801445007
+        ]
+      ],
+      "materials": 9,
+      "role": "wigs"
+    },
+    {
+      "file": "complete-floor-to-ceiling-receiver-sales-fixtures.glb",
+      "sha256": "cb91baffb810f9e19254fef01039ae6d4400c3850387446cbe11be13b9a05b03",
+      "triangles": 1876,
+      "bytes": 350400,
+      "localBounds": [
+        [
+          -2.6498725414276123,
+          0.0020000000949949026,
+          -5.888000011444092
+        ],
+        [
+          1.9780000448226929,
+          2.8480000495910645,
+          -1.7009999752044678
+        ]
+      ],
+      "materials": 11,
+      "role": "radios"
+    },
+    {
+      "file": "complete-industrial-wire-goods-lining-and-display-system.glb",
+      "sha256": "1cc95e7ea9aeb9f40a9d0c0b60c5f6a1057e6b6ae88322096013bf1195b364a9",
+      "triangles": 588,
+      "bytes": 199940,
+      "localBounds": [
+        [
+          -2.853844404220581,
+          0.0020000000949949026,
+          -5.965000152587891
+        ],
+        [
+          2.853844404220581,
+          4.3470001220703125,
+          -0.3400000035762787
+        ]
+      ],
+      "materials": 8,
+      "role": "coils"
+    }
+  ],
+  "triangles": 5124,
+  "bytes": 913960
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "complete-period-wig-stock-retail-fixture-system.glb",
+    "sha256": "f68ba47e4a995a334d241f087353ae42460564a0cd81d65ef16c66ba9753ba85",
+    "exactConnectedWeldedClosedComponents": 95,
+    "minimumPositiveVolumeM3": 9.60097394820681e-07,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "complete-floor-to-ceiling-receiver-sales-fixtures.glb",
+    "sha256": "cb91baffb810f9e19254fef01039ae6d4400c3850387446cbe11be13b9a05b03",
+    "exactConnectedWeldedClosedComponents": 72,
+    "minimumPositiveVolumeM3": 1.1755864781426777e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "complete-industrial-wire-goods-lining-and-display-system.glb",
+    "sha256": "1cc95e7ea9aeb9f40a9d0c0b60c5f6a1057e6b6ae88322096013bf1195b364a9",
+    "exactConnectedWeldedClosedComponents": 23,
+    "minimumPositiveVolumeM3": 0.0003160289233847459,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]
