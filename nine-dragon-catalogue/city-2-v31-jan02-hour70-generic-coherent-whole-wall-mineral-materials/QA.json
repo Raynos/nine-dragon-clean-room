@@ -1,0 +1,89 @@
+{
+  "canonicalWholeWallMaterialDesignFamilies": 3,
+  "structuralModelDesigns": 0,
+  "sourceNeutral": true,
+  "sourceFitOrActivationClaim": false,
+  "files": [
+    {
+      "file": "01-coherent-aged-terra-brick-and-ochre-limewash-wall.glb",
+      "sha256": "6cec9610bb06bf2af19e5bc585de0300bfd4725ea640bf797e67058ef1564561",
+      "bytes": 1079164,
+      "description": "60-course-scale brick substrate and architectural metre-wide repaired ochre limewash fields, peeling transition edges, broad soot and rainwash stratification; no fictitious openings.",
+      "distinctArchitecturePattern": "brick substrate with continuous broad lime skin",
+      "metreRepeat": [
+        6,
+        3
+      ],
+      "zeroDisplacement": true,
+      "geometryTriangles": 2,
+      "baseRGBMean": [
+        100.94995142936207,
+        68.89357189204458,
+        42.716602088915465
+      ],
+      "macroLumaP5P95": [
+        41.92498205198584,
+        103.04440962117386
+      ],
+      "microHeightRangeM": 0.009521218189026164,
+      "textureDimensions": [
+        960,
+        480
+      ]
+    },
+    {
+      "file": "02-deep-indigo-mineral-and-jade-service-cladding-wall.glb",
+      "sha256": "e9d334854b677b30e4b59427f5fe56a93a1a9bfa3111de0e32921ea919a2aa34",
+      "bytes": 789900,
+      "description": "Continuous dark mineral substrate, substantial jade ceramic vertical service-cladding zone, deliberately broad age/runoff coherence with controlled glaze specular and chalk deposits, not a facade of false dark panes.",
+      "distinctArchitecturePattern": "jade tiled service stripe on deep mineral wall",
+      "metreRepeat": [
+        6,
+        3
+      ],
+      "zeroDisplacement": true,
+      "geometryTriangles": 2,
+      "baseRGBMean": [
+        41.93076450318349,
+        65.70807969117375,
+        60.10430340446967
+      ],
+      "macroLumaP5P95": [
+        47.14925949091098,
+        66.53840537746804
+      ],
+      "microHeightRangeM": 0.008264936337002055,
+      "textureDimensions": [
+        960,
+        480
+      ]
+    },
+    {
+      "file": "03-warm-umber-split-stone-and-damp-plinth-wall.glb",
+      "sha256": "36c383eacf1ef3c41b67b0a3424e7828eabae3d2940573763d7c481969b28015",
+      "bytes": 994252,
+      "description": "Large staggered half-lapped red-umber split-stone courses and a coherent darker damp plinth layer, weathered coarse mineral cleavage and worn ochre islands; relief is perceptual normal only.",
+      "distinctArchitecturePattern": "large ashlar substrate, continuous dark damp plinth",
+      "metreRepeat": [
+        6,
+        3
+      ],
+      "zeroDisplacement": true,
+      "geometryTriangles": 2,
+      "baseRGBMean": [
+        91.15024926083203,
+        68.53207167298609,
+        43.24117250478006
+      ],
+      "macroLumaP5P95": [
+        52.392790175842926,
+        82.85930588290468
+      ],
+      "microHeightRangeM": 0.01404548915774259,
+      "textureDimensions": [
+        960,
+        480
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Actual generic decoded static GLB triangle vertical ray coverage and highest clear body space in selected conventional local regions. No engineering certification, source fit, source activation, native or game claim.",
+  "models": {
+    "public-copper-vessel-pavilion-and-open-column-fountain.glb": {
+      "walkthroughAndBasinRayChecks": 268,
+      "protectedClearBodyHeightM": 4.13,
+      "fixedBasinDirectSupportedByApron": true
+    },
+    "four-grade-open-mineral-rainwater-spillway-and-crossing.glb": {
+      "pedestrianDeckAndDryCrossingRays": 558,
+      "fourSeparateDeckHeightsM": [
+        7,
+        5.35,
+        3.7,
+        2.05
+      ],
+      "commonFoundationDatumM": -0.15
+    },
+    "long-raised-tealeaf-drying-loggia-and-suspended-fabric-rows.glb": {
+      "centralOpenCirculationRays": 253,
+      "clearBodyHeightM": 5.36
+    }
+  }
+}

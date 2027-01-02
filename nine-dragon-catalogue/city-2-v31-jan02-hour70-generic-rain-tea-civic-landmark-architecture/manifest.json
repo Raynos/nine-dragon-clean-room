@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent generic civic and garden architectures in freely chosen local metres; no source geometry, placement, gameplay, or engineering certification.",
+  "distinctDesignFamilies": 3,
+  "triangles": 19976,
+  "bytes": 2910132,
+  "models": [
+    {
+      "file": "public-copper-vessel-pavilion-and-open-column-fountain.glb",
+      "sha256": "87ba646054fdaa012a8eb019ba71c123271e8d2ca4dda93fa4f8157890c4258e",
+      "triangles": 6424,
+      "bytes": 850892,
+      "localBounds": [
+        [
+          -5.0,
+          -0.4000000059604645,
+          -4.0
+        ],
+        [
+          5.0,
+          11.109999656677246,
+          8.0600004196167
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "four-grade-open-mineral-rainwater-spillway-and-crossing.glb",
+      "sha256": "e3e39c7dd0761a72f06e314c93582e240720edf03a16e2f7c60e220133df1811",
+      "triangles": 3204,
+      "bytes": 600812,
+      "localBounds": [
+        [
+          -5.605000019073486,
+          -0.15000000596046448,
+          -8.800000190734863
+        ],
+        [
+          5.605000019073486,
+          8.114999771118164,
+          13.0
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "long-raised-tealeaf-drying-loggia-and-suspended-fabric-rows.glb",
+      "sha256": "88854d9227775925d1fb033a6e9b350252363b32dc9caeed50d09a48faec7d42",
+      "triangles": 10348,
+      "bytes": 1458428,
+      "localBounds": [
+        [
+          -7.425000190734863,
+          -0.41999998688697815,
+          -4.110000133514404
+        ],
+        [
+          7.425000190734863,
+          7.900000095367432,
+          4.110000133514404
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}
