@@ -1,0 +1,26 @@
+[
+  {
+    "file": "folded-steel-electrical-service-counter.glb",
+    "sha256": "523c6cae78f00b105981b3be43c61e6618a2ffc29bf706a89f38e5ee0ef65b8c",
+    "exactConnectedWeldedClosedComponents": 44,
+    "minimumPositiveVolumeM3": 3.808846050334073e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "aged-plank-electrical-meter-mounting-wall.glb",
+    "sha256": "c93e673d4a4e0491573775987d5b00f8a0df2a8d2ae1b198bc50621cbadb0a59",
+    "exactConnectedWeldedClosedComponents": 16,
+    "minimumPositiveVolumeM3": 2.9999999630141707e-07,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "folded-riveted-roller-shutter-casing.glb",
+    "sha256": "c303531838abb5edae6b3ac990f9ce41e35fc9e2102780c51d150eed030061a3",
+    "exactConnectedWeldedClosedComponents": 14,
+    "minimumPositiveVolumeM3": 8.639952709072199e-07,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

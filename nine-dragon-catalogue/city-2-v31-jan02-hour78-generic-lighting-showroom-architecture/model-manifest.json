@@ -1,0 +1,35 @@
+[
+  {
+    "file": "open-lighting-shop-plaster-rolled-shutter-shell.glb",
+    "bytes": 733512,
+    "triangles": 204,
+    "sha256": "58c3d6d016d0f3e0895a6ba84e5cc9dfd5ddade53a17de22429289aeed4a53f0",
+    "materials": [
+      "agediron",
+      "ceiling",
+      "header",
+      "shutter",
+      "wall"
+    ]
+  },
+  {
+    "file": "four-panel-walnut-sales-counter-with-recessed-kick.glb",
+    "bytes": 277128,
+    "triangles": 208,
+    "sha256": "b3a55b80a1cc5d32fd7a6a379c4453140a193c63732854c77cdfd52858fcbc59",
+    "materials": [
+      "agediron",
+      "counter"
+    ]
+  },
+  {
+    "file": "five-tier-timber-display-bank-with-routed-shelves-and-iron-brackets.glb",
+    "bytes": 284184,
+    "triangles": 300,
+    "sha256": "0edfef32f5bfad7e308670ecad9b98f73bf559a0c7e084bb3f619044d2e1d9ca",
+    "materials": [
+      "agediron",
+      "shelf"
+    ]
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "file": "open-lighting-shop-plaster-rolled-shutter-shell.glb",
+    "sha256": "58c3d6d016d0f3e0895a6ba84e5cc9dfd5ddade53a17de22429289aeed4a53f0",
+    "triangleCount": 204,
+    "minimumTriangleArea": 3.000071046699304e-05,
+    "boundsLocal": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        4.339996337890625,
+        3.3000030517578125,
+        3.4399948120117188
+      ]
+    ],
+    "finiteUnitNormalsAndUV": true,
+    "apertureProbeCount": 221,
+    "supportProbeCount": 0,
+    "sourceBoundOpenArchitectureSkin": true,
+    "textureProof": [
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 17993,
+        "sha256": "bf91264b1099c49a8a0b6a1fb0a5fad9bac964bf58fb782c92d6c86bc400b484"
+      },
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 90691,
+        "sha256": "3fe336a0190f8f9f5c5a2c23a23c1fb480eb85238ab202a23b2056720ea50256"
+      },
+      {
+        "material": "ceiling",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 32729,
+        "sha256": "0c05d022b9a8692617787242a557bcc9f844799482cae2523ffbe682216df097"
+      },
+      {
+        "material": "ceiling",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 238494,
+        "sha256": "498b7068a15516287388dc68c600e3484af24d7723af56c9d2e68f405f620941"
+      },
+      {
+        "material": "header",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 16114,
+        "sha256": "eed5d21f665a2fe90f768c3460644d0cf796195eac59d3081c85c8c1cd4a212f"
+      },
+      {
+        "material": "header",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 90327,
+        "sha256": "0d2d09153cbd44f151fd7564e08c194a169836301afc408542c0de0fce518b35"
+      },
+      {
+        "material": "shutter",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 18710,
+        "sha256": "cebacf1a597f13e21793b9a5153329b82adb0c0e877178e200fc0e1074cbea5a"
+      },
+      {
+        "material": "shutter",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 91289,
+        "sha256": "247cad7825f53f29a366934a619c21803ea7fc2bec0c1da99c2f4c59fb90b2f3"
+      },
+      {
+        "material": "wall",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 21532,
+        "sha256": "327d876d547db36213fee685cd3fce2b29a844c52087ae835c467a2847e3d1dd"
+      },
+      {
+        "material": "wall",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 87410,
+        "sha256": "8436d02d90018f84362ebba4627ffaba24bb7c3e5827355a687dfc8809f1424f"
+      }
+    ]
+  },
+  {
+    "file": "four-panel-walnut-sales-counter-with-recessed-kick.glb",
+    "sha256": "b3a55b80a1cc5d32fd7a6a379c4453140a193c63732854c77cdfd52858fcbc59",
+    "triangleCount": 208,
+    "minimumTriangleArea": 0.0001959991204785183,
+    "boundsLocal": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        3.20001220703125,
+        0.850006103515625,
+        0.590004026889801
+      ]
+    ],
+    "finiteUnitNormalsAndUV": true,
+    "apertureProbeCount": 0,
+    "supportProbeCount": 168,
+    "sourceBoundOpenArchitectureSkin": true,
+    "textureProof": [
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 17993,
+        "sha256": "bf91264b1099c49a8a0b6a1fb0a5fad9bac964bf58fb782c92d6c86bc400b484"
+      },
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 90691,
+        "sha256": "3fe336a0190f8f9f5c5a2c23a23c1fb480eb85238ab202a23b2056720ea50256"
+      },
+      {
+        "material": "counter",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 31572,
+        "sha256": "d8290279606a301c3bf58f3b882fdace5bef1f9c56db014e2749c16db2b4b97e"
+      },
+      {
+        "material": "counter",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 111660,
+        "sha256": "797631340ebd502a1a9d5030434a3168d422f65d015392d610b05d8cb1f3e077"
+      }
+    ]
+  },
+  {
+    "file": "five-tier-timber-display-bank-with-routed-shelves-and-iron-brackets.glb",
+    "sha256": "0edfef32f5bfad7e308670ecad9b98f73bf559a0c7e084bb3f619044d2e1d9ca",
+    "triangleCount": 300,
+    "minimumTriangleArea": 5.399930159910582e-05,
+    "boundsLocal": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        4.010009765625,
+        2.429779052734375,
+        0.3600006103515625
+      ]
+    ],
+    "finiteUnitNormalsAndUV": true,
+    "apertureProbeCount": 0,
+    "supportProbeCount": 55,
+    "sourceBoundOpenArchitectureSkin": true,
+    "textureProof": [
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 17993,
+        "sha256": "bf91264b1099c49a8a0b6a1fb0a5fad9bac964bf58fb782c92d6c86bc400b484"
+      },
+      {
+        "material": "agediron",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 90691,
+        "sha256": "3fe336a0190f8f9f5c5a2c23a23c1fb480eb85238ab202a23b2056720ea50256"
+      },
+      {
+        "material": "shelf",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 22782,
+        "sha256": "f8bd147fb94f02c10657dc654b4cbcfe6052e91f3050031e15ca9b2e3ff139aa"
+      },
+      {
+        "material": "shelf",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 117532,
+        "sha256": "70daffae45564bdc678cc4c3f7615687140ff09273ddd274fb276a8c0f3206ec"
+      }
+    ]
+  }
+]

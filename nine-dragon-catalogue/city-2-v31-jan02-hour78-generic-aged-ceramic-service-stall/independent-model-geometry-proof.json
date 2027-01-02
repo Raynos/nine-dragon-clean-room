@@ -1,0 +1,126 @@
+[
+  {
+    "role": "wall-lining",
+    "file": "aged-celadon-dado-hygienic-shop-wall-lining.glb",
+    "sha256": "d6cb9f9e5cfd6006dfd83e84d067d11f82e5e3c7be30cc52462f7148f5a3e0f5",
+    "indexedTriangles": 448,
+    "closedComponents": 7,
+    "positiveVolumesMinimumM3": 0.0006633134528457891,
+    "minimumTriangleM2": 1.4374665905526414e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "embeddedMaterialMapSHA256": {
+      "mineral_shadow_joints": [
+        "b6ca78164f303a2e0dc9bba8da3df16ff218e7a78d1a08d4d2e90ee4b96abc45",
+        "60c1be9d7c5755545f2b919a85e7b4fb3d9c340d4c5b63578b21e5c6f4e98416"
+      ],
+      "muted_oxide_green_glazed_ceramic": [
+        "4fe91eeb2e2e8c0909d857a5219473fb9842d897e19488106857ada9a9432cc4",
+        "2b1ffe3b69914859830079af174f06bbdec6e37411b38ed472be54d7bd5678cf"
+      ],
+      "tea_brown_ceramic_trim": [
+        "ce75686e858adbb367d1ba071de9db9d9c23667955c8923ca6262221456fbe9f",
+        "03a386f059d4d7ef5b8dde5ad3c88ae9d7b58b579137fbf78cd94e1d43c284fb"
+      ],
+      "warm_ivory_steam_glazed_ceramic": [
+        "b64d0acccd8719f976d5a3208b430ad991ca954ad6937900114de3864359ddcd",
+        "1f1799ae3040dfa1c70d5202969aade55bded88fe5273cb5c1da9de6a28f365e"
+      ],
+      "darkened_brushed_steel": [
+        "354c0ea1d089cf60ebace2025d864e64c210d7791a82a797dca16a47a70feda9",
+        "571f07c23a35559a562b9f440b5c9d427d9b8e3d2d928b5bc01431bb6701075a"
+      ]
+    }
+  },
+  {
+    "role": "customer-counter",
+    "file": "celadon-tiled-street-eating-counter-base.glb",
+    "sha256": "4c60a517a429704bad2aec7a4a272c85211d1acde57b840c7fd89e46a48eb120",
+    "indexedTriangles": 512,
+    "closedComponents": 8,
+    "positiveVolumesMinimumM3": 0.0009234121932201403,
+    "minimumTriangleM2": 2.934028702610733e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "embeddedMaterialMapSHA256": {
+      "mineral_shadow_joints": [
+        "b6ca78164f303a2e0dc9bba8da3df16ff218e7a78d1a08d4d2e90ee4b96abc45",
+        "60c1be9d7c5755545f2b919a85e7b4fb3d9c340d4c5b63578b21e5c6f4e98416"
+      ],
+      "darkened_brushed_steel": [
+        "354c0ea1d089cf60ebace2025d864e64c210d7791a82a797dca16a47a70feda9",
+        "571f07c23a35559a562b9f440b5c9d427d9b8e3d2d928b5bc01431bb6701075a"
+      ],
+      "counter_brown_trim": [
+        "4867a49e6d647dd8b942d538937d137f5118f5e25299ac15dc394cde048ae206",
+        "478fc749c9f9366b9e1c169b7ff37f8cd77c1c84cb9b554809630d90471ca2fc"
+      ],
+      "celadon_counter_glaze": [
+        "1b9515f326364f73cb85d6fe3c9678a047af27c5e421aea2025f6652c3575e8e",
+        "3b5f64b6df3b95f3b8575d4f8fad1e66796931f40901ee09df4cc38ca7d5f68d"
+      ],
+      "counter_cream_coping": [
+        "0a57325bcf11cdd14bb5eeed2ef0fa9ab08a60ca13878cf42935993b3a7b39a6",
+        "2bfb5a293dc9275a086ea4d00cbd8e350a8933e727e8726d9694f1ea865efba0"
+      ]
+    }
+  },
+  {
+    "role": "shelf-bank",
+    "file": "three-tier-long-ash-and-steel-kitchen-shelf-bank.glb",
+    "sha256": "34e7b1cb08da41ccbc1cac1defa840baac87635d9de0918f8f93cd1ff30833da",
+    "indexedTriangles": 2304,
+    "closedComponents": 42,
+    "positiveVolumesMinimumM3": 5.10771126303145e-06,
+    "minimumTriangleM2": 1.8776244334968432e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "embeddedMaterialMapSHA256": {
+      "brown_ash_work_shelf": [
+        "e52f6c2ed4472ee6a0826b55feccbfce27be1015b5b4d00ff10201a8217403cb",
+        "b72cfa3764ba011915551082ede41620c723645c932f652ded86a9925f442519"
+      ],
+      "darkened_brushed_steel": [
+        "354c0ea1d089cf60ebace2025d864e64c210d7791a82a797dca16a47a70feda9",
+        "571f07c23a35559a562b9f440b5c9d427d9b8e3d2d928b5bc01431bb6701075a"
+      ],
+      "shelf_bracket_oxide_steel": [
+        "15438de3b60fa54805c51d2e0492bdd96457303c400b5c8f96fe70791477eef0",
+        "d256b912440dbdad13fadbd17042c687ae1f9b81be2332fa7c0376d0a0d95544"
+      ]
+    }
+  },
+  {
+    "role": "preparation-counter",
+    "file": "glazed-ceramic-three-burner-preparation-counter-base.glb",
+    "sha256": "2ee9d1c1dacae5f6923fd414ac1f9f6dae544562670bb16577d8db08483ed473",
+    "indexedTriangles": 384,
+    "closedComponents": 6,
+    "positiveVolumesMinimumM3": 0.001315624464334206,
+    "minimumTriangleM2": 4.958201146936896e-07,
+    "allBoundaryEdgesExactlyTwoOpposite": true,
+    "embeddedMaterialMapSHA256": {
+      "mineral_shadow_joints": [
+        "b6ca78164f303a2e0dc9bba8da3df16ff218e7a78d1a08d4d2e90ee4b96abc45",
+        "60c1be9d7c5755545f2b919a85e7b4fb3d9c340d4c5b63578b21e5c6f4e98416"
+      ],
+      "darkened_brushed_steel": [
+        "354c0ea1d089cf60ebace2025d864e64c210d7791a82a797dca16a47a70feda9",
+        "571f07c23a35559a562b9f440b5c9d427d9b8e3d2d928b5bc01431bb6701075a"
+      ],
+      "counter_brown_trim": [
+        "4867a49e6d647dd8b942d538937d137f5118f5e25299ac15dc394cde048ae206",
+        "478fc749c9f9366b9e1c169b7ff37f8cd77c1c84cb9b554809630d90471ca2fc"
+      ],
+      "stove_white_glazed_ceramic": [
+        "de974d6e03a03238f75b3d22a8210d9dc2318710fab6a71646d16ce448af784a",
+        "cf5e1caff92c18493b1596d87fda4548c28f81570a66e036ddebf385724a1966"
+      ],
+      "celadon_counter_glaze": [
+        "1b9515f326364f73cb85d6fe3c9678a047af27c5e421aea2025f6652c3575e8e",
+        "3b5f64b6df3b95f3b8575d4f8fad1e66796931f40901ee09df4cc38ca7d5f68d"
+      ],
+      "counter_cream_coping": [
+        "0a57325bcf11cdd14bb5eeed2ef0fa9ab08a60ca13878cf42935993b3a7b39a6",
+        "2bfb5a293dc9275a086ea4d00cbd8e350a8933e727e8726d9694f1ea865efba0"
+      ]
+    }
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "scope": "Four original distinct source-neutral historic kitchen architectural fixture design families with closed local meshes and embedded PBR; no original game data or activation.",
+  "models": [
+    {
+      "file": "aged-celadon-dado-hygienic-shop-wall-lining.glb",
+      "sha256": "d6cb9f9e5cfd6006dfd83e84d067d11f82e5e3c7be30cc52462f7148f5a3e0f5",
+      "triangles": 448,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.6549999713897705,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          1.6549999713897705,
+          3.200000047683716,
+          0.03500000014901161
+        ]
+      ],
+      "bytes": 425288,
+      "role": "wall-lining",
+      "description": "Complete closed 3.31 m partition substrate with real layered cladding and high-quality repeating glazed tiles, tea-brown tile coping and restrained dark steel skirting. Front +Z."
+    },
+    {
+      "file": "celadon-tiled-street-eating-counter-base.glb",
+      "sha256": "4c60a517a429704bad2aec7a4a272c85211d1acde57b840c7fd89e46a48eb120",
+      "triangles": 512,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.5750000476837158,
+          0.0,
+          -0.29499998688697815
+        ],
+        [
+          1.5750000476837158,
+          0.8700000047683716,
+          0.29499998688697815
+        ]
+      ],
+      "bytes": 403996,
+      "role": "customer-counter",
+      "description": "Complete long ceramic-clad counter body with steel lower rail, tea-brown ceramic border and white glazed top-edge course. Intended below existing independent worktop, not a replacement for equipment or seating."
+    },
+    {
+      "file": "three-tier-long-ash-and-steel-kitchen-shelf-bank.glb",
+      "sha256": "34e7b1cb08da41ccbc1cac1defa840baac87635d9de0918f8f93cd1ff30833da",
+      "triangles": 2304,
+      "materials": 3,
+      "localBounds": [
+        [
+          -1.975000023841858,
+          -0.24300000071525574,
+          -0.15000000596046448
+        ],
+        [
+          1.975000023841858,
+          0.8999999761581421,
+          0.15000000596046448
+        ]
+      ],
+      "bytes": 279648,
+      "role": "shelf-bank",
+      "description": "Three separate complete full-length 3.95 m work shelves, reinforced steel nose and aged ash surfaces. Complete ash and steel support assembly; source-owned loose goods, supports or emissive fixtures may be held independently when fitting only shelf boards."
+    },
+    {
+      "file": "glazed-ceramic-three-burner-preparation-counter-base.glb",
+      "sha256": "2ee9d1c1dacae5f6923fd414ac1f9f6dae544562670bb16577d8db08483ed473",
+      "triangles": 384,
+      "materials": 6,
+      "localBounds": [
+        [
+          -1.7999999523162842,
+          0.0,
+          -0.3449999988079071
+        ],
+        [
+          1.7999999523162842,
+          0.8500000238418579,
+          0.3449999988079071
+        ]
+      ],
+      "bytes": 506420,
+      "role": "preparation-counter",
+      "description": "Full closed preparation block with high quality pale glazed body, celadon coping, steel toe and brown accent course. Existing pots and top retain separate identity."
+    }
+  ]
+}

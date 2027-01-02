@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "file": "folded-steel-electrical-service-counter.glb",
+      "sha256": "523c6cae78f00b105981b3be43c61e6618a2ffc29bf706a89f38e5ee0ef65b8c",
+      "triangles": 2624,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.600000023841858,
+          0.0,
+          -0.29499998688697815
+        ],
+        [
+          1.600000023841858,
+          0.8199999928474426,
+          0.2939999997615814
+        ]
+      ],
+      "bytes": 310924,
+      "role": "counter-front"
+    },
+    {
+      "file": "aged-plank-electrical-meter-mounting-wall.glb",
+      "sha256": "c93e673d4a4e0491573775987d5b00f8a0df2a8d2ae1b198bc50621cbadb0a59",
+      "triangles": 864,
+      "materials": 3,
+      "localBounds": [
+        [
+          -2.0,
+          0.0,
+          -0.019999999552965164
+        ],
+        [
+          2.0,
+          2.0,
+          0.019999999552965164
+        ]
+      ],
+      "bytes": 138860,
+      "role": "meter-backboard"
+    },
+    {
+      "file": "folded-riveted-roller-shutter-casing.glb",
+      "sha256": "c303531838abb5edae6b3ac990f9ce41e35fc9e2102780c51d150eed030061a3",
+      "triangles": 736,
+      "materials": 3,
+      "localBounds": [
+        [
+          -2.0899999141693115,
+          0.0,
+          -0.12999999523162842
+        ],
+        [
+          2.0899999141693115,
+          0.36000001430511475,
+          0.12999999523162842
+        ]
+      ],
+      "bytes": 139456,
+      "role": "shutter-hood"
+    }
+  ],
+  "note": "Original independent local dimensions, closed individual component surfaces, embedded PBR; no game-specific identifiers or placement coordinates."
+}

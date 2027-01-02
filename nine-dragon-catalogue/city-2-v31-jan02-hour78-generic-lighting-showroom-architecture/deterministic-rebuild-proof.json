@@ -1,0 +1,23 @@
+{
+  "scope": "Independent fresh generic local asset rebuild; exact binary and geometry QA receipts",
+  "rows": [
+    {
+      "model": "five-tier-timber-display-bank-with-routed-shelves-and-iron-brackets.glb",
+      "bytes": 284184,
+      "sha256": "0edfef32f5bfad7e308670ecad9b98f73bf559a0c7e084bb3f619044d2e1d9ca",
+      "byteIdenticalFreshIndependentBuild": true
+    },
+    {
+      "model": "four-panel-walnut-sales-counter-with-recessed-kick.glb",
+      "bytes": 277128,
+      "sha256": "b3a55b80a1cc5d32fd7a6a379c4453140a193c63732854c77cdfd52858fcbc59",
+      "byteIdenticalFreshIndependentBuild": true
+    },
+    {
+      "model": "open-lighting-shop-plaster-rolled-shutter-shell.glb",
+      "bytes": 733512,
+      "sha256": "58c3d6d016d0f3e0895a6ba84e5cc9dfd5ddade53a17de22429289aeed4a53f0",
+      "byteIdenticalFreshIndependentBuild": true
+    }
+  ]
+}
