@@ -1,0 +1,117 @@
+{
+  "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "suspended-lantern-giant-chess-court-and-open-spectator-galleries.glb",
+      "sha256": "c70eb4d64814aabac42d32edeec019652c6702174621a2a883ff01e18072d85a",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 68601,
+          "cameraLook": [
+            1,
+            0.21,
+            0.32
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 10498,
+          "cameraLook": [
+            1,
+            0.21,
+            0.32
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 71511,
+          "cameraLook": [
+            -1,
+            0.22,
+            -0.3
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 81308,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 67845,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "carved-frost-display-courtyard-and-long-open-market-roof-gallery.glb",
+      "sha256": "748e0bc02a6d6e24369e93541f642f402cce97aff8d6b3e2fe31378785d84166",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 55154,
+          "cameraLook": [
+            -0.56,
+            0.22,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 8422,
+          "cameraLook": [
+            -0.56,
+            0.22,
+            -1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 53122,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 77114,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 57806,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Actual emitted generic model triangle-ray selected clearance, decorative support and floor. No source fit, physics certification, gameplay or actual installation.",
+  "models": {
+    "suspended-lantern-giant-chess-court-and-open-spectator-galleries.glb": {
+      "actualBoardClearHeadroomRays": 224,
+      "actualSpectatorGalleryFloorAndHeadroomRays": 216,
+      "actualSuspendedSculptureClearanceAndOverheadSupportRays": 20
+    },
+    "carved-frost-display-courtyard-and-long-open-market-roof-gallery.glb": {
+      "actualReturnCarverShedClearPassageRays": 75,
+      "actualFrontPromenadeFloorAndHeadroomRays": 192,
+      "actualBetweenPedestalClearanceRays": 45,
+      "actualRoofGalleryClearPassageRays": 144,
+      "actualRaisedSculpturePresenceRays": 4
+    }
+  }
+}

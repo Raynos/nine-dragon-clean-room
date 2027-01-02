@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "deep-three-precinct-courtyard-bays-with-one-complete-through-opening-two-rear-trade-rooms-and-occupied-high-envelope.glb",
+      "actualSHA256": "e2f31515ddb75d46330a04e9dcfef728d9ce0f9f0a14979faab23ffe2e37bcc2",
+      "exactCandidatePairChecks": 2530,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "long-three-skew-occupied-room-bodies-with-shared-twin-girders-middle-upper-storey-and-fixed-suspension-interfaces.glb",
+      "actualSHA256": "5f85e18f23606c51a31d855fd21e86c20573c11b0b0283f084a7c820a2aa0ccf",
+      "exactCandidatePairChecks": 3440,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "massive-low-blank-mineral-bridge-pier-with-three-upper-attached-house-wings-and-exposed-load-brackets.glb",
+      "actualSHA256": "a17a360622a9214a986e3be3168a43c9b8ad79e57e077f1c0f1ccdbec155bbd3",
+      "exactCandidatePairChecks": 1896,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

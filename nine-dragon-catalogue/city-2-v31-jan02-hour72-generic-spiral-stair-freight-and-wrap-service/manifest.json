@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent local static generic transit and maintenance assemblies; no source placement, collision, operational machinery, or installation.",
+  "distinctDesignFamilies": 3,
+  "triangles": 39940,
+  "bytes": 5010836,
+  "models": [
+    {
+      "file": "complete-open-twin-girder-helical-industrial-stair-with-column-bank.glb",
+      "sha256": "13cdd17c1805e681b34f010bb1ba3106301f2eafa1d9fa97e72fea0d43c58309",
+      "triangles": 16752,
+      "bytes": 1743012,
+      "localBounds": [
+        [
+          -10.0,
+          -0.48307621479034424,
+          -10.0
+        ],
+        [
+          10.0,
+          32.33000183105469,
+          10.0
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "opposed-three-track-freight-portal-sheds-and-raised-transfer-deck.glb",
+      "sha256": "aecdb7953728e5f2b58fa89afb27ab30c81d0cb3aa7adbdd1e1978beb7fc4460",
+      "triangles": 10428,
+      "bytes": 1694640,
+      "localBounds": [
+        [
+          -12.850000381469727,
+          -4.0,
+          -17.899999618530273
+        ],
+        [
+          12.850000381469727,
+          5.78000020980835,
+          15.5
+        ]
+      ],
+      "materials": 16
+    },
+    {
+      "file": "curved-tower-foot-maintenance-walk-with-paired-fixed-fan-houses-and-real-detours.glb",
+      "sha256": "8063006439dfd113d3774152ec6d87929d94eec5dbce15a3e9fe121c7d77a86c",
+      "triangles": 12760,
+      "bytes": 1573184,
+      "localBounds": [
+        [
+          -24.743955612182617,
+          -4.800000190734863,
+          -1.5540653467178345
+        ],
+        [
+          24.75,
+          3.6500000953674316,
+          24.751882553100586
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}

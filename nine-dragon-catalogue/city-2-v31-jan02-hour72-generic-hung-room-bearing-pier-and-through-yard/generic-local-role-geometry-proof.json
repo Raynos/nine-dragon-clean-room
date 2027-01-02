@@ -1,0 +1,2764 @@
+{
+  "scope": "Independent exact decoded indexed triangle local ray probes of true generic openings/recesses, separate broad occupied house shells, actual opaque lower bearing substrate, shared girders, roofs and entire through route. No physical source fit, game collision, load engineering or integration.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "long-three-skew-occupied-room-bodies-with-shared-twin-girders-middle-upper-storey-and-fixed-suspension-interfaces.glb",
+      "actualSHA256": "5f85e18f23606c51a31d855fd21e86c20573c11b0b0283f084a7c820a2aa0ccf",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -11.949184017223445,
+            2.8600000000000003,
+            3.3129569627696847
+          ],
+          "direction": [
+            0.0649542388347826,
+            0.0,
+            -0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -9.445981357973986,
+            2.8600000000000003,
+            3.4758946708867366
+          ],
+          "direction": [
+            0.0649542388347826,
+            0.0,
+            -0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -6.942778698724528,
+            2.8600000000000003,
+            3.638832379003789
+          ],
+          "direction": [
+            0.0649542388347826,
+            0.0,
+            -0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -6.7508159827765555,
+            2.8600000000000003,
+            -3.112956962769685
+          ],
+          "direction": [
+            -0.06495423883478242,
+            0.0,
+            0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -9.254018642026013,
+            2.8600000000000003,
+            -3.275894670886737
+          ],
+          "direction": [
+            -0.06495423883478242,
+            0.0,
+            0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -11.757221301275472,
+            2.8600000000000003,
+            -3.4388323790037885
+          ],
+          "direction": [
+            -0.06495423883478242,
+            0.0,
+            0.9978882436713011
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            -10.7,
+            5.36,
+            0.64
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "deep-ferric-roof-sheet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            -8.0,
+            5.36,
+            0.64
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "deep-ferric-roof-sheet",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -2.282464014888803,
+            2.8600000000000003,
+            3.311048336595806
+          ],
+          "direction": [
+            -0.044984814037660234,
+            0.0,
+            -0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            0.26695252111489093,
+            2.8600000000000003,
+            3.196247091171697
+          ],
+          "direction": [
+            -0.044984814037660234,
+            0.0,
+            -0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            2.816369057118585,
+            2.8600000000000003,
+            3.0814458457475884
+          ],
+          "direction": [
+            -0.044984814037660234,
+            0.0,
+            -0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -2.282464014888803,
+            5.86,
+            3.311048336595806
+          ],
+          "direction": [
+            -0.044984814037660234,
+            0.0,
+            -0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            0.26695252111489093,
+            5.86,
+            3.196247091171697
+          ],
+          "direction": [
+            -0.044984814037660234,
+            0.0,
+            -0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            2.282464014888803,
+            2.8600000000000003,
+            -3.3510483365958064
+          ],
+          "direction": [
+            0.04498481403766029,
+            0.0,
+            0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -0.2669525211148911,
+            2.8600000000000003,
+            -3.236247091171697
+          ],
+          "direction": [
+            0.04498481403766029,
+            0.0,
+            0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            2.282464014888803,
+            5.86,
+            -3.3510483365958064
+          ],
+          "direction": [
+            0.04498481403766029,
+            0.0,
+            0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            -2.816369057118585,
+            5.86,
+            -3.121445845747588
+          ],
+          "direction": [
+            0.04498481403766029,
+            0.0,
+            0.9989876708478425
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            -1.35,
+            8.36,
+            0.52
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dark-weathered-roof",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            1.35,
+            8.36,
+            0.52
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dark-weathered-roof",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            6.844102288993634,
+            2.8600000000000003,
+            3.1315077046116806
+          ],
+          "direction": [
+            0.05197656850149629,
+            0.0,
+            -0.9986483046232089
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            9.349211561140953,
+            2.8600000000000003,
+            3.261890926697684
+          ],
+          "direction": [
+            0.05197656850149629,
+            0.0,
+            -0.9986483046232089
+          ],
+          "length": 1.7,
+          "first": "luminous-opaque-amber-pane",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            11.955897711006367,
+            2.8600000000000003,
+            -3.3115077046116808
+          ],
+          "direction": [
+            -0.05197656850149621,
+            0.0,
+            0.9986483046232089
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "true closed recessed occupied pane",
+          "origin": [
+            6.945679166711727,
+            2.8600000000000003,
+            -3.5722741487836873
+          ],
+          "direction": [
+            -0.05197656850149621,
+            0.0,
+            0.9986483046232089
+          ],
+          "length": 1.7,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            8.05,
+            5.36,
+            0.45000000000000007
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "aged-charcoal-tin-roof",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous individual room roof closure",
+          "origin": [
+            10.75,
+            5.36,
+            0.45000000000000007
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "aged-charcoal-tin-roof",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            -12.0,
+            -0.7,
+            -1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            -12.0,
+            -0.7,
+            1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            -6.0,
+            -0.7,
+            -1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            -6.0,
+            -0.7,
+            1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            0.0,
+            -0.7,
+            -1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            0.0,
+            -0.7,
+            1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            6.0,
+            -0.7,
+            -1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            6.0,
+            -0.7,
+            1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            12.0,
+            -0.7,
+            -1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous shared twin bearing girders",
+          "origin": [
+            12.0,
+            -0.7,
+            1.43
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "deep-steel",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "unobstructed local underside central clearance",
+          "origin": [
+            -12.0,
+            -0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unobstructed local underside central clearance",
+          "origin": [
+            -6.0,
+            -0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unobstructed local underside central clearance",
+          "origin": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unobstructed local underside central clearance",
+          "origin": [
+            6.0,
+            -0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "unobstructed local underside central clearance",
+          "origin": [
+            12.0,
+            -0.5,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "massive-low-blank-mineral-bridge-pier-with-three-upper-attached-house-wings-and-exposed-load-brackets.glb",
+      "actualSHA256": "a17a360622a9214a986e3be3168a43c9b8ad79e57e077f1c0f1ccdbec155bbd3",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -6.4,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -6.4,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -6.4,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -6.4,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -3.8,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -3.8,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -3.8,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -3.8,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "damp-mineral-bearing",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -1.5,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -1.5,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -1.5,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            -1.5,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            1.5,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            1.5,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            1.5,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            1.5,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "deep-cement",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            3.8,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            3.8,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            3.8,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            3.8,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            6.4,
+            3.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            6.4,
+            7.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            6.4,
+            11.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true opaque lower pier substrate",
+          "origin": [
+            6.4,
+            15.0,
+            3.5
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-chalk-cast",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -5.46,
+            19.225,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -3.5599999999999996,
+            19.225,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -4.31,
+            22.155,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -5.46,
+            25.085,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -3.5599999999999996,
+            25.085,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            0.36,
+            19.205000000000002,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -0.7899999999999999,
+            22.095,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            1.1099999999999999,
+            22.095,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            -0.7899999999999999,
+            24.985,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            1.1099999999999999,
+            24.985,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            3.88,
+            19.185000000000002,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            5.78,
+            19.185000000000002,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            3.88,
+            22.035000000000004,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            5.78,
+            22.035000000000004,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper attached residence physically inset closed pane",
+          "origin": [
+            5.03,
+            24.885,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "smoked-blue-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "upper bridge bearing cap continuous",
+          "origin": [
+            -5.0,
+            28.1,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "old-concrete",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "upper bridge bearing cap continuous",
+          "origin": [
+            0.0,
+            28.1,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "old-concrete",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "upper bridge bearing cap continuous",
+          "origin": [
+            5.0,
+            28.1,
+            -0.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.3,
+          "first": "old-concrete",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "real diagonal structural support with visible bracket volume",
+          "origin": [
+            -5.45,
+            15.1,
+            4.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.7,
+          "first": "deep-worn-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "real diagonal structural support with visible bracket volume",
+          "origin": [
+            -1.8,
+            15.1,
+            4.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.7,
+          "first": "deep-worn-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "real diagonal structural support with visible bracket volume",
+          "origin": [
+            1.8,
+            15.1,
+            4.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.7,
+          "first": "deep-worn-bronze",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "real diagonal structural support with visible bracket volume",
+          "origin": [
+            5.45,
+            15.1,
+            4.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.7,
+          "first": "deep-worn-bronze",
+          "hits": 5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "deep-three-precinct-courtyard-bays-with-one-complete-through-opening-two-rear-trade-rooms-and-occupied-high-envelope.glb",
+      "actualSHA256": "e2f31515ddb75d46330a04e9dcfef728d9ce0f9f0a14979faab23ffe2e37bcc2",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            -2.0,
+            0.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            -2.0,
+            2.2,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            -2.0,
+            4.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            -2.0,
+            5.4,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            0.0,
+            0.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            0.0,
+            2.2,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            0.0,
+            4.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            0.0,
+            5.4,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            2.0,
+            0.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            2.0,
+            2.2,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            2.0,
+            4.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "real entire through-bay front to rear clearance",
+          "origin": [
+            2.0,
+            5.4,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.7,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -7.8,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -7.8,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -7.8,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -7.8,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -7.8,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -7.8,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -6.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -6.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -6.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -6.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -6.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -6.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -5.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -5.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -5.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -5.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            -5.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            -5.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            5.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            5.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            5.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            5.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            5.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            5.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            6.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            6.7,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            6.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            6.7,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            6.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            6.7,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            7.8,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            7.8,
+            1.1,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "aged-solid-blind",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            7.8,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            7.8,
+            3.0,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "smoked-blue-glazing",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end bay clear front depth",
+          "origin": [
+            7.8,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 8.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "side deep dead-end actual rear shop closure",
+          "origin": [
+            7.8,
+            4.9,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 13.5,
+          "first": "warm-weathered-brick-enclosure",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -7.85,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -7.85,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -5.47,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -5.47,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -7.85,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -7.85,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -5.47,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -5.47,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -1.3,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -1.3,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            1.08,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            1.08,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -1.3,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            -1.3,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            1.08,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            1.08,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            5.25,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            5.25,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            7.63,
+            8.465,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            7.63,
+            8.465,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            5.25,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            5.25,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            7.63,
+            11.315000000000001,
+            -6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical upper room recessed closed pane",
+          "origin": [
+            7.63,
+            11.315000000000001,
+            6.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "deep-worn-bronze",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous actual roof slab over through and dead ends",
+          "origin": [
+            -8.0,
+            14.2,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "aged-charcoal-tin-roof",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous actual roof slab over through and dead ends",
+          "origin": [
+            0.0,
+            14.2,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "aged-charcoal-tin-roof",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous actual roof slab over through and dead ends",
+          "origin": [
+            8.0,
+            14.2,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "aged-charcoal-tin-roof",
+          "hits": 2,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "long-three-skew-occupied-room-bodies-with-shared-twin-girders-middle-upper-storey-and-fixed-suspension-interfaces.glb",
+    "sha256": "5f85e18f23606c51a31d855fd21e86c20573c11b0b0283f084a7c820a2aa0ccf",
+    "triangles": 9204,
+    "bytes": 1065472,
+    "materialPrimitives": 18,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.5,
+        0.08500000089406967,
+        -3.4341840744018555
+      ],
+      [
+        14.5,
+        13.619999885559082,
+        3.394184112548828
+      ]
+    ]
+  },
+  {
+    "file": "massive-low-blank-mineral-bridge-pier-with-three-upper-attached-house-wings-and-exposed-load-brackets.glb",
+    "sha256": "a17a360622a9214a986e3be3168a43c9b8ad79e57e077f1c0f1ccdbec155bbd3",
+    "triangles": 6416,
+    "bytes": 1078864,
+    "materialPrimitives": 20,
+    "embeddedTextures": 30,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.449999809265137,
+        0.0,
+        -3.869999885559082
+      ],
+      [
+        7.449999809265137,
+        27.5049991607666,
+        5.994999885559082
+      ]
+    ]
+  },
+  {
+    "file": "deep-three-precinct-courtyard-bays-with-one-complete-through-opening-two-rear-trade-rooms-and-occupied-high-envelope.glb",
+    "sha256": "e2f31515ddb75d46330a04e9dcfef728d9ce0f9f0a14979faab23ffe2e37bcc2",
+    "triangles": 8608,
+    "bytes": 1078564,
+    "materialPrimitives": 17,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.460000038146973,
+        0.0,
+        -5.880000114440918
+      ],
+      [
+        10.460000038146973,
+        13.385000228881836,
+        5.925000190734863
+      ]
+    ]
+  }
+]

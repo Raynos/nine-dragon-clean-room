@@ -1,0 +1,79 @@
+{
+  "scope": "Actual exported binary geometric clearance and support probes in independent local metres only; not navigation or source fit.",
+  "results": [
+    {
+      "file": "complete-open-twin-girder-helical-industrial-stair-with-column-bank.glb",
+      "groups": {
+        "treadSupport": {
+          "pass": 672,
+          "total": 672
+        },
+        "treadHeadroom": {
+          "pass": 672,
+          "total": 672
+        },
+        "endLandingSupport": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "pass": true
+    },
+    {
+      "file": "opposed-three-track-freight-portal-sheds-and-raised-transfer-deck.glb",
+      "groups": {
+        "deckSupport": {
+          "pass": 338,
+          "total": 338
+        },
+        "recessedTrackCurtains": {
+          "pass": 72,
+          "total": 72
+        },
+        "closedLintelMass": {
+          "pass": 24,
+          "total": 24
+        },
+        "yardHeadroom": {
+          "pass": 65,
+          "total": 65
+        }
+      },
+      "pass": true
+    },
+    {
+      "file": "curved-tower-foot-maintenance-walk-with-paired-fixed-fan-houses-and-real-detours.glb",
+      "groups": {
+        "continuousWalkAndDetourSupport": {
+          "pass": 120,
+          "total": 120
+        },
+        "clearWalkAndDetourHeadroom": {
+          "pass": 120,
+          "total": 120
+        },
+        "opaqueFanHousing": {
+          "pass": 6,
+          "total": 6
+        },
+        "detourSideArmSupport": {
+          "pass": 48,
+          "total": 48
+        },
+        "detourSideArmHeadroom": {
+          "pass": 48,
+          "total": 48
+        },
+        "detourInnerGuardRails": {
+          "pass": 10,
+          "total": 10
+        },
+        "detourOuterReturnGuardRails": {
+          "pass": 12,
+          "total": 12
+        }
+      },
+      "pass": true
+    }
+  ]
+}

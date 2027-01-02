@@ -1,0 +1,8 @@
+# Static major transit architecture
+Three independently authored, generic static local-metre architectural assemblies. Each GLB contains closed geometry, embedded repeat PBR maps, and finite glTF 2.0 attributes. These are catalogue assets, not installed gameplay.
+
+- Complete open twin-girder helical industrial stair: 168 independent local treads, separate bronze wear edges, paired outer/inner stringers, external bracing, and real end plates. No functional lift or controls.
+- Opposing three-track freight-portal sheds: six recessed curtain portal mouths, two unequal-depth brick sheds with differently weathered roof sheets, raised deck, actual rail/sleeper and support ledgers. No vehicles, moving gates or signals.
+- Curved tower-foot maintenance walk: broad curved facade-support sectors, 12 independent local sections, two fixed ventilation housings with real route detours, bracket supports, inner rails, outer return and safety rail geometry. Fans are decorative static geometry; the deck's pressed grating appearance is surface relief, not a perforated collision mesh.
+
+Build: Python 3 with NumPy and Pillow, run `python create_models.py`, `python verify_models.py`, `python verify_routes.py`. The manifest provides exact names, sizes, triangle counts, local bounds, hashes and material counts. QA reports concern the exported assets in local coordinates and do not test a game's navigation, collision, runtime loading, or installation. Local route sample spacing is finite, not a general safety certification. Studio receipt labels actual model-only CPU renders, not screenshots of any installed game.

@@ -1,0 +1,147 @@
+[
+  {
+    "file": "long-three-skew-occupied-room-bodies-with-shared-twin-girders-middle-upper-storey-and-fixed-suspension-interfaces.glb",
+    "sha256": "5f85e18f23606c51a31d855fd21e86c20573c11b0b0283f084a7c820a2aa0ccf",
+    "components": 395,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9204,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -14.5,
+        0.085,
+        -3.4341840080051322
+      ],
+      [
+        14.5,
+        13.62,
+        3.394184008005132
+      ]
+    ],
+    "bytes": 1065472,
+    "roles": {
+      "continuous deep twin lower girder bottom flange": 2,
+      "continuous deep girder upper flange": 2,
+      "continuous plate girder web": 2,
+      "individual transverse riveted web stiffener": 26,
+      "actual girder-to-girder transverse floor tie": 12,
+      "complete room base deck": 3,
+      "physical masonry divided around real reveal": 119,
+      "recessed fixed pane or standing closed leaf": 19,
+      "jamb narrow trim": 38,
+      "head and sill narrow trim": 38,
+      "paired window central mullion": 19,
+      "stone sill projecting rain nose": 19,
+      "lip over independent rain shed window": 11,
+      "independent closed end wall": 6,
+      "complete weather tin roof slab": 3,
+      "raised roof lap cover rib": 15,
+      "roof suspension fixed plate": 12,
+      "fixed diagonal suspension cable": 12,
+      "upper local inert attachment seat": 12,
+      "full intermediate dwelling floor": 1,
+      "middle upper room independent projecting balcony floor": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 14,
+      "balcony newel": 4
+    }
+  },
+  {
+    "file": "massive-low-blank-mineral-bridge-pier-with-three-upper-attached-house-wings-and-exposed-load-brackets.glb",
+    "sha256": "a17a360622a9214a986e3be3168a43c9b8ad79e57e077f1c0f1ccdbec155bbd3",
+    "components": 292,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6416,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -7.45,
+        0.0,
+        -3.87
+      ],
+      [
+        7.45,
+        27.505000000000003,
+        5.994999999999999
+      ]
+    ],
+    "bytes": 1078864,
+    "roles": {
+      "opaque solid lower bridge pier volume and blind rear": 3,
+      "closed mineral construction joint relief backing": 2,
+      "lower mineral transfer foot": 1,
+      "full upper bearing plate and protected top": 1,
+      "back seated bracket anchorage plate": 4,
+      "deep diagonal cantilever load bracket": 4,
+      "secondary short bracket web": 4,
+      "continuous occupied home ledge beam": 1,
+      "continuous occupied home ledge floor": 1,
+      "physical masonry divided around real reveal": 102,
+      "recessed fixed pane or standing closed leaf": 15,
+      "jamb narrow trim": 30,
+      "head and sill narrow trim": 30,
+      "paired window central mullion": 15,
+      "stone sill projecting rain nose": 15,
+      "lip over independent rain shed window": 9,
+      "complete individual occupied slab": 9,
+      "genuine projecting closed-edge balcony": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 18,
+      "balcony newel": 4,
+      "closed house side return": 6,
+      "independent upper residence roof slab": 3,
+      "vertical rainwater conductor": 6,
+      "deep shadow structural runnel down blank lower pier": 3
+    }
+  },
+  {
+    "file": "deep-three-precinct-courtyard-bays-with-one-complete-through-opening-two-rear-trade-rooms-and-occupied-high-envelope.glb",
+    "sha256": "e2f31515ddb75d46330a04e9dcfef728d9ce0f9f0a14979faab23ffe2e37bcc2",
+    "components": 424,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8608,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -10.46,
+        0.0,
+        -5.880000000000001
+      ],
+      [
+        10.46,
+        13.385,
+        5.925000000000001
+      ]
+    ],
+    "bytes": 1078564,
+    "roles": {
+      "deep full foundation deck": 1,
+      "substantial deep full height lower dividing structural wall": 4,
+      "stone lower divider tile face edge": 4,
+      "deep portal face stone pilaster": 4,
+      "continuous overhead transfer beam over all real bays": 1,
+      "deep underside deck shared by roofed dead ends and through route": 1,
+      "physical masonry divided around real reveal": 204,
+      "recessed fixed pane or standing closed leaf": 24,
+      "jamb narrow trim": 48,
+      "head and sill narrow trim": 48,
+      "paired window central mullion": 24,
+      "stone sill projecting rain nose": 24,
+      "lip over independent rain shed window": 12,
+      "upper masonry closing vertical division": 4,
+      "upper full-depth closed external side fa\u00e7ade": 2,
+      "actual opaque dead-end rear lower room wall": 2,
+      "recessed lower back shop service counter solid": 2,
+      "back shop actual counter top": 2,
+      "back shop timber threshold post": 4,
+      "back shop upper service lintel": 2,
+      "deep fixed shop neutral opaque reflective display backing": 2,
+      "continuous complete top roof": 1,
+      "top roof folded mineral parapet front": 1,
+      "top roof folded mineral parapet rear": 1,
+      "roof side independent coping": 2
+    }
+  }
+]

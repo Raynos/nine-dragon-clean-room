@@ -1,0 +1,46 @@
+{
+  "scope": "Two original independent generic static cultural court architectures in freely chosen scenic metres; no source geometry, source placement, working gameplay or simulation. Frost is opaque stylized decorative PBR.",
+  "distinctDesignFamilies": 2,
+  "triangles": 23912,
+  "bytes": 3076508,
+  "models": [
+    {
+      "file": "suspended-lantern-giant-chess-court-and-open-spectator-galleries.glb",
+      "sha256": "c70eb4d64814aabac42d32edeec019652c6702174621a2a883ff01e18072d85a",
+      "triangles": 17560,
+      "bytes": 2024248,
+      "localBounds": [
+        [
+          -11.75,
+          -0.46000000834465027,
+          -10.5
+        ],
+        [
+          11.75,
+          5.449999809265137,
+          10.5
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "carved-frost-display-courtyard-and-long-open-market-roof-gallery.glb",
+      "sha256": "748e0bc02a6d6e24369e93541f642f402cce97aff8d6b3e2fe31378785d84166",
+      "triangles": 6352,
+      "bytes": 1052260,
+      "localBounds": [
+        [
+          -11.800000190734863,
+          -0.4399999976158142,
+          -8.75
+        ],
+        [
+          11.949999809265137,
+          5.920000076293945,
+          8.75
+        ]
+      ],
+      "materials": 11
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "scope": "Nine full actual GLB independent CPU studio views, six directional shadows and three local perspective diagnostics. Not a game or native engine screenshot.",
+  "models": [
+    {
+      "file": "complete-open-twin-girder-helical-industrial-stair-with-column-bank.glb",
+      "sha256": "13cdd17c1805e681b34f010bb1ba3106301f2eafa1d9fa97e72fea0d43c58309",
+      "views": [
+        {
+          "view": "COMPLETE HELICAL STAIR ASSEMBLY",
+          "visiblePixels": 42829,
+          "cameraLook": [
+            0.56,
+            0.34,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "FULL SIDE / EXPOSED COLUMNS",
+          "visiblePixels": 44546,
+          "cameraLook": [
+            -0.9,
+            0.11,
+            0.65
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "LOCAL TREADS / RAIL DETAILS",
+          "visiblePixels": 214133,
+          "eye": [
+            -7.755845198816598,
+            10.53,
+            0.2539000826969818
+          ],
+          "aim": [
+            -6.978347333272729,
+            10.079999999999998,
+            -3.0104266302644525
+          ],
+          "fov": 76,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "opposed-three-track-freight-portal-sheds-and-raised-transfer-deck.glb",
+      "sha256": "aecdb7953728e5f2b58fa89afb27ab30c81d0cb3aa7adbdd1e1978beb7fc4460",
+      "views": [
+        {
+          "view": "OPPOSING TRIPLE FREIGHT SHEDS",
+          "visiblePixels": 174035,
+          "cameraLook": [
+            0.9,
+            0.75,
+            1
+          ],
+          "fit": 0.88,
+          "perspective": false
+        },
+        {
+          "view": "LOW ACROSS BOTH SHED BANKS",
+          "visiblePixels": 117672,
+          "cameraLook": [
+            0.95,
+            0.2,
+            0.55
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "AT TRACK-LEVEL PORTAL",
+          "visiblePixels": 324335,
+          "eye": [
+            3.6,
+            1.85,
+            5.2
+          ],
+          "aim": [
+            7.7,
+            2.1,
+            11.0
+          ],
+          "fov": 72,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "curved-tower-foot-maintenance-walk-with-paired-fixed-fan-houses-and-real-detours.glb",
+      "sha256": "8063006439dfd113d3774152ec6d87929d94eec5dbce15a3e9fe121c7d77a86c",
+      "views": [
+        {
+          "view": "CURVED TOWER SERVICE WALL",
+          "visiblePixels": 90954,
+          "cameraLook": [
+            0.6,
+            0.57,
+            1
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "EXTERIOR DEEP BRACKET AND DETOUR",
+          "visiblePixels": 108463,
+          "cameraLook": [
+            1,
+            -0.14,
+            0.7
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "FAN HOUSE ROUTE AT WALK HEIGHT",
+          "visiblePixels": 263661,
+          "eye": [
+            17.690394335272224,
+            1.76,
+            19.13566168865264
+          ],
+          "aim": [
+            14.196806011255923,
+            1.4,
+            20.699292236179666
+          ],
+          "fov": 72,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}
