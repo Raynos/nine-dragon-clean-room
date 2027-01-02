@@ -1,0 +1,38 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "complete-salt-worn-jade-tile-and-rose-plaster-valve-utility-house-with-barred-glazing-and-red-fixed-wheel.glb",
+      "actualSHA256": "42e010d45778822210064b00f5e6c58487730d5e87362a4f0f9d7a08bd7aeeff",
+      "exactCandidatePairChecks": 1180,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "long-over-wheel-fixed-riveted-grating-service-runway-with-undercross-ties-and-open-end-approaches.glb",
+      "actualSHA256": "60f4a8d80882b4a5c23b6705abec87477b600debc4e826d957b3d597512fb8f8",
+      "exactCandidatePairChecks": 1124,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "monumental-three-part-river-nave-timber-bulkhead-with-double-leaf-clear-opening-and-pier-bays.glb",
+      "actualSHA256": "d2a62e9a633605072dcbd065834242c43cc89a92031db05ccb792acc5874d3ec",
+      "exactCandidatePairChecks": 1744,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-storey-dark-occupied-mineral-veil-with-staggered-shut-blinds-and-projecting-sill-courses.glb",
+      "actualSHA256": "89277004f002938b2f70ecd26726df98d245828690dd5a4a3f893382716a3ea6",
+      "exactCandidatePairChecks": 644,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

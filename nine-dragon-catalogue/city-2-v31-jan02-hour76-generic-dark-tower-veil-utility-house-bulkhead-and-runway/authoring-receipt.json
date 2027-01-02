@@ -1,0 +1,165 @@
+[
+  {
+    "file": "three-storey-dark-occupied-mineral-veil-with-staggered-shut-blinds-and-projecting-sill-courses.glb",
+    "sha256": "89277004f002938b2f70ecd26726df98d245828690dd5a4a3f893382716a3ea6",
+    "components": 148,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3328,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -4.839,
+        0.006000000000000005,
+        -0.31
+      ],
+      [
+        4.839,
+        11.384999999999998,
+        0.33499999999999996
+      ]
+    ],
+    "bytes": 581008,
+    "roles": {
+      "lower weathered mineral band": 3,
+      "upper solid lintel": 3,
+      "full depth wall jamb": 9,
+      "outer rain-drip head": 9,
+      "projecting stone sill": 9,
+      "closed inset window glass": 9,
+      "worn brown window stiles": 18,
+      "worn brown window rails": 18,
+      "central vertical mullion": 9,
+      "drawn blind surface": 4,
+      "blind slat edge": 42,
+      "rightmost full depth wall jamb": 3,
+      "cast floor drip belt": 3,
+      "recessed dark shadow band": 3,
+      "vertical bearing margin": 6
+    }
+  },
+  {
+    "file": "complete-salt-worn-jade-tile-and-rose-plaster-valve-utility-house-with-barred-glazing-and-red-fixed-wheel.glb",
+    "sha256": "42e010d45778822210064b00f5e6c58487730d5e87362a4f0f9d7a08bd7aeeff",
+    "components": 249,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5036,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -6.84,
+        -0.2,
+        -3.49
+      ],
+      [
+        6.84,
+        5.445,
+        3.85
+      ]
+    ],
+    "bytes": 888216,
+    "roles": {
+      "closure wall stone masonry": 91,
+      "upper pale mineral coping": 4,
+      "glazed transition sill beside door": 2,
+      "closed golden-amber textured window pane": 5,
+      "recessed outer window frame": 10,
+      "upper/lower iron frame": 10,
+      "vertical protective iron window bar": 35,
+      "horizontal protective rail": 5,
+      "thick window sill": 5,
+      "closed weathered service door panel": 1,
+      "door case upright": 2,
+      "door top header": 1,
+      "door steel reinforcement": 3,
+      "service handle": 1,
+      "continuous glazed transition sill": 3,
+      "mineral corner return plinth": 4,
+      "plaster corner return": 4,
+      "stone corner return capital": 4,
+      "heavy sealed foundation slab": 1,
+      "drained flat roof slab": 1,
+      "roof standing seam": 4,
+      "foundation pipe": 1,
+      "stationary handwheel spindle": 1,
+      "closed stationary red handwheel rim": 28,
+      "six fixed red wheel spokes": 6,
+      "wheel hub cap": 1,
+      "wall lamp bent stem": 2,
+      "honey glass lens": 2,
+      "dark cap": 2,
+      "utility pipe": 2,
+      "pipe coupling band": 8
+    }
+  },
+  {
+    "file": "monumental-three-part-river-nave-timber-bulkhead-with-double-leaf-clear-opening-and-pier-bays.glb",
+    "sha256": "d2a62e9a633605072dcbd065834242c43cc89a92031db05ccb792acc5874d3ec",
+    "components": 442,
+    "componentClosedPositiveVolume": true,
+    "triangles": 12424,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -23.994,
+        -0.3949999999999996,
+        -0.32
+      ],
+      [
+        23.994,
+        21.321634549028243,
+        0.32
+      ]
+    ],
+    "bytes": 1055172,
+    "roles": {
+      "independent heavy vertical timber plank": 70,
+      "wet lower timber protective facing": 62,
+      "rear tongue splice sealing plank seam": 67,
+      "deep transverse timber tie course": 24,
+      "iron tie-bolt head": 208,
+      "massive door-passage jamb": 2,
+      "iron jamb shoe": 2,
+      "actual passage lintel": 1,
+      "recessed bolt cap": 6
+    }
+  },
+  {
+    "file": "long-over-wheel-fixed-riveted-grating-service-runway-with-undercross-ties-and-open-end-approaches.glb",
+    "sha256": "60f4a8d80882b4a5c23b6705abec87477b600debc4e826d957b3d597512fb8f8",
+    "components": 345,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7340,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -1.6449999999999998,
+        -0.51,
+        -14.3
+      ],
+      [
+        1.6449999999999998,
+        1.078042260651806,
+        14.3
+      ]
+    ],
+    "bytes": 680708,
+    "roles": {
+      "primary weathered girder web": 2,
+      "primary girder lower flange": 2,
+      "top grating support flange": 2,
+      "old raised edge safety strip": 2,
+      "longitudinal grating strip": 13,
+      "transverse non-solid grating member": 134,
+      "deep transverse tie web": 12,
+      "lower tie flange": 12,
+      "bearing attachment gusset": 24,
+      "riveted bolt": 48,
+      "side guard longitudinal rail": 4,
+      "side guard vertical posts": 42,
+      "guard post shoe plate": 42,
+      "fixed small equipment foundation near edge": 2,
+      "equipment pedestal lower foot": 2,
+      "equipment pedestal flange excluded rotating control": 2
+    }
+  }
+]

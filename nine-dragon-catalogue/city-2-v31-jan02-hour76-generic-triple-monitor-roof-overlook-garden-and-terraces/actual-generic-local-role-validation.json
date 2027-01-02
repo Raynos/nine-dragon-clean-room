@@ -1,0 +1,117 @@
+{
+  "scope": "Independent ray checks through actual local binary, independent generic models not registered source placement. Contact between component bodies may overlap intentionally where fixed Joinery applies.",
+  "models": [
+    {
+      "file": "long-painted-industrial-rooftop-triple-louver-monitor-and-wind-indicator-bank.glb",
+      "sha256": "0c16af12a756a5bca222866b314ca97c4f61932d1613da635879af5142c419a0",
+      "checks": {
+        "clear service roof strip": {
+          "clear": 12,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "walk roof skin": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 51
+        },
+        "backed and sealed equipment facade and hood": {
+          "clear": 0,
+          "blocked": 12,
+          "surfaceHit": 0
+        },
+        "monitor roof actual support cap": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 12
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    },
+    {
+      "file": "sixteen-sided-civic-overlook-platform-and-five-rising-underdeck-ribs.glb",
+      "sha256": "dd0bbaa2bda6102727e8d895c6e9795ebec48ec1845af9f9fc2e46f271994a80",
+      "checks": {
+        "continuous walk surface": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 96
+        },
+        "unblocked upper radial approaches": {
+          "clear": 4,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "continuous underdeck rib section": {
+          "clear": 0,
+          "blocked": 15,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    },
+    {
+      "file": "long-jade-coped-limewash-roof-garden-wall-with-planting-bays-and-clear-promenade.glb",
+      "sha256": "9eb8a72ca7e5892d99da0879617818a81dac5330c714f5ba3955ca05b0d859fb",
+      "checks": {
+        "clear garden side promenade": {
+          "clear": 12,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "paved roof garden aisle": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 69
+        },
+        "continuous upper tiled crest": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 21
+        },
+        "opaque backing wall": {
+          "clear": 0,
+          "blocked": 21,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    },
+    {
+      "file": "five-staggered-bracketed-timber-roofside-terraces-with-two-open-approach-gates.glb",
+      "sha256": "96a864975d0d2a1a553de6a6fd1a148135fe80f8427686bc18f7864bbd7f7aea",
+      "checks": {
+        "top timber board height": {
+          "clear": 0,
+          "blocked": 0,
+          "surfaceHit": 125
+        },
+        "diagonal mount brace": {
+          "clear": 0,
+          "blocked": 30,
+          "surfaceHit": 0
+        },
+        "open lower or upper approach gate": {
+          "clear": 18,
+          "blocked": 0,
+          "surfaceHit": 0
+        },
+        "continuous intermediate railing handrail": {
+          "clear": 0,
+          "blocked": 9,
+          "surfaceHit": 0
+        }
+      },
+      "failures": [],
+      "duplicateTrianglesAt1e5m": 0,
+      "directedEdgeImbalanceAt1e5m": 0
+    }
+  ],
+  "passed": true
+}

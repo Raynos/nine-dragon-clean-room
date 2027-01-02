@@ -1,0 +1,98 @@
+[
+  {
+    "file": "three-storey-dark-occupied-mineral-veil-with-staggered-shut-blinds-and-projecting-sill-courses.glb",
+    "sha256": "89277004f002938b2f70ecd26726df98d245828690dd5a4a3f893382716a3ea6",
+    "triangles": 3328,
+    "bytes": 581008,
+    "materialPrimitives": 10,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -4.839000225067139,
+        0.006000000052154064,
+        -0.3100000023841858
+      ],
+      [
+        4.839000225067139,
+        11.385000228881836,
+        0.33500000834465027
+      ]
+    ]
+  },
+  {
+    "file": "complete-salt-worn-jade-tile-and-rose-plaster-valve-utility-house-with-barred-glazing-and-red-fixed-wheel.glb",
+    "sha256": "42e010d45778822210064b00f5e6c58487730d5e87362a4f0f9d7a08bd7aeeff",
+    "triangles": 5036,
+    "bytes": 888216,
+    "materialPrimitives": 12,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -6.840000152587891,
+        -0.20000000298023224,
+        -3.490000009536743
+      ],
+      [
+        6.840000152587891,
+        5.445000171661377,
+        3.8499999046325684
+      ]
+    ]
+  },
+  {
+    "file": "monumental-three-part-river-nave-timber-bulkhead-with-double-leaf-clear-opening-and-pier-bays.glb",
+    "sha256": "d2a62e9a633605072dcbd065834242c43cc89a92031db05ccb792acc5874d3ec",
+    "triangles": 12424,
+    "bytes": 1055172,
+    "materialPrimitives": 7,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -23.993999481201172,
+        -0.39500001072883606,
+        -0.3199999928474426
+      ],
+      [
+        23.993999481201172,
+        21.32163429260254,
+        0.3199999928474426
+      ]
+    ]
+  },
+  {
+    "file": "long-over-wheel-fixed-riveted-grating-service-runway-with-undercross-ties-and-open-end-approaches.glb",
+    "sha256": "60f4a8d80882b4a5c23b6705abec87477b600debc4e826d957b3d597512fb8f8",
+    "triangles": 7340,
+    "bytes": 680708,
+    "materialPrimitives": 7,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -1.6449999809265137,
+        -0.5099999904632568,
+        -14.300000190734863
+      ],
+      [
+        1.6449999809265137,
+        1.0780422687530518,
+        14.300000190734863
+      ]
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "scope": "Four independently authored architectural static model designs in generic local metres, no original source meshes, exact dimensions, addresses, placement or gameplay integration. Renderable art only. The final assembly requires the existing supporting wall or rock at its anchor shoes.",
+  "distinctDesignFamilies": 4,
+  "triangles": 56932,
+  "bytes": 7605596,
+  "models": [
+    {
+      "file": "long-painted-industrial-rooftop-triple-louver-monitor-and-wind-indicator-bank.glb",
+      "sha256": "0c16af12a756a5bca222866b314ca97c4f61932d1613da635879af5142c419a0",
+      "triangles": 5744,
+      "bytes": 967272,
+      "localBounds": [
+        [
+          -12.109999656677246,
+          -0.6000000238418579,
+          -2.9276578426361084
+        ],
+        [
+          12.109999656677246,
+          2.6606526374816895,
+          2.931999921798706
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "sixteen-sided-civic-overlook-platform-and-five-rising-underdeck-ribs.glb",
+      "sha256": "dd0bbaa2bda6102727e8d895c6e9795ebec48ec1845af9f9fc2e46f271994a80",
+      "triangles": 3852,
+      "bytes": 686404,
+      "localBounds": [
+        [
+          -11.269997596740723,
+          -9.149999618530273,
+          -11.269997596740723
+        ],
+        [
+          11.600000381469727,
+          0.9649999737739563,
+          11.269997596740723
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "long-jade-coped-limewash-roof-garden-wall-with-planting-bays-and-clear-promenade.glb",
+      "sha256": "9eb8a72ca7e5892d99da0879617818a81dac5330c714f5ba3955ca05b0d859fb",
+      "triangles": 35808,
+      "bytes": 4700396,
+      "localBounds": [
+        [
+          -16.770000457763672,
+          -0.17000000178813934,
+          -2.0199999809265137
+        ],
+        [
+          16.770000457763672,
+          3.075000047683716,
+          3.319999933242798
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "five-staggered-bracketed-timber-roofside-terraces-with-two-open-approach-gates.glb",
+      "sha256": "96a864975d0d2a1a553de6a6fd1a148135fe80f8427686bc18f7864bbd7f7aea",
+      "triangles": 11528,
+      "bytes": 1251524,
+      "localBounds": [
+        [
+          -1.4800000190734863,
+          -2.359999895095825,
+          -2.4049999713897705
+        ],
+        [
+          4.84499979019165,
+          30.520000457763672,
+          2.4049999713897705
+        ]
+      ],
+      "materials": 6
+    }
+  ]
+}

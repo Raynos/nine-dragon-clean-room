@@ -1,0 +1,30 @@
+{
+  "scope": "Independent scratch output exact deterministic reconstruction.",
+  "allPass": true,
+  "models": [
+    {
+      "file": "three-storey-dark-occupied-mineral-veil-with-staggered-shut-blinds-and-projecting-sill-courses.glb",
+      "sha256": "89277004f002938b2f70ecd26726df98d245828690dd5a4a3f893382716a3ea6",
+      "bytes": 581008,
+      "byteForByteRebuild": true
+    },
+    {
+      "file": "complete-salt-worn-jade-tile-and-rose-plaster-valve-utility-house-with-barred-glazing-and-red-fixed-wheel.glb",
+      "sha256": "42e010d45778822210064b00f5e6c58487730d5e87362a4f0f9d7a08bd7aeeff",
+      "bytes": 888216,
+      "byteForByteRebuild": true
+    },
+    {
+      "file": "monumental-three-part-river-nave-timber-bulkhead-with-double-leaf-clear-opening-and-pier-bays.glb",
+      "sha256": "d2a62e9a633605072dcbd065834242c43cc89a92031db05ccb792acc5874d3ec",
+      "bytes": 1055172,
+      "byteForByteRebuild": true
+    },
+    {
+      "file": "long-over-wheel-fixed-riveted-grating-service-runway-with-undercross-ties-and-open-end-approaches.glb",
+      "sha256": "60f4a8d80882b4a5c23b6705abec87477b600debc4e826d957b3d597512fb8f8",
+      "bytes": 680708,
+      "byteForByteRebuild": true
+    }
+  ]
+}
