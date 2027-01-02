@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "package": "Architectural coffered bearing cassette",
+  "files": [
+    {
+      "path": "coffered-bearing-cassette.glb",
+      "bytes": 720888,
+      "sha256": "332505c866ac22af0928028ab49086be6d5f0da318fd2888736b4b9c6129ab84"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1069,
+      "sha256": "336f2d34c1b073cfc4ea13d86f09e4ef4d2f509816fe86170ca46b5b350bf2f7"
+    },
+    {
+      "path": "geometry-qa.json",
+      "bytes": 1050,
+      "sha256": "eb1c94da46d214682151d4cf9ad8a8a15c55bd8a812637a4d3ef3b77185fc620"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "asset": "coffered-bearing-cassette.glb",
+  "byteLength": 720888,
+  "sha256": "332505c866ac22af0928028ab49086be6d5f0da318fd2888736b4b9c6129ab84",
+  "triangleCount": 3348,
+  "positionAccessorVertices": 6696,
+  "meshCount": 1,
+  "nodeCount": 1,
+  "materialCount": 5,
+  "embeddedImageCount": 5,
+  "embeddedImageNames": [
+    "mineral-normal",
+    "mineral-albedo",
+    "dark-mineral-albedo",
+    "oxide-normal",
+    "oxide-albedo"
+  ],
+  "closedBevelledComponentCount": 31,
+  "boundsMetres": {
+    "min": [
+      -0.8270000219345093,
+      -0.43699997663497925,
+      -1.2619999647140503
+    ],
+    "max": [
+      0.8270000219345093,
+      0.28700000047683716,
+      1.2619999647140503
+    ],
+    "dimensions": [
+      1.6540000438690186,
+      0.7239999771118164,
+      2.5239999294281006
+    ]
+  },
+  "axes": "Y up",
+  "allIndicesInBounds": true,
+  "finitePositionAttributes": true,
+  "noExternalResources": true,
+  "noRuntimePerformanceClaim": true,
+  "noGameIntegrationClaim": true,
+  "unculled100InstanceTriangleCount": 334800
+}
