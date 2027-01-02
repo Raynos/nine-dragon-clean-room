@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1087,
+  "canonicalDesignFamilies": 1097,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1249,
+  "standardGLBFilesInThisDeliveryIndex": 1259,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2047560960,
-  "totalCanonicalSceneInstanceTriangles": 19677268,
+  "totalCanonicalBytes": 2053281200,
+  "totalCanonicalSceneInstanceTriangles": 19698424,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -4287,6 +4287,48 @@
       "firstPublishedCommit": "216e576574abb6b0ce84375ae38ed3e1ae52a82b",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour46-generic-gallery-arch-and-backwall-systems/README.md"
+    },
+    {
+      "name": "double-elevated-timber-gallery-industrial-hall",
+      "category": "gallery-belt-slot-static-hall-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/models/double-elevated-timber-gallery-industrial-hall.glb",
+      "gitBlobSHA": "32ca8d47036c31f36e2373b7d1f3f55cc55b42cc",
+      "bytes": 1145204,
+      "indexedMeshTriangles": 5040,
+      "sceneInstanceTriangles": 5040,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "a3462e1af369658549c37951bc4149bc3f264a92",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/README.md"
+    },
+    {
+      "name": "opposed-slot-static-industrial-approach-hall",
+      "category": "gallery-belt-slot-static-hall-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/models/opposed-slot-static-industrial-approach-hall.glb",
+      "gitBlobSHA": "0f0dc99bd4f8180c1469e0a3aec7760bf02c783b",
+      "bytes": 912832,
+      "indexedMeshTriangles": 2016,
+      "sceneInstanceTriangles": 2016,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "a3462e1af369658549c37951bc4149bc3f264a92",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/README.md"
+    },
+    {
+      "name": "three-parallel-static-belt-border-industrial-hall",
+      "category": "gallery-belt-slot-static-hall-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/models/three-parallel-static-belt-border-industrial-hall.glb",
+      "gitBlobSHA": "13b84ec33bbac1c1f5f946b73c3cf1249165232e",
+      "bytes": 741084,
+      "indexedMeshTriangles": 1080,
+      "sceneInstanceTriangles": 1080,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "a3462e1af369658549c37951bc4149bc3f264a92",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-gallery-belt-slot-static-hall-architecture/README.md"
     },
     {
       "name": "01-opposed-occupied-gallery-wings-crosslinks",
@@ -10210,6 +10252,48 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour71-generic-narrow-masonry-weather-loggias/README.md"
     },
     {
+      "name": "eight-metre-patinated-steel-service-trunk-casing",
+      "category": "nine-tier-bunk-and-service-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/models/eight-metre-patinated-steel-service-trunk-casing.glb",
+      "gitBlobSHA": "272e47de926ff1ccc54d424b604ce9719b505007",
+      "bytes": 245024,
+      "indexedMeshTriangles": 44,
+      "sceneInstanceTriangles": 44,
+      "embeddedImageCount": 4,
+      "firstPublishedCommit": "a033a949c21e19f8169fbaf7302f76f693007b3c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/README.md"
+    },
+    {
+      "name": "nine-tier-hardwood-grain-store-sleeping-wall-frame",
+      "category": "nine-tier-bunk-and-service-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/models/nine-tier-hardwood-grain-store-sleeping-wall-frame.glb",
+      "gitBlobSHA": "d4206f7673266fdeea5216c95cca7192bfa4ec25",
+      "bytes": 811724,
+      "indexedMeshTriangles": 1956,
+      "sceneInstanceTriangles": 1956,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "a033a949c21e19f8169fbaf7302f76f693007b3c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/README.md"
+    },
+    {
+      "name": "sectioned-petrol-enamel-control-panel-wall-and-hardwood-cap",
+      "category": "nine-tier-bunk-and-service-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/models/sectioned-petrol-enamel-control-panel-wall-and-hardwood-cap.glb",
+      "gitBlobSHA": "3cf7719122e7260d94f3fa414deb683ed58115d0",
+      "bytes": 295872,
+      "indexedMeshTriangles": 88,
+      "sceneInstanceTriangles": 88,
+      "embeddedImageCount": 4,
+      "firstPublishedCommit": "a033a949c21e19f8169fbaf7302f76f693007b3c",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-nine-tier-bunk-and-service-wall/README.md"
+    },
+    {
       "name": "nine-level-alternating-open-steel-gallery-stack-with-recessed-courts-and-occupied-wing-envelope",
       "category": "nine-tier-open-steel-gallery-stack",
       "assetKind": "structural",
@@ -12895,6 +12979,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour73-generic-rope-gantry-and-medicine-court/README.md"
     },
     {
+      "name": "round-fired-masonry-dye-vat-and-timber-collar",
+      "category": "round-fired-masonry-dye-vat",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-round-fired-masonry-dye-vat/models/round-fired-masonry-dye-vat-and-timber-collar.glb",
+      "gitBlobSHA": "edb718f806d11211597f627f31f9e964d528a265",
+      "bytes": 654540,
+      "indexedMeshTriangles": 5808,
+      "sceneInstanceTriangles": 5808,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "a3462e1af369658549c37951bc4149bc3f264a92",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-round-fired-masonry-dye-vat/README.md"
+    },
+    {
       "name": "ink-painted-side-teaching-cabinet-with-teak-top-and-drawer",
       "category": "school-teaching-room-fixtures",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-school-teaching-room-fixtures/models/ink-painted-side-teaching-cabinet-with-teak-top-and-drawer.glb",
@@ -13255,6 +13353,48 @@
       "firstPublishedCommit": "44c3e194dc8d4ff62b0edebe4e76f4cf38143f4c",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour72-generic-spiral-stair-freight-and-wrap-service/README.md"
+    },
+    {
+      "name": "complete-floor-to-ceiling-receiver-sales-fixtures",
+      "category": "spiral-wire-receiver-wig-retail-fixtures",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/models/complete-floor-to-ceiling-receiver-sales-fixtures.glb",
+      "gitBlobSHA": "23dcfba194a076018df969501a1272fb33061e39",
+      "bytes": 350400,
+      "indexedMeshTriangles": 1876,
+      "sceneInstanceTriangles": 1876,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "be68c69e30bfe1f4c8acfb7a12315257b92eff69",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/README.md"
+    },
+    {
+      "name": "complete-industrial-wire-goods-lining-and-display-system",
+      "category": "spiral-wire-receiver-wig-retail-fixtures",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/models/complete-industrial-wire-goods-lining-and-display-system.glb",
+      "gitBlobSHA": "10445089781852fe6b45b4df291527ad9da1ecc2",
+      "bytes": 199940,
+      "indexedMeshTriangles": 588,
+      "sceneInstanceTriangles": 588,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "be68c69e30bfe1f4c8acfb7a12315257b92eff69",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/README.md"
+    },
+    {
+      "name": "complete-period-wig-stock-retail-fixture-system",
+      "category": "spiral-wire-receiver-wig-retail-fixtures",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/models/complete-period-wig-stock-retail-fixture-system.glb",
+      "gitBlobSHA": "9b00d750bea3058959db34319072af90191b814b",
+      "bytes": 363620,
+      "indexedMeshTriangles": 2660,
+      "sceneInstanceTriangles": 2660,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "be68c69e30bfe1f4c8acfb7a12315257b92eff69",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour79-generic-spiral-wire-receiver-wig-retail-fixtures/README.md"
     },
     {
       "name": "curved-hewn-rock-passage-with-fixed-rusted-steel-bearing-sets",
