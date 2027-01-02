@@ -1,0 +1,21 @@
+[
+  {
+    "file": "wide-seven-tier-wet-stone-riverside-staircase.glb",
+    "sha256": "fa89f3de1c80fd727e80027ebc3faed403b2483601afc0bee228feb2d62f2ae2",
+    "triangles": 4380,
+    "bytes": 553100,
+    "localBounds": [
+      [
+        -3.8499999046325684,
+        -2.5999999046325684,
+        -0.4390000104904175
+      ],
+      [
+        0.30000001192092896,
+        0.5,
+        8.038999557495117
+      ]
+    ],
+    "materials": 7
+  }
+]

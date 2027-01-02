@@ -1,0 +1,11 @@
+[
+  {
+    "file": "wide-seven-tier-wet-stone-riverside-staircase.glb",
+    "triangles": 4380,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 29.779516478288254,
+    "sha256": "fa89f3de1c80fd727e80027ebc3faed403b2483601afc0bee228feb2d62f2ae2",
+    "embeddedMaterialCount": 7
+  }
+]

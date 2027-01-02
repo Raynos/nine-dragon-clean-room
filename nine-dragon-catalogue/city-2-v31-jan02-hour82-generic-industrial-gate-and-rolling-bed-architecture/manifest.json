@@ -1,0 +1,68 @@
+{
+  "scope": "Three independent generic industrial static architecture and support assemblies in local metres. No dynamic machinery, origin world metadata or source materials.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "period-overlapped-heavy-pressed-steel-yard-gate-leaves.glb",
+      "sha256": "d8728af6c922f0337c6b8ef87070fdfbb58458111f884773a2b8545e6b5e9419",
+      "triangles": 216,
+      "bytes": 99264,
+      "localBounds": [
+        [
+          -8.300000190734863,
+          0.07999999821186066,
+          -0.03999999910593033
+        ],
+        [
+          0.10000000149011612,
+          6.099999904632568,
+          0.11980000138282776
+        ]
+      ],
+      "materials": 3,
+      "role": "gate-leaves"
+    },
+    {
+      "file": "period-capped-tall-fired-brick-industrial-gate-piers.glb",
+      "sha256": "208d58c15174d681a250da6130aee71567de17dcd7b93c9574a9892d5c2305f2",
+      "triangles": 640,
+      "bytes": 111476,
+      "localBounds": [
+        [
+          -9.246999740600586,
+          0.0020000000949949026,
+          -0.44699999690055847
+        ],
+        [
+          9.246999740600586,
+          6.756999969482422,
+          0.44699999690055847
+        ]
+      ],
+      "materials": 3,
+      "role": "gate-piers"
+    },
+    {
+      "file": "period-long-static-rolling-bed-steel-side-beams-and-cross-braces.glb",
+      "sha256": "8a58a099a1e1d23e02d4d31fe7e661b2ce17538d988b3ef3ce2ef3f1139107a6",
+      "triangles": 944,
+      "bytes": 177716,
+      "localBounds": [
+        [
+          -0.47699999809265137,
+          0.16099999845027924,
+          -11.597999572753906
+        ],
+        [
+          0.47699999809265137,
+          0.6389999985694885,
+          11.597999572753906
+        ]
+      ],
+      "materials": 3,
+      "role": "table-foundation"
+    }
+  ],
+  "triangles": 1800,
+  "bytes": 388456
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "period-overlapped-heavy-pressed-steel-yard-gate-leaves.glb",
+    "sha256": "d8728af6c922f0337c6b8ef87070fdfbb58458111f884773a2b8545e6b5e9419",
+    "exactConnectedWeldedClosedComponents": 18,
+    "minimumPositiveVolumeM3": 0.01643656824540835,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-capped-tall-fired-brick-industrial-gate-piers.glb",
+    "sha256": "208d58c15174d681a250da6130aee71567de17dcd7b93c9574a9892d5c2305f2",
+    "exactConnectedWeldedClosedComponents": 10,
+    "minimumPositiveVolumeM3": 0.10882583447521581,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-long-static-rolling-bed-steel-side-beams-and-cross-braces.glb",
+    "sha256": "8a58a099a1e1d23e02d4d31fe7e661b2ce17538d988b3ef3ce2ef3f1139107a6",
+    "exactConnectedWeldedClosedComponents": 18,
+    "minimumPositiveVolumeM3": 0.0033729693359277773,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

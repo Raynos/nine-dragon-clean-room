@@ -1,0 +1,2 @@
+# Wet stone riverside stair V2
+One independently built static local-metre seven-tier waterside staircase and paired retaining-side walls. Embedded weathered mineral materials, explicit masonry course seams, subdued wet lower tread palette. Original generative geometry authored in build.py; no game source or game interaction data. Closed welded geometry and winding, independent Blender import and byte-identical rebuild verified. No native gameplay integration. Units metres, Y up.
