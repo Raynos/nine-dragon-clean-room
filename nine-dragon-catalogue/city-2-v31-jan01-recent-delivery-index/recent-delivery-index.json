@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1138,
+  "canonicalDesignFamilies": 1140,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1300,
+  "standardGLBFilesInThisDeliveryIndex": 1302,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2076657280,
-  "totalCanonicalSceneInstanceTriangles": 19806692,
+  "totalCanonicalBytes": 2078280784,
+  "totalCanonicalSceneInstanceTriangles": 19819184,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -12610,6 +12610,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-reclaimed-rooftop-corner-screen-architecture/README.md"
     },
     {
+      "name": "monumental-aged-fireclay-and-mineral-floodgate-wall",
+      "category": "refractory-stone-monumental-floodgate-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour90-generic-refractory-stone-monumental-floodgate-wall/models/monumental-aged-fireclay-and-mineral-floodgate-wall.glb",
+      "gitBlobSHA": "a89c8471daa5fe00984eec05fe8e316c592dd549",
+      "bytes": 1327036,
+      "indexedMeshTriangles": 12060,
+      "sceneInstanceTriangles": 12060,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "02e1c0fa85dee0942fe9711419629a673002b2a4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour90-generic-refractory-stone-monumental-floodgate-wall/README.md"
+    },
+    {
       "name": "paired-oblique-occupied-room-wings-with-deep-tall-party-wall-shelters-and-open-roof-terrace-court",
       "category": "registered-backwall-infill-party-wall",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-registered-backwall-infill-party-wall/models/paired-oblique-occupied-room-wings-with-deep-tall-party-wall-shelters-and-open-roof-terrace-court.glb",
@@ -15695,6 +15709,20 @@
       "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
+    },
+    {
+      "name": "period-long-warm-mineral-terrace-soffit-and-service-edge-lining",
+      "category": "warm-mineral-terrace-soffit-lining",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour90-generic-warm-mineral-terrace-soffit-lining/models/period-long-warm-mineral-terrace-soffit-and-service-edge-lining.glb",
+      "gitBlobSHA": "e27408b4dd158e9c91c384e793025047c74106ee",
+      "bytes": 296468,
+      "indexedMeshTriangles": 432,
+      "sceneInstanceTriangles": 432,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "02e1c0fa85dee0942fe9711419629a673002b2a4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour90-generic-warm-mineral-terrace-soffit-lining/README.md"
     },
     {
       "name": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth",
