@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1144,
-  "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1306,
+  "canonicalDesignFamilies": 1147,
+  "optionalSameFamilyVariants": 163,
+  "standardGLBFilesInThisDeliveryIndex": 1310,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2081407452,
-  "totalCanonicalSceneInstanceTriangles": 19844108,
+  "totalCanonicalBytes": 2083518280,
+  "totalCanonicalSceneInstanceTriangles": 19854894,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -4087,6 +4087,28 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour71-generic-fluted-mineral-upper-core/README.md"
+    },
+    {
+      "name": "industrial-folded-panel-deck-soffit-long",
+      "category": "folded-industrial-gallery-soffit",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-folded-industrial-gallery-soffit/models/industrial-folded-panel-deck-soffit-long.glb",
+      "gitBlobSHA": "a879e058f88f29f221d00ddc1e7f51a4e99f7e50",
+      "bytes": 475312,
+      "indexedMeshTriangles": 2928,
+      "sceneInstanceTriangles": 2928,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "20f165305b302138565a84854b15dc8011d81190",
+      "variants": [
+        {
+          "kind": "dimensional fit",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-folded-industrial-gallery-soffit/models/industrial-folded-panel-deck-soffit-return.glb",
+          "gitBlobSHA": "00856537a6303d49175d6b01635b90877c41dc77",
+          "bytes": 344512,
+          "firstPublishedCommit": "20f165305b302138565a84854b15dc8011d81190"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-folded-industrial-gallery-soffit/README.md"
     },
     {
       "name": "complete-four-aisle-triple-tier-cubby-residence-and-rear-tiled-wash-suite",
@@ -11370,6 +11392,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour89-generic-ochre-mineral-lift-well-wall/README.md"
     },
     {
+      "name": "octagonal-inspection-gallery-inner-deck-and-fascia",
+      "category": "octagonal-inspection-gallery-deck",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-octagonal-inspection-gallery-deck/models/octagonal-inspection-gallery-inner-deck-and-fascia.glb",
+      "gitBlobSHA": "2ed1666b725619742bce8eae8396cf0cf2126bbe",
+      "bytes": 754616,
+      "indexedMeshTriangles": 648,
+      "sceneInstanceTriangles": 648,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "20f165305b302138565a84854b15dc8011d81190",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-octagonal-inspection-gallery-deck/README.md"
+    },
+    {
       "name": "curved-opaque-mineral-parapet-coping",
       "category": "opaque-architectural-surface-components",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-opaque-architectural-surface-components/models/curved-opaque-mineral-parapet-coping.glb",
@@ -15955,6 +15991,20 @@
       "firstPublishedCommit": "ecdaf5c983d8e5136d7ec2f3c05b925a88b2aee4",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour44-generic-weathered-architecture/README.md"
+    },
+    {
+      "name": "weathered-glazed-celadon-and-ivory-terminal-wall-skin",
+      "category": "weathered-celadon-terminal-wall-skin",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-weathered-celadon-terminal-wall-skin/weathered-glazed-celadon-and-ivory-terminal-wall-skin.glb",
+      "gitBlobSHA": "1f958ebab986561747b25b4fb1261618916855dd",
+      "bytes": 880900,
+      "indexedMeshTriangles": 7210,
+      "sceneInstanceTriangles": 7210,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "20f165305b302138565a84854b15dc8011d81190",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour93-generic-weathered-celadon-terminal-wall-skin/README.md"
     },
     {
       "name": "lacquered-open-craft-hall-gateway-with-mineral-head",
