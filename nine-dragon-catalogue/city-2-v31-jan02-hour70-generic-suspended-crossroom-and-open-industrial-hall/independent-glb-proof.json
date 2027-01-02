@@ -1,0 +1,50 @@
+[
+  {
+    "file": "twin-unequal-thin-occupied-slabs-and-three-stacked-enclosed-suspension-rooms.glb",
+    "sha256": "22e79127c1fae8428f2ae6839cbcb038f3f9e1dbd1366bcd00d2f016e470333c",
+    "triangles": 53224,
+    "bytes": 4102968,
+    "materialPrimitives": 10,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.204999923706055,
+        0.0,
+        -8.385000228881836
+      ],
+      [
+        10.204999923706055,
+        54.54999923706055,
+        8.385000228881836
+      ]
+    ]
+  },
+  {
+    "file": "asymmetric-open-industrial-longhall-perforated-sheet-roof-and-raised-clear-clerestory.glb",
+    "sha256": "816ae8557661577077e89a4f007f0fcaa0da1e6865289f3df5d68419701ce9e7",
+    "triangles": 8748,
+    "bytes": 891400,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.270000457763672,
+        0.0,
+        -12.635000228881836
+      ],
+      [
+        9.270000457763672,
+        15.944499969482422,
+        12.635000228881836
+      ]
+    ]
+  }
+]

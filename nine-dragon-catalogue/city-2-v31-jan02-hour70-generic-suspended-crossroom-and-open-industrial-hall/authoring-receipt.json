@@ -1,0 +1,92 @@
+[
+  {
+    "file": "twin-unequal-thin-occupied-slabs-and-three-stacked-enclosed-suspension-rooms.glb",
+    "sha256": "22e79127c1fae8428f2ae6839cbcb038f3f9e1dbd1366bcd00d2f016e470333c",
+    "components": 2354,
+    "componentClosedPositiveVolume": true,
+    "triangles": 53224,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.205,
+        0.0,
+        -8.385
+      ],
+      [
+        10.205,
+        54.550000000000004,
+        8.385
+      ]
+    ],
+    "bytes": 4102968,
+    "roles": {
+      "separate stone foundation": 2,
+      "pale solid sill course": 92,
+      "upper stone head": 92,
+      "full depth masonry pier": 322,
+      "cast bronze vertical fin": 322,
+      "deep solid window surface": 230,
+      "window rail": 460,
+      "central mullion": 230,
+      "deep cast sill nose": 230,
+      "static blind behind plane": 57,
+      "bronze projecting belt": 92,
+      "broad green glazed horizontal spandrel": 28,
+      "separate heavy tower upper slab": 2,
+      "separate capped roof ceramic parapet": 4,
+      "separate short roof ceramic parapet": 4,
+      "roof stone equipment high plinth": 2,
+      "roof equipment cover": 2,
+      "central mineral shaft": 1,
+      "narrow spine vertically banded bronze reveal": 2,
+      "separate suspended room floor bearing": 6,
+      "separate suspended room roof bearing": 6,
+      "suspended cross room opaque warm glazing": 60,
+      "suspended room bronze narrow mullion": 72,
+      "suspended room bronze glazed transom": 12,
+      "suspended room stone end jamb": 12,
+      "chamfered diagonal-free lateral bearing shoe": 12
+    }
+  },
+  {
+    "file": "asymmetric-open-industrial-longhall-perforated-sheet-roof-and-raised-clear-clerestory.glb",
+    "sha256": "816ae8557661577077e89a4f007f0fcaa0da1e6865289f3df5d68419701ce9e7",
+    "components": 333,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8748,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.27,
+        0.0,
+        -12.635
+      ],
+      [
+        9.27,
+        15.9445,
+        12.635
+      ]
+    ],
+    "bytes": 891400,
+    "roles": {
+      "wide mineral bearing foundation": 8,
+      "slender iron structural column": 8,
+      "iron column flange": 16,
+      "bolted cast column head": 8,
+      "lower lapped wall skin": 14,
+      "upper lapped wall fascia": 14,
+      "lower wall ridge": 42,
+      "vertical strip between both clerestory rows": 14,
+      "continuous long side belt": 4,
+      "deep low bearing truss lower chord": 4,
+      "deep high bearing truss upper chord": 4,
+      "diagonal enclosed structural truss member": 32,
+      "individual roof weathering panel with true missing cell holes": 35,
+      "raised roof panel standing seam": 105,
+      "long load purlin below roofing": 7,
+      "truss end header beam": 2,
+      "high end wind baffle": 12,
+      "exterior fixed end knee brace": 4
+    }
+  }
+]

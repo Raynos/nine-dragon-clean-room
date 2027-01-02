@@ -1,0 +1,290 @@
+[
+  {
+    "file": "double-display-pier-merchant-counter-front.glb",
+    "sha256": "b68a23b4d3222cbb73f1dae0b641f5d610278b2efb83d1c9b1787f5f722c855a",
+    "triangles": 1856,
+    "materials": [
+      {
+        "name": "slate_dark_frame",
+        "triangles": 576,
+        "minTriangleAreaM2": 7.3345127020729706e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "smoked_oak_carcass",
+        "triangles": 192,
+        "minTriangleAreaM2": 1.0561962881183717e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_teal_lacquer",
+        "triangles": 768,
+        "minTriangleAreaM2": 7.334604106290499e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "ochre_wet_steel",
+        "triangles": 256,
+        "minTriangleAreaM2": 4.10377242587856e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_amber_oak_top",
+        "triangles": 64,
+        "minTriangleAreaM2": 8.47884948598221e-05,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a1c711097fc46c7456fa064e09f01a0f4cfc817efbc60080c4c0fc40964ba7b5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "0984f472035a9092ecac1782db8432f36e6ec4360d219338f7eb3dff65bf26dd",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "88e86d453454eb010ca415abbaebc2c7f2f5bcd2c48fa32678f503ed9b7201cb",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "797da97d19e746027f0ce1443ccf2526c9b7508e812b68ac79a5acdfda5fa793",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "2fc2241e0c89a0ffdc004832d0252c248e53eab557d5fc1b0a9d66ee57b6fc4d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "freestanding-single-pane-lacquer-merchant-case-frame.glb",
+    "sha256": "f3690b29edb5ae9445f5d7494a7d830b4e2921a069b14f8e8a25a51a32dd4393",
+    "triangles": 1472,
+    "materials": [
+      {
+        "name": "slate_dark_frame",
+        "triangles": 448,
+        "minTriangleAreaM2": 7.33455863155541e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_teal_lacquer",
+        "triangles": 192,
+        "minTriangleAreaM2": 4.694217750511598e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_oxide_red_lacquer",
+        "triangles": 256,
+        "minTriangleAreaM2": 4.6942445806053e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "ochre_wet_steel",
+        "triangles": 192,
+        "minTriangleAreaM2": 4.103737410332542e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_ivory_tile",
+        "triangles": 64,
+        "minTriangleAreaM2": 5.126121322973631e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_amber_oak_top",
+        "triangles": 128,
+        "minTriangleAreaM2": 7.510753493988886e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "smoked_oak_carcass",
+        "triangles": 192,
+        "minTriangleAreaM2": 9.599198165233247e-06,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a1c711097fc46c7456fa064e09f01a0f4cfc817efbc60080c4c0fc40964ba7b5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "88e86d453454eb010ca415abbaebc2c7f2f5bcd2c48fa32678f503ed9b7201cb",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b4481955c5ec06ac3e03aa024a619110b40c21c08d2519aee4e2f49134f0c791",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "797da97d19e746027f0ce1443ccf2526c9b7508e812b68ac79a5acdfda5fa793",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6f1917fa9bc2405091ee8849ce71e0a6cfae31dd149139ce972238552fc89738",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "2fc2241e0c89a0ffdc004832d0252c248e53eab557d5fc1b0a9d66ee57b6fc4d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "0984f472035a9092ecac1782db8432f36e6ec4360d219338f7eb3dff65bf26dd",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

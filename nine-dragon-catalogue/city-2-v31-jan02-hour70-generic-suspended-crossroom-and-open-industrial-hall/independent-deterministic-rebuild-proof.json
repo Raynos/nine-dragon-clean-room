@@ -1,0 +1,17 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "twin-unequal-thin-occupied-slabs-and-three-stacked-enclosed-suspension-rooms.glb",
+      "sha256": "22e79127c1fae8428f2ae6839cbcb038f3f9e1dbd1366bcd00d2f016e470333c",
+      "bytes": 4102968,
+      "deterministicExact": true
+    },
+    {
+      "file": "asymmetric-open-industrial-longhall-perforated-sheet-roof-and-raised-clear-clerestory.glb",
+      "sha256": "816ae8557661577077e89a4f007f0fcaa0da1e6865289f3df5d68419701ce9e7",
+      "bytes": 891400,
+      "deterministicExact": true
+    }
+  ]
+}

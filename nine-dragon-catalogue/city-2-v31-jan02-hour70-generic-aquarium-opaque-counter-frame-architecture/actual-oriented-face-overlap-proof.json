@@ -1,0 +1,16 @@
+[
+  {
+    "file": "double-display-pier-merchant-counter-front.glb",
+    "sha256": "b68a23b4d3222cbb73f1dae0b641f5d610278b2efb83d1c9b1787f5f722c855a",
+    "sameFacingPlaneCandidatePairs": 1249,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "freestanding-single-pane-lacquer-merchant-case-frame.glb",
+    "sha256": "f3690b29edb5ae9445f5d7494a7d830b4e2921a069b14f8e8a25a51a32dd4393",
+    "sameFacingPlaneCandidatePairs": 979,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

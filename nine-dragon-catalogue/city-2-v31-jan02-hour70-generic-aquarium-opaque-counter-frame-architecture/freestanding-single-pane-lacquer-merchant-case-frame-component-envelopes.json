@@ -1,0 +1,304 @@
+{
+  "scope": "Independent generic local nonintersecting component envelopes",
+  "components": [
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        -0.888,
+        0.05,
+        0.517
+      ],
+      "maximum": [
+        0.888,
+        0.07500000000000001,
+        0.628
+      ]
+    },
+    {
+      "material": "old_teal_lacquer",
+      "minimum": [
+        -0.886,
+        0.078,
+        0.517
+      ],
+      "maximum": [
+        -0.5347999999999999,
+        0.11699999999999999,
+        0.625
+      ]
+    },
+    {
+      "material": "warm_oxide_red_lacquer",
+      "minimum": [
+        -0.5307999999999999,
+        0.078,
+        0.517
+      ],
+      "maximum": [
+        -0.17959999999999998,
+        0.11699999999999999,
+        0.625
+      ]
+    },
+    {
+      "material": "old_teal_lacquer",
+      "minimum": [
+        -0.17559999999999998,
+        0.078,
+        0.517
+      ],
+      "maximum": [
+        0.1756000000000001,
+        0.11699999999999999,
+        0.625
+      ]
+    },
+    {
+      "material": "warm_oxide_red_lacquer",
+      "minimum": [
+        0.1796000000000001,
+        0.078,
+        0.517
+      ],
+      "maximum": [
+        0.5308,
+        0.11699999999999999,
+        0.625
+      ]
+    },
+    {
+      "material": "old_teal_lacquer",
+      "minimum": [
+        0.5348,
+        0.078,
+        0.517
+      ],
+      "maximum": [
+        0.886,
+        0.11699999999999999,
+        0.625
+      ]
+    },
+    {
+      "material": "ochre_wet_steel",
+      "minimum": [
+        -0.888,
+        0.119,
+        0.517
+      ],
+      "maximum": [
+        0.888,
+        0.137,
+        0.628
+      ]
+    },
+    {
+      "material": "ochre_wet_steel",
+      "minimum": [
+        -0.738,
+        0.14,
+        0.585
+      ],
+      "maximum": [
+        0.738,
+        0.157,
+        0.658
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        -0.897,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        -0.87413,
+        0.658,
+        0.633
+      ]
+    },
+    {
+      "material": "warm_oxide_red_lacquer",
+      "minimum": [
+        -0.87213,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        -0.7678699999999999,
+        0.658,
+        0.628
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        -0.7658699999999999,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        -0.743,
+        0.658,
+        0.633
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        0.743,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        0.7658699999999999,
+        0.658,
+        0.633
+      ]
+    },
+    {
+      "material": "warm_oxide_red_lacquer",
+      "minimum": [
+        0.7678699999999999,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        0.87213,
+        0.658,
+        0.628
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        0.87413,
+        0.162,
+        0.517
+      ],
+      "maximum": [
+        0.897,
+        0.658,
+        0.633
+      ]
+    },
+    {
+      "material": "aged_ivory_tile",
+      "minimum": [
+        -0.888,
+        0.666,
+        0.517
+      ],
+      "maximum": [
+        0.888,
+        0.6849999999999999,
+        0.62
+      ]
+    },
+    {
+      "material": "ochre_wet_steel",
+      "minimum": [
+        -0.888,
+        0.6869999999999999,
+        0.517
+      ],
+      "maximum": [
+        0.888,
+        0.707,
+        0.627
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        -0.96,
+        0.012,
+        0.517
+      ],
+      "maximum": [
+        -0.904,
+        0.707,
+        0.659
+      ]
+    },
+    {
+      "material": "slate_dark_frame",
+      "minimum": [
+        0.904,
+        0.012,
+        0.517
+      ],
+      "maximum": [
+        0.96,
+        0.707,
+        0.659
+      ]
+    },
+    {
+      "material": "warm_amber_oak_top",
+      "minimum": [
+        -0.937,
+        0.733,
+        0.20500000000000002
+      ],
+      "maximum": [
+        0.937,
+        0.865,
+        0.714
+      ]
+    },
+    {
+      "material": "smoked_oak_carcass",
+      "minimum": [
+        -0.927,
+        0.042,
+        -0.498
+      ],
+      "maximum": [
+        -0.873,
+        0.717,
+        0.499
+      ]
+    },
+    {
+      "material": "smoked_oak_carcass",
+      "minimum": [
+        0.873,
+        0.042,
+        -0.498
+      ],
+      "maximum": [
+        0.927,
+        0.717,
+        0.499
+      ]
+    },
+    {
+      "material": "smoked_oak_carcass",
+      "minimum": [
+        -0.927,
+        0.042,
+        -0.528
+      ],
+      "maximum": [
+        0.927,
+        0.717,
+        -0.502
+      ]
+    },
+    {
+      "material": "warm_amber_oak_top",
+      "minimum": [
+        -0.93,
+        0.734,
+        -0.526
+      ],
+      "maximum": [
+        0.93,
+        0.86,
+        0.178
+      ]
+    }
+  ]
+}

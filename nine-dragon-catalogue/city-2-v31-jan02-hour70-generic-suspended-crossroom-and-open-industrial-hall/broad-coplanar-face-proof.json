@@ -1,0 +1,22 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "asymmetric-open-industrial-longhall-perforated-sheet-roof-and-raised-clear-clerestory.glb",
+      "actualSHA256": "816ae8557661577077e89a4f007f0fcaa0da1e6865289f3df5d68419701ce9e7",
+      "exactCandidatePairChecks": 2630,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "twin-unequal-thin-occupied-slabs-and-three-stacked-enclosed-suspension-rooms.glb",
+      "actualSHA256": "22e79127c1fae8428f2ae6839cbcb038f3f9e1dbd1366bcd00d2f016e470333c",
+      "exactCandidatePairChecks": 18826,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}
