@@ -1,0 +1,42 @@
+{
+  "scope": "Independent fresh deterministic source-neutral GLB regeneration with normalized RGBA8 vertex colors; exact complete binary identity preserved. No original source data or integration.",
+  "allFiveExact": true,
+  "totalExactGLBBytes": 7491584,
+  "models": [
+    {
+      "file": "eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage.glb",
+      "canonicalSHA256": "22028d199c729469fc82f2e21cc2cda4f3074cbb83412a45486352df6c1fc984",
+      "independentFreshSHA256": "22028d199c729469fc82f2e21cc2cda4f3074cbb83412a45486352df6c1fc984",
+      "bytes": 998872,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-occupied-gateway-house-over-open-trade-lined-street-passage.glb",
+      "canonicalSHA256": "e84c42472f58c8f3720d42e0b3d2dbc9da562909f1f537cdcc24485259f1da23",
+      "independentFreshSHA256": "e84c42472f58c8f3720d42e0b3d2dbc9da562909f1f537cdcc24485259f1da23",
+      "bytes": 1266848,
+      "bitwiseExact": true
+    },
+    {
+      "file": "paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade.glb",
+      "canonicalSHA256": "3c8bd2a7c7e78566cbaaeb6a46f817c590b4d5bd2d190eebdf270d6a04b47e63",
+      "independentFreshSHA256": "3c8bd2a7c7e78566cbaaeb6a46f817c590b4d5bd2d190eebdf270d6a04b47e63",
+      "bytes": 1972476,
+      "bitwiseExact": true
+    },
+    {
+      "file": "six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank.glb",
+      "canonicalSHA256": "559757e3d368b82b2d7250ad5be0b0711516b46f793afa4b970e3d5a4bb1d145",
+      "independentFreshSHA256": "559757e3d368b82b2d7250ad5be0b0711516b46f793afa4b970e3d5a4bb1d145",
+      "bytes": 1673816,
+      "bitwiseExact": true
+    },
+    {
+      "file": "six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations.glb",
+      "canonicalSHA256": "bbd19e70e8cee30b4a50df006c64f9332044d5d3b338e445fe605b3c3e91fdfe",
+      "independentFreshSHA256": "bbd19e70e8cee30b4a50df006c64f9332044d5d3b338e445fe605b3c3e91fdfe",
+      "bytes": 1579572,
+      "bitwiseExact": true
+    }
+  ]
+}

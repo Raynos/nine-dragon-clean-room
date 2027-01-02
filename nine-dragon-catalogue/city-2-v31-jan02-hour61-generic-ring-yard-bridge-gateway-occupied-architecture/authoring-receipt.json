@@ -1,0 +1,252 @@
+[
+  {
+    "file": "six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank.glb",
+    "sha256": "559757e3d368b82b2d7250ad5be0b0711516b46f793afa4b970e3d5a4bb1d145",
+    "components": 1088,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16144,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -26.0,
+        -0.8,
+        -8.65
+      ],
+      [
+        26.0,
+        13.79,
+        8.1
+      ]
+    ],
+    "bytes": 1673816,
+    "roles": {
+      "common curved bearing plate": 1,
+      "curved deep ring stone fascia beneath occupied cassette ledge": 4,
+      "colored ring edge construction band": 4,
+      "building bearing plinth": 6,
+      "lower true cut wall": 42,
+      "closed ground trade closure": 48,
+      "painted street head and canopy tie": 6,
+      "projecting weather canopy": 6,
+      "canopy colored lip": 6,
+      "rear occupied lower wall": 42,
+      "recessed rear service opening": 48,
+      "upper wall with physical isolated window holes": 224,
+      "inset house glazing and independent wooden sash": 448,
+      "continuous storey separation mineral band": 32,
+      "side wall physical aperture structure": 20,
+      "real separately framed side elevation glazing": 70,
+      "solid side wall": 10,
+      "whole roof bearing slab": 6,
+      "whole raised single-pitch weather roof": 2,
+      "closed sloping roof cheek": 4,
+      "long colored high roof edge": 2,
+      "solid roof colored coping": 6,
+      "short side parapet": 6,
+      "actual balcony slab": 3,
+      "angled balcony support": 6,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 19,
+      "balcony newel": 6,
+      "full closed pitched roof sheet": 2,
+      "pitched gable end infill": 2,
+      "roof ridge colored flashing": 1
+    }
+  },
+  {
+    "file": "six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations.glb",
+    "sha256": "bbd19e70e8cee30b4a50df006c64f9332044d5d3b338e445fe605b3c3e91fdfe",
+    "components": 1050,
+    "componentClosedPositiveVolume": true,
+    "triangles": 14724,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -23.5,
+        0.0,
+        -13.7
+      ],
+      [
+        23.5,
+        12.925,
+        9.5
+      ]
+    ],
+    "bytes": 1579572,
+    "roles": {
+      "whole yard terrace common mounting slab": 1,
+      "building bearing plinth": 6,
+      "lower true cut wall": 42,
+      "closed ground trade closure": 48,
+      "painted street head and canopy tie": 6,
+      "rear occupied lower wall": 42,
+      "recessed rear service opening": 48,
+      "upper wall with physical isolated window holes": 168,
+      "inset house glazing and independent wooden sash": 336,
+      "continuous storey separation mineral band": 24,
+      "solid side wall": 6,
+      "side wall physical aperture structure": 84,
+      "actual separate corner trade shutter": 24,
+      "real separately framed side elevation glazing": 168,
+      "actual corner side weather hood": 6,
+      "actual corner side colored hood lip": 6,
+      "whole roof bearing slab": 6,
+      "full closed pitched roof sheet": 6,
+      "pitched gable end infill": 6,
+      "roof ridge colored flashing": 3,
+      "whole raised single-pitch weather roof": 3,
+      "closed sloping roof cheek": 6,
+      "long colored high roof edge": 3,
+      "projecting weather canopy": 1,
+      "canopy colored lip": 1
+    }
+  },
+  {
+    "file": "paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade.glb",
+    "sha256": "3c8bd2a7c7e78566cbaaeb6a46f817c590b4d5bd2d190eebdf270d6a04b47e63",
+    "components": 1376,
+    "componentClosedPositiveVolume": true,
+    "triangles": 20160,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -23.9,
+        -0.645,
+        -13.063600000000001
+      ],
+      [
+        23.9,
+        11.225,
+        13.063600000000001
+      ]
+    ],
+    "bytes": 1972476,
+    "roles": {
+      "continuous full bridge-local occupied street mounting deck": 1,
+      "continuous weathered deep outer deck bearing beam": 2,
+      "raised continuous aged rust colored outer bearing fascia": 2,
+      "separate coherent exposed outer beam bearing stiffener": 14,
+      "clear street flanking raised mineral curb strip": 2,
+      "building bearing plinth": 13,
+      "lower true cut wall": 91,
+      "closed ground trade closure": 104,
+      "painted street head and canopy tie": 13,
+      "rear occupied lower wall": 91,
+      "recessed rear service opening": 104,
+      "upper wall with physical isolated window holes": 230,
+      "inset house glazing and independent wooden sash": 448,
+      "continuous storey separation mineral band": 38,
+      "side wall physical aperture structure": 32,
+      "real separately framed side elevation glazing": 84,
+      "solid side wall": 22,
+      "whole roof bearing slab": 13,
+      "solid roof colored coping": 18,
+      "short side parapet": 18,
+      "projecting weather canopy": 8,
+      "canopy colored lip": 8,
+      "full closed pitched roof sheet": 8,
+      "pitched gable end infill": 8,
+      "roof ridge colored flashing": 4
+    }
+  },
+  {
+    "file": "eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage.glb",
+    "sha256": "22028d199c729469fc82f2e21cc2cda4f3074cbb83412a45486352df6c1fc984",
+    "components": 441,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7260,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -37.6,
+        0.0,
+        -3.85
+      ],
+      [
+        37.6,
+        9.395,
+        3.85
+      ]
+    ],
+    "bytes": 998872,
+    "roles": {
+      "common broad stone mounting shelf": 1,
+      "building bearing plinth": 8,
+      "lower true cut wall": 56,
+      "closed ground trade closure": 64,
+      "painted street head and canopy tie": 8,
+      "projecting weather canopy": 8,
+      "canopy colored lip": 8,
+      "rear occupied lower wall": 8,
+      "upper wall with physical isolated window holes": 64,
+      "inset house glazing and independent wooden sash": 112,
+      "continuous storey separation mineral band": 16,
+      "solid side wall": 16,
+      "whole roof bearing slab": 8,
+      "solid roof colored coping": 8,
+      "short side parapet": 8,
+      "broad blind rear mineral skirt into retained cliff": 8,
+      "coherent exposed structural rock-contact rear buttress panel": 8,
+      "separate rear mineral contact pilaster": 16,
+      "whole raised single-pitch weather roof": 4,
+      "closed sloping roof cheek": 8,
+      "long colored high roof edge": 4
+    }
+  },
+  {
+    "file": "monumental-occupied-gateway-house-over-open-trade-lined-street-passage.glb",
+    "sha256": "e84c42472f58c8f3720d42e0b3d2dbc9da562909f1f537cdcc24485259f1da23",
+    "components": 744,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10656,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -13.8,
+        0.0,
+        -7.75
+      ],
+      [
+        13.8,
+        21.39,
+        7.75
+      ]
+    ],
+    "bytes": 1266848,
+    "roles": {
+      "whole local gateway and through street mounting plate": 1,
+      "building bearing plinth": 2,
+      "lower true cut wall": 14,
+      "closed ground trade closure": 16,
+      "painted street head and canopy tie": 2,
+      "projecting weather canopy": 2,
+      "canopy colored lip": 2,
+      "rear occupied lower wall": 14,
+      "recessed rear service opening": 16,
+      "upper wall with physical isolated window holes": 28,
+      "inset house glazing and independent wooden sash": 56,
+      "continuous storey separation mineral band": 4,
+      "side wall physical aperture structure": 28,
+      "real separately framed side elevation glazing": 56,
+      "whole roof bearing slab": 2,
+      "solid roof colored coping": 4,
+      "short side parapet": 4,
+      "continuous colored great gateway vertical corner pilaster": 4,
+      "wide physical overstreet transfer floor": 1,
+      "colored load transfer lintel front face": 1,
+      "colored load transfer lintel back face": 1,
+      "actual high upper gateway home masonry aperture wall": 114,
+      "actual gateway upper opaque glazing": 252,
+      "heavy colored upper storey shadow fascia": 6,
+      "upper side wall true aperture structure": 22,
+      "upper side opaque framed aperture": 84,
+      "full massive upper occupied gateway rooftop": 1,
+      "high raised roof weather coping": 2,
+      "roof raised side coping": 2,
+      "occupied roof monitor core": 1,
+      "roof monitor dark recessed louver belt": 1,
+      "colored monitor top slab": 1
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank.glb",
+    "sha256": "559757e3d368b82b2d7250ad5be0b0711516b46f793afa4b970e3d5a4bb1d145",
+    "triangles": 16144,
+    "bytes": 1673816,
+    "materialPrimitives": 18,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -26.0,
+        -0.800000011920929,
+        -8.649999618530273
+      ],
+      [
+        26.0,
+        13.789999961853027,
+        8.100000381469727
+      ]
+    ]
+  },
+  {
+    "file": "six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations.glb",
+    "sha256": "bbd19e70e8cee30b4a50df006c64f9332044d5d3b338e445fe605b3c3e91fdfe",
+    "triangles": 14724,
+    "bytes": 1579572,
+    "materialPrimitives": 18,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -23.5,
+        0.0,
+        -13.699999809265137
+      ],
+      [
+        23.5,
+        12.925000190734863,
+        9.5
+      ]
+    ]
+  },
+  {
+    "file": "paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade.glb",
+    "sha256": "3c8bd2a7c7e78566cbaaeb6a46f817c590b4d5bd2d190eebdf270d6a04b47e63",
+    "triangles": 20160,
+    "bytes": 1972476,
+    "materialPrimitives": 15,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -23.899999618530273,
+        -0.6449999809265137,
+        -13.063599586486816
+      ],
+      [
+        23.899999618530273,
+        11.225000381469727,
+        13.063599586486816
+      ]
+    ]
+  },
+  {
+    "file": "eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage.glb",
+    "sha256": "22028d199c729469fc82f2e21cc2cda4f3074cbb83412a45486352df6c1fc984",
+    "triangles": 7260,
+    "bytes": 998872,
+    "materialPrimitives": 17,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -37.599998474121094,
+        0.0,
+        -3.8499999046325684
+      ],
+      [
+        37.599998474121094,
+        9.395000457763672,
+        3.8499999046325684
+      ]
+    ]
+  },
+  {
+    "file": "monumental-occupied-gateway-house-over-open-trade-lined-street-passage.glb",
+    "sha256": "e84c42472f58c8f3720d42e0b3d2dbc9da562909f1f537cdcc24485259f1da23",
+    "triangles": 10656,
+    "bytes": 1266848,
+    "materialPrimitives": 16,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.800000190734863,
+        0.0,
+        -7.75
+      ],
+      [
+        13.800000190734863,
+        21.389999389648438,
+        7.75
+      ]
+    ]
+  }
+]

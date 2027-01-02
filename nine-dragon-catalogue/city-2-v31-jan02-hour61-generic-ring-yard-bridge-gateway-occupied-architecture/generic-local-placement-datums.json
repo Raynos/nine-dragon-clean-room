@@ -1,0 +1,87 @@
+{
+  "scope": "Source-neutral model-local placement datums only; no source placement binding, game collision, engineering or native install approval.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank.glb",
+      "originDatum": "local central mounting plate baseline",
+      "localAABB": [
+        [
+          -26.0,
+          -0.8,
+          -8.65
+        ],
+        [
+          26.0,
+          13.79,
+          8.1
+        ]
+      ]
+    },
+    {
+      "file": "six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations.glb",
+      "originDatum": "local central mounting plate baseline",
+      "localAABB": [
+        [
+          -23.5,
+          0.0,
+          -13.7
+        ],
+        [
+          23.5,
+          12.925,
+          9.5
+        ]
+      ]
+    },
+    {
+      "file": "paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade.glb",
+      "originDatum": "local central mounting plate baseline",
+      "localAABB": [
+        [
+          -23.9,
+          -0.645,
+          -13.063600000000001
+        ],
+        [
+          23.9,
+          11.225,
+          13.063600000000001
+        ]
+      ]
+    },
+    {
+      "file": "eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage.glb",
+      "originDatum": "local central mounting plate baseline",
+      "localAABB": [
+        [
+          -37.6,
+          0.0,
+          -3.85
+        ],
+        [
+          37.6,
+          9.395,
+          3.85
+        ]
+      ]
+    },
+    {
+      "file": "monumental-occupied-gateway-house-over-open-trade-lined-street-passage.glb",
+      "originDatum": "local central mounting plate baseline",
+      "localAABB": [
+        [
+          -13.8,
+          0.0,
+          -7.75
+        ],
+        [
+          13.8,
+          21.39,
+          7.75
+        ]
+      ]
+    }
+  ]
+}
