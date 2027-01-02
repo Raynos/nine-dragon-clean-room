@@ -32,6 +32,8 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - [A travel stop](#a-travel-stop)
 - [What a fight brings](#what-a-fight-brings)
 - [Beaten](#beaten)
+- [The smith who builds his bow](#the-smith-who-builds-his-bow)
+- [His bow in the bag](#his-bow-in-the-bag)
 - [While it loads](#while-it-loads)
 - [Four strokes under one thumb](#four-strokes-under-one-thumb)
 
@@ -41,9 +43,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** His health and breath, the round map, the mission he follows and the work he has taken, and an arrow under his feet towards the goal, with the Night Market busy round him.
+- **What:** The round map, the mission he follows with its distance and the quicker way there, and an arrow under his feet towards the goal, with the Night Market busy round him.
 - **Where:** The Night Market.
-- **Why:** The plain screen: nothing on it that is not used all the time.
+- **Why:** His health and the keys stay away until he needs them, so that a walk is only a walk.
 
 ## The way to the mission
 
@@ -61,7 +63,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Three men in the lane: the bar of the one he fights, how many are left, and a blue sign over the one who strikes.
+- **What:** Three men in the lane: his own bars, the bar of the one he fights, how many are left, and a blue sign over the one who strikes. His level runs along the foot.
 - **Where:** Red Door.
 - **Why:** Blue is parried, orange is dodged. There is nothing else one has to know to win.
 
@@ -71,7 +73,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He hangs under his umbrella over Dragon Gate Square, between the gate's roof and the cable cars.
+- **What:** He hangs under his umbrella between the gate's roof and two cable cars, over the lit square.
 - **Where:** Over Dragon Gate Square.
 - **Why:** The umbrella turns every fall into a way.
 
@@ -101,7 +103,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The name in red over a wet market street, Ren Tao with his back to us, and a tram that hangs from its cables in the rain.
+- **What:** The name in red over a wet market street, Ren Tao with his back to us, paper carp on their lines and an airship with lit windows in the rain.
 - **Where:** The first page.
 - **Why:** Play sets him down where he stood last; there is nothing else to choose.
 
@@ -111,7 +113,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Who and what made the voices, the music, the sounds and the chess pieces.
+- **What:** Who and what made the voices, the music, the sounds, the pieces on the chess table and the hills behind the harbour.
 - **Where:** The first page.
 - **Why:** Everything in the city is named here.
 
@@ -141,9 +143,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Five things he wears, twenty places for what he carries, and beside them the blade he has picked out, with what it would add.
+- **What:** The blade, coat, boots and hat he wears, nineteen places for what he carries, and the blade he has picked out, with what it would add.
 - **Where:** His things, at level nine.
-- **Why:** Five places for five things. A better one says so with a green arrow.
+- **Why:** Few places, so that each find is a decision. A better one says so with a green arrow.
 
 ## One thing against another
 
@@ -161,7 +163,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The mission he follows, what he has begun, and the side stories that wait for him, each with its place and level.
+- **What:** The mission he follows and the side stories that wait for him, each with its place and level, and what the next step is.
 - **Where:** The log.
 - **Why:** Any of them can be followed: the arrow leads to it then.
 
@@ -171,9 +173,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Each district he has been in, with its lookouts and hidden things counted.
+- **What:** The districts he has been in, and for the one he picks its lookouts and hidden things, counted.
 - **Where:** The log, its second page.
-- **Why:** Lookouts, hidden things and work are counted here, so that nobody has to keep a list.
+- **Why:** They are counted here, so that nobody has to keep a list.
 
 ## The pause
 
@@ -181,7 +183,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Go on, Unstuck, Gear, Difficulty and Settings, over the dimmed street.
+- **What:** Go on, Camera, Unstuck, Gear, Difficulty and Settings, over the dimmed street.
 - **Where:** Over the game, which stands still.
 - **Why:** Unstuck sets him down on the nearest safe place: with so many ledges somebody always finds a hole.
 
@@ -191,7 +193,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The five things he wears, and where something better lies in the bag.
+- **What:** The four things he wears by name, and where something better lies in the bag.
 - **Where:** The pause, at level nine.
 - **Why:** The same things without a picture, for a quick look in the pause.
 
@@ -221,7 +223,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Camera speed and shake, the small map, which hand the touch buttons are for, a lighter or a fuller picture, and the keys.
+- **What:** The small map, whether his health shows always or only when needed, which hand the touch buttons are for, a lighter or a fuller picture, and the keys.
 - **Where:** The pause.
 - **Why:** Everything that can make somebody sick or tired can be turned down or off.
 
@@ -231,9 +233,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Three things for sale, green arrows on what is better than his own, red prices on what he cannot pay, and the coat he looks at.
+- **What:** A try at the Arc crossbow and the bow itself, two fittings, and blades and coats with green arrows on what is better than his own and red prices on what he cannot pay.
 - **Where:** Dragon Gate Square.
-- **Why:** Buy, sell and improve stand side by side: whatever he finds in the city ends here.
+- **Why:** Buy, sell, improve and buy back stand side by side: whatever he finds in the city ends here.
 
 ## At the tailor's
 
@@ -281,7 +283,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Two men are gone: the coins and the experience run up at the side, and a green light stands over what one of them left.
+- **What:** The gang is beaten: a green light stands over what one of them left, his own bars are still there, and the gold bar at the foot has run up with the experience.
 - **Where:** Red Door.
 - **Why:** Only what is better than his own is said out loud.
 
@@ -291,9 +293,29 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He has gone down on his knees, his bar is empty, and the runner who did it stands over him.
+- **What:** He has gone down on his knees and his bar is empty; one of the two who are left walks past him.
 - **Where:** Red Door.
 - **Why:** He wakes in the nearest street with his coins and his things: only the way back is lost.
+
+## The smith who builds his bow
+
+<a href="bow-smith-p.jpg"><img src="bow-smith-p.jpg" height="180" alt="The smith who builds his bow, portrait 402x874"></a> <a href="bow-smith-l.jpg"><img src="bow-smith-l.jpg" height="180" alt="The smith who builds his bow, landscape 874x402"></a> <a href="bow-smith-d.jpg"><img src="bow-smith-d.jpg" height="180" alt="The smith who builds his bow, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The Arc smith's shelf: a free try of the crossbow with him, the bow itself, and fittings that change how he stands or lands.
+- **Where:** The theatre terrace at Red Door, as long as the theatre stands.
+- **Why:** A weapon that works in a new way is tried before it is bought.
+
+## His bow in the bag
+
+<a href="bow-bag-p.jpg"><img src="bow-bag-p.jpg" height="180" alt="His bow in the bag, portrait 402x874"></a> <a href="bow-bag-l.jpg"><img src="bow-bag-l.jpg" height="180" alt="His bow in the bag, landscape 874x402"></a> <a href="bow-bag-d.jpg"><img src="bow-bag-d.jpg" height="180" alt="His bow in the bag, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The bag with the bow chosen: a fine tram-wire bow, what it adds, and that he wears it; beside it lie two more bows with a green arrow or a red one.
+- **Where:** Open from the bag button or I.
+- **Why:** A bow is a thing one finds and compares, like a blade.
 
 ## While it loads
 
@@ -301,7 +323,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The street he will stand in, how many files have come, and a line that somebody says there.
+- **What:** The square he will stand in, its name, and how much of the city is open.
 - **Where:** After Play, on a slow line.
 - **Why:** The first load is long, so the page tells him what it is doing and where he will be.
 
