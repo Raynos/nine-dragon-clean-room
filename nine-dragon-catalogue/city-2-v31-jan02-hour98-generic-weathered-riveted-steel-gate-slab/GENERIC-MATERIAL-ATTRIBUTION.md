@@ -1,0 +1,2 @@
+# Material attribution
+The gate visual mesh is independently authored. The embedded weathered steel texture is a contrast-reduced, color-adjusted derivative of **Rusty Metal 04** by Amal Kumar / Poly Haven, CC0 1.0: https://polyhaven.com/a/rusty_metal_04 . The authorized local CC0 material edition was decoded and embedded as a derived PNG. The original texture is not independently authored. License: https://creativecommons.org/publicdomain/zero/1.0/ .

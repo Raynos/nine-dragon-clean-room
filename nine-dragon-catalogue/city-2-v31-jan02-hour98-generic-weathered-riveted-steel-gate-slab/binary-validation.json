@@ -1,0 +1,18 @@
+{
+  "scope": "generic binary-only validation; no source placement or gameplay claim",
+  "sha256": "5bdd9a44cc89f772ae26d535c83f7660c4e58e3f18a0ea7bd970256c8edead3b",
+  "bytes": 1041828,
+  "gltfVersion": 2,
+  "triangleCount": 8692,
+  "weldedClosedOrientedPositiveVolumeComponents": 319,
+  "allIndicesValid": true,
+  "allAccessorValuesFinite": true,
+  "embeddedImage": {
+    "mimeType": "image/png",
+    "width": 256,
+    "height": 256,
+    "sha256": "4beb731da3e61bc9b69a368ad27cbb8029bac4d149fc7849a942cf9a42651f11"
+  },
+  "externalResources": 0,
+  "materialCount": 1
+}
