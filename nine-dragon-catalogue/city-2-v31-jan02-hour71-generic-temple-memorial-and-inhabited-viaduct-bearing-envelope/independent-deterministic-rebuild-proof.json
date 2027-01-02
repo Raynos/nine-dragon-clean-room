@@ -1,0 +1,17 @@
+{
+  "freshIndependentExactByteRebuildAll": true,
+  "models": [
+    {
+      "file": "monumental-recessed-stone-memorial-wall-and-closed-burial-portal-with-open-lower-side-recesses.glb",
+      "canonicalSHA256": "54e9aa3c3849eb58381ed66c02a9a9518c88c6dda98c16a30a3439b058241ec3",
+      "rebuiltSHA256": "54e9aa3c3849eb58381ed66c02a9a9518c88c6dda98c16a30a3439b058241ec3",
+      "exact": true
+    },
+    {
+      "file": "single-three-stage-tapered-occupied-viaduct-support-envelope-with-alternating-window-bays-and-blank-bearing-rear.glb",
+      "canonicalSHA256": "9ed29281b28ae4c3b55ca8278929736492ae6d387d48ab73b8b65c80517a20b9",
+      "rebuiltSHA256": "9ed29281b28ae4c3b55ca8278929736492ae6d387d48ab73b8b65c80517a20b9",
+      "exact": true
+    }
+  ]
+}

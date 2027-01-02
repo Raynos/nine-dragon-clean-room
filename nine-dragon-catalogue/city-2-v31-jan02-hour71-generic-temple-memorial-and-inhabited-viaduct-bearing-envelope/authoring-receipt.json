@@ -1,0 +1,88 @@
+[
+  {
+    "file": "monumental-recessed-stone-memorial-wall-and-closed-burial-portal-with-open-lower-side-recesses.glb",
+    "sha256": "54e9aa3c3849eb58381ed66c02a9a9518c88c6dda98c16a30a3439b058241ec3",
+    "components": 429,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11356,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -10.1,
+        0.0,
+        -2.29
+      ],
+      [
+        10.1,
+        12.37,
+        0.9
+      ]
+    ],
+    "bytes": 1127676,
+    "roles": {
+      "deep structural full-width foundation": 1,
+      "continuous lower opaque loadbearing mineral wall": 4,
+      "lower mineral dado with patchy smoke": 4,
+      "upper unbroken mineral wall and rear envelope": 1,
+      "outer blind structural return": 2,
+      "outer stone cornice upright": 2,
+      "independent central dressed stone jamb course": 6,
+      "entire closed memorial entrance stone leaf": 2,
+      "cast iron handle mounting plate": 2,
+      "cast handle horizontal bar": 2,
+      "deep central entrance monumental lintel": 1,
+      "splayed lintel oversize protective nose": 1,
+      "recess upper lintel stone cap": 2,
+      "side recess deep loadbearing jamb": 4,
+      "recessed recess interior rear wall": 2,
+      "open recessed rear floor": 2,
+      "closed individual recessed memorial slab": 247,
+      "inert bronze pull handle": 82,
+      "small projecting stone sill course": 54,
+      "long layered memorial service ledge": 3,
+      "weather-stained underside sill shadow band": 3,
+      "continuous high stone weather crown": 1,
+      "upper weather cap raised central fall": 1
+    }
+  },
+  {
+    "file": "single-three-stage-tapered-occupied-viaduct-support-envelope-with-alternating-window-bays-and-blank-bearing-rear.glb",
+    "sha256": "9ed29281b28ae4c3b55ca8278929736492ae6d387d48ab73b8b65c80517a20b9",
+    "components": 829,
+    "componentClosedPositiveVolume": true,
+    "triangles": 17532,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -3.655,
+        -0.043,
+        -3.14
+      ],
+      [
+        3.455,
+        52.23,
+        3.34
+      ]
+    ],
+    "bytes": 1575748,
+    "roles": {
+      "physical masonry divided around real reveal": 355,
+      "recessed fixed pane or standing closed leaf": 53,
+      "jamb narrow trim": 106,
+      "head and sill narrow trim": 106,
+      "paired window central mullion": 53,
+      "stone sill projecting rain nose": 53,
+      "deep bronze window weather hood": 33,
+      "blank rear bearing concrete wall": 15,
+      "blank opposite bearing sidewall": 15,
+      "actual full continuous occupied floor plate": 15,
+      "offset dry mineral compression fascia front": 6,
+      "offset dry mineral compression fascia side": 6,
+      "solid tier transition load transfer plate": 3,
+      "set back shoulder bearing seat": 2,
+      "raised weather-dark structural expansion seam strip": 6,
+      "single complete high compression bearing head": 1,
+      "separate heavily aged seat under future external load": 1
+    }
+  }
+]

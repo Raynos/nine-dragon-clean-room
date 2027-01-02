@@ -1,0 +1,50 @@
+[
+  {
+    "file": "monumental-recessed-stone-memorial-wall-and-closed-burial-portal-with-open-lower-side-recesses.glb",
+    "sha256": "54e9aa3c3849eb58381ed66c02a9a9518c88c6dda98c16a30a3439b058241ec3",
+    "triangles": 11356,
+    "bytes": 1127676,
+    "materialPrimitives": 12,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.100000381469727,
+        0.0,
+        -2.2899999618530273
+      ],
+      [
+        10.100000381469727,
+        12.369999885559082,
+        0.8999999761581421
+      ]
+    ]
+  },
+  {
+    "file": "single-three-stage-tapered-occupied-viaduct-support-envelope-with-alternating-window-bays-and-blank-bearing-rear.glb",
+    "sha256": "9ed29281b28ae4c3b55ca8278929736492ae6d387d48ab73b8b65c80517a20b9",
+    "triangles": 17532,
+    "bytes": 1575748,
+    "materialPrimitives": 10,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.6549999713897705,
+        -0.0430000014603138,
+        -3.140000104904175
+      ],
+      [
+        3.4549999237060547,
+        52.22999954223633,
+        3.3399999141693115
+      ]
+    ]
+  }
+]

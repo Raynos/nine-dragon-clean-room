@@ -1,0 +1,2281 @@
+{
+  "scope": "Independent ray sampling of actual decoded GLB exact indexed triangles. Local physical closures, true side recess depth, actual blind bearing mass, occupied window pane and bearing head. No original source fit, runtime integration, engineering load approval or gameplay.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "monumental-recessed-stone-memorial-wall-and-closed-burial-portal-with-open-lower-side-recesses.glb",
+      "actualSHA256": "54e9aa3c3849eb58381ed66c02a9a9518c88c6dda98c16a30a3439b058241ec3",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -7.82,
+            0.72,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -7.82,
+            2.33,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -7.82,
+            5.55,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -7.82,
+            8.77,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-mid",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -7.82,
+            10.38,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-mid",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -2.99,
+            0.72,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "blue-grey-leaf",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -2.99,
+            2.33,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -2.99,
+            5.55,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "blue-grey-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -2.99,
+            8.77,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-cool",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            -2.99,
+            10.38,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-cool",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            2.645,
+            0.72,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            2.645,
+            2.33,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "blue-grey-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            2.645,
+            5.55,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            2.645,
+            8.77,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-warm",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            2.645,
+            10.38,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-cool",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            8.280000000000001,
+            0.72,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            8.280000000000001,
+            2.33,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "blue-grey-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            8.280000000000001,
+            5.55,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "warm-earth-leaf",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            8.280000000000001,
+            8.77,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-cool",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed memorial slab first hit",
+          "origin": [
+            8.280000000000001,
+            10.38,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "ash-aged-upper-warm",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            -0.88,
+            1.04,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            -0.88,
+            2.5,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            -0.39,
+            1.04,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            -0.39,
+            2.5,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            0.4,
+            1.04,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            0.4,
+            2.5,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            0.88,
+            1.04,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical closed central entrance stone panel",
+          "origin": [
+            0.88,
+            2.5,
+            1.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2,
+          "first": "pale-limestone-leaf",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            -5.8,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            -5.8,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            -5.8,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            -5.8,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            -5.3,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            -5.3,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            -5.3,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            -5.3,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            5.3,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            5.3,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            5.3,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            5.3,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            5.8,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            5.8,
+            1.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual open recessed approach clearance",
+          "origin": [
+            5.8,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual deep rear lining inside recess",
+          "origin": [
+            5.8,
+            2.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.6,
+          "first": "dark-recess-grout",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous top coping",
+          "origin": [
+            -8.0,
+            13.0,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "grey-ochre-granite",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous top coping",
+          "origin": [
+            0.0,
+            13.0,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "grey-ochre-granite",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous top coping",
+          "origin": [
+            8.0,
+            13.0,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "grey-ochre-granite",
+          "hits": 4,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "single-three-stage-tapered-occupied-viaduct-support-envelope-with-alternating-window-bays-and-blank-bearing-rear.glb",
+      "actualSHA256": "9ed29281b28ae4c3b55ca8278929736492ae6d387d48ab73b8b65c80517a20b9",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.107,
+            1.7600000000000002,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            1.7600000000000002,
+            -0.9616
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            1.7600000000000002,
+            1.2032
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            1.7600000000000002,
+            -3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            4.275,
+            1.7600000000000002,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.2510000000000001,
+            5.280000000000001,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.4344999999999999,
+            5.280000000000001,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            5.280000000000001,
+            -0.9616
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            5.280000000000001,
+            1.2032
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            5.280000000000001,
+            -3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            4.275,
+            5.280000000000001,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.2510000000000001,
+            8.8,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.4344999999999999,
+            8.8,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            8.8,
+            -0.9616
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            8.8,
+            1.2032
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            8.8,
+            -3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            4.275,
+            8.8,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.2510000000000001,
+            12.320000000000002,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.4344999999999999,
+            12.320000000000002,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            12.320000000000002,
+            0.9392
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            12.320000000000002,
+            -3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            4.275,
+            12.320000000000002,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.107,
+            15.840000000000002,
+            3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            15.840000000000002,
+            -0.9616
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -4.275,
+            15.840000000000002,
+            1.2032
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            15.840000000000002,
+            -3.96
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            4.275,
+            15.840000000000002,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.119,
+            19.5,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.3205,
+            19.5,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            19.5,
+            -0.8472000000000002
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            19.5,
+            1.1044
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            19.5,
+            -3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.975,
+            19.5,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.119,
+            22.9,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.3205,
+            22.9,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            22.9,
+            -0.8472000000000002
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            22.9,
+            1.1044
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            22.9,
+            -3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.975,
+            22.9,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.119,
+            26.299999999999997,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.3205,
+            26.299999999999997,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            26.299999999999997,
+            0.8664000000000001
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            26.299999999999997,
+            -3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.975,
+            26.299999999999997,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.0230000000000001,
+            29.7,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            29.7,
+            -0.8472000000000002
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            29.7,
+            1.1044
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            29.7,
+            -3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.975,
+            29.7,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -1.119,
+            33.099999999999994,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.3205,
+            33.099999999999994,
+            3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            33.099999999999994,
+            -0.8472000000000002
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.975,
+            33.099999999999994,
+            1.1044
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            33.099999999999994,
+            -3.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.975,
+            33.099999999999994,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -0.9958,
+            36.66,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.2141,
+            36.66,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            36.66,
+            -0.7372000000000001
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            36.66,
+            1.0094
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            36.66,
+            -3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.695,
+            36.66,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -0.9958,
+            39.980000000000004,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.2141,
+            39.980000000000004,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            39.980000000000004,
+            0.7964000000000002
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            39.980000000000004,
+            -3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.695,
+            39.980000000000004,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            0.9446000000000001,
+            43.3,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            43.3,
+            -0.7372000000000001
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            43.3,
+            1.0094
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            43.3,
+            -3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.695,
+            43.3,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -0.9958,
+            46.620000000000005,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.2141,
+            46.620000000000005,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            46.620000000000005,
+            -0.7372000000000001
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            46.620000000000005,
+            1.0094
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            46.620000000000005,
+            -3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.695,
+            46.620000000000005,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -0.9958,
+            49.94,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            1.2141,
+            49.94,
+            3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.0,
+          "first": "charcoal-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            49.94,
+            -0.7372000000000001
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "real recessed occupied pane on exposed face",
+          "origin": [
+            -3.695,
+            49.94,
+            1.0094
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.0,
+          "first": "cool-reflected-glazing",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "original typo-independent local blank rear mass",
+          "origin": [
+            0.0,
+            49.94,
+            -3.45
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "blank opposite side local bearing mass",
+          "origin": [
+            3.695,
+            49.94,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2,
+          "first": "deep-cement",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous top compression seating",
+          "origin": [
+            -1.9,
+            52.9,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "deep-cement",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "continuous top compression seating",
+          "origin": [
+            0.0,
+            52.9,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "deep-cement",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "continuous top compression seating",
+          "origin": [
+            1.9,
+            52.9,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "deep-cement",
+          "hits": 5,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
