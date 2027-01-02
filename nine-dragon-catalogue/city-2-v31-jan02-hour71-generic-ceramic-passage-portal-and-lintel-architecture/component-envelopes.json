@@ -1,0 +1,977 @@
+{
+  "scope": "Source-neutral author component local bounds and profile roles",
+  "models": {
+    "heritage-ceramic-station-wall-run": [
+      {
+        "role": "kerb",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          0.008,
+          0.008,
+          0.007
+        ],
+        "maximum": [
+          0.214,
+          0.792,
+          9.993
+        ]
+      },
+      {
+        "role": "kerb",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          0.216,
+          0.012,
+          0.007
+        ],
+        "maximum": [
+          0.292,
+          0.205,
+          9.993
+        ]
+      },
+      {
+        "role": "kerb",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          0.216,
+          0.209,
+          0.007
+        ],
+        "maximum": [
+          0.277,
+          0.682,
+          9.993
+        ]
+      },
+      {
+        "role": "kerb",
+        "material": "antique_brass",
+        "minimum": [
+          0.216,
+          0.686,
+          0.007
+        ],
+        "maximum": [
+          0.29,
+          0.725,
+          9.993
+        ]
+      },
+      {
+        "role": "kerb",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          0.216,
+          0.729,
+          0.007
+        ],
+        "maximum": [
+          0.292,
+          0.792,
+          9.993
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          0.006,
+          0.809,
+          0.007
+        ],
+        "maximum": [
+          0.214,
+          2.592,
+          9.993
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "deep_jade_glazed_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          0.012
+        ],
+        "maximum": [
+          0.289,
+          2.589,
+          2.409
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          2.412
+        ],
+        "maximum": [
+          0.292,
+          2.589,
+          2.461
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "antique_brass",
+        "minimum": [
+          0.216,
+          0.815,
+          2.465
+        ],
+        "maximum": [
+          0.288,
+          2.589,
+          2.489
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "deep_jade_glazed_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          2.512
+        ],
+        "maximum": [
+          0.289,
+          2.589,
+          4.909
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          4.912
+        ],
+        "maximum": [
+          0.292,
+          2.589,
+          4.960999999999999
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "antique_brass",
+        "minimum": [
+          0.216,
+          0.815,
+          4.965
+        ],
+        "maximum": [
+          0.288,
+          2.589,
+          4.989
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "soft_jade_weathered_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          5.012
+        ],
+        "maximum": [
+          0.289,
+          2.589,
+          7.409
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          7.412
+        ],
+        "maximum": [
+          0.292,
+          2.589,
+          7.460999999999999
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "antique_brass",
+        "minimum": [
+          0.216,
+          0.815,
+          7.465
+        ],
+        "maximum": [
+          0.288,
+          2.589,
+          7.489
+        ]
+      },
+      {
+        "role": "lower",
+        "material": "deep_jade_glazed_ceramic",
+        "minimum": [
+          0.216,
+          0.815,
+          7.512
+        ],
+        "maximum": [
+          0.289,
+          2.589,
+          9.909
+        ]
+      },
+      {
+        "role": "band",
+        "material": "dark_green_iron",
+        "minimum": [
+          0.006,
+          2.608,
+          0.007
+        ],
+        "maximum": [
+          0.205,
+          2.892,
+          9.993
+        ]
+      },
+      {
+        "role": "band",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          0.207,
+          2.61,
+          0.007
+        ],
+        "maximum": [
+          0.287,
+          2.656,
+          9.993
+        ]
+      },
+      {
+        "role": "band",
+        "material": "antique_brass",
+        "minimum": [
+          0.207,
+          2.66,
+          0.007
+        ],
+        "maximum": [
+          0.294,
+          2.692,
+          9.993
+        ]
+      },
+      {
+        "role": "band",
+        "material": "oxblood_glazed_ceramic",
+        "minimum": [
+          0.207,
+          2.696,
+          0.007
+        ],
+        "maximum": [
+          0.285,
+          2.811,
+          9.993
+        ]
+      },
+      {
+        "role": "band",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.207,
+          2.815,
+          0.007
+        ],
+        "maximum": [
+          0.288,
+          2.866,
+          9.993
+        ]
+      },
+      {
+        "role": "band",
+        "material": "antique_brass",
+        "minimum": [
+          0.207,
+          2.87,
+          0.007
+        ],
+        "maximum": [
+          0.29,
+          2.889,
+          9.993
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "warm_limestone",
+        "minimum": [
+          0.006,
+          2.908,
+          0.007
+        ],
+        "maximum": [
+          0.211,
+          4.892,
+          9.993
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "dark_green_iron",
+        "minimum": [
+          0.213,
+          2.91,
+          0.007
+        ],
+        "maximum": [
+          0.284,
+          2.965,
+          9.993
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "ivory_aged_wall_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          0.012
+        ],
+        "maximum": [
+          0.283,
+          4.888,
+          2.409
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          2.412
+        ],
+        "maximum": [
+          0.285,
+          4.888,
+          2.489
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "ochre_ivory_weathered_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          2.512
+        ],
+        "maximum": [
+          0.283,
+          4.888,
+          4.909
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          4.912
+        ],
+        "maximum": [
+          0.285,
+          4.888,
+          4.989
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "ivory_aged_wall_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          5.012
+        ],
+        "maximum": [
+          0.283,
+          4.888,
+          7.409
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          7.412
+        ],
+        "maximum": [
+          0.285,
+          4.888,
+          7.489
+        ]
+      },
+      {
+        "role": "upper",
+        "material": "ivory_aged_wall_ceramic",
+        "minimum": [
+          0.213,
+          2.969,
+          7.512
+        ],
+        "maximum": [
+          0.283,
+          4.888,
+          9.909
+        ]
+      }
+    ],
+    "monumental-mineral-transit-portal": [
+      {
+        "role": "jamb-left",
+        "material": "warm_limestone",
+        "minimum": [
+          -4.276,
+          0.018,
+          -0.162
+        ],
+        "maximum": [
+          -3.324,
+          6.167,
+          0.269
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          -4.277,
+          0.025,
+          -0.27
+        ],
+        "maximum": [
+          -3.322,
+          0.47,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          -4.264,
+          0.476,
+          -0.261
+        ],
+        "maximum": [
+          -3.337,
+          0.67,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "dark_green_iron",
+        "minimum": [
+          -4.253,
+          0.676,
+          -0.27
+        ],
+        "maximum": [
+          -3.348,
+          0.765,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          -3.437,
+          0.774,
+          -0.254
+        ],
+        "maximum": [
+          -3.342,
+          5.56,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          -4.258,
+          0.774,
+          -0.254
+        ],
+        "maximum": [
+          -4.16,
+          5.56,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          -4.145,
+          0.79,
+          -0.245
+        ],
+        "maximum": [
+          -3.453,
+          5.535,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "antique_brass",
+        "minimum": [
+          -4.143,
+          5.563,
+          -0.264
+        ],
+        "maximum": [
+          -3.455,
+          5.645,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "warm_limestone",
+        "minimum": [
+          -4.271,
+          5.649,
+          -0.269
+        ],
+        "maximum": [
+          -3.329,
+          5.976,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-left",
+        "material": "dark_green_iron",
+        "minimum": [
+          -4.265,
+          5.982,
+          -0.26
+        ],
+        "maximum": [
+          -3.338,
+          6.159,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "warm_limestone",
+        "minimum": [
+          3.324,
+          0.018,
+          -0.162
+        ],
+        "maximum": [
+          4.276,
+          6.167,
+          0.269
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "dark_weathered_mineral",
+        "minimum": [
+          3.322,
+          0.025,
+          -0.27
+        ],
+        "maximum": [
+          4.277,
+          0.47,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          3.337,
+          0.476,
+          -0.261
+        ],
+        "maximum": [
+          4.264,
+          0.67,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "dark_green_iron",
+        "minimum": [
+          3.348,
+          0.676,
+          -0.27
+        ],
+        "maximum": [
+          4.253,
+          0.765,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          3.342,
+          0.774,
+          -0.254
+        ],
+        "maximum": [
+          3.437,
+          5.56,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          4.16,
+          0.774,
+          -0.254
+        ],
+        "maximum": [
+          4.258,
+          5.56,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "petrol_aged_ceramic",
+        "minimum": [
+          3.453,
+          0.79,
+          -0.245
+        ],
+        "maximum": [
+          4.145,
+          5.535,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "antique_brass",
+        "minimum": [
+          3.455,
+          5.563,
+          -0.264
+        ],
+        "maximum": [
+          4.143,
+          5.645,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "warm_limestone",
+        "minimum": [
+          3.329,
+          5.649,
+          -0.269
+        ],
+        "maximum": [
+          4.271,
+          5.976,
+          -0.167
+        ]
+      },
+      {
+        "role": "jamb-right",
+        "material": "dark_green_iron",
+        "minimum": [
+          3.338,
+          5.982,
+          -0.26
+        ],
+        "maximum": [
+          4.265,
+          6.159,
+          -0.167
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "deep_oxide_enamel",
+        "minimum": [
+          -3.277,
+          4.423,
+          -0.154
+        ],
+        "maximum": [
+          3.277,
+          6.177,
+          0.271
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "dark_green_iron",
+        "minimum": [
+          -3.266,
+          4.435,
+          -0.265
+        ],
+        "maximum": [
+          3.266,
+          4.62,
+          -0.16
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "antique_brass",
+        "minimum": [
+          -3.259,
+          4.628,
+          -0.27
+        ],
+        "maximum": [
+          3.259,
+          4.682,
+          -0.16
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "deep_oxide_enamel",
+        "minimum": [
+          -3.257,
+          4.689,
+          -0.248
+        ],
+        "maximum": [
+          3.257,
+          5.81,
+          -0.16
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "oxblood_glazed_ceramic",
+        "minimum": [
+          -3.262,
+          5.818,
+          -0.255
+        ],
+        "maximum": [
+          3.262,
+          6.0,
+          -0.16
+        ]
+      },
+      {
+        "role": "lintel",
+        "material": "antique_brass",
+        "minimum": [
+          -3.264,
+          6.008,
+          -0.27
+        ],
+        "maximum": [
+          3.264,
+          6.175,
+          -0.16
+        ]
+      },
+      {
+        "role": "cornice",
+        "material": "dark_green_iron",
+        "minimum": [
+          -4.463,
+          6.216,
+          -0.459
+        ],
+        "maximum": [
+          4.463,
+          6.298,
+          0.266
+        ]
+      },
+      {
+        "role": "cornice",
+        "material": "aged_ochre_stone",
+        "minimum": [
+          -4.456,
+          6.302,
+          -0.467
+        ],
+        "maximum": [
+          4.456,
+          6.44,
+          0.268
+        ]
+      },
+      {
+        "role": "cornice",
+        "material": "antique_brass",
+        "minimum": [
+          -4.446,
+          6.445,
+          -0.462
+        ],
+        "maximum": [
+          4.446,
+          6.528,
+          0.267
+        ]
+      }
+    ],
+    "ribbed-heritage-station-ceiling-lintel": [
+      {
+        "role": "structural-beam",
+        "material": "warm_limestone",
+        "minimum": [
+          -3.278,
+          0.14,
+          -0.168
+        ],
+        "maximum": [
+          3.278,
+          0.328,
+          0.168
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "dark_green_iron",
+        "minimum": [
+          -3.278,
+          0.073,
+          -0.167
+        ],
+        "maximum": [
+          3.278,
+          0.134,
+          0.167
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "antique_brass",
+        "minimum": [
+          -3.271,
+          0.039,
+          -0.156
+        ],
+        "maximum": [
+          3.271,
+          0.068,
+          0.156
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          -3.253,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          -2.197,
+          0.035,
+          0.145
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          -2.163,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          -1.1069999999999998,
+          0.035,
+          0.145
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          -1.073,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          -0.016999999999999904,
+          0.035,
+          0.145
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          0.017000000000000338,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          1.0730000000000004,
+          0.035,
+          0.145
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          1.1070000000000002,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          2.1630000000000003,
+          0.035,
+          0.145
+        ]
+      },
+      {
+        "role": "structural-beam",
+        "material": "smoked_steel",
+        "minimum": [
+          2.197,
+          0.009,
+          -0.145
+        ],
+        "maximum": [
+          3.253,
+          0.035,
+          0.145
+        ]
+      }
+    ]
+  }
+}

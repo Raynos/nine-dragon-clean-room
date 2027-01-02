@@ -1,0 +1,26 @@
+[
+  {
+    "file": "heritage-ceramic-station-wall-run.glb",
+    "sha256": "909b37ed1b6af0041933a6aa32c20e6ace0873a7c664b939a7c57bbb33f61ab7",
+    "triangles": 1984,
+    "materials": 11,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "monumental-mineral-transit-portal.glb",
+    "sha256": "cf02191bcd6dc524020f7408e634e9764a05bd4ac83a7e7beb887fdb2d351649",
+    "triangles": 1856,
+    "materials": 8,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "ribbed-heritage-station-ceiling-lintel.glb",
+    "sha256": "0e1c9e9361474523f554efa0831054701080d79d9ecfcab98608f1cfcf7f071f",
+    "triangles": 576,
+    "materials": 4,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

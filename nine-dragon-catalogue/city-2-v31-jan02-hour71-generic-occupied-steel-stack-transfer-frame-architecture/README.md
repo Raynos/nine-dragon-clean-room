@@ -1,0 +1,3 @@
+# Three deep stacked occupied steel modules and transfer frames
+
+One independent original 3D occupied steel architecture. Three contiguous stacked module tiers (nine structural levels), actual deep four-sided room shell, true apertures with deeply recessed glazing, full bearing decks, continuous external steel columns, tested exterior brace endpoints and transfer girders, and actual supported low roof service caps. Embedded weathered PBR surfaces. Generic art asset only: no copied original game source mesh or address, source fit, placement, collision, gameplay or structural engineering certification. See QA.json for independent actual binary local geometry and bearing checks.

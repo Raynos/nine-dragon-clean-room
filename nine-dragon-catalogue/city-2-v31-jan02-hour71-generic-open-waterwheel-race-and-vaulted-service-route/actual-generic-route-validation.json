@@ -1,0 +1,13 @@
+{
+  "scope": "Actual emitted generic model triangle-ray local floor and clearance; no source fit, physical engineering/collision or installation.",
+  "models": {
+    "paired-open-water-wheel-race-and-axial-bearing-service-walk.glb": {
+      "actualServicedSideWalkFloorAndClearanceRays": 279,
+      "nominalLocalWalkHeadroomM": 1.93
+    },
+    "closed-layered-underground-race-vault-and-dual-side-walks.glb": {
+      "actualDualSideWalkFloorClearanceRays": 378,
+      "nominalLocalWalkHeadroomM": 2.08
+    }
+  }
+}

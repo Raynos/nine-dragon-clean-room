@@ -1,0 +1,68 @@
+{
+  "scope": "Three distinct source-neutral historical urban corridor architectural model families, opaque closed components. No source identifiers, original windows, lamps, signs, placement table or collision.",
+  "models": [
+    {
+      "file": "heritage-ceramic-station-wall-run.glb",
+      "sha256": "909b37ed1b6af0041933a6aa32c20e6ace0873a7c664b939a7c57bbb33f61ab7",
+      "triangles": 1984,
+      "materials": 11,
+      "localBounds": [
+        [
+          0.006000000052154064,
+          0.00800000037997961,
+          0.007000000216066837
+        ],
+        [
+          0.2939999997615814,
+          4.892000198364258,
+          9.993000030517578
+        ]
+      ],
+      "bytes": 466984,
+      "designFamily": "heritage-ceramic-station-wall-run",
+      "closedDisjointComponents": 31
+    },
+    {
+      "file": "monumental-mineral-transit-portal.glb",
+      "sha256": "cf02191bcd6dc524020f7408e634e9764a05bd4ac83a7e7beb887fdb2d351649",
+      "triangles": 1856,
+      "materials": 8,
+      "localBounds": [
+        [
+          -4.4629998207092285,
+          0.017999999225139618,
+          -0.46700000762939453
+        ],
+        [
+          4.4629998207092285,
+          6.5279998779296875,
+          0.2709999978542328
+        ]
+      ],
+      "bytes": 388816,
+      "designFamily": "monumental-mineral-transit-portal",
+      "closedDisjointComponents": 29
+    },
+    {
+      "file": "ribbed-heritage-station-ceiling-lintel.glb",
+      "sha256": "0e1c9e9361474523f554efa0831054701080d79d9ecfcab98608f1cfcf7f071f",
+      "triangles": 576,
+      "materials": 4,
+      "localBounds": [
+        [
+          -3.2780001163482666,
+          0.008999999612569809,
+          -0.1679999977350235
+        ],
+        [
+          3.2780001163482666,
+          0.328000009059906,
+          0.1679999977350235
+        ]
+      ],
+      "bytes": 181164,
+      "designFamily": "ribbed-heritage-station-ceiling-lintel",
+      "closedDisjointComponents": 9
+    }
+  ]
+}

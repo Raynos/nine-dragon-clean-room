@@ -1,0 +1,544 @@
+[
+  {
+    "file": "heritage-ceramic-station-wall-run.glb",
+    "sha256": "909b37ed1b6af0041933a6aa32c20e6ace0873a7c664b939a7c57bbb33f61ab7",
+    "triangles": 1984,
+    "materials": [
+      {
+        "name": "dark_weathered_mineral",
+        "triangles": 256,
+        "minTriangleAreaM2": 2.3763972421875224e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_ochre_stone",
+        "triangles": 128,
+        "minTriangleAreaM2": 2.9338789317989722e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "antique_brass",
+        "triangles": 384,
+        "minTriangleAreaM2": 4.6927088988013566e-06,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_jade_glazed_ceramic",
+        "triangles": 192,
+        "minTriangleAreaM2": 2.3763963326928206e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "petrol_aged_ceramic",
+        "triangles": 448,
+        "minTriangleAreaM2": 1.0561940143816173e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "soft_jade_weathered_ceramic",
+        "triangles": 64,
+        "minTriangleAreaM2": 2.3763963326928206e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_green_iron",
+        "triangles": 128,
+        "minTriangleAreaM2": 2.3764112484059297e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "oxblood_glazed_ceramic",
+        "triangles": 64,
+        "minTriangleAreaM2": 4.958254430675879e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_limestone",
+        "triangles": 64,
+        "minTriangleAreaM2": 2.3764112484059297e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "ivory_aged_wall_ceramic",
+        "triangles": 192,
+        "minTriangleAreaM2": 1.8776043361867778e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "ochre_ivory_weathered_ceramic",
+        "triangles": 64,
+        "minTriangleAreaM2": 1.8776043361867778e-05,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ab0ba62a7f7d09458815402d45188a29b8b4f34b6adf0d37f3849db19228905d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "8f6e0f036ad74bf33f7625c73bc338f59ce711549a6d2f6904c3cb5628d70fad",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "8c90bd78dfe022cde7e079eff6d2e8533427e233423b8a91b49546e7fe9fb9dc",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "f004bb6c70952a46ada0b3624ad60edfc95ef1135254b6d9f0a8486a4176a2a8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "0e8779dc3628b036402fd0d0e100e3d6df0950189b7227bdf7a00556dcd7a996",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "0030d598a47ebda37bbb802fbfab6ad12cbd2c159577ce5b203d398bb91f9ac2",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "c1bff52daa165f0ec748b538a31a2c859517315f384aad28efa1016c03471ab4",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "bf278988238f45fe131ace08e8ffdd960d1f4efc676e88299b0856baf1d586fd",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "dc7a3e4d4b9b36188ac3aa1a34665c84a4ba11c9c32d14059218fe76de703ac4",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b2c52357b791287b56e9b137b6411ee71be960ae2c4b63e2a67bdc2fc5addedf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "82a8d1f0f3be233996d42d2b31db8f245fb93034f4a4737227183335c2e7098b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9e3dc753e7b9540b70c2dd235af3c7b01c1a75f4fc12cb2ec092d9470adba982",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ae0bba94eba969bfff801e49272338013f4d5a3386296341e5b15bc0c6086f2a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "76a52a4b479338c755660928de1f13534b2adb4bbccd1edaa3670298e5f069a4",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "eaf3372013708c6235c4776be3cbe868cfb15c82083e35219335eeae2b74e586",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "08608855b461cd3dc4dc725ad1f94b66de86970a750a9642213831afb334cfd7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "4be97ba5b96bc5073b351e6800203747a86512b7ef6feb3dc8dcfba47e201bed",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "monumental-mineral-transit-portal.glb",
+    "sha256": "cf02191bcd6dc524020f7408e634e9764a05bd4ac83a7e7beb887fdb2d351649",
+    "triangles": 1856,
+    "materials": [
+      {
+        "name": "warm_limestone",
+        "triangles": 256,
+        "minTriangleAreaM2": 0.00011735558655345812,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_weathered_mineral",
+        "triangles": 128,
+        "minTriangleAreaM2": 0.00015064697072375566,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_ochre_stone",
+        "triangles": 448,
+        "minTriangleAreaM2": 4.958283534506336e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_green_iron",
+        "triangles": 384,
+        "minTriangleAreaM2": 4.224751683068462e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "petrol_aged_ceramic",
+        "triangles": 128,
+        "minTriangleAreaM2": 4.958264617016539e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "antique_brass",
+        "triangles": 320,
+        "minTriangleAreaM2": 3.549892426235601e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_oxide_enamel",
+        "triangles": 128,
+        "minTriangleAreaM2": 7.510730210924521e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "oxblood_glazed_ceramic",
+        "triangles": 64,
+        "minTriangleAreaM2": 4.958274803357199e-05,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ae0bba94eba969bfff801e49272338013f4d5a3386296341e5b15bc0c6086f2a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ab0ba62a7f7d09458815402d45188a29b8b4f34b6adf0d37f3849db19228905d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "8f6e0f036ad74bf33f7625c73bc338f59ce711549a6d2f6904c3cb5628d70fad",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b2c52357b791287b56e9b137b6411ee71be960ae2c4b63e2a67bdc2fc5addedf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "0030d598a47ebda37bbb802fbfab6ad12cbd2c159577ce5b203d398bb91f9ac2",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "c1bff52daa165f0ec748b538a31a2c859517315f384aad28efa1016c03471ab4",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "8c90bd78dfe022cde7e079eff6d2e8533427e233423b8a91b49546e7fe9fb9dc",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "641a84cdd8cde42e0c1733e471f5da7dac234bb45d07fa47a622a76eb7eb8dd8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9442d1c66c7815ac5a05df884494c3be478a2a8d4ea2f31375b8c4d682277ecf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "82a8d1f0f3be233996d42d2b31db8f245fb93034f4a4737227183335c2e7098b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9e3dc753e7b9540b70c2dd235af3c7b01c1a75f4fc12cb2ec092d9470adba982",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "ribbed-heritage-station-ceiling-lintel.glb",
+    "sha256": "0e1c9e9361474523f554efa0831054701080d79d9ecfcab98608f1cfcf7f071f",
+    "triangles": 576,
+    "materials": [
+      {
+        "name": "warm_limestone",
+        "triangles": 64,
+        "minTriangleAreaM2": 2.3764003344695084e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "dark_green_iron",
+        "triangles": 64,
+        "minTriangleAreaM2": 2.9339358661673032e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "antique_brass",
+        "triangles": 64,
+        "minTriangleAreaM2": 1.1941756383748725e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "smoked_steel",
+        "triangles": 384,
+        "minTriangleAreaM2": 9.598730684956536e-06,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ae0bba94eba969bfff801e49272338013f4d5a3386296341e5b15bc0c6086f2a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "b2c52357b791287b56e9b137b6411ee71be960ae2c4b63e2a67bdc2fc5addedf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "8c90bd78dfe022cde7e079eff6d2e8533427e233423b8a91b49546e7fe9fb9dc",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "689333ef63070a2642bc19e6f71183766dba0708c66650624cfcdcb28040043f",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

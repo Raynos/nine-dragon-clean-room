@@ -1,0 +1,117 @@
+{
+  "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "paired-open-water-wheel-race-and-axial-bearing-service-walk.glb",
+      "sha256": "95516ada3587aef692907e12ded607eaba7707a659ec8ce8b19d6bbd767ab9a7",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 100483,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 15351,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 93313,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 80654,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 104230,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "closed-layered-underground-race-vault-and-dual-side-walks.glb",
+      "sha256": "3595bd1f025de8dc0ae0a46926b4fd333f76d73a44bbea1dffda9e59e903c5e2",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 135338,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 20679,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 140924,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 83454,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 128379,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

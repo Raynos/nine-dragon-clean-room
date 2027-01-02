@@ -1,0 +1,23 @@
+[
+  {
+    "file": "heritage-ceramic-station-wall-run.glb",
+    "sha256": "909b37ed1b6af0041933a6aa32c20e6ace0873a7c664b939a7c57bbb33f61ab7",
+    "sameFacingPlaneCandidatePairs": 1279,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "monumental-mineral-transit-portal.glb",
+    "sha256": "cf02191bcd6dc524020f7408e634e9764a05bd4ac83a7e7beb887fdb2d351649",
+    "sameFacingPlaneCandidatePairs": 1178,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "ribbed-heritage-station-ceiling-lintel.glb",
+    "sha256": "0e1c9e9361474523f554efa0831054701080d79d9ecfcab98608f1cfcf7f071f",
+    "sameFacingPlaneCandidatePairs": 372,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "scope": "Only one independent approved source-neutral structural design. Actual decoded binary local closed geometry, aperture and bearing evidence. No copied original source geometry or addresses, source fit, placement, collision, gameplay or structural certification.",
+  "canonicalStructuralModelDesigns": 1,
+  "model": {
+    "file": "01-three-deep-stacked-steel-occupied-modules-and-transfer-frames.glb",
+    "sha256": "b6760f88c5de968b89bcc65ec60c445a33888f8d1adc0f2f1bee8cd97a29434a",
+    "bytes": 2943616,
+    "actualTriangleCount": 20988,
+    "geometryNormalizedByTranslationSHA256": "784129bf0c4edc22f4e64e8b731b69017fea100f5622ca5d1294f3f7f0b6e698",
+    "actualClosedPositiveVolumeComponents": 1749,
+    "nonmanifoldComponentEdges": 0,
+    "invalidNormals": 0,
+    "maxUnitNormalError": 2.257615938638935e-08,
+    "localApertureGuards": 152,
+    "guardViolations": [],
+    "localBoundsXYZ": [
+      [
+        -5.224999904632568,
+        -11.050000190734863,
+        0.0
+      ],
+      [
+        5.224999904632568,
+        11.050000190734863,
+        34.20000076293945
+      ]
+    ],
+    "status": "PASS"
+  },
+  "localBearingProof": {
+    "status": "PASS",
+    "actualFullDepthOccupiedFloorDecks": 9,
+    "actualFoundationContactColumns": 4,
+    "actualAttachedExteriorBraceEndpoints": 24,
+    "actualTransferBeamsTouchAtLeastTwoCornerColumns": 24,
+    "actualRoofCapSupportPosts": 12
+  }
+}
