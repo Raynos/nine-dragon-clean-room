@@ -1,0 +1,107 @@
+{
+  "scope": "Actual complete exported generic GLB local perspective views, near plane clipping and approximate studio lighting only. No source placement, gameplay or native renderer.",
+  "views": [
+    {
+      "file": "long-recessed-flood-refuge-overflow-gallery-with-alternating-raised-niches.glb",
+      "sha256": "7b765d921e0e2f45096165ad12baea76feef9a71a2f4ef5b56ac331565803f7c",
+      "view": "ENTERING THE LONG OVERFLOW",
+      "eye": [
+        0,
+        1.85,
+        0.8
+      ],
+      "aim": [
+        0.1,
+        1.7,
+        17.5
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 541386
+    },
+    {
+      "file": "long-recessed-flood-refuge-overflow-gallery-with-alternating-raised-niches.glb",
+      "sha256": "7b765d921e0e2f45096165ad12baea76feef9a71a2f4ef5b56ac331565803f7c",
+      "view": "ACTUAL REFUGE RECESS / SIDE OPENING",
+      "eye": [
+        -3.2,
+        2.12,
+        7.0
+      ],
+      "aim": [
+        1.8,
+        1.61,
+        12.8
+      ],
+      "fov": 90,
+      "actualVisiblePixels": 545556
+    },
+    {
+      "file": "broad-immobile-pressure-hall-with-four-raised-refuges-and-side-pump-banks.glb",
+      "sha256": "10a4b65ea83618a8da4eb5295d4ae51ca24d30fafc0cfbd82ceeef3445f51607",
+      "view": "OPERATING HALL / FOUR REFUGES",
+      "eye": [
+        0,
+        2.07,
+        17.2
+      ],
+      "aim": [
+        0,
+        2.28,
+        0.6
+      ],
+      "fov": 82,
+      "actualVisiblePixels": 544857
+    },
+    {
+      "file": "broad-immobile-pressure-hall-with-four-raised-refuges-and-side-pump-banks.glb",
+      "sha256": "10a4b65ea83618a8da4eb5295d4ae51ca24d30fafc0cfbd82ceeef3445f51607",
+      "view": "ACTUAL SIDE PUMP AND WHEEL APPROACH",
+      "eye": [
+        -5.6,
+        2.05,
+        9.4
+      ],
+      "aim": [
+        0.0,
+        2.28,
+        0.6
+      ],
+      "fov": 79,
+      "actualVisiblePixels": 545600
+    },
+    {
+      "file": "enclosed-long-descending-mineral-stair-with-sloped-roof-and-continuous-rails.glb",
+      "sha256": "a6ca6e88303fae114a47baf80d3dc92ead0fe89cdee976ff864fe9e6332b861e",
+      "view": "UPPER DESCENDING STAIR",
+      "eye": [
+        0,
+        8.44,
+        -0.98
+      ],
+      "aim": [
+        0,
+        4.9,
+        4.8
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 542246
+    },
+    {
+      "file": "enclosed-long-descending-mineral-stair-with-sloped-roof-and-continuous-rails.glb",
+      "sha256": "a6ca6e88303fae114a47baf80d3dc92ead0fe89cdee976ff864fe9e6332b861e",
+      "view": "LOWER STAIR LOOKING TO HEAD",
+      "eye": [
+        0,
+        1.65,
+        9.26
+      ],
+      "aim": [
+        0,
+        5.4,
+        2.6
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 543102
+    }
+  ]
+}

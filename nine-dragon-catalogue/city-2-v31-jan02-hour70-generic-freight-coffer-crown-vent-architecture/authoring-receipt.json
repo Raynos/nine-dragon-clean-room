@@ -1,0 +1,159 @@
+[
+  {
+    "file": "monumental-riveted-theatre-scenery-freight-portal-and-fixed-overhead-load-beam.glb",
+    "sha256": "e424a517f26952110a3a78804988a1014f978a3a93227f7fa98df0cbd8de773f",
+    "components": 120,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3360,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -3.725,
+        0.0,
+        -0.605
+      ],
+      [
+        3.725,
+        10.145,
+        4.1
+      ]
+    ],
+    "bytes": 589368,
+    "roles": {
+      "deep full stone lower sill": 1,
+      "massive doubled painted channel jamb": 2,
+      "front channel cover flange": 2,
+      "warm metal corner relief": 2,
+      "riveted outer flange cap": 24,
+      "deep lower stone jamb foot": 2,
+      "wide closed header over gate": 1,
+      "double header golden raised rail": 1,
+      "full rear structural closure above door": 1,
+      "whole individual non-opening rear door slab": 2,
+      "weathered red individual door plank": 10,
+      "vertical oxide plank protective seam": 10,
+      "heavy transverse secured door strap": 8,
+      "door strap brass rivet": 40,
+      "armoured monumental door central pull": 2,
+      "deep fixed top load-member backplate": 1,
+      "overhead steel projecting central member": 1,
+      "central steel flange": 2,
+      "attached fixed angled beam bearing knee": 2,
+      "closed fixed sheave carrier": 1,
+      "fixed hanging cable visual": 1,
+      "stylized fixed suspended hook": 4
+    }
+  },
+  {
+    "file": "wide-coffered-timber-service-ceiling-bay-with-integrated-conduit-and-hanging-lamp-carriers.glb",
+    "sha256": "6fb2d16c2193cab374a5d734cb382de52a122a9bf8bd5f8ac33b6fd8bac678c4",
+    "components": 175,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5116,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -3.18,
+        1.995,
+        -8.75
+      ],
+      [
+        3.18,
+        3.4899999999999998,
+        8.75
+      ]
+    ],
+    "bytes": 647780,
+    "roles": {
+      "continuous non-porous dark overhead floor backing": 1,
+      "individually weathered broad ceiling timber boards": 70,
+      "heavy transverse deep steel beam web": 2,
+      "full transverse steel girder flange": 4,
+      "vertical beam gusset plate": 26,
+      "downward restrained plate fastener": 26,
+      "long under-board hardwood rib": 4,
+      "narrow underside metal rib cap": 4,
+      "long roof service conduit": 3,
+      "metal conduit suspension stem": 12,
+      "long open ladder cable tray side": 2,
+      "individual cable tray cross rung": 13,
+      "static heavy pendant hanger": 2,
+      "cylindrical lamp upper body": 2,
+      "broader rim of down-facing lamp": 2,
+      "fixed opaque warm lens inside shade": 2
+    }
+  },
+  {
+    "file": "broad-stepped-radial-weather-crown-with-painted-sheet-sector-panels-and-service-antenna-plinth.glb",
+    "sha256": "216c2f4c96a56d4a8b461bebc1ad8b3e75f86013cc2150a07ed4c831888f95c4",
+    "components": 393,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5116,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -10.6,
+        0.0,
+        -10.6
+      ],
+      [
+        10.6,
+        8.59,
+        10.6
+      ]
+    ],
+    "bytes": 642716,
+    "roles": {
+      "complete continuous closed underlying roof membrane": 1,
+      "continuous weather crown outer fascia": 32,
+      "upper broad bronze seam cap": 32,
+      "actual sloped weather sheet roof panel": 160,
+      "radial folded roof standing seam": 160,
+      "independent closed central upper cap": 1,
+      "weather crown static aerial base": 1,
+      "fixed service aerial stem": 1,
+      "fixed aerial lightweight support": 4,
+      "closed aerial weather cap": 1
+    }
+  },
+  {
+    "file": "complete-twin-louvred-static-industrial-vent-house-with-open-annular-fan-face-and-deep-service-shell.glb",
+    "sha256": "0bb4d1a0a419efc1693242b379e0f13c476422df868de5c2384db04951eb639b",
+    "components": 168,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2800,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -2.17,
+        0.0,
+        -1.595
+      ],
+      [
+        2.17,
+        3.01,
+        1.676
+      ]
+    ],
+    "bytes": 502468,
+    "roles": {
+      "closed casting base plinth": 1,
+      "closed rear weather sheet wall": 1,
+      "side lower opaque metal plinth": 2,
+      "side upper solid weatherbelt": 2,
+      "side aperture vertical solid casing": 4,
+      "side exposed louvre jamb": 4,
+      "real angled side metal louvre blade": 20,
+      "little riveted blade keeper": 20,
+      "solid front fan casing side jamb": 2,
+      "closed annular front weather sheet sectors": 32,
+      "wide rolled circular fan seating rim": 32,
+      "thin exposed warm seam around fan": 32,
+      "static central fan boss": 1,
+      "static curved fan metal blade": 5,
+      "stationary front radial-opening guard": 7,
+      "wide roof service weather plate": 1,
+      "roof corner cap": 2
+    }
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "broad-stepped-radial-weather-crown-with-painted-sheet-sector-panels-and-service-antenna-plinth.glb",
+      "actualSHA256": "216c2f4c96a56d4a8b461bebc1ad8b3e75f86013cc2150a07ed4c831888f95c4",
+      "exactCandidatePairChecks": 3820,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "complete-twin-louvred-static-industrial-vent-house-with-open-annular-fan-face-and-deep-service-shell.glb",
+      "actualSHA256": "0bb4d1a0a419efc1693242b379e0f13c476422df868de5c2384db04951eb639b",
+      "exactCandidatePairChecks": 752,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "monumental-riveted-theatre-scenery-freight-portal-and-fixed-overhead-load-beam.glb",
+      "actualSHA256": "e424a517f26952110a3a78804988a1014f978a3a93227f7fa98df0cbd8de773f",
+      "exactCandidatePairChecks": 606,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "wide-coffered-timber-service-ceiling-bay-with-integrated-conduit-and-hanging-lamp-carriers.glb",
+      "actualSHA256": "6fb2d16c2193cab374a5d734cb382de52a122a9bf8bd5f8ac33b6fd8bac678c4",
+      "exactCandidatePairChecks": 1014,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

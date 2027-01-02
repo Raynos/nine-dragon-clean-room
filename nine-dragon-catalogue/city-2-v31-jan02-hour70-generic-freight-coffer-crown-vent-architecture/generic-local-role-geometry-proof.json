@@ -1,0 +1,4149 @@
+{
+  "scope": "Independent rays against actual exported GLB: local static closed portal and actual route/ceiling/fan vent openings. No source placement or game collision certification.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "monumental-riveted-theatre-scenery-freight-portal-and-fixed-overhead-load-beam.glb",
+      "sha256": "e424a517f26952110a3a78804988a1014f978a3a93227f7fa98df0cbd8de773f",
+      "checks": [
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -2.55,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -2.55,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -2.55,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.99,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.99,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.99,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.45,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.45,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -1.45,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.9,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.9,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.9,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.4,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.4,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            -0.4,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.4,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.4,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.4,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.9,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.9,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            0.9,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.45,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.45,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.45,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.99,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.99,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            1.99,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            2.55,
+            2.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            2.55,
+            4.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine closed scenic door leaf",
+          "origin": [
+            2.55,
+            6.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "red-lacquer-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            -3.3,
+            1.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            -3.3,
+            5.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            -3.3,
+            8.4,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            3.3,
+            1.8,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            3.3,
+            5.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "deep side jamb real material",
+          "origin": [
+            3.3,
+            8.4,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.5,
+          "first": "warm-brass",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "old-forest-enamel",
+            "warm-brass"
+          ],
+          "pass": true
+        },
+        {
+          "case": "physical suspended/load member caps",
+          "origin": [
+            0.0,
+            11.0,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "physical suspended/load member caps",
+          "origin": [
+            0.0,
+            11.0,
+            2.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "physical suspended/load member caps",
+          "origin": [
+            0.0,
+            11.0,
+            3.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.8,
+          "first": "blackened-steel",
+          "hits": 6,
+          "materials": [
+            "blackened-steel",
+            "red-lacquer-steel"
+          ],
+          "pass": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "wide-coffered-timber-service-ceiling-bay-with-integrated-conduit-and-hanging-lamp-carriers.glb",
+      "sha256": "6fb2d16c2193cab374a5d734cb382de52a122a9bf8bd5f8ac33b6fd8bac678c4",
+      "checks": [
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -2.35,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -2.35,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -2.35,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -2.35,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -2.35,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -1.84,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -1.84,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -1.84,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -1.84,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -1.84,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -0.31,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -0.31,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -0.31,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -0.31,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            -0.31,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            0.5,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            0.5,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            0.5,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            0.5,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            0.5,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            1.7,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            1.7,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            1.7,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            1.7,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            1.7,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            2.4,
+            4.0,
+            -8.12
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            2.4,
+            4.0,
+            -4.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            2.4,
+            4.0,
+            -0.86
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            2.4,
+            4.0,
+            2.7
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "aged-panel-wood",
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous full ceiling shell from above",
+          "origin": [
+            2.4,
+            4.0,
+            7.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.5,
+          "first": "blackened-steel",
+          "hits": 4,
+          "materials": [
+            "blackened-steel",
+            "warm-oiled-oak"
+          ],
+          "pass": true
+        },
+        {
+          "case": "visible fixed real pendant trim",
+          "origin": [
+            -1.2,
+            1.7,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "warm-glazed-lens",
+          "hits": 14,
+          "materials": [
+            "dark-bronze",
+            "old-forest-enamel",
+            "warm-glazed-lens",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "visible fixed real pendant trim",
+          "origin": [
+            1.2,
+            1.7,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "warm-glazed-lens",
+          "hits": 14,
+          "materials": [
+            "dark-bronze",
+            "old-forest-enamel",
+            "warm-glazed-lens",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            -2.0,
+            0.5,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            -2.0,
+            0.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            -2.0,
+            0.5,
+            7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            0.0,
+            0.5,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            0.0,
+            0.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            0.0,
+            0.5,
+            7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            2.0,
+            0.5,
+            -7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            2.0,
+            0.5,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "clear service aisle beneath fixed shell",
+          "origin": [
+            2.0,
+            0.5,
+            7.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "broad-stepped-radial-weather-crown-with-painted-sheet-sector-panels-and-service-antenna-plinth.glb",
+      "sha256": "216c2f4c96a56d4a8b461bebc1ad8b3e75f86013cc2150a07ed4c831888f95c4",
+      "checks": [
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.3997262312345913,
+            10.0,
+            0.014796623364472322
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-bronze",
+          "hits": 7,
+          "materials": [
+            "dark-bronze",
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.363636461028983,
+            10.0,
+            0.16663890365192924
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.2721863360044398,
+            10.0,
+            0.2931119214438031
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.13929830869850074,
+            10.0,
+            0.3749613062620425
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.014796623364472267,
+            10.0,
+            0.3997262312345913
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-bronze",
+          "hits": 7,
+          "materials": [
+            "dark-bronze",
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.16663890365192918,
+            10.0,
+            0.363636461028983
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.2931119214438031,
+            10.0,
+            0.2721863360044398
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.3749613062620425,
+            10.0,
+            0.13929830869850077
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.39972623123459133,
+            10.0,
+            -0.014796623364472242
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-bronze",
+          "hits": 7,
+          "materials": [
+            "dark-bronze",
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.36363646102898306,
+            10.0,
+            -0.16663890365192915
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.2721863360044398,
+            10.0,
+            -0.2931119214438031
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.13929830869850096,
+            10.0,
+            -0.3749613062620424
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.014796623364472218,
+            10.0,
+            -0.39972623123459133
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-bronze",
+          "hits": 7,
+          "materials": [
+            "dark-bronze",
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.1666389036519293,
+            10.0,
+            -0.36363646102898295
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.2931119214438031,
+            10.0,
+            -0.27218633600443987
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.3749613062620424,
+            10.0,
+            -0.139298308698501
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            2.2484600506945758,
+            10.0,
+            0.08323100642515681
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            2.0454550932880293,
+            10.0,
+            0.9373438330421018
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            1.5310481400249738,
+            10.0,
+            1.6487545581213925
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.7835529864290666,
+            10.0,
+            2.109157347723989
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.0832310064251565,
+            10.0,
+            2.2484600506945758
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.9373438330421016,
+            10.0,
+            2.0454550932880293
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -1.6487545581213923,
+            10.0,
+            1.531048140024974
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -2.109157347723989,
+            10.0,
+            0.7835529864290667
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -2.248460050694576,
+            10.0,
+            -0.08323100642515636
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -2.0454550932880293,
+            10.0,
+            -0.9373438330421014
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -1.531048140024974,
+            10.0,
+            -1.6487545581213923
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.7835529864290678,
+            10.0,
+            -2.1091573477239884
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.08323100642515621,
+            10.0,
+            -2.248460050694576
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.9373438330421022,
+            10.0,
+            -2.045455093288029
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            1.6487545581213923,
+            10.0,
+            -1.5310481400249742
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            2.1091573477239884,
+            10.0,
+            -0.783552986429068
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            4.696783217006447,
+            10.0,
+            0.1738603245325498
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            4.27272841709055,
+            10.0,
+            1.9580071179101683
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            3.1981894480521675,
+            10.0,
+            3.4440650769646868
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            1.6367551272073837,
+            10.0,
+            4.405795348578999
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.17386032453254913,
+            10.0,
+            4.696783217006447
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -1.958007117910168,
+            10.0,
+            4.27272841709055
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -3.4440650769646863,
+            10.0,
+            3.198189448052168
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -4.405795348578999,
+            10.0,
+            1.636755127207384
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -4.696783217006448,
+            10.0,
+            -0.17386032453254885
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -4.27272841709055,
+            10.0,
+            -1.9580071179101677
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -3.198189448052168,
+            10.0,
+            -3.4440650769646863
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -1.6367551272073861,
+            10.0,
+            -4.405795348578998
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.17386032453254854,
+            10.0,
+            -4.696783217006448
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            1.9580071179101692,
+            10.0,
+            -4.2727284170905495
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            3.4440650769646863,
+            10.0,
+            -3.1981894480521684
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            4.405795348578998,
+            10.0,
+            -1.6367551272073866
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            7.095140604413995,
+            10.0,
+            0.2626400647193837
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            6.454547183264447,
+            10.0,
+            2.9578405398217433
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            4.831307464078805,
+            10.0,
+            5.202736605627505
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            2.472544979398388,
+            10.0,
+            6.655563186151253
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.2626400647193827,
+            10.0,
+            7.095140604413995
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -2.9578405398217424,
+            10.0,
+            6.454547183264447
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -5.202736605627504,
+            10.0,
+            4.831307464078806
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -6.655563186151253,
+            10.0,
+            2.4725449793983882
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -7.095140604413996,
+            10.0,
+            -0.2626400647193823
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -6.454547183264448,
+            10.0,
+            -2.9578405398217424
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -4.831307464078806,
+            10.0,
+            -5.202736605627504
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -2.472544979398392,
+            10.0,
+            -6.655563186151252
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.26264006471938184,
+            10.0,
+            -7.095140604413996
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            2.9578405398217447,
+            10.0,
+            -6.454547183264447
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            5.202736605627504,
+            10.0,
+            -4.831307464078807
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            6.655563186151252,
+            10.0,
+            -2.4725449793983922
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            9.393566434012895,
+            10.0,
+            0.3477206490650996
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            8.5454568341811,
+            10.0,
+            3.9160142358203367
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            6.396378896104335,
+            10.0,
+            6.8881301539293736
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            3.2735102544147674,
+            10.0,
+            8.811590697157998
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.34772064906509825,
+            10.0,
+            9.393566434012895
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -3.916014235820336,
+            10.0,
+            8.5454568341811
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -6.888130153929373,
+            10.0,
+            6.396378896104336
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -8.811590697157998,
+            10.0,
+            3.273510254414768
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -9.393566434012897,
+            10.0,
+            -0.3477206490650977
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -8.5454568341811,
+            10.0,
+            -3.9160142358203354
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -6.396378896104336,
+            10.0,
+            -6.888130153929373
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -3.2735102544147723,
+            10.0,
+            -8.811590697157996
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.3477206490650971,
+            10.0,
+            -9.393566434012897
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            3.9160142358203385,
+            10.0,
+            -8.545456834181099
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            6.888130153929373,
+            10.0,
+            -6.396378896104337
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "dark-weathered-roof",
+          "hits": 3,
+          "materials": [
+            "dark-weathered-roof",
+            "dark-zinc"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            8.811590697157996,
+            10.0,
+            -3.273510254414773
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "sage-zinc-sheet",
+          "hits": 3,
+          "materials": [
+            "dark-zinc",
+            "sage-zinc-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            10.193018896482076,
+            10.0,
+            0.3773138957940442
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            9.272729756239064,
+            10.0,
+            4.2492920431241945
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            6.940751568113214,
+            10.0,
+            7.474353996816979
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            3.5521068718117683,
+            10.0,
+            9.561513309682082
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -0.3773138957940428,
+            10.0,
+            10.193018896482076
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -4.249292043124194,
+            10.0,
+            9.272729756239064
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -7.474353996816978,
+            10.0,
+            6.940751568113215
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -9.561513309682082,
+            10.0,
+            3.5521068718117688
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -10.193018896482078,
+            10.0,
+            -0.3773138957940421
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -9.272729756239066,
+            10.0,
+            -4.249292043124193
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -6.940751568113215,
+            10.0,
+            -7.474353996816978
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            -3.552106871811774,
+            10.0,
+            -9.561513309682079
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            0.3773138957940415,
+            10.0,
+            -10.193018896482078
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            4.249292043124196,
+            10.0,
+            -9.272729756239064
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            7.474353996816978,
+            10.0,
+            -6.940751568113216
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        },
+        {
+          "case": "continuous layered weather roof and protected fascia",
+          "origin": [
+            9.561513309682079,
+            10.0,
+            -3.5521068718117745
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 10.0,
+          "first": "warm-sheet-copper",
+          "hits": 5,
+          "materials": [
+            "dark-zinc",
+            "edge-protected-copper",
+            "warm-sheet-copper"
+          ],
+          "pass": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "complete-twin-louvred-static-industrial-vent-house-with-open-annular-fan-face-and-deep-service-shell.glb",
+      "sha256": "0bb4d1a0a419efc1693242b379e0f13c476422df868de5c2384db04951eb639b",
+      "checks": [
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.7742525964945809,
+            1.6969487713280984,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.5920480318463203,
+            2.0630479213101784,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.25120467518440265,
+            2.2889968031744186,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.15694877132809829,
+            2.314252596494581,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.5230479213101783,
+            2.1320480318463204,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.7489968031744186,
+            1.7912046751844026,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.7742525964945809,
+            1.3830512286719017,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.5920480318463204,
+            1.0169520786898216,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            -0.25120467518440276,
+            0.7910031968255815,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.15694877132809837,
+            0.7657474035054191,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.5230479213101781,
+            0.9479519681536794,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "genuine recessed open fan throat through outer ring",
+          "origin": [
+            0.7489968031744185,
+            1.2887953248155972,
+            1.85
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.21,
+          "first": "blackened-steel",
+          "hits": 1,
+          "materials": [
+            "blackened-steel"
+          ],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            -2.3,
+            0.9189999999999999,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            -2.3,
+            1.2770000000000001,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            -2.3,
+            1.6350000000000002,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            -2.3,
+            1.9929999999999999,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            2.3,
+            0.9189999999999999,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            2.3,
+            1.2770000000000001,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            2.3,
+            1.6350000000000002,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "actual open void between separate side louvers",
+          "origin": [
+            2.3,
+            1.9929999999999999,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "length": 0.45,
+          "first": null,
+          "hits": 0,
+          "materials": [],
+          "pass": true
+        },
+        {
+          "case": "physical front opaque side casing",
+          "origin": [
+            -1.6,
+            1.9,
+            2.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.8,
+          "first": "cool-steel-sheet",
+          "hits": 2,
+          "materials": [
+            "cool-steel-sheet"
+          ],
+          "pass": true
+        },
+        {
+          "case": "physical front opaque side casing",
+          "origin": [
+            1.6,
+            1.9,
+            2.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.8,
+          "first": "cool-steel-sheet",
+          "hits": 2,
+          "materials": [
+            "cool-steel-sheet"
+          ],
+          "pass": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

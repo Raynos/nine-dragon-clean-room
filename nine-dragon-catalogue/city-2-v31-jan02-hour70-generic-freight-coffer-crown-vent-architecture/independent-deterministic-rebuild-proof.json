@@ -1,0 +1,29 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "monumental-riveted-theatre-scenery-freight-portal-and-fixed-overhead-load-beam.glb",
+      "sha256": "e424a517f26952110a3a78804988a1014f978a3a93227f7fa98df0cbd8de773f",
+      "bytes": 589368,
+      "deterministicExact": true
+    },
+    {
+      "file": "wide-coffered-timber-service-ceiling-bay-with-integrated-conduit-and-hanging-lamp-carriers.glb",
+      "sha256": "6fb2d16c2193cab374a5d734cb382de52a122a9bf8bd5f8ac33b6fd8bac678c4",
+      "bytes": 647780,
+      "deterministicExact": true
+    },
+    {
+      "file": "broad-stepped-radial-weather-crown-with-painted-sheet-sector-panels-and-service-antenna-plinth.glb",
+      "sha256": "216c2f4c96a56d4a8b461bebc1ad8b3e75f86013cc2150a07ed4c831888f95c4",
+      "bytes": 642716,
+      "deterministicExact": true
+    },
+    {
+      "file": "complete-twin-louvred-static-industrial-vent-house-with-open-annular-fan-face-and-deep-service-shell.glb",
+      "sha256": "0bb4d1a0a419efc1693242b379e0f13c476422df868de5c2384db04951eb639b",
+      "bytes": 502468,
+      "deterministicExact": true
+    }
+  ]
+}

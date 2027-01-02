@@ -1,0 +1,65 @@
+{
+  "scope": "Three original independently authored generic static civil architecture designs in freely chosen local metres. Embedded PBR. No source coordinates, source geometry, collision, activation, water/pressure/door behavior, engineering guarantee, or placement.",
+  "distinctDesignFamilies": 3,
+  "triangles": 27700,
+  "bytes": 6132048,
+  "models": [
+    {
+      "file": "long-recessed-flood-refuge-overflow-gallery-with-alternating-raised-niches.glb",
+      "sha256": "7b765d921e0e2f45096165ad12baea76feef9a71a2f4ef5b56ac331565803f7c",
+      "triangles": 4616,
+      "bytes": 1787460,
+      "localBounds": [
+        [
+          -4.420000076293945,
+          -0.3700000047683716,
+          -1.850000023841858
+        ],
+        [
+          4.420000076293945,
+          4.599999904632568,
+          22.799999237060547
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "broad-immobile-pressure-hall-with-four-raised-refuges-and-side-pump-banks.glb",
+      "sha256": "10a4b65ea83618a8da4eb5295d4ae51ca24d30fafc0cfbd82ceeef3445f51607",
+      "triangles": 17828,
+      "bytes": 2896168,
+      "localBounds": [
+        [
+          -9.75,
+          -0.3799999952316284,
+          -0.550000011920929
+        ],
+        [
+          9.75,
+          6.949999809265137,
+          19.549999237060547
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "enclosed-long-descending-mineral-stair-with-sloped-roof-and-continuous-rails.glb",
+      "sha256": "a6ca6e88303fae114a47baf80d3dc92ead0fe89cdee976ff864fe9e6332b861e",
+      "triangles": 5256,
+      "bytes": 1448420,
+      "localBounds": [
+        [
+          -1.5399999618530273,
+          -0.41999998688697815,
+          -1.4299999475479126
+        ],
+        [
+          1.5399999618530273,
+          10.444999694824219,
+          9.84000015258789
+        ]
+      ],
+      "materials": 11
+    }
+  ]
+}

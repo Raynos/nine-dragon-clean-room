@@ -1,0 +1,98 @@
+[
+  {
+    "file": "monumental-riveted-theatre-scenery-freight-portal-and-fixed-overhead-load-beam.glb",
+    "sha256": "e424a517f26952110a3a78804988a1014f978a3a93227f7fa98df0cbd8de773f",
+    "triangles": 3360,
+    "bytes": 589368,
+    "materialPrimitives": 8,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.7249999046325684,
+        0.0,
+        -0.6050000190734863
+      ],
+      [
+        3.7249999046325684,
+        10.145000457763672,
+        4.099999904632568
+      ]
+    ]
+  },
+  {
+    "file": "wide-coffered-timber-service-ceiling-bay-with-integrated-conduit-and-hanging-lamp-carriers.glb",
+    "sha256": "6fb2d16c2193cab374a5d734cb382de52a122a9bf8bd5f8ac33b6fd8bac678c4",
+    "triangles": 5116,
+    "bytes": 647780,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.180000066757202,
+        1.9950000047683716,
+        -8.75
+      ],
+      [
+        3.180000066757202,
+        3.490000009536743,
+        8.75
+      ]
+    ]
+  },
+  {
+    "file": "broad-stepped-radial-weather-crown-with-painted-sheet-sector-panels-and-service-antenna-plinth.glb",
+    "sha256": "216c2f4c96a56d4a8b461bebc1ad8b3e75f86013cc2150a07ed4c831888f95c4",
+    "triangles": 5116,
+    "bytes": 642716,
+    "materialPrimitives": 7,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.600000381469727,
+        0.0,
+        -10.600000381469727
+      ],
+      [
+        10.600000381469727,
+        8.59000015258789,
+        10.600000381469727
+      ]
+    ]
+  },
+  {
+    "file": "complete-twin-louvred-static-industrial-vent-house-with-open-annular-fan-face-and-deep-service-shell.glb",
+    "sha256": "0bb4d1a0a419efc1693242b379e0f13c476422df868de5c2384db04951eb639b",
+    "triangles": 2800,
+    "bytes": 502468,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -2.1700000762939453,
+        0.0,
+        -1.5950000286102295
+      ],
+      [
+        2.1700000762939453,
+        3.009999990463257,
+        1.6759999990463257
+      ]
+    ]
+  }
+]

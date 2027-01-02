@@ -1,0 +1,39 @@
+{
+  "scope": "Exact exported GLB directional local firsthit rays: floor, overhead clearances, and true niche/doorway openings. Tests independent generic local geometry; not source fit, collision, playability, engineering or installed candidate.",
+  "allPass": true,
+  "models": [
+    {
+      "model": "long-recessed-flood-refuge-overflow-gallery-with-alternating-raised-niches.glb",
+      "sha256": "7b765d921e0e2f45096165ad12baea76feef9a71a2f4ef5b56ac331565803f7c",
+      "floorProbes": 96,
+      "floorMaxDeviation": 0.06599999815225602,
+      "headroomProbes": 96,
+      "minimumActualHeadroom": 2.5599999713897703,
+      "apertureRayCount": 9,
+      "minimumClearApertureRay": 4.059999942779541,
+      "failures": []
+    },
+    {
+      "model": "broad-immobile-pressure-hall-with-four-raised-refuges-and-side-pump-banks.glb",
+      "sha256": "10a4b65ea83618a8da4eb5295d4ae51ca24d30fafc0cfbd82ceeef3445f51607",
+      "floorProbes": 87,
+      "floorMaxDeviation": 0.06600000858306887,
+      "headroomProbes": 87,
+      "minimumActualHeadroom": 5.85,
+      "apertureRayCount": 6,
+      "minimumClearApertureRay": null,
+      "failures": []
+    },
+    {
+      "model": "enclosed-long-descending-mineral-stair-with-sloped-roof-and-continuous-rails.glb",
+      "sha256": "a6ca6e88303fae114a47baf80d3dc92ead0fe89cdee976ff864fe9e6332b861e",
+      "floorProbes": 56,
+      "floorMaxDeviation": 2.2888183615066282e-07,
+      "headroomProbes": 56,
+      "minimumActualHeadroom": 3.0924995539151356,
+      "apertureRayCount": 0,
+      "minimumClearApertureRay": null,
+      "failures": []
+    }
+  ]
+}
