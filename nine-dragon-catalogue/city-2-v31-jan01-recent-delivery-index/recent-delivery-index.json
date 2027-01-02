@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 665,
-  "optionalSameFamilyVariants": 155,
-  "standardGLBFilesInThisDeliveryIndex": 820,
+  "canonicalDesignFamilies": 676,
+  "optionalSameFamilyVariants": 156,
+  "standardGLBFilesInThisDeliveryIndex": 832,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 1436228956,
-  "totalCanonicalSceneInstanceTriangles": 15383666,
+  "totalCanonicalBytes": 1444416968,
+  "totalCanonicalSceneInstanceTriangles": 15442286,
   "models": [
     {
       "name": "annular-closed-steel-gate-and-heavy-mineral-wall-sector",
@@ -870,6 +870,45 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "monumental-ribbed-iron-arch-end-closure",
+      "category": "cliff-closure-roof-link-stair-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/models/monumental-ribbed-iron-arch-end-closure.glb",
+      "gitBlobSHA": "7c6e67039aa0cdbd641e5c7d3829f0807fc10e27",
+      "bytes": 841516,
+      "indexedMeshTriangles": 5644,
+      "sceneInstanceTriangles": 5644,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "040a5dca8bfda551cee1e89eba49c07e5f0f3acd",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/README.md"
+    },
+    {
+      "name": "rigid-ascending-roof-link-with-splayed-bearing-struts",
+      "category": "cliff-closure-roof-link-stair-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/models/rigid-ascending-roof-link-with-splayed-bearing-struts.glb",
+      "gitBlobSHA": "6f901b326cfab89e131db80953b489c67f84f374",
+      "bytes": 769040,
+      "indexedMeshTriangles": 4960,
+      "sceneInstanceTriangles": 4960,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "040a5dca8bfda551cee1e89eba49c07e5f0f3acd",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/README.md"
+    },
+    {
+      "name": "tall-alternating-cliff-stair-and-bearing-landings",
+      "category": "cliff-closure-roof-link-stair-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/models/tall-alternating-cliff-stair-and-bearing-landings.glb",
+      "gitBlobSHA": "b25c0887c5d9b452e9eb62a6b7d9157afa0d7800",
+      "bytes": 1955636,
+      "indexedMeshTriangles": 21036,
+      "sceneInstanceTriangles": 21036,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "040a5dca8bfda551cee1e89eba49c07e5f0f3acd",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-cliff-closure-roof-link-stair-architecture/README.md"
     },
     {
       "name": "01-stepped-cliff-bridge-two-level-occupied-anchors",
@@ -2429,7 +2468,15 @@
       "sceneInstanceTriangles": 39012,
       "embeddedImageCount": 40,
       "firstPublishedCommit": "63642d46e3393c321c6d04ced516dfc176e6ad81",
-      "variants": [],
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-gorge-housing-exposed-side-return-same-family-revision/models/01-staggered-weathered-gorge-rear-housing-row-H59-side-return-refinement.glb",
+          "gitBlobSHA": "2223330cf7d0e971cb36b0fe9780d3d80f5788a2",
+          "bytes": 3093768,
+          "firstPublishedCommit": "ec071e2ec66fbb5ddfc661e6fbdbffeac6d9a1de"
+        }
+      ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour45-generic-gorge-house-market-station-architecture/README.md"
     },
     {
@@ -6882,6 +6929,45 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour50-generic-market-yard-boundary-workshop-architecture/README.md"
     },
     {
+      "name": "01-open-bronze-crown-cage-and-static-roof-bearing-deck",
+      "category": "mill-crown-stair-roof-service-strip",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/01-open-bronze-crown-cage-and-static-roof-bearing-deck.glb",
+      "gitBlobSHA": "a68a97008d59a5bc32bfa3fa24e229a842c70334",
+      "bytes": 416260,
+      "indexedMeshTriangles": 3416,
+      "sceneInstanceTriangles": 3416,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "471790744e706a11552474fb716bdfe851d4272b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/README.md"
+    },
+    {
+      "name": "02-paired-orthogonal-cast-roof-stairs-and-squared-service-plinth",
+      "category": "mill-crown-stair-roof-service-strip",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/02-paired-orthogonal-cast-roof-stairs-and-squared-service-plinth.glb",
+      "gitBlobSHA": "af5ba969bd6d18bf13dfa320c09cc743a48df49f",
+      "bytes": 289164,
+      "indexedMeshTriangles": 1404,
+      "sceneInstanceTriangles": 1404,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "471790744e706a11552474fb716bdfe851d4272b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/README.md"
+    },
+    {
+      "name": "03-raised-pigeon-loft-and-roof-water-vent-and-protected-storage-strip",
+      "category": "mill-crown-stair-roof-service-strip",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/03-raised-pigeon-loft-and-roof-water-vent-and-protected-storage-strip.glb",
+      "gitBlobSHA": "a66ea636174c33115de668aa9b2f5f4d4abbe0cf",
+      "bytes": 927608,
+      "indexedMeshTriangles": 3484,
+      "sceneInstanceTriangles": 3484,
+      "embeddedImageCount": 44,
+      "firstPublishedCommit": "471790744e706a11552474fb716bdfe851d4272b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-mill-crown-stair-roof-service-strip/README.md"
+    },
+    {
       "name": "angular-roofed-trade-fronts-and-canyon-rim-bank",
       "category": "mineral-civic-edge-and-rim-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour58-generic-mineral-civic-edge-and-rim-architecture/models/angular-roofed-trade-fronts-and-canyon-rim-bank.glb",
@@ -9602,6 +9688,71 @@
       "firstPublishedCommit": "05503e1102923f60b319b9910b4afd7755644a43",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour25-generic-vertical-transport-market-architecture/README.md"
+    },
+    {
+      "name": "deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet",
+      "category": "visible-tower-crown-bearing-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/models/deep-occupied-over-street-gatehouse-on-two-red-bronze-bearing-feet.glb",
+      "gitBlobSHA": "1044e882b2ab39eb1fe6fd8c8d5ebb116814bf21",
+      "bytes": 869692,
+      "indexedMeshTriangles": 5092,
+      "sceneInstanceTriangles": 5092,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
+    },
+    {
+      "name": "four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars",
+      "category": "visible-tower-crown-bearing-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/models/four-step-opaque-faceted-expanding-upper-tower-load-neck-with-bronze-collars.glb",
+      "gitBlobSHA": "e9851b414694aae5f3e87015ccc2e49751902090",
+      "bytes": 491312,
+      "indexedMeshTriangles": 3456,
+      "sceneInstanceTriangles": 3456,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
+    },
+    {
+      "name": "tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms",
+      "category": "visible-tower-crown-bearing-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/models/tall-tapered-four-leg-fixed-rooftop-lookout-with-two-bearing-platforms.glb",
+      "gitBlobSHA": "127c62e9bd8bc9b4039895da09427954a843d984",
+      "bytes": 550740,
+      "indexedMeshTriangles": 4144,
+      "sceneInstanceTriangles": 4144,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
+    },
+    {
+      "name": "three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands",
+      "category": "visible-tower-crown-bearing-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/models/three-angled-opaque-mineral-occupied-backs-with-weathered-ring-edge-bands.glb",
+      "gitBlobSHA": "563dd360330a25c073ce5d4b330a737f936c912e",
+      "bytes": 450396,
+      "indexedMeshTriangles": 1868,
+      "sceneInstanceTriangles": 1868,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
+    },
+    {
+      "name": "three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays",
+      "category": "visible-tower-crown-bearing-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/models/three-level-opaque-tower-podium-bearing-collar-with-deep-recessed-spandrel-bays.glb",
+      "gitBlobSHA": "c34987796879174b4a67e8e8f01128732f366664",
+      "bytes": 626648,
+      "indexedMeshTriangles": 4116,
+      "sceneInstanceTriangles": 4116,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "5efb93e94310ca0b6e0b189491aa80b2340f09d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour64-generic-visible-tower-crown-bearing-architecture/README.md"
     },
     {
       "name": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth",
