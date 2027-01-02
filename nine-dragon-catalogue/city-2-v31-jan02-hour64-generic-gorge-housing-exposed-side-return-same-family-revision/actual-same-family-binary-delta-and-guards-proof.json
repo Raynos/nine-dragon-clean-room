@@ -1,0 +1,579 @@
+{
+  "scope": "Same independently authored generic family only; revised side shells source-neutral without source fit/runtime. Exact original GLB immutable.",
+  "originalSHA256": "8e0ef832e8a48698260b425e43840ed7e705638ae19e6256539ad924904ea867",
+  "revisedSHA256": "fb8e61a3cd7effc779f3ca30f12534006ff685b92028d1b44994ed42344b4ea9",
+  "oldTriangles": 39012,
+  "newTriangles": 40200,
+  "exactRetainedOriginalTriangles": 38796,
+  "originalRoofRelatedTrianglesExact": 1640,
+  "removedOldSideTriangles": 216,
+  "addedNewSideTriangles": 1404,
+  "oldMaterialPBRAndTexturesByteExact": true,
+  "materialCount": 20,
+  "originalLocalBoundsExact": true,
+  "unchangedOriginalGuardDatums": 132,
+  "newSideGuardDatums": 7,
+  "guardCandidateTriangleClips": 0,
+  "guardFailures": [],
+  "positiveClosedNewComponents": 117,
+  "minimumNewSignedVolume": 0.005519997935294896,
+  "newRoofChanged": false,
+  "newSideSameFacingTrianglePositiveOverlapCount": 0,
+  "newSideCandidatePlanePairs": 702,
+  "actualSparseRecessRayChecks": 7,
+  "actualSparseRecessRays": [
+    {
+      "depth": 0.22000082397460954,
+      "material": "aged-amber-window-reflectance"
+    },
+    {
+      "depth": 0.22000082397460952,
+      "material": "aged-amber-window-reflectance"
+    },
+    {
+      "depth": 0.22000006103515743,
+      "material": "blue-slate-window-reflectance"
+    },
+    {
+      "depth": 0.21999994659423802,
+      "material": "blue-slate-window-reflectance"
+    },
+    {
+      "depth": 0.22000082397460952,
+      "material": "aged-amber-window-reflectance"
+    },
+    {
+      "depth": 0.22000082397460952,
+      "material": "aged-amber-window-reflectance"
+    },
+    {
+      "depth": 0.22000082397460952,
+      "material": "aged-amber-window-reflectance"
+    }
+  ],
+  "actualSideFloorAndRoofSeatBearingWitnesses": [
+    {
+      "oldSideComponent": 2,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 0.3799999952316284,
+          "oldFloorTop": 0.41999998688697815,
+          "sideTop": 3.0899999141693115,
+          "oldUpperBearingBottom": 3.0299999713897705,
+          "lowerInterlockM": 0.03999999165534973,
+          "upperInterlockM": 0.059999942779541016
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 0.3799999952316284,
+          "oldFloorTop": 0.41999998688697815,
+          "sideTop": 3.0899999141693115,
+          "oldUpperBearingBottom": 3.0299999713897705,
+          "lowerInterlockM": 0.03999999165534973,
+          "upperInterlockM": 0.059999942779541016
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 71,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 3.2100000381469727,
+          "oldFloorTop": 3.25,
+          "sideTop": 5.920000076293945,
+          "oldUpperBearingBottom": 5.860000133514404,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.059999942779541016
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 3.2100000381469727,
+          "oldFloorTop": 3.25,
+          "sideTop": 5.920000076293945,
+          "oldUpperBearingBottom": 5.860000133514404,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.059999942779541016
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 152,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 6.039999961853027,
+          "oldFloorTop": 6.079999923706055,
+          "sideTop": 8.75,
+          "oldUpperBearingBottom": 8.6899995803833,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.06000041961669922
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 6.039999961853027,
+          "oldFloorTop": 6.079999923706055,
+          "sideTop": 8.75,
+          "oldUpperBearingBottom": 8.6899995803833,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.06000041961669922
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 221,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 8.869999885559082,
+          "oldFloorTop": 8.90999984741211,
+          "sideTop": 11.579999923706055,
+          "oldUpperBearingBottom": 11.520000457763672,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 8.869999885559082,
+          "oldFloorTop": 8.90999984741211,
+          "sideTop": 11.579999923706055,
+          "oldUpperBearingBottom": 11.520000457763672,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 290,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 11.699999809265137,
+          "oldFloorTop": 11.739999771118164,
+          "sideTop": 14.40999984741211,
+          "oldUpperBearingBottom": 14.350000381469727,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 11.699999809265137,
+          "oldFloorTop": 11.739999771118164,
+          "sideTop": 14.40999984741211,
+          "oldUpperBearingBottom": 14.350000381469727,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 371,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 14.529999732971191,
+          "oldFloorTop": 14.569999694824219,
+          "sideTop": 17.239999771118164,
+          "oldUpperBearingBottom": 17.18000030517578,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 14.529999732971191,
+          "oldFloorTop": 14.569999694824219,
+          "sideTop": 17.239999771118164,
+          "oldUpperBearingBottom": 17.18000030517578,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 440,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -17.55,
+            -2.7891999999999997
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        },
+        {
+          "localXZ": [
+            -17.55,
+            0.8948
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 441,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -11.25,
+            -2.7891999999999997
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        },
+        {
+          "localXZ": [
+            -11.25,
+            0.8948
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 1338,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -3.13,
+            -2.6902
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.010000228881836,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            -3.13,
+            1.2637999999999998
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.010000228881836,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 1407,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            -3.13,
+            -2.6902
+          ],
+          "sideBottom": 20.190000534057617,
+          "oldFloorTop": 20.229999542236328,
+          "sideTop": 22.899999618530273,
+          "oldUpperBearingBottom": 22.8799991607666,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        },
+        {
+          "localXZ": [
+            -3.13,
+            1.2637999999999998
+          ],
+          "sideBottom": 20.190000534057617,
+          "oldFloorTop": 20.229999542236328,
+          "sideTop": 22.899999618530273,
+          "oldUpperBearingBottom": 22.8799991607666,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 1408,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            3.23,
+            -2.6902
+          ],
+          "sideBottom": 20.190000534057617,
+          "oldFloorTop": 20.229999542236328,
+          "sideTop": 22.899999618530273,
+          "oldUpperBearingBottom": 22.8799991607666,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        },
+        {
+          "localXZ": [
+            3.23,
+            1.2637999999999998
+          ],
+          "sideBottom": 20.190000534057617,
+          "oldFloorTop": 20.229999542236328,
+          "sideTop": 22.899999618530273,
+          "oldUpperBearingBottom": 22.8799991607666,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 1937,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 0.3799999952316284,
+          "oldFloorTop": 0.41999998688697815,
+          "sideTop": 3.0899999141693115,
+          "oldUpperBearingBottom": 3.0299999713897705,
+          "lowerInterlockM": 0.03999999165534973,
+          "upperInterlockM": 0.059999942779541016
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 0.3799999952316284,
+          "oldFloorTop": 0.41999998688697815,
+          "sideTop": 3.0899999141693115,
+          "oldUpperBearingBottom": 3.0299999713897705,
+          "lowerInterlockM": 0.03999999165534973,
+          "upperInterlockM": 0.059999942779541016
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2018,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 3.2100000381469727,
+          "oldFloorTop": 3.25,
+          "sideTop": 5.920000076293945,
+          "oldUpperBearingBottom": 5.860000133514404,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.059999942779541016
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 3.2100000381469727,
+          "oldFloorTop": 3.25,
+          "sideTop": 5.920000076293945,
+          "oldUpperBearingBottom": 5.860000133514404,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.059999942779541016
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2087,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 6.039999961853027,
+          "oldFloorTop": 6.079999923706055,
+          "sideTop": 8.75,
+          "oldUpperBearingBottom": 8.6899995803833,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.06000041961669922
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 6.039999961853027,
+          "oldFloorTop": 6.079999923706055,
+          "sideTop": 8.75,
+          "oldUpperBearingBottom": 8.6899995803833,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.06000041961669922
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2156,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 8.869999885559082,
+          "oldFloorTop": 8.90999984741211,
+          "sideTop": 11.579999923706055,
+          "oldUpperBearingBottom": 11.520000457763672,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 8.869999885559082,
+          "oldFloorTop": 8.90999984741211,
+          "sideTop": 11.579999923706055,
+          "oldUpperBearingBottom": 11.520000457763672,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2237,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 11.699999809265137,
+          "oldFloorTop": 11.739999771118164,
+          "sideTop": 14.40999984741211,
+          "oldUpperBearingBottom": 14.350000381469727,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 11.699999809265137,
+          "oldFloorTop": 11.739999771118164,
+          "sideTop": 14.40999984741211,
+          "oldUpperBearingBottom": 14.350000381469727,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2306,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 14.529999732971191,
+          "oldFloorTop": 14.569999694824219,
+          "sideTop": 17.239999771118164,
+          "oldUpperBearingBottom": 17.18000030517578,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 14.529999732971191,
+          "oldFloorTop": 14.569999694824219,
+          "sideTop": 17.239999771118164,
+          "oldUpperBearingBottom": 17.18000030517578,
+          "lowerInterlockM": 0.039999961853027344,
+          "upperInterlockM": 0.05999946594238281
+        }
+      ]
+    },
+    {
+      "oldSideComponent": 2375,
+      "actualTriangleWitnesses": [
+        {
+          "localXZ": [
+            17.3,
+            -2.9916
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        },
+        {
+          "localXZ": [
+            17.3,
+            0.14039999999999964
+          ],
+          "sideBottom": 17.360000610351562,
+          "oldFloorTop": 17.399999618530273,
+          "sideTop": 20.06999969482422,
+          "oldUpperBearingBottom": 20.049999237060547,
+          "lowerInterlockM": 0.03999900817871094,
+          "upperInterlockM": 0.020000457763671875
+        }
+      ]
+    }
+  ],
+  "actualSideFloorAndRoofSeatBearingCount": 36
+}

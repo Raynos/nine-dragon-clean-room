@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-staggered-weathered-gorge-rear-housing-row-H59-side-return-refinement.glb",
+    "sha256": "fb8e61a3cd7effc779f3ca30f12534006ff685b92028d1b44994ed42344b4ea9",
+    "boundsLocalM": [
+      [
+        -18.100000381469727,
+        0.0,
+        -4.800000190734863
+      ],
+      [
+        17.799999237060547,
+        24.104999542236328,
+        3.799999952316284
+      ]
+    ],
+    "triangles": 40200,
+    "closedPositiveComponents": 2564,
+    "uniqueConstructionRoles": 33,
+    "embeddedOriginalPBRMaps": 40,
+    "bytes": 3093768,
+    "materialCount": 20
+  }
+]

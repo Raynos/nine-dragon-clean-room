@@ -1,0 +1,7 @@
+{
+  "scope": "Independent generic original/candidate binary rebuild replay. No source fit.",
+  "freshOriginalExactSHA256": "8e0ef832e8a48698260b425e43840ed7e705638ae19e6256539ad924904ea867",
+  "freshCandidateExactSHA256": "fb8e61a3cd7effc779f3ca30f12534006ff685b92028d1b44994ed42344b4ea9",
+  "bothExpectedSHA256Exact": true,
+  "originalCanonicalRemainsImmutable": true
+}

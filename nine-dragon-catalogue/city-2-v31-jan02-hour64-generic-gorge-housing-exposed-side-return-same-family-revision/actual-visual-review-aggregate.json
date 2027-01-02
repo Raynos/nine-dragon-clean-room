@@ -1,0 +1,60 @@
+{
+  "scope": "Four actual decoded GLB CPU before/after cases; matched local bounds camera and display, no gameplay; image board separately retained.",
+  "candidateSHA256": "fb8e61a3cd7effc779f3ca30f12534006ff685b92028d1b44994ed42344b4ea9",
+  "viewCount": 4,
+  "visualInspectionCompleted": true,
+  "changedRGB8AcrossIndependentViews": 42669,
+  "significantRGB8AcrossIndependentViews": 8423,
+  "offConservativeTarget4PixelBandRGB8AcrossIndependentViews": 0,
+  "postAOWithin4PixelBandRGB8AcrossIndependentViews": 1271,
+  "views": [
+    {
+      "view": "near right/side return",
+      "oldNewActualTargetFirstHitPixels": 15048,
+      "offTargetWithinPostAO4PixelBandRGB8": 228,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 14355,
+      "significantlyChangedRGB8": 3134,
+      "maxDelta": 96,
+      "meanMaxDelta": 0.36046955624355004,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "near left/rear return",
+      "oldNewActualTargetFirstHitPixels": 17736,
+      "offTargetWithinPostAO4PixelBandRGB8": 151,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 17045,
+      "significantlyChangedRGB8": 2876,
+      "maxDelta": 128,
+      "meanMaxDelta": 0.4252063983488132,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "roof/upper return",
+      "oldNewActualTargetFirstHitPixels": 6231,
+      "offTargetWithinPostAO4PixelBandRGB8": 753,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 6699,
+      "significantlyChangedRGB8": 1460,
+      "maxDelta": 81,
+      "meanMaxDelta": 0.17150412796697626,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "far-scale right return",
+      "oldNewActualTargetFirstHitPixels": 4735,
+      "offTargetWithinPostAO4PixelBandRGB8": 139,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 4570,
+      "significantlyChangedRGB8": 953,
+      "maxDelta": 90,
+      "meanMaxDelta": 0.11064241486068112,
+      "width": 760,
+      "height": 510
+    }
+  ]
+}

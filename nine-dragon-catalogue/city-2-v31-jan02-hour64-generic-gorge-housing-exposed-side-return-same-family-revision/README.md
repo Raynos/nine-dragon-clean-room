@@ -1,0 +1,6 @@
+# Optional exposed side-return refinement
+**Existing generic residential row; zero new design families.** This independently modeled local revision is optional, not an installed or fitted city asset. The original is immutable.
+
+Eighteen fully exposed generic side wall sections now use recessed weathered repair bands and seven sparse small backed panes instead of formerly uninterrupted walls. Exterior planes remain within the original slab limits and interlock with the previous roof/floor seats. Front/rear windows, all original local guard datums, bounds, roof/parapet geometry, and original materials and textures are preserved.
+
+The accompanying two-binary checker compares the original and revised actual decoded triangle geometry, normals/UV numerics, materials, texture bytes, local guards, new closed volume and same-facing overlap, aperture backing and physical seating. Run the Python checker against the previous original binary and this candidate using its CLI help/usage. Four independent actual GLB CPU pairs were inspected; the visual change is modest and localized, not gameplay or source fit. A conservative four-pixel allowance records nearby display post-AO behavior; no RGB8 changed pixels outside it. The original unrelated overlap state is not re-certified.
