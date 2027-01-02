@@ -1,0 +1,103 @@
+{
+  "scope": "Five independent source-neutral original architecture studies. No copied source geometry, project location, existing game placement or functionality.",
+  "distinctDesignFamilies": 5,
+  "triangles": 44744,
+  "bytes": 5553032,
+  "models": [
+    {
+      "file": "broad-upper-city-mineral-pier-and-transverse-tie-bank.glb",
+      "sha256": "c03f52a97e14ebdb23f1b9d5ca158e882607347197604a13546708b469016edd",
+      "triangles": 1788,
+      "bytes": 388096,
+      "localBounds": [
+        [
+          -17.149999618530273,
+          -0.30000001192092896,
+          -7.96999979019165
+        ],
+        [
+          17.149999618530273,
+          17.700000762939453,
+          7.96999979019165
+        ]
+      ],
+      "materials": 5
+    },
+    {
+      "file": "bent-elevated-public-route-and-underbelly-utility.glb",
+      "sha256": "8d21fe7a90f4076ce53b332180c060464f90304a772d3b044e4c569a33a7ee38",
+      "triangles": 5116,
+      "bytes": 787512,
+      "localBounds": [
+        [
+          -19.950000762939453,
+          -0.30000001192092896,
+          -5.550000190734863
+        ],
+        [
+          19.950000762939453,
+          9.824999809265137,
+          3.3499999046325684
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "paired-deep-wall-masonry-service-shaft-envelopes.glb",
+      "sha256": "887283376b10e990c681cb305878083e538137dd49171d430e159068400a8c5c",
+      "triangles": 3804,
+      "bytes": 723996,
+      "localBounds": [
+        [
+          -10.600000381469727,
+          -0.30000001192092896,
+          -5.400000095367432
+        ],
+        [
+          11.399999618530273,
+          39.02000045776367,
+          5.400000095367432
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "twin-occupied-bodies-and-open-through-passage-bank.glb",
+      "sha256": "6262160fc3c1f8954a67799ea73353430329525682eeb7db21fbb6b5ba9da897",
+      "triangles": 19284,
+      "bytes": 2186272,
+      "localBounds": [
+        [
+          -17.469999313354492,
+          -0.30000001192092896,
+          -12.569999694824219
+        ],
+        [
+          17.469999313354492,
+          29.049999237060547,
+          12.569999694824219
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "elevated-market-roof-ring-and-open-central-lightwell.glb",
+      "sha256": "9494c0d6ed83d871ffff1cf7baa09011ccff53f20cbd977b0d4b8c7614a890ca",
+      "triangles": 14752,
+      "bytes": 1467156,
+      "localBounds": [
+        [
+          -18.0,
+          -0.30000001192092896,
+          -17.0
+        ],
+        [
+          18.0,
+          13.960000038146973,
+          17.0
+        ]
+      ],
+      "materials": 7
+    }
+  ]
+}

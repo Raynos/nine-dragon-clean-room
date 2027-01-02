@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent closed GLB local CPU ray/role/roof geometry and contact tests. Not engineering certification, navigation, source installation or operations.",
+  "designs": 5,
+  "bearingTests": 92,
+  "roleTests": 950,
+  "closedVolumeContactTests": 259,
+  "roofDeckAndVoidTests": 484,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "broad-upper-city-mineral-pier-and-transverse-tie-bank.glb",
+      "sha256": "c03f52a97e14ebdb23f1b9d5ca158e882607347197604a13546708b469016edd",
+      "bearingTests": 18,
+      "independentRoleTests": 119,
+      "closedVolumeContactTests": 68,
+      "roofDeckAndVoidTests": 47,
+      "failures": []
+    },
+    {
+      "file": "bent-elevated-public-route-and-underbelly-utility.glb",
+      "sha256": "8d21fe7a90f4076ce53b332180c060464f90304a772d3b044e4c569a33a7ee38",
+      "bearingTests": 9,
+      "independentRoleTests": 245,
+      "closedVolumeContactTests": 63,
+      "roofDeckAndVoidTests": 92,
+      "failures": []
+    },
+    {
+      "file": "paired-deep-wall-masonry-service-shaft-envelopes.glb",
+      "sha256": "887283376b10e990c681cb305878083e538137dd49171d430e159068400a8c5c",
+      "bearingTests": 18,
+      "independentRoleTests": 65,
+      "closedVolumeContactTests": 14,
+      "roofDeckAndVoidTests": 22,
+      "failures": []
+    },
+    {
+      "file": "twin-occupied-bodies-and-open-through-passage-bank.glb",
+      "sha256": "6262160fc3c1f8954a67799ea73353430329525682eeb7db21fbb6b5ba9da897",
+      "bearingTests": 25,
+      "independentRoleTests": 200,
+      "closedVolumeContactTests": 12,
+      "roofDeckAndVoidTests": 124,
+      "failures": []
+    },
+    {
+      "file": "elevated-market-roof-ring-and-open-central-lightwell.glb",
+      "sha256": "9494c0d6ed83d871ffff1cf7baa09011ccff53f20cbd977b0d4b8c7614a890ca",
+      "bearingTests": 22,
+      "independentRoleTests": 321,
+      "closedVolumeContactTests": 102,
+      "roofDeckAndVoidTests": 199,
+      "failures": []
+    }
+  ]
+}

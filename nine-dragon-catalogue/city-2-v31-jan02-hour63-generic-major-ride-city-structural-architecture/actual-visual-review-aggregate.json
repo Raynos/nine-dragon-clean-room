@@ -1,0 +1,242 @@
+{
+  "scope": "Twenty-one actual GLB visual views using embedded PBR, approximate CPU studio lighting and geometry shadows, matched near/far direction, rear and exposed roof view, no gameplay or photos included.",
+  "modelCount": 5,
+  "viewsReviewed": 21,
+  "reviewedActualBinaryHashes": [
+    {
+      "file": "broad-upper-city-mineral-pier-and-transverse-tie-bank.glb",
+      "sha256": "c03f52a97e14ebdb23f1b9d5ca158e882607347197604a13546708b469016edd",
+      "views": {
+        "NEAR": {
+          "visiblePixels": 162509,
+          "cameraLook": [
+            0.49,
+            0.34,
+            1
+          ],
+          "fit": 0.87
+        },
+        "FAR": {
+          "visiblePixels": 26251,
+          "cameraLook": [
+            0.49,
+            0.34,
+            1
+          ],
+          "fit": 0.35
+        },
+        "REAR": {
+          "visiblePixels": 167596,
+          "cameraLook": [
+            0.57,
+            0.37,
+            -1
+          ],
+          "fit": 0.87
+        },
+        "EXPOSED ROOF / TOP": {
+          "visiblePixels": 83425,
+          "cameraLook": [
+            0.14,
+            1,
+            0.12
+          ],
+          "fit": 0.87
+        }
+      },
+      "additionalPassageEndViewVisiblePixels": null,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Broad upper structural bearing platform on six grounded articulated mineral piers, paired deep transverse and longitudinal ties, actual diagonal support contacts and clear lower bays; coping and jointed upper surface."
+    },
+    {
+      "file": "bent-elevated-public-route-and-underbelly-utility.glb",
+      "sha256": "8d21fe7a90f4076ce53b332180c060464f90304a772d3b044e4c569a33a7ee38",
+      "views": {
+        "NEAR": {
+          "visiblePixels": 39881,
+          "cameraLook": [
+            0.29,
+            0.38,
+            1
+          ],
+          "fit": 0.87
+        },
+        "FAR": {
+          "visiblePixels": 6492,
+          "cameraLook": [
+            0.29,
+            0.38,
+            1
+          ],
+          "fit": 0.35
+        },
+        "REAR": {
+          "visiblePixels": 36884,
+          "cameraLook": [
+            0.41,
+            0.39,
+            -1
+          ],
+          "fit": 0.87
+        },
+        "EXPOSED ROOF / TOP": {
+          "visiblePixels": 24064,
+          "cameraLook": [
+            0.14,
+            1,
+            0.12
+          ],
+          "fit": 0.87
+        }
+      },
+      "additionalPassageEndViewVisiblePixels": null,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Bent continuous narrow supported public deck, grounded end and central bearing, attached static warm guard accents and underside fixed pipes at actual solid joints; clear open public route and complete deck."
+    },
+    {
+      "file": "paired-deep-wall-masonry-service-shaft-envelopes.glb",
+      "sha256": "887283376b10e990c681cb305878083e538137dd49171d430e159068400a8c5c",
+      "views": {
+        "NEAR": {
+          "visiblePixels": 95640,
+          "cameraLook": [
+            0.43,
+            0.25,
+            1
+          ],
+          "fit": 0.87
+        },
+        "FAR": {
+          "visiblePixels": 15379,
+          "cameraLook": [
+            0.43,
+            0.25,
+            1
+          ],
+          "fit": 0.35
+        },
+        "REAR": {
+          "visiblePixels": 93064,
+          "cameraLook": [
+            0.58,
+            0.39,
+            -1
+          ],
+          "fit": 0.87
+        },
+        "EXPOSED ROOF / TOP": {
+          "visiblePixels": 84542,
+          "cameraLook": [
+            0.14,
+            1,
+            0.12
+          ],
+          "fit": 0.87
+        }
+      },
+      "additionalPassageEndViewVisiblePixels": null,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Paired different-height deep wall masonry service-shaft envelope assemblies, true integral web joints, actual opaque narrow windows on all exposed sides, closed roof planes and roof access crown caps."
+    },
+    {
+      "file": "twin-occupied-bodies-and-open-through-passage-bank.glb",
+      "sha256": "6262160fc3c1f8954a67799ea73353430329525682eeb7db21fbb6b5ba9da897",
+      "views": {
+        "NEAR": {
+          "visiblePixels": 217828,
+          "cameraLook": [
+            0.54,
+            0.32,
+            1
+          ],
+          "fit": 0.87
+        },
+        "FAR": {
+          "visiblePixels": 35182,
+          "cameraLook": [
+            0.54,
+            0.32,
+            1
+          ],
+          "fit": 0.35
+        },
+        "REAR": {
+          "visiblePixels": 174449,
+          "cameraLook": [
+            0.61,
+            0.42,
+            -1
+          ],
+          "fit": 0.87
+        },
+        "EXPOSED ROOF / TOP": {
+          "visiblePixels": 99399,
+          "cameraLook": [
+            0.14,
+            1,
+            0.12
+          ],
+          "fit": 0.87
+        }
+      },
+      "additionalPassageEndViewVisiblePixels": 139610,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Two substantial varied occupied architectural masses connected above and below true continuous through passage, actual recessed window bays and complete weathered roof planes with seams."
+    },
+    {
+      "file": "elevated-market-roof-ring-and-open-central-lightwell.glb",
+      "sha256": "9494c0d6ed83d871ffff1cf7baa09011ccff53f20cbd977b0d4b8c7614a890ca",
+      "views": {
+        "NEAR": {
+          "visiblePixels": 154935,
+          "cameraLook": [
+            0.48,
+            0.58,
+            1
+          ],
+          "fit": 0.87
+        },
+        "FAR": {
+          "visiblePixels": 25058,
+          "cameraLook": [
+            0.48,
+            0.58,
+            1
+          ],
+          "fit": 0.35
+        },
+        "REAR": {
+          "visiblePixels": 156124,
+          "cameraLook": [
+            0.57,
+            0.66,
+            -1
+          ],
+          "fit": 0.87
+        },
+        "EXPOSED ROOF / TOP": {
+          "visiblePixels": 103964,
+          "cameraLook": [
+            0.14,
+            1,
+            0.12
+          ],
+          "fit": 0.87
+        }
+      },
+      "additionalPassageEndViewVisiblePixels": null,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Large raised ring of roof-market decks and colorful stationary shade canopies bordering completely open central lightwell to separate lower floor; actual supported canopy members and open safe local visual paths."
+    }
+  ]
+}

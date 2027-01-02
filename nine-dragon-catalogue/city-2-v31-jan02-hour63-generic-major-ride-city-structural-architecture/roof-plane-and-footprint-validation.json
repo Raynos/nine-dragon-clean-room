@@ -1,0 +1,154 @@
+{
+  "scope": "Independent actual exported upward roof/deck triangle projected area and coplanar height checks, plus central opening exclusion. All local static visual geometry, no source/collision certification.",
+  "tests": 12,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "broad-upper-city-mineral-pier-and-transverse-tie-bank.glb",
+      "sha256": "c03f52a97e14ebdb23f1b9d5ca158e882607347197604a13546708b469016edd",
+      "actualIndependentPlaneOrRoofFootprintTests": [
+        {
+          "material": "pier_roof_slate",
+          "planeY": 17.41,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 545.3699747848514,
+          "expectedIndependentLocalFootprintArea": 545.37,
+          "maxActualPlaneYDeviation": 1.5258789076710855e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "bent-elevated-public-route-and-underbelly-utility.glb",
+      "sha256": "8d21fe7a90f4076ce53b332180c060464f90304a772d3b044e4c569a33a7ee38",
+      "actualIndependentPlaneOrRoofFootprintTests": [
+        {
+          "material": "walk_deck_slate",
+          "planeY": 8.7,
+          "actualUpwardTriangles": 6,
+          "actualProjectedArea": 124.98404557484126,
+          "expectedIndependentLocalFootprintArea": 124.9840468005766,
+          "maxActualPlaneYDeviation": 1.9073486257070726e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "paired-deep-wall-masonry-service-shaft-envelopes.glb",
+      "sha256": "887283376b10e990c681cb305878083e538137dd49171d430e159068400a8c5c",
+      "actualIndependentPlaneOrRoofFootprintTests": [
+        {
+          "material": "shaft_roof",
+          "planeY": 29.75,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 77.43000172495834,
+          "expectedIndependentLocalFootprintArea": 77.42999999999998,
+          "maxActualPlaneYDeviation": 0.0,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "shaft_bronze",
+          "planeY": 31.32,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 6.502399757003786,
+          "expectedIndependentLocalFootprintArea": 6.502400000000001,
+          "maxActualPlaneYDeviation": 3.051757815342171e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "shaft_roof",
+          "planeY": 37.45,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 67.16000455036766,
+          "expectedIndependentLocalFootprintArea": 67.16,
+          "maxActualPlaneYDeviation": 7.629394502828291e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "shaft_bronze",
+          "planeY": 39.02,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 6.502400362586968,
+          "expectedIndependentLocalFootprintArea": 6.502400000000001,
+          "maxActualPlaneYDeviation": 4.5776366874861196e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "twin-occupied-bodies-and-open-through-passage-bank.glb",
+      "sha256": "6262160fc3c1f8954a67799ea73353430329525682eeb7db21fbb6b5ba9da897",
+      "actualIndependentPlaneOrRoofFootprintTests": [
+        {
+          "material": "edge_roof",
+          "planeY": 24.45,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 273.6000061035156,
+          "expectedIndependentLocalFootprintArea": 273.6,
+          "maxActualPlaneYDeviation": 7.629394538355427e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "edge_roof",
+          "planeY": 28.45,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 273.6000061035156,
+          "expectedIndependentLocalFootprintArea": 273.6,
+          "maxActualPlaneYDeviation": 7.629394538355427e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "edge_roof",
+          "planeY": 20.42,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 307.1487903701782,
+          "expectedIndependentLocalFootprintArea": 307.14880000000005,
+          "maxActualPlaneYDeviation": 7.629394360719743e-08,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "elevated-market-roof-ring-and-open-central-lightwell.glb",
+      "sha256": "9494c0d6ed83d871ffff1cf7baa09011ccff53f20cbd977b0d4b8c7614a890ca",
+      "actualIndependentPlaneOrRoofFootprintTests": [
+        {
+          "material": "market_ring_stone",
+          "planeY": 10.45,
+          "actualUpwardTriangles": 8,
+          "actualProjectedArea": 833.0,
+          "expectedIndependentLocalFootprintArea": 833.0,
+          "maxActualPlaneYDeviation": 1.9073486257070726e-07,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "market_ring_stone",
+          "planeY": 0.53,
+          "actualUpwardTriangles": 2,
+          "actualProjectedArea": 291.60001373291016,
+          "expectedIndependentLocalFootprintArea": 291.59999999999997,
+          "maxActualPlaneYDeviation": 2.8610229518832853e-08,
+          "plannedVoidIntrusionTriangleCount": 0,
+          "pass": true
+        },
+        {
+          "material": "three actual curved opaque canvas roof materials",
+          "actualUpwardTriangles": 1280,
+          "actualProjectedArea": 253.30798882675117,
+          "expectedIndependentLocalFootprintArea": 253.30799999999994,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
