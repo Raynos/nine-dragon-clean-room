@@ -1,0 +1,74 @@
+[
+  {
+    "file": "multidepth-residential-backs-and-clear-stepped-landing-roofs.glb",
+    "sha256": "f689cf31b92ddb7b66f83f6fd389e68447187be8c8c921f7f57d7fd7e89521cc",
+    "genericLocalClearRoofFieldAreaM2": 128.57,
+    "fields": [
+      {
+        "localRoofField": {
+          "x0": 0.5,
+          "x1": 5.9,
+          "z0": 0.5,
+          "z1": 5.2,
+          "top": 5.86,
+          "clearHeight": 2.4
+        },
+        "localFieldArea": 25.380000000000003,
+        "actualVerticalCoverageAndClearanceTests": 289,
+        "failures": []
+      },
+      {
+        "localRoofField": {
+          "x0": 7.3,
+          "x1": 12.2,
+          "z0": 1.4,
+          "z1": 7.0,
+          "top": 8.71,
+          "clearHeight": 2.4
+        },
+        "localFieldArea": 27.439999999999994,
+        "actualVerticalCoverageAndClearanceTests": 289,
+        "failures": []
+      },
+      {
+        "localRoofField": {
+          "x0": 13.6,
+          "x1": 20.3,
+          "z0": 3.25,
+          "z1": 7.35,
+          "top": 11.56,
+          "clearHeight": 2.4
+        },
+        "localFieldArea": 27.470000000000002,
+        "actualVerticalCoverageAndClearanceTests": 289,
+        "failures": []
+      },
+      {
+        "localRoofField": {
+          "x0": 2.4,
+          "x1": 7.6,
+          "z0": 8.82,
+          "z1": 13.120000000000001,
+          "top": 8.71,
+          "clearHeight": 2.4
+        },
+        "localFieldArea": 22.36,
+        "actualVerticalCoverageAndClearanceTests": 289,
+        "failures": []
+      },
+      {
+        "localRoofField": {
+          "x0": 9.0,
+          "x1": 14.4,
+          "z0": 9.18,
+          "z1": 13.98,
+          "top": 5.86,
+          "clearHeight": 2.4
+        },
+        "localFieldArea": 25.920000000000005,
+        "actualVerticalCoverageAndClearanceTests": 289,
+        "failures": []
+      }
+    ]
+  }
+]

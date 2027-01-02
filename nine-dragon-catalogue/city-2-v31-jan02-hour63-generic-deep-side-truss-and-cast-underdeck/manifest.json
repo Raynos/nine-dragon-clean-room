@@ -1,0 +1,27 @@
+{
+  "scope": "One independently authored static generic deep side-truss structural span. No copied source geometry, location, installed gameplay or functioning machinery.",
+  "distinctDesignFamilies": 1,
+  "triangles": 7124,
+  "bytes": 878496,
+  "models": [
+    {
+      "file": "deep-paired-side-truss-and-cast-underdeck-span.glb",
+      "sha256": "0407a38c771e53d03b666bc817322bbf51a674361718a6a48d17c00ccc7dd7b4",
+      "triangles": 7124,
+      "bytes": 878496,
+      "localBounds": [
+        [
+          -18.450000762939453,
+          -0.30000001192092896,
+          -4.480000019073486
+        ],
+        [
+          18.450000762939453,
+          10.845000267028809,
+          4.480000019073486
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "Five actual binary model visual views with embedded PBR and geometry shadows, no images or gameplay included.",
+  "file": "deep-paired-side-truss-and-cast-underdeck-span.glb",
+  "actualModelSHA256": "0407a38c771e53d03b666bc817322bbf51a674361718a6a48d17c00ccc7dd7b4",
+  "views": [
+    {
+      "view": "NEAR STRUCTURE",
+      "actualVisiblePixels": 63797,
+      "cameraLook": [
+        0.42,
+        0.22,
+        1
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "SAME DIRECTION FAR",
+      "actualVisiblePixels": 9774,
+      "cameraLook": [
+        0.42,
+        0.22,
+        1
+      ],
+      "fit": 0.34
+    },
+    {
+      "view": "REAR STRUCTURE",
+      "actualVisiblePixels": 69241,
+      "cameraLook": [
+        0.61,
+        0.24,
+        -1
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "EXPOSED TOP DECK",
+      "actualVisiblePixels": 51172,
+      "cameraLook": [
+        0.14,
+        1,
+        0.12
+      ],
+      "fit": 0.87
+    },
+    {
+      "view": "ACTUAL UNDERSIDE",
+      "actualVisiblePixels": 63361,
+      "cameraLook": [
+        0.38,
+        -0.23,
+        1
+      ],
+      "fit": 0.87
+    }
+  ],
+  "visualReview": "PASS",
+  "visibleRole": "Large cast upper deck visibly supported on deep paired side truss webs and transverse lower ties, all grounded bearing points, old mineral and weathered oxide/green structural materials, roof and underside complete."
+}

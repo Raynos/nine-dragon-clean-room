@@ -1,0 +1,7 @@
+# Deep paired side-truss and cast underdeck span
+
+One independently authored static architecture module in conventional freely chosen local metres: a substantial cast upper deck carried by two deep paired lateral lattice webs, real lower transverse and diagonal ties, old mineral pier footings and attached structural accents. Complete aged mineral paving and guarded edge, with a real unobstructed upper route and exposed underside depth. No overhead canopy or machinery.
+
+Independently authored closed geometry, conventional local dimensions and embedded periodic 128×128 base color, tangent normal and combined occlusion/roughness/metalness maps. No original project data, source geometry, coordinates, copied signs/images, fitted placement, installed gameplay or functioning infrastructure. Standard glTF 2.0 finite attributes, all-even geometric edge parity. Actual exported binary triangles validated for ground datum, joined supports, clear upper/lower visual routes and whole coplanar deck projected area. Architectural members may intentionally meet/overlap. Static visual art only, not engineering or navigation certification.
+
+Reproduce with Python 3/NumPy/Pillow: `python create_models.py`, `python verify_models.py`, `python verify_art_roles.py`. Five actual binary PBR views reviewed, including same-direction near/far, rear, top deck and actual underside; no photos included. One distinct canonical family.

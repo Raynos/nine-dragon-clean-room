@@ -1,0 +1,99 @@
+[
+  {
+    "file": "multidepth-residential-backs-and-clear-stepped-landing-roofs.glb",
+    "triangles": 15300,
+    "components": 1275,
+    "minimumPositiveVolume": 0.002474999999999866,
+    "duplicateWholeComponents": 0,
+    "componentFailures": [],
+    "apertureRayChecks": 84,
+    "apertureRayFailures": [],
+    "minimumApertureDepth": 0.28999965667724503,
+    "maxApertureDepth": 0.29000041961669887,
+    "embeddedTextures": [
+      {
+        "image": "original-procedural-brick",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.008946078829467297,
+        "seamMeanY": 0.009068626910448074
+      },
+      {
+        "image": "original-procedural-ceramic",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.009606480598449707,
+        "seamMeanY": 0.009449890814721584
+      },
+      {
+        "image": "original-procedural-cloth",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007577613927423954,
+        "seamMeanY": 0.007666121702641249
+      },
+      {
+        "image": "original-procedural-flat",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0,
+        "seamMeanY": 0.0
+      },
+      {
+        "image": "original-procedural-glass",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0012935729464516044,
+        "seamMeanY": 0.001130174263380468
+      },
+      {
+        "image": "original-procedural-plaster",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.0070329513400793076,
+        "seamMeanY": 0.00791802816092968
+      },
+      {
+        "image": "original-procedural-stone",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007318899035453796,
+        "seamMeanY": 0.008632898330688477
+      },
+      {
+        "image": "original-procedural-tin",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.006930827163159847,
+        "seamMeanY": 0.00892565306276083
+      },
+      {
+        "image": "original-procedural-wood",
+        "size": [
+          192,
+          192
+        ],
+        "seamMeanX": 0.007250816561281681,
+        "seamMeanY": 0.007911219261586666
+      }
+    ],
+    "bytes": 1257744,
+    "sha256": "f689cf31b92ddb7b66f83f6fd389e68447187be8c8c921f7f57d7fd7e89521cc"
+  }
+]

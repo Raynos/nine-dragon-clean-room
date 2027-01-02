@@ -1,0 +1,468 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 1,
+  "triangleTotal": 7124,
+  "byteTotal": 878496,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "deep-paired-side-truss-and-cast-underdeck-span.glb",
+      "sha256": "0407a38c771e53d03b666bc817322bbf51a674361718a6a48d17c00ccc7dd7b4",
+      "triangles": 7124,
+      "vertices": 10708,
+      "textureDimensions": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "underdeck_wet_base-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008725265040399362,
+            0.008623462508362925
+          ]
+        },
+        {
+          "name": "underdeck_wet_base-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004363838711337552,
+            0.005010678812207296
+          ],
+          "normalDecodeMaxUnitError": 0.004114577909133832
+        },
+        {
+          "name": "underdeck_wet_base-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005173434203077556,
+            0.0059917142710102424
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8862745098039215,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "underdeck_pale_pier-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.010209523441922701,
+            0.008370966496834954
+          ]
+        },
+        {
+          "name": "underdeck_pale_pier-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004957767227625958,
+            0.005686145849415881
+          ],
+          "normalDecodeMaxUnitError": 0.004312117661084525
+        },
+        {
+          "name": "underdeck_pale_pier-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005158638258452987,
+            0.006021627811229479
+          ],
+          "occlusionMin": 0.8431372549019608,
+          "roughnessRange": [
+            0.8745098039215686,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "underdeck_old_cast-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.009068627450980391,
+            0.007199674489218259
+          ]
+        },
+        {
+          "name": "underdeck_old_cast-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005755944109927435,
+            0.006442347280119396
+          ],
+          "normalDecodeMaxUnitError": 0.004250865111349311
+        },
+        {
+          "name": "underdeck_old_cast-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005145128917708817,
+            0.006013747362462045
+          ],
+          "occlusionMin": 0.8156862745098039,
+          "roughnessRange": [
+            0.8784313725490196,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "underdeck_paving-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.009588897895116051,
+            0.010680098811178014
+          ]
+        },
+        {
+          "name": "underdeck_paving-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005383472286552416,
+            0.006124073645206113
+          ],
+          "normalDecodeMaxUnitError": 0.004299902018129131
+        },
+        {
+          "name": "underdeck_paving-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005129689671144048,
+            0.005909693273634914
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8549019607843137,
+            0.984313725490196
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "underdeck_joint_plate-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00402176290463692,
+            0.0030079190468838453
+          ]
+        },
+        {
+          "name": "underdeck_joint_plate-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020566363028150865,
+            0.0022739115331171806
+          ],
+          "normalDecodeMaxUnitError": 0.002227430848379841
+        },
+        {
+          "name": "underdeck_joint_plate-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005254651073027636,
+            0.0061332406978539455
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.6352941176470588,
+            0.7607843137254902
+          ],
+          "metallicRange": [
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "name": "underdeck_green_web-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005603159899130255,
+            0.0032502830528536872
+          ]
+        },
+        {
+          "name": "underdeck_green_web-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002076417837476195,
+            0.00229321059132314
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "underdeck_green_web-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005060373887087644,
+            0.005836356852452267
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.6549019607843137,
+            0.7843137254901961
+          ],
+          "metallicRange": [
+            0.6196078431372549,
+            0.6196078431372549
+          ]
+        },
+        {
+          "name": "underdeck_rust_chord-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004820261437908496,
+            0.0029416589470433845
+          ]
+        },
+        {
+          "name": "underdeck_rust_chord-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020301000977818915,
+            0.002251235139725178
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "underdeck_rust_chord-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00509993695640986,
+            0.005941697545159796
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.6196078431372549,
+            0.7529411764705882
+          ],
+          "metallicRange": [
+            0.6588235294117647,
+            0.6588235294117647
+          ]
+        },
+        {
+          "name": "underdeck_dark_tie-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004157177963048737,
+            0.002500353816067109
+          ]
+        },
+        {
+          "name": "underdeck_dark_tie-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0020415187072204176,
+            0.002204595749060776
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "underdeck_dark_tie-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005108460707117493,
+            0.005804835057382534
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.6980392156862745,
+            0.8235294117647058
+          ],
+          "metallicRange": [
+            0.6196078431372549,
+            0.6196078431372549
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999708079421,
+      "minimumAbsoluteUVTriangleDeterminant": 0.000604965379125133,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 878496,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Canonical independently authored source-neutral local geometry and QA only. Not source-fitted or installed, not gameplay.",
+  "distinctNewFamilies": 1,
+  "canonicalTriangleTotal": 15300,
+  "canonicalGLBByteTotal": 1257744,
+  "verifiedPositiveClosedComponents": 1275,
+  "actualRecessedApertureRayTests": 84,
+  "broadSameFacingCoplanarOverlaps": 0,
+  "conservativeNearestAABBGapOver8mmCount": 0,
+  "explicitRoofComponents": 50,
+  "roofSameFacingPositiveAreaOverlapCount": 0,
+  "roofFootprintOrBearingFailures": 0,
+  "roofActualTriangleBearingWitnesses": 1250,
+  "genericLocalClearLandingRoofFields": 5,
+  "genericLocalClearLandingFieldAreaM2": 128.57,
+  "actualClearLandingVerticalCoverageClearanceSamples": 1445,
+  "localClearanceHeightM": 2.4,
+  "clearLandingFailures": 0,
+  "freshIndependentGLBRebuilds": 1,
+  "independentBlenderExactImports": 1,
+  "actualCPUVisualViewsReviewed": 4
+}
