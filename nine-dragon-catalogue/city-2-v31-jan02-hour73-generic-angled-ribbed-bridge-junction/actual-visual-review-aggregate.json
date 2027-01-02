@@ -1,0 +1,61 @@
+{
+  "scope": "Five original actual CPU embedded-PBR GLB views of the canonical bridge-only model, same verified binary as previously inspected. No source fit.",
+  "models": [
+    {
+      "file": "open-angled-seaview-bridge-junction-ribbed-deep-side-structure.glb",
+      "sha256": "c67ac40bc617529be1a8c3322f27ab9b50db7658f4996dacf93c45d600b877c3",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 53795,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 8213,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 54846,
+          "cameraLook": [
+            -0.55,
+            0.16,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 33374,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 55920,
+          "cameraLook": [
+            0.4,
+            -0.36,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

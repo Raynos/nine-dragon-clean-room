@@ -1,0 +1,121 @@
+[
+  {
+    "file": "three-stage-rounded-corner-occupied-plaster-tower-with-deep-window-casements-and-complete-setback-roofs.glb",
+    "sha256": "08f87b50cbb9cf7bc55215e3c839ed5262fbf42f8584fd2aef4aa15299d2d43e",
+    "components": 4416,
+    "componentClosedPositiveVolume": true,
+    "triangles": 69856,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -12.5095,
+        0.0,
+        -9.470000000000002
+      ],
+      [
+        11.67,
+        63.699999999999996,
+        10.3095
+      ]
+    ],
+    "bytes": 5524784,
+    "roles": {
+      "complete rounded mineral base stage": 3,
+      "full mineral sill course": 72,
+      "full mineral header course": 72,
+      "real masonry between deep recessed windows": 380,
+      "solid fixed window glazing behind plaster plane": 380,
+      "split bronze casement vertical": 1140,
+      "window horizontal head and sill frame": 760,
+      "rain-shed slab under individual opening": 380,
+      "short opaque louver behind one casement": 42,
+      "remaining mineral reveal": 72,
+      "thick faceted actual rounded corner masonry": 360,
+      "projected bold two-floor raised belt": 36,
+      "true projecting concrete balcony floor and drip lip": 23,
+      "bronze rain stained projected balcony edge": 23,
+      "structural exterior continuous front balcony guard rail": 46,
+      "structural balcony side rail return": 92,
+      "vertical metal front balcony bar": 253,
+      "side balcony guard member": 138,
+      "heavier terminal balcony newel": 46,
+      "fixed vertical balcony overhead drying support": 14,
+      "fixed hanging top balcony drying rail": 7,
+      "complete opaque roof setback apron": 3,
+      "solid parapet corner return": 60,
+      "solid continuous roof edge parapet": 12,
+      "finished inset roof access enclosure": 1,
+      "weatherproof staggered penthouse cap": 1
+    }
+  },
+  {
+    "file": "three-curved-tapered-steel-lattice-crown-limbs-and-open-central-bearing-ring.glb",
+    "sha256": "6f6ffeb7275f1f1b4d56282bbd2b4d57fab421fd5ffd52dff37d3db870701b27",
+    "components": 393,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4812,
+    "materialPrimitives": 3,
+    "bounds": [
+      [
+        -17.44093864824721,
+        0.0,
+        -28.324704029777475
+      ],
+      [
+        31.65,
+        15.23,
+        28.324704029777486
+      ]
+    ],
+    "bytes": 560976,
+    "roles": {
+      "fixed stone-level steel seat and broad joining pad": 6,
+      "major curved upper solid chord": 72,
+      "major curved lower solid chord": 72,
+      "diagonal triangulated side web": 72,
+      "structural separation vertical web": 36,
+      "across limb fixed lateral rung": 39,
+      "alternating cross-rail diagonal tie": 36,
+      "continuous open central bearing ferrule": 30,
+      "narrow raised central ferrule inner edge": 30
+    }
+  },
+  {
+    "file": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk.glb",
+    "sha256": "e5889b7dd059cb9da2e193b170c6269d5028d9312eb9adbcc4c0163d6d62b892",
+    "components": 432,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7568,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -9.9,
+        0.0,
+        -23.035
+      ],
+      [
+        9.688500000000001,
+        13.0,
+        20.0
+      ]
+    ],
+    "bytes": 653756,
+    "roles": {
+      "long fixed overhead cane fabric header": 3,
+      "vertical fixed upper anchor stem": 15,
+      "cross-row suspended upper cane connection": 5,
+      "actual opaque folded hanging dye cloth segment": 252,
+      "thick hanging textile tie": 72,
+      "continuous vertical scaffold post": 12,
+      "diagonal scaffold support": 6,
+      "deck cross support": 6,
+      "standing separate scaffold floor plank": 18,
+      "continuous upper catwalk boarded deck": 24,
+      "catwalk longitudinal underside bearing": 2,
+      "hanging catwalk overhead suspension stay": 6,
+      "upper catwalk side fixed rail post": 6,
+      "upper catwalk support width transverse member": 3,
+      "upper catwalk side safety rail": 2
+    }
+  }
+]

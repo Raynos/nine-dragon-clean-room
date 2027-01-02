@@ -1,0 +1,5 @@
+# Three large standalone architectural form studies
+
+Three independent metre-scale, opaque glTF model studies: a three-stage occupied plaster tower with curved corners, real layered inset casements and setback roof aprons; a fixed three-limb tapered steel crown with an open central bearing; and a long hanging dye-cloth structural bank with a three-step scaffold and raised catwalk. These are generic architectural references only. No exact original geometry, world positioning, source materials, active machinery, collision, placement or gameplay integration is included.
+
+Embedded base-color, tangent-space normal and packed ORM maps are original periodic procedural images. Geometry is closed component-based local architecture. The local ray probes inspect actual indexed triangles, not abstract authoring data. There is no structural engineering certification, full-scene performance proof or source integration approval. Review dimensions, local interfaces, visibility, collision, light and LOD independently before deployment.

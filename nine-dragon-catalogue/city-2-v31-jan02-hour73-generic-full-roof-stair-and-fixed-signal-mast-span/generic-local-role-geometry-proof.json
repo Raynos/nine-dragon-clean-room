@@ -1,0 +1,3413 @@
+{
+  "scope": "Independent exported indexed mesh exact local rays: 59 tread centers and headroom, sampled width, full graded guards, lower structural stringers, upper and lower landing, physical roof pathway and fixed decorative mast/cable geometry only. No exact original fit, operational equipment, collision or engineering approval.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "fifty-nine-step-external-high-roof-rise-with-parallel-upper-walk-and-two-fixed-signal-masts.glb",
+      "actualSHA256": "936d438cea4ab213969b51ad8a88d3c88be62fd21fba09c89c524457a4349fcf",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -12.288135593220339,
+            0.9294915254237288,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -12.288135593220339,
+            1.4494915254237286,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -12.288135593220339,
+            0.9694915254237287,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -12.288135593220339,
+            0.9694915254237287,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -11.864406779661017,
+            1.0989830508474576,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -11.864406779661017,
+            1.6189830508474574,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -11.440677966101696,
+            1.2684745762711864,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -11.440677966101696,
+            1.7884745762711862,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -11.016949152542374,
+            1.4379661016949152,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -11.016949152542374,
+            1.957966101694915,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -10.593220338983052,
+            1.607457627118644,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -10.593220338983052,
+            2.127457627118644,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -10.169491525423728,
+            1.7769491525423728,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -10.169491525423728,
+            2.2969491525423726,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -10.169491525423728,
+            1.8169491525423727,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -10.169491525423728,
+            1.8169491525423727,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -9.745762711864407,
+            1.9464406779661017,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -9.745762711864407,
+            2.4664406779661014,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -9.322033898305085,
+            2.1159322033898302,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -9.322033898305085,
+            2.6359322033898303,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -8.898305084745763,
+            2.285423728813559,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -8.898305084745763,
+            2.805423728813559,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -8.474576271186441,
+            2.4549152542372883,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -8.474576271186441,
+            2.9749152542372883,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -8.050847457627118,
+            2.624406779661017,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -8.050847457627118,
+            3.144406779661017,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -8.050847457627118,
+            2.664406779661017,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -8.050847457627118,
+            2.664406779661017,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -7.627118644067797,
+            2.793898305084746,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -7.627118644067797,
+            3.313898305084746,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -7.203389830508475,
+            2.9633898305084747,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -7.203389830508475,
+            3.4833898305084747,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -6.779661016949153,
+            3.1328813559322035,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -6.779661016949153,
+            3.6528813559322035,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -6.3559322033898304,
+            3.3023728813559323,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -6.3559322033898304,
+            3.8223728813559323,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -5.932203389830509,
+            3.471864406779661,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -5.932203389830509,
+            3.991864406779661,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -5.932203389830509,
+            3.511864406779661,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -5.932203389830509,
+            3.511864406779661,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -5.508474576271187,
+            3.64135593220339,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -5.508474576271187,
+            4.1613559322033895,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -5.084745762711865,
+            3.8108474576271187,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -5.084745762711865,
+            4.330847457627119,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -4.661016949152542,
+            3.9803389830508475,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -4.661016949152542,
+            4.500338983050847,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -4.2372881355932215,
+            4.149830508474576,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -4.2372881355932215,
+            4.669830508474576,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -3.813559322033898,
+            4.319322033898304,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -3.813559322033898,
+            4.839322033898305,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -3.813559322033898,
+            4.359322033898304,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -3.813559322033898,
+            4.359322033898304,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -3.389830508474576,
+            4.4888135593220335,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -3.389830508474576,
+            5.008813559322034,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -2.9661016949152543,
+            4.658305084745762,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -2.9661016949152543,
+            5.178305084745762,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -2.5423728813559325,
+            4.827796610169491,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -2.5423728813559325,
+            5.347796610169492,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -2.1186440677966107,
+            4.9972881355932195,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -2.1186440677966107,
+            5.51728813559322,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -1.694915254237289,
+            5.166779661016949,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -1.694915254237289,
+            5.686779661016949,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -1.694915254237289,
+            5.206779661016949,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            -1.694915254237289,
+            5.206779661016949,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -1.2711864406779672,
+            5.336271186440678,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -1.2711864406779672,
+            5.8562711864406785,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -0.8474576271186454,
+            5.505762711864406,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -0.8474576271186454,
+            6.025762711864407,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            -0.4237288135593218,
+            5.675254237288135,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            -0.4237288135593218,
+            6.195254237288135,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            0.0,
+            5.844745762711864,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            0.0,
+            6.364745762711864,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            0.4237288135593218,
+            6.014237288135593,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            0.4237288135593218,
+            6.534237288135594,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            0.4237288135593218,
+            6.054237288135593,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            0.4237288135593218,
+            6.054237288135593,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            0.8474576271186436,
+            6.183728813559322,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            0.8474576271186436,
+            6.703728813559322,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            1.2711864406779654,
+            6.35322033898305,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            1.2711864406779654,
+            6.87322033898305,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            1.6949152542372872,
+            6.522711864406779,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            1.6949152542372872,
+            7.04271186440678,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            2.118644067796609,
+            6.692203389830508,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            2.118644067796609,
+            7.212203389830509,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            2.5423728813559308,
+            6.861694915254237,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            2.5423728813559308,
+            7.381694915254237,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            2.5423728813559308,
+            6.901694915254237,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            2.5423728813559308,
+            6.901694915254237,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            2.9661016949152543,
+            7.031186440677965,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            2.9661016949152543,
+            7.551186440677966,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            3.389830508474576,
+            7.200677966101694,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            3.389830508474576,
+            7.720677966101695,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            3.813559322033896,
+            7.370169491525424,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            3.813559322033896,
+            7.890169491525424,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            4.237288135593218,
+            7.539661016949152,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            4.237288135593218,
+            8.059661016949152,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            4.661016949152543,
+            7.70915254237288,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            4.661016949152543,
+            8.22915254237288,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            4.661016949152543,
+            7.74915254237288,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            4.661016949152543,
+            7.74915254237288,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            5.084745762711865,
+            7.87864406779661,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            5.084745762711865,
+            8.39864406779661,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            5.508474576271187,
+            8.048135593220339,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            5.508474576271187,
+            8.568135593220338,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            5.932203389830509,
+            8.217627118644067,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            5.932203389830509,
+            8.737627118644067,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            6.3559322033898304,
+            8.387118644067796,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            6.3559322033898304,
+            8.907118644067795,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            6.779661016949152,
+            8.556610169491526,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            6.779661016949152,
+            9.076610169491525,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            6.779661016949152,
+            8.596610169491525,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            6.779661016949152,
+            8.596610169491525,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            7.203389830508474,
+            8.726101694915254,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            7.203389830508474,
+            9.246101694915254,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            7.627118644067796,
+            8.895593220338982,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            7.627118644067796,
+            9.415593220338982,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            8.050847457627118,
+            9.06508474576271,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            8.050847457627118,
+            9.58508474576271,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            8.47457627118644,
+            9.23457627118644,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            8.47457627118644,
+            9.754576271186439,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            8.898305084745761,
+            9.40406779661017,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            8.898305084745761,
+            9.924067796610169,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            8.898305084745761,
+            9.444067796610168,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            8.898305084745761,
+            9.444067796610168,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            9.322033898305083,
+            9.573559322033898,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            9.322033898305083,
+            10.093559322033897,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            9.745762711864405,
+            9.743050847457626,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            9.745762711864405,
+            10.263050847457626,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            10.169491525423727,
+            9.912542372881356,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            10.169491525423727,
+            10.432542372881356,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            10.593220338983048,
+            10.082033898305085,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            10.593220338983048,
+            10.602033898305084,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            11.01694915254237,
+            10.251525423728813,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            11.01694915254237,
+            10.771525423728812,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            11.01694915254237,
+            10.291525423728812,
+            -4.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "true full width each sampled tread",
+          "origin": [
+            11.01694915254237,
+            10.291525423728812,
+            -2.45
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.75,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            11.440677966101696,
+            10.421016949152541,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            11.440677966101696,
+            10.94101694915254,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            11.864406779661017,
+            10.59050847457627,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            11.864406779661017,
+            11.11050847457627,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "all 59 individual physical treads",
+          "origin": [
+            12.288135593220339,
+            10.76,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.65,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "all 59 actual central step headroom",
+          "origin": [
+            12.288135593220339,
+            11.28,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.6,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -11.74,
+            1.844,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -11.74,
+            1.844,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -11.74,
+            -0.3660000000000001,
+            -4.78
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -11.74,
+            -0.3660000000000001,
+            -2.02
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -7.8,
+            3.42,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -7.8,
+            3.42,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -7.8,
+            1.21,
+            -4.78
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -7.8,
+            1.21,
+            -2.02
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -2.2,
+            5.66,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            -2.2,
+            5.66,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -2.2,
+            3.45,
+            -4.78
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            -2.2,
+            3.45,
+            -2.02
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            4.1,
+            8.18,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            4.1,
+            8.18,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            4.1,
+            5.97,
+            -4.78
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            4.1,
+            5.97,
+            -2.02
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            10.2,
+            10.62,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "continuous grade-following fixed guard rail",
+          "origin": [
+            10.2,
+            10.62,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 2.15,
+          "first": "weathered-jade-mast",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            10.2,
+            8.41,
+            -4.78
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "major lower load-bearing sloped stringer",
+          "origin": [
+            10.2,
+            8.41,
+            -2.02
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 1.05,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            -15.0,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            -11.0,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            -7.4,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            0.1,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            6.4,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            11.8,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "continuous roof service walk actual structural floor",
+          "origin": [
+            15.0,
+            11.049999999999999,
+            2.65
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -9.0,
+            11.2,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -9.0,
+            11.95,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -9.0,
+            12.6,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -2.0,
+            11.2,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -2.0,
+            11.95,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            -2.0,
+            12.6,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            5.0,
+            11.2,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            5.0,
+            11.95,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "true clear long roof circulation width",
+          "origin": [
+            5.0,
+            12.6,
+            2.8
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 4.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            -2.55
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            -1.31
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            -0.75
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            0.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "clear upper arrival cross connection physical deck walk",
+          "origin": [
+            14.0,
+            11.049999999999999,
+            1.5
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "old-roof-mineral-flags",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "actual lower arrival landing floor",
+          "origin": [
+            -14.1,
+            1.05,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "actual lower arrival landing floor",
+          "origin": [
+            -14.1,
+            1.05,
+            -2.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.0,
+          "first": "old-roof-mineral-flags",
+          "hits": 1,
+          "pass": true
+        },
+        {
+          "case": "fixed paired mast plinth solid",
+          "origin": [
+            -12.68,
+            11.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "painted-tin-roof-coping",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "fixed each mast actual elevated bearing cap",
+          "origin": [
+            -13.0,
+            14.549999999999999,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "roof-iron-stringer",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "fixed paired mast plinth solid",
+          "origin": [
+            13.32,
+            11.2,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "painted-tin-roof-coping",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "fixed each mast actual elevated bearing cap",
+          "origin": [
+            13.0,
+            14.549999999999999,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.8,
+          "first": "roof-iron-stringer",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "actual upper static visual line across full span",
+          "origin": [
+            -10.4,
+            14.1676,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "roof-iron-stringer",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual lower static visual line across full span",
+          "origin": [
+            -10.4,
+            13.7476,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "old-copper-static-line",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual upper static visual line across full span",
+          "origin": [
+            -4.8,
+            13.996352662721895,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "roof-iron-stringer",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual lower static visual line across full span",
+          "origin": [
+            -4.8,
+            13.576352662721895,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "old-copper-static-line",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual upper static visual line across full span",
+          "origin": [
+            0.2,
+            13.950080473372783,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "roof-iron-stringer",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual lower static visual line across full span",
+          "origin": [
+            0.2,
+            13.530080473372783,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "old-copper-static-line",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual upper static visual line across full span",
+          "origin": [
+            5.6,
+            14.013091124260356,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "roof-iron-stringer",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual lower static visual line across full span",
+          "origin": [
+            5.6,
+            13.593091124260356,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "old-copper-static-line",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual upper static visual line across full span",
+          "origin": [
+            10.1,
+            14.155227218934913,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "roof-iron-stringer",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual lower static visual line across full span",
+          "origin": [
+            10.1,
+            13.735227218934913,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.4,
+          "first": "old-copper-static-line",
+          "hits": 4,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

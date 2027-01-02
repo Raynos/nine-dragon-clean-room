@@ -1,0 +1,146 @@
+{
+  "stone": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "drain": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "rock": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "brick": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "bronze": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "iron": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "jade": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  },
+  "oak": {
+    "baseRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "normalRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "ormRepeatSeamMean": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      128,
+      128
+    ]
+  }
+}

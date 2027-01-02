@@ -1,0 +1,23 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk.glb",
+      "sha256": "e5889b7dd059cb9da2e193b170c6269d5028d9312eb9adbcc4c0163d6d62b892",
+      "bytes": 653756,
+      "byteExactFreshRebuild": true
+    },
+    {
+      "file": "three-curved-tapered-steel-lattice-crown-limbs-and-open-central-bearing-ring.glb",
+      "sha256": "6f6ffeb7275f1f1b4d56282bbd2b4d57fab421fd5ffd52dff37d3db870701b27",
+      "bytes": 560976,
+      "byteExactFreshRebuild": true
+    },
+    {
+      "file": "three-stage-rounded-corner-occupied-plaster-tower-with-deep-window-casements-and-complete-setback-roofs.glb",
+      "sha256": "08f87b50cbb9cf7bc55215e3c839ed5262fbf42f8584fd2aef4aa15299d2d43e",
+      "bytes": 5524784,
+      "byteExactFreshRebuild": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "One independent original generic static major city architecture in freely chosen local scenic metres; no source geometry, placement, installation, route activation or functional machinery.",
+  "distinctDesignFamilies": 1,
+  "triangles": 3396,
+  "bytes": 684356,
+  "models": [
+    {
+      "file": "open-angled-seaview-bridge-junction-ribbed-deep-side-structure.glb",
+      "sha256": "c67ac40bc617529be1a8c3322f27ab9b50db7658f4996dacf93c45d600b877c3",
+      "triangles": 3396,
+      "bytes": 684356,
+      "localBounds": [
+        [
+          -24.899999618530273,
+          -12.699999809265137,
+          -5.329997539520264
+        ],
+        [
+          22.32395362854004,
+          1.3200000524520874,
+          14.395902633666992
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

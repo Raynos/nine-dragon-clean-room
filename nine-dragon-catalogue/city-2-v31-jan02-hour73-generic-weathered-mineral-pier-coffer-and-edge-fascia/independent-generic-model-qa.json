@@ -1,0 +1,302 @@
+[
+  {
+    "file": "boardformed-industrial-party-pier.glb",
+    "sha256": "609cf39f8235c47f5f8af86a472302a942b6c7681d6c7e6cf6773e05b5d40abc",
+    "triangles": 1436,
+    "materials": [
+      {
+        "name": "aged_soot_cap",
+        "triangles": 188,
+        "minTriangleAreaM2": 0.0018131136894226074,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_gray_olive_formwork",
+        "triangles": 288,
+        "minTriangleAreaM2": 0.003252501832321286,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_oxide_foot_mineral",
+        "triangles": 96,
+        "minTriangleAreaM2": 0.0024188689421862364,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_dark_course_joint",
+        "triangles": 384,
+        "minTriangleAreaM2": 0.0021239810157567263,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_warm_formwork",
+        "triangles": 288,
+        "minTriangleAreaM2": 0.0021239842753857374,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "aged_old_ochre_formwork",
+        "triangles": 192,
+        "minTriangleAreaM2": 0.0023936789948493242,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fb646b222fb90b19830830a287ec1d03e1e80cb723f0148b4088d5f175d43521",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "42e789ebb926faf6c3a262333c376fddbda356517e29fa1881c9b206ef9aba44",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9d861f2ca835f7a98b206a23417c996a533efb217b1dc9c23f13edcaa9e84d9f",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "76fc606f43bcb174880781585944e42aade1da10ebaedabe101271ef75ac7ff0",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9918c23540cfbf829fcddb1ab3b533584c9ed5190668aa4f435ad25c948479a0",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d340a226e905a86cc0c694838165d6d710cc600f8aed442032fa12fb11fc80a7",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "2e327c04c9de0cae42e704bb6d5f0353c4e0b9cb4d518caa05661fe56c5b12fa",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "31245b6110201a969fd5c852f5fc59794454f47df4fef8abce6fc6ef105dfa2f",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "05c9b23737ffbe6ec5fa21e0a1274727af70756755467eb066e14c8a05060c69",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ce7009e4b658a3124dbfa0eae125f4de3e62073a8bd2c6b44dfc4d68c94c6e0e",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "5cc70024f64fd42240b8ed80cc2b7384f1d002b76730bc99806eb8aab9c4676d",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a7f939502b8544129eb2606afbfd0278792ae133b24b09125c63cb0d01a4026e",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "industrial-boardformed-coffered-soffit.glb",
+    "sha256": "b9ca0e3e5e5fd451b694d2d6f273ef2a14adf31ce47bad568ee8803c7629e1fe",
+    "triangles": 4700,
+    "materials": [
+      {
+        "name": "soot_coated_boardform",
+        "triangles": 2496,
+        "minTriangleAreaM2": 0.00099655007943511,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "chalked_warm_cast_mineral",
+        "triangles": 266,
+        "minTriangleAreaM2": 0.03265329822897911,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "second_cast_boardform",
+        "triangles": 1938,
+        "minTriangleAreaM2": 0.00099655007943511,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "cb17acb3c528a8c6f07cf80e8745de388e2c096a81820cb4be1d2b845657c9d1",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "167bebe9287d43ebabab326ab57557b8620a7bdbc8f2affc747807ab0e4644e0",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "cc4a3eb2a0979fb9fbd45895260d9a557fa2f627afe7c8783db6981a81c7d425",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "bc1b91c218caadd0c57bec2db7ac581227173dfdacc42c8cec72b9a2e02e0719",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9de64f2d6ae3d3b7b99750c0dc49077f619ecaf0ba872ee11cc1e5b5a1318b9c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "50c7ac6f1fd80b88af56c4e8a78cb52b365842391e6ad369eb3587cb986f1497",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "oxide-banded-industrial-slab-fascia.glb",
+    "sha256": "77f592aa696fc533160e525df15e3f74a1f0ad6cbd0f801e01a916ba23f6426b",
+    "triangles": 1956,
+    "materials": [
+      {
+        "name": "iron_oxide_gray",
+        "triangles": 1492,
+        "minTriangleAreaM2": 0.00018479919526726007,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "muted_russet_concrete",
+        "triangles": 56,
+        "minTriangleAreaM2": 0.02159379981458187,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_iron_red",
+        "triangles": 408,
+        "minTriangleAreaM2": 0.000528385688085109,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "11f1ead17b076d1161a88a8827d773824cc34b2114886b3e0e67895ed50e4410",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "f655a33160befb4ccf58dd872c0a03343913846f0f9cc9c162b29957fc865626",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "47ce3ebea6d9afe86390059eda7ca0a3646feea960f7ee56a7beda9bbf4f7b86",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "1aec6a3fb516824993ef6f8368191803159dae6e82c33363a759d859788fd518",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d8634fbd6d5fb8f91833ef167f300945d8c7f151cdf7dff436b93f28bc63d9da",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ece4055f9abbe7c5b7b3df1d9855a958ac9309a58dd1f5eb3b517159a030704a",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

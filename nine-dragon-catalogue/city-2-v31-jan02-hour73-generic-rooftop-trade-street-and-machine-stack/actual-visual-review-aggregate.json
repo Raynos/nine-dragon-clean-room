@@ -1,0 +1,117 @@
+{
+  "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "four-opposed-upper-rooftop-trade-huts-and-open-mill-plinth-passage.glb",
+      "sha256": "23c77873d519158650dab2c6c271f3a72b97cfc562dc50cd65f9bf4d6e96a37d",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 95664,
+          "cameraLook": [
+            0.6,
+            0.36,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14645,
+          "cameraLook": [
+            0.6,
+            0.36,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 98115,
+          "cameraLook": [
+            -0.48,
+            0.26,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 75152,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 105181,
+          "cameraLook": [
+            0.18,
+            0.035,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "nine-storey-industrial-machine-stack-on-deep-bearing-stilts-and-open-gallery-crown.glb",
+      "sha256": "0ac5a7cdc410d27be36d6f41951e87ef008a66feb5287dddbc7b3be00cac3850",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 50263,
+          "cameraLook": [
+            0.6,
+            0.18,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 7563,
+          "cameraLook": [
+            0.6,
+            0.18,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 50399,
+          "cameraLook": [
+            -0.55,
+            0.16,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 59705,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 50928,
+          "cameraLook": [
+            0.48,
+            0.08,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

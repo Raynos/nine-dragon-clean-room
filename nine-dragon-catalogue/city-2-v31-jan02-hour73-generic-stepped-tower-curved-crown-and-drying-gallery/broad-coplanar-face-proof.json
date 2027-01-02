@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk.glb",
+      "actualSHA256": "e5889b7dd059cb9da2e193b170c6269d5028d9312eb9adbcc4c0163d6d62b892",
+      "exactCandidatePairChecks": 1808,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-curved-tapered-steel-lattice-crown-limbs-and-open-central-bearing-ring.glb",
+      "actualSHA256": "6f6ffeb7275f1f1b4d56282bbd2b4d57fab421fd5ffd52dff37d3db870701b27",
+      "exactCandidatePairChecks": 3268,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "three-stage-rounded-corner-occupied-plaster-tower-with-deep-window-casements-and-complete-setback-roofs.glb",
+      "actualSHA256": "08f87b50cbb9cf7bc55215e3c839ed5262fbf42f8584fd2aef4aa15299d2d43e",
+      "exactCandidatePairChecks": 27554,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

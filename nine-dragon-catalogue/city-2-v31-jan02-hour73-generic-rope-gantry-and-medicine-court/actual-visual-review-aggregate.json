@@ -1,0 +1,117 @@
+{
+  "scope": "Ten actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "long-open-rope-production-portal-gantry-and-anchored-deck.glb",
+      "sha256": "b1a3f772b1d7c9866d7daf9152cd98c0e47abaf5207bb279113d063e706d69ce",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 75431,
+          "cameraLook": [
+            0.37,
+            0.12,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 11521,
+          "cameraLook": [
+            0.37,
+            0.12,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 81665,
+          "cameraLook": [
+            -0.48,
+            0.26,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 64638,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 85501,
+          "cameraLook": [
+            0.18,
+            0.035,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "paired-mineral-archfoot-abutments-split-level-medicine-court-and-timber-store.glb",
+      "sha256": "95030dd3e0dc8e2eee5f1023ecceec10541b2a7049978c958ed0ca4ac9e78f05",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 93876,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14358,
+          "cameraLook": [
+            0.48,
+            0.2,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 86592,
+          "cameraLook": [
+            -0.55,
+            0.16,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 76445,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 82073,
+          "cameraLook": [
+            0.48,
+            0.08,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ]
+}

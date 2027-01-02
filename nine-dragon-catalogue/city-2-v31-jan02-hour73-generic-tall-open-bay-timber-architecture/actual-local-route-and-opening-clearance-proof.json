@@ -1,0 +1,43 @@
+{
+  "scope": "Actual generic exported GLB local geometry support, apertures and clearances; no source placement/collisions/gameplay.",
+  "results": [
+    {
+      "file": "four-storey-deep-weathered-timber-structural-mass-with-two-open-lower-bays-and-closed-roof.glb",
+      "groups": {
+        "fullOpaqueUpperLongFaces": {
+          "pass": 810,
+          "total": 810
+        },
+        "fullOpaqueShortReturns": {
+          "pass": 594,
+          "total": 594
+        },
+        "closedRoofCap": {
+          "pass": 165,
+          "total": 165
+        },
+        "twoLowerBayFloorSupport": {
+          "pass": 272,
+          "total": 272
+        },
+        "twoLowerBaysClearHeadroom": {
+          "pass": 272,
+          "total": 272
+        },
+        "twoLocalBayClearMouths": {
+          "pass": 136,
+          "total": 136
+        },
+        "actualBackBearingAtDepth": {
+          "pass": 136,
+          "total": 136
+        },
+        "actualSolidLowerReturns": {
+          "pass": 9,
+          "total": 9
+        }
+      },
+      "pass": true
+    }
+  ]
+}

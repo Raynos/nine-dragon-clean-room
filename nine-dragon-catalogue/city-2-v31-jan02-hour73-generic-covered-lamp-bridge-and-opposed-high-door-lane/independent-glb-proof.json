@@ -1,0 +1,50 @@
+[
+  {
+    "file": "long-open-approach-lamp-bridge-with-tiled-central-pavilion-and-deep-visible-twin-truss.glb",
+    "sha256": "32b3a3b28fa09940e5a8819955d09c08c931041a29133c9ca24eeb964d3c4e1e",
+    "triangles": 17328,
+    "bytes": 1583240,
+    "materialPrimitives": 8,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -27.0,
+        -1.9149999618530273,
+        -3.0199999809265137
+      ],
+      [
+        27.0,
+        5.985000133514404,
+        3.0199999809265137
+      ]
+    ]
+  },
+  {
+    "file": "high-cliff-twelve-closed-door-opposed-lane-with-six-thin-roofed-fronts-and-stair-gap.glb",
+    "sha256": "50fec526f8afcdedc596cfd9ae5160c9a6b2698cdb68489e14c53d107e7c28ae",
+    "triangles": 20500,
+    "bytes": 1912200,
+    "materialPrimitives": 20,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -17.0,
+        -1.8030802011489868,
+        -7.380000114440918
+      ],
+      [
+        17.0,
+        10.010000228881836,
+        5.820000171661377
+      ]
+    ]
+  }
+]

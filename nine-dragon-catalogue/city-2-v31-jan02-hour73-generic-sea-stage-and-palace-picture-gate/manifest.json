@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent static generic theatrical scenic architecture systems; no source or gameplay placement.",
+  "distinctDesignFamilies": 2,
+  "triangles": 29636,
+  "bytes": 3875096,
+  "models": [
+    {
+      "file": "raised-timber-sea-theatre-stage-with-large-layered-sunset-scene-and-physical-wave-wings.glb",
+      "sha256": "7f679d31dfb98fe516b410bcec08d714ab1838c0c5ed9f143cf4bb542f4da4d7",
+      "triangles": 14728,
+      "bytes": 1921296,
+      "localBounds": [
+        [
+          -4.039999961853027,
+          -0.009999999776482582,
+          -1.1299999952316284
+        ],
+        [
+          4.039999961853027,
+          7.230000019073486,
+          3.9800000190734863
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "suspended-palace-picture-gateway-with-swept-jade-eaves-and-clear-lower-street.glb",
+      "sha256": "15b0858ce6ba1849be0c086e0d074557c357f4285e2f7134c134ff9476172357",
+      "triangles": 14908,
+      "bytes": 1953800,
+      "localBounds": [
+        [
+          -4.199999809265137,
+          -0.03999999910593033,
+          -0.25
+        ],
+        [
+          4.199999809265137,
+          8.649999618530273,
+          0.5049999952316284
+        ]
+      ],
+      "materials": 20
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Three actual generic GLB CPU studio views: two directional-shadow and one local perspective. No gameplay or original source placement.",
+  "models": [
+    {
+      "file": "four-storey-deep-weathered-timber-structural-mass-with-two-open-lower-bays-and-closed-roof.glb",
+      "sha256": "6ac9bb4c873a81fd49e7f1fdc65c28f6b9b954f435f4dc1bdee40a6c6aae1b5e",
+      "views": [
+        {
+          "view": "FULL TALL TIMBER STRUCTURAL MASS",
+          "visiblePixels": 175292,
+          "cameraLook": [
+            0.85,
+            0.3,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE RETURN FRAMING",
+          "visiblePixels": 164669,
+          "cameraLook": [
+            -0.85,
+            0.43,
+            -1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "TWO LOWER BAYS AND BEARING",
+          "visiblePixels": 307227,
+          "eye": [
+            8.9,
+            1.75,
+            -3.5
+          ],
+          "aim": [
+            1.2,
+            1.44,
+            -0.7
+          ],
+          "fov": 71,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}

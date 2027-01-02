@@ -1,0 +1,93 @@
+{
+  "scope": "Six full actual GLB independent CPU studio views, four directional shadows and two local perspective diagnostics. Not a game or native engine screenshot.",
+  "models": [
+    {
+      "file": "raised-timber-sea-theatre-stage-with-large-layered-sunset-scene-and-physical-wave-wings.glb",
+      "sha256": "7f679d31dfb98fe516b410bcec08d714ab1838c0c5ed9f143cf4bb542f4da4d7",
+      "views": [
+        {
+          "view": "FULL RAISED THEATRE AND SEA SCENE",
+          "visiblePixels": 281242,
+          "cameraLook": [
+            0.2,
+            0.29,
+            1
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE FRAME, STAGE AND WAVE WINGS",
+          "visiblePixels": 215234,
+          "cameraLook": [
+            -0.55,
+            0.45,
+            -1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "SCENIC STAGE AT WALKING HEIGHT",
+          "visiblePixels": 183251,
+          "eye": [
+            1.9,
+            1.75,
+            9.0
+          ],
+          "aim": [
+            0,
+            3.29,
+            0.5
+          ],
+          "fov": 68,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "suspended-palace-picture-gateway-with-swept-jade-eaves-and-clear-lower-street.glb",
+      "sha256": "15b0858ce6ba1849be0c086e0d074557c357f4285e2f7134c134ff9476172357",
+      "views": [
+        {
+          "view": "FULL SUSPENDED PALACE PICTURE GATE",
+          "visiblePixels": 169257,
+          "cameraLook": [
+            0.2,
+            0.21,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE PAINTED-CLOTH HANGING FRAME",
+          "visiblePixels": 129457,
+          "cameraLook": [
+            -0.55,
+            0.42,
+            -1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "BENEATH THE CLEAR PICTURE GATE",
+          "visiblePixels": 74189,
+          "eye": [
+            1.9,
+            1.72,
+            9.1
+          ],
+          "aim": [
+            0,
+            4.7,
+            0.3
+          ],
+          "fov": 74,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}

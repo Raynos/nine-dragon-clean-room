@@ -1,0 +1,81 @@
+{
+  "scope": "Local actual GLB binary ray support, geometric clearance and scenic face tests; no source placement, collision or gameplay.",
+  "results": [
+    {
+      "file": "raised-timber-sea-theatre-stage-with-large-layered-sunset-scene-and-physical-wave-wings.glb",
+      "groups": {
+        "actualLayeredScenicFace": {
+          "pass": 361,
+          "total": 361
+        },
+        "closedClothReverseBacking": {
+          "pass": 346,
+          "total": 346
+        },
+        "closedClothBehindKnownRearBrace": {
+          "pass": 15,
+          "total": 15
+        },
+        "localStagePhysicalDeck": {
+          "pass": 204,
+          "total": 204
+        },
+        "physicalDeckBelowScenicFootObstruction": {
+          "pass": 5,
+          "total": 5
+        },
+        "localClearCenterBetweenWaveWings": {
+          "pass": 52,
+          "total": 52
+        },
+        "actualLowAccessStep": {
+          "pass": 26,
+          "total": 26
+        },
+        "fixedTallBackingSupportPosts": {
+          "pass": 12,
+          "total": 12
+        },
+        "outerTwoBraceFeetPositiveComponentOverlap": {
+          "pass": 18,
+          "total": 18
+        },
+        "innerThreeBraceFeetPositiveComponentOverlap": {
+          "pass": 27,
+          "total": 27
+        }
+      },
+      "pass": true
+    },
+    {
+      "file": "suspended-palace-picture-gateway-with-swept-jade-eaves-and-clear-lower-street.glb",
+      "groups": {
+        "clearLowerStreetAtAllProbeHeights": {
+          "pass": 203,
+          "total": 203
+        },
+        "actualLayeredPictureFace": {
+          "pass": 551,
+          "total": 551
+        },
+        "closedPictureClothReverse": {
+          "pass": 551,
+          "total": 551
+        },
+        "fullTopSuspensionTimber": {
+          "pass": 29,
+          "total": 29
+        },
+        "bothIndependentTallTimberPostSupports": {
+          "pass": 34,
+          "total": 34
+        },
+        "bothGatewayPostBasesPositiveComponentOverlap": {
+          "pass": 18,
+          "total": 18
+        }
+      },
+      "pass": true
+    }
+  ]
+}

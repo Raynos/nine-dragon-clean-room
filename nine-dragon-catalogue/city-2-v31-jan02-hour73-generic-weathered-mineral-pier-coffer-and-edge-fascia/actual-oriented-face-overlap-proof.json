@@ -1,0 +1,23 @@
+[
+  {
+    "file": "boardformed-industrial-party-pier.glb",
+    "sha256": "609cf39f8235c47f5f8af86a472302a942b6c7681d6c7e6cf6773e05b5d40abc",
+    "sameFacingPlaneCandidatePairs": 1066,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "industrial-boardformed-coffered-soffit.glb",
+    "sha256": "b9ca0e3e5e5fd451b694d2d6f273ef2a14adf31ce47bad568ee8803c7629e1fe",
+    "sameFacingPlaneCandidatePairs": 2116,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "oxide-banded-industrial-slab-fascia.glb",
+    "sha256": "77f592aa696fc533160e525df15e3f74a1f0ad6cbd0f801e01a916ba23f6426b",
+    "sameFacingPlaneCandidatePairs": 838,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

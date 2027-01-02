@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent original generic static major city architectures in freely chosen local scenic metres; no source geometry, placement, installation, route activation or functional machinery.",
+  "distinctDesignFamilies": 2,
+  "triangles": 25092,
+  "bytes": 3856740,
+  "models": [
+    {
+      "file": "four-opposed-upper-rooftop-trade-huts-and-open-mill-plinth-passage.glb",
+      "sha256": "23c77873d519158650dab2c6c271f3a72b97cfc562dc50cd65f9bf4d6e96a37d",
+      "triangles": 10556,
+      "bytes": 1766220,
+      "localBounds": [
+        [
+          -8.079999923706055,
+          -3.5,
+          -16.75
+        ],
+        [
+          8.079999923706055,
+          5.260000228881836,
+          16.75
+        ]
+      ],
+      "materials": 18
+    },
+    {
+      "file": "nine-storey-industrial-machine-stack-on-deep-bearing-stilts-and-open-gallery-crown.glb",
+      "sha256": "0ac5a7cdc410d27be36d6f41951e87ef008a66feb5287dddbc7b3be00cac3850",
+      "triangles": 14536,
+      "bytes": 2090520,
+      "localBounds": [
+        [
+          -13.050000190734863,
+          -7.800000190734863,
+          -10.604999542236328
+        ],
+        [
+          13.050000190734863,
+          76.8499984741211,
+          8.925000190734863
+        ]
+      ],
+      "materials": 17
+    }
+  ]
+}

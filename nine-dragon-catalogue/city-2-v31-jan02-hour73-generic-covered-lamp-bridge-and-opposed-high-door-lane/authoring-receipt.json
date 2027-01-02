@@ -1,0 +1,98 @@
+[
+  {
+    "file": "long-open-approach-lamp-bridge-with-tiled-central-pavilion-and-deep-visible-twin-truss.glb",
+    "sha256": "32b3a3b28fa09940e5a8819955d09c08c931041a29133c9ca24eeb964d3c4e1e",
+    "components": 760,
+    "componentClosedPositiveVolume": true,
+    "triangles": 17328,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -27.0,
+        -1.915,
+        -3.02
+      ],
+      [
+        27.0,
+        5.985,
+        3.02
+      ]
+    ],
+    "bytes": 1583240,
+    "roles": {
+      "full-length steel box truss chord": 4,
+      "underdeck triangulated major diagonal": 36,
+      "full node vertical underdeck tie": 36,
+      "transverse underdeck bearing tie": 12,
+      "full continuous individually joined mineral deck slab": 60,
+      "thin center paving inlay": 30,
+      "actual continuous safety rail on open and covered bridge": 12,
+      "individual vertical rail strut": 154,
+      "fixed exterior lantern post": 6,
+      "lantern tilted curved-style top arm": 6,
+      "closed opaque amber paper lantern body": 6,
+      "opaque lamp metal end cap": 12,
+      "pavilion stone post base": 10,
+      "separate red painted pavilion timber post": 10,
+      "deep end-bracket and finial": 10,
+      "long main pavilion timber eave lintel": 2,
+      "true curved-profile roof-bearing cross-rafter": 40,
+      "transverse ceiling roof tie beam": 5,
+      "true solid continuous sloped ceramic pavilion roof": 8,
+      "actual shaped ceramic roof surface raised seam": 280,
+      "complete axial raised jade ridge cap": 1,
+      "static opaque pavilion lantern shade": 10,
+      "actual lamp suspension from eave": 10
+    }
+  },
+  {
+    "file": "high-cliff-twelve-closed-door-opposed-lane-with-six-thin-roofed-fronts-and-stair-gap.glb",
+    "sha256": "50fec526f8afcdedc596cfd9ae5160c9a6b2698cdb68489e14c53d107e7c28ae",
+    "components": 907,
+    "componentClosedPositiveVolume": true,
+    "triangles": 20500,
+    "materialPrimitives": 20,
+    "bounds": [
+      [
+        -17.0,
+        -1.803080194232442,
+        -7.38
+      ],
+      [
+        17.0,
+        10.010000000000002,
+        5.82
+      ]
+    ],
+    "bytes": 1912200,
+    "roles": {
+      "full high street stone bearing slab": 1,
+      "worn center longitudinal board walkway": 48,
+      "adjacent stone paved pedestrian flanks": 32,
+      "raised heavy rear occupied house floor platform": 6,
+      "physical masonry divided around real reveal": 294,
+      "recessed fixed pane or standing closed leaf": 40,
+      "jamb narrow trim": 80,
+      "head and sill narrow trim": 80,
+      "authored standing shutter recessed ribs": 72,
+      "lower threshold strip": 12,
+      "paired window central mullion": 28,
+      "stone sill projecting rain nose": 28,
+      "lip over independent rain shed window": 14,
+      "full occupied rear masonry shell": 6,
+      "occupied house side-wall return": 12,
+      "complete opaque casement row house roof slab": 6,
+      "ground-level raised house visible pillar": 12,
+      "physical thin gorge-facing boarded rear wall": 6,
+      "closed shallow-front side wall at roof end": 12,
+      "edge front load-bearing support pier": 12,
+      "edge diagonal brace to street slab": 12,
+      "fully closed weathered shallow front roof": 6,
+      "rear gross envelope visible upright timber board frame": 73,
+      "roof front eave support line": 6,
+      "existing side path landing connector deck": 1,
+      "physical lane connector handrail": 2,
+      "connector side guard upright": 6
+    }
+  }
+]

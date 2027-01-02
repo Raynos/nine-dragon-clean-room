@@ -1,0 +1,26 @@
+[
+  {
+    "file": "boardformed-industrial-party-pier.glb",
+    "sha256": "609cf39f8235c47f5f8af86a472302a942b6c7681d6c7e6cf6773e05b5d40abc",
+    "triangles": 1436,
+    "materials": 6,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "industrial-boardformed-coffered-soffit.glb",
+    "sha256": "b9ca0e3e5e5fd451b694d2d6f273ef2a14adf31ce47bad568ee8803c7629e1fe",
+    "triangles": 4700,
+    "materials": 3,
+    "uvLayers": 1,
+    "independentImportPass": true
+  },
+  {
+    "file": "oxide-banded-industrial-slab-fascia.glb",
+    "sha256": "77f592aa696fc533160e525df15e3f74a1f0ad6cbd0f801e01a916ba23f6426b",
+    "triangles": 1956,
+    "materials": 3,
+    "uvLayers": 1,
+    "independentImportPass": true
+  }
+]

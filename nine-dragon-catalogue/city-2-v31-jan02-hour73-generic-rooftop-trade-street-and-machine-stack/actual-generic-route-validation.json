@@ -1,0 +1,15 @@
+{
+  "scope": "Actual emitted static scenic GLB sampled local floor, opening, gallery and clearance rays. No source fit, gameplay, engineering or physical-operation certification.",
+  "models": {
+    "four-opposed-upper-rooftop-trade-huts-and-open-mill-plinth-passage.glb": {
+      "openCentralStreetAndRaisedPlinthRays": 952,
+      "actualShopRecessEntranceRays": 80,
+      "actualFourShopInteriorFloorClearanceRays": 32
+    },
+    "nine-storey-industrial-machine-stack-on-deep-bearing-stilts-and-open-gallery-crown.glb": {
+      "actualNineStoreyFloorClearanceRays": 2550,
+      "actualRecessedExteriorServiceApertureRays": 64,
+      "actualExposedMidFloorGalleryRays": 24
+    }
+  }
+}

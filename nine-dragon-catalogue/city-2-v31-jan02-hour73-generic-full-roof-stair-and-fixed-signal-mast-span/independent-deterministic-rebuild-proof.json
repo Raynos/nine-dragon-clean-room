@@ -1,0 +1,11 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "fifty-nine-step-external-high-roof-rise-with-parallel-upper-walk-and-two-fixed-signal-masts.glb",
+      "sha256": "936d438cea4ab213969b51ad8a88d3c88be62fd21fba09c89c524457a4349fcf",
+      "bytes": 1235016,
+      "byteExactFreshRebuild": true
+    }
+  ]
+}

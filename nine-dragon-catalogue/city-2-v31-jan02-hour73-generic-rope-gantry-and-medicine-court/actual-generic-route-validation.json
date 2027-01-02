@@ -1,0 +1,13 @@
+{
+  "scope": "Actual GLB selected scenic local floor, clearance, physical stair and doorway triangles; no source fit or physical certification.",
+  "models": {
+    "long-open-rope-production-portal-gantry-and-anchored-deck.glb": {
+      "centralOpenDeckFloorAndHeadroomRays": 867
+    },
+    "paired-mineral-archfoot-abutments-split-level-medicine-court-and-timber-store.glb": {
+      "courtFloorAndClearanceRays": 493,
+      "physicalStepHeightRays": 48,
+      "actualRecessedDoorwayRays": 45
+    }
+  }
+}

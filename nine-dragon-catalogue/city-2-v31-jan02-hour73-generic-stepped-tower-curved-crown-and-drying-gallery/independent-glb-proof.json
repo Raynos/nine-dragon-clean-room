@@ -1,0 +1,74 @@
+[
+  {
+    "file": "three-stage-rounded-corner-occupied-plaster-tower-with-deep-window-casements-and-complete-setback-roofs.glb",
+    "sha256": "08f87b50cbb9cf7bc55215e3c839ed5262fbf42f8584fd2aef4aa15299d2d43e",
+    "triangles": 69856,
+    "bytes": 5524784,
+    "materialPrimitives": 9,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.509499549865723,
+        0.0,
+        -9.470000267028809
+      ],
+      [
+        11.670000076293945,
+        63.70000076293945,
+        10.309499740600586
+      ]
+    ]
+  },
+  {
+    "file": "three-curved-tapered-steel-lattice-crown-limbs-and-open-central-bearing-ring.glb",
+    "sha256": "6f6ffeb7275f1f1b4d56282bbd2b4d57fab421fd5ffd52dff37d3db870701b27",
+    "triangles": 4812,
+    "bytes": 560976,
+    "materialPrimitives": 3,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -17.44093894958496,
+        0.0,
+        -28.324703216552734
+      ],
+      [
+        31.649999618530273,
+        15.229999542236328,
+        28.324703216552734
+      ]
+    ]
+  },
+  {
+    "file": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk.glb",
+    "sha256": "e5889b7dd059cb9da2e193b170c6269d5028d9312eb9adbcc4c0163d6d62b892",
+    "triangles": 7568,
+    "bytes": 653756,
+    "materialPrimitives": 8,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.899999618530273,
+        0.0,
+        -23.03499984741211
+      ],
+      [
+        9.68850040435791,
+        13.0,
+        20.0
+      ]
+    ]
+  }
+]

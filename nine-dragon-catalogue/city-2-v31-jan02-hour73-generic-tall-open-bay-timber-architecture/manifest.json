@@ -1,0 +1,27 @@
+{
+  "scope": "One independent generic static architecture structures; no source fit or gameplay installation.",
+  "distinctDesignFamilies": 1,
+  "triangles": 11976,
+  "bytes": 1526128,
+  "models": [
+    {
+      "file": "four-storey-deep-weathered-timber-structural-mass-with-two-open-lower-bays-and-closed-roof.glb",
+      "sha256": "6ac9bb4c873a81fd49e7f1fdc65c28f6b9b954f435f4dc1bdee40a6c6aae1b5e",
+      "triangles": 11976,
+      "bytes": 1526128,
+      "localBounds": [
+        [
+          -3.6115384101867676,
+          -0.18000000715255737,
+          -5.63365364074707
+        ],
+        [
+          3.6115384101867676,
+          17.65999984741211,
+          5.63365364074707
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}

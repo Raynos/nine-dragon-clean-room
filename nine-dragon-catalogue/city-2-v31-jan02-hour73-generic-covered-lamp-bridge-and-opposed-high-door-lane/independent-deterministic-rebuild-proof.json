@@ -1,0 +1,17 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "high-cliff-twelve-closed-door-opposed-lane-with-six-thin-roofed-fronts-and-stair-gap.glb",
+      "sha256": "50fec526f8afcdedc596cfd9ae5160c9a6b2698cdb68489e14c53d107e7c28ae",
+      "bytes": 1912200,
+      "byteExactFreshRebuild": true
+    },
+    {
+      "file": "long-open-approach-lamp-bridge-with-tiled-central-pavilion-and-deep-visible-twin-truss.glb",
+      "sha256": "32b3a3b28fa09940e5a8819955d09c08c931041a29133c9ca24eeb964d3c4e1e",
+      "bytes": 1583240,
+      "byteExactFreshRebuild": true
+    }
+  ]
+}

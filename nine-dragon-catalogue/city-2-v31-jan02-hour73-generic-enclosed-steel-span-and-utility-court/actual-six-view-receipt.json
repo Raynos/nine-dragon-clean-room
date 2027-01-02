@@ -1,0 +1,93 @@
+{
+  "scope": "Six actual generic GLB CPU studio model views, four directional-shadow and two local perspective diagnostics. No gameplay or original source placement.",
+  "models": [
+    {
+      "file": "long-folded-steel-enclosed-structural-mass-with-panelled-shoulders-and-bearing-shoes.glb",
+      "sha256": "7220286b474851193336c808d1dee4b219c3a100d8520d82328d638d84ad1821",
+      "views": [
+        {
+          "view": "FULL ENCLOSED STRUCTURAL SPAN",
+          "visiblePixels": 62907,
+          "cameraLook": [
+            0.48,
+            0.46,
+            1
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE BEARING SHOES AND FOLDS",
+          "visiblePixels": 65018,
+          "cameraLook": [
+            -0.72,
+            -0.3,
+            -1
+          ],
+          "fit": 0.91,
+          "perspective": false
+        },
+        {
+          "view": "PANEL SEAMS, LOUVERS AND CORROSION",
+          "visiblePixels": 128695,
+          "eye": [
+            4.8,
+            2.9,
+            9.8
+          ],
+          "aim": [
+            -2.7,
+            0.1,
+            2.5
+          ],
+          "fov": 63,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "large-rock-court-with-tricolour-boards-wire-perimeter-and-diagonal-pipe-crossover.glb",
+      "sha256": "665d13f3dee41219df274c6b59f6fba1cd4b50c7777d04606f88a2cabbd72e19",
+      "views": [
+        {
+          "view": "FULL COURT, UTILITY PIPE AND NET",
+          "visiblePixels": 138180,
+          "cameraLook": [
+            0.66,
+            0.76,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "REVERSE ACCESS AND RAISED CROSSOVER",
+          "visiblePixels": 113330,
+          "cameraLook": [
+            -0.8,
+            0.38,
+            -1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "AT THE PIPE CROSSOVER",
+          "visiblePixels": 254027,
+          "eye": [
+            3,
+            1.65,
+            -5
+          ],
+          "aim": [
+            -2.43,
+            1.2,
+            2.12
+          ],
+          "fov": 76,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}

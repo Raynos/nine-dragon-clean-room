@@ -1,0 +1,3886 @@
+{
+  "scope": "Independent decoded indexed triangle ray probes of original generic tier openings and roof, structural crown open central ferrule, textile opacity, clear lower aisles and stepped upper catwalk. No original fit, game collision or engineering approval.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "three-stage-rounded-corner-occupied-plaster-tower-with-deep-window-casements-and-complete-setback-roofs.glb",
+      "actualSHA256": "08f87b50cbb9cf7bc55215e3c839ed5262fbf42f8584fd2aef4aa15299d2d43e",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -5.212857142857143,
+            1.9300000000000002,
+            9.75
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -5.542857142857143,
+            0.8200000000000001,
+            9.700000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            5.212857142857142,
+            1.9300000000000002,
+            -9.75
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            5.542857142857142,
+            0.8200000000000001,
+            -9.700000000000001
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -11.95,
+            1.9300000000000002,
+            -2.669999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -11.9,
+            0.8200000000000001,
+            -2.999999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            11.95,
+            1.9300000000000002,
+            2.670000000000001
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            11.9,
+            0.8200000000000001,
+            3.000000000000001
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -5.212857142857143,
+            11.71,
+            9.75
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -5.542857142857143,
+            10.6,
+            9.700000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            5.212857142857142,
+            11.71,
+            -9.75
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            5.542857142857142,
+            10.6,
+            -9.700000000000001
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -11.95,
+            11.71,
+            -2.669999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -11.9,
+            10.6,
+            -2.999999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            11.95,
+            11.71,
+            2.670000000000001
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            11.9,
+            10.6,
+            3.000000000000001
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -3.9850000000000003,
+            4.4799999999999995,
+            9.7512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -4.055000000000001,
+            5.109999999999999,
+            10.540000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -3.9850000000000003,
+            7.739999999999999,
+            9.7512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -4.055000000000001,
+            8.37,
+            10.540000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -11.9512,
+            4.4799999999999995,
+            3.7550000000000012
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -12.74,
+            5.109999999999999,
+            3.6850000000000014
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -11.9512,
+            11.0,
+            3.7550000000000012
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -12.74,
+            11.63,
+            3.6850000000000014
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "exposed roof apron solid",
+          "origin": [
+            10.99,
+            13.86,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "rounded corner mineral solid on physical diagonal",
+          "origin": [
+            11.9,
+            2.0,
+            9.700000000000001
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.0,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -3.8200000000000003,
+            15.690000000000001,
+            8.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -4.15,
+            14.58,
+            8.65
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            3.8199999999999994,
+            15.690000000000001,
+            -8.7
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            4.1499999999999995,
+            14.58,
+            -8.65
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -10.45,
+            15.690000000000001,
+            -2.289999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -10.4,
+            14.58,
+            -2.619999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            10.45,
+            15.690000000000001,
+            2.29
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            10.4,
+            14.58,
+            2.62
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -3.8200000000000003,
+            38.51,
+            8.7
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -4.15,
+            37.4,
+            8.65
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            3.8199999999999994,
+            38.51,
+            -8.7
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            4.1499999999999995,
+            37.4,
+            -8.65
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -10.45,
+            38.51,
+            -2.289999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -10.4,
+            37.4,
+            -2.619999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            10.45,
+            38.51,
+            2.29
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            10.4,
+            37.4,
+            2.62
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            14.98,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            15.610000000000001,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            18.240000000000002,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            18.87,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            21.500000000000004,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            22.130000000000003,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            28.02,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            28.65,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            31.279999999999998,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            31.909999999999997,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            4.115,
+            34.54,
+            8.754
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            4.045,
+            35.169999999999995,
+            9.600000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -10.504,
+            21.500000000000004,
+            -2.5674999999999994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -11.350000000000001,
+            22.130000000000003,
+            -2.637499999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -10.504,
+            24.76,
+            -2.5674999999999994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -11.350000000000001,
+            25.39,
+            -2.637499999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -10.504,
+            28.02,
+            -2.5674999999999994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -11.350000000000001,
+            28.65,
+            -2.637499999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -10.504,
+            34.54,
+            -2.5674999999999994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -11.350000000000001,
+            35.169999999999995,
+            -2.637499999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -10.504,
+            37.8,
+            -2.5674999999999994
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -11.350000000000001,
+            38.42999999999999,
+            -2.637499999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "exposed roof apron solid",
+          "origin": [
+            9.49,
+            40.66,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "rounded corner mineral solid on physical diagonal",
+          "origin": [
+            10.4,
+            15.76,
+            8.65
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.0,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -2.450000000000001,
+            42.489999999999995,
+            7.65
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -2.780000000000001,
+            41.379999999999995,
+            7.6000000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            2.45,
+            42.489999999999995,
+            -7.65
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            2.7800000000000002,
+            41.379999999999995,
+            -7.6000000000000005
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -9.0,
+            42.489999999999995,
+            -1.0699999999999998
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -8.950000000000001,
+            41.379999999999995,
+            -1.4
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            9.0,
+            42.489999999999995,
+            1.0700000000000007
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            8.950000000000001,
+            41.379999999999995,
+            1.4000000000000008
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -2.450000000000001,
+            58.78999999999999,
+            7.65
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.35,
+          "first": "muted-warm-window",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -2.780000000000001,
+            57.67999999999999,
+            7.6000000000000005
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            2.45,
+            58.78999999999999,
+            -7.65
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            2.7800000000000002,
+            57.67999999999999,
+            -7.6000000000000005
+          ],
+          "direction": [
+            1.2246467991473532e-16,
+            0.0,
+            1.0
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            -9.0,
+            58.78999999999999,
+            -1.0699999999999998
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            -8.950000000000001,
+            57.67999999999999,
+            -1.4
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual inset window material at bay center",
+          "origin": [
+            9.0,
+            58.78999999999999,
+            1.0700000000000007
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.35,
+          "first": "grey-recessed-window",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "each tier all four sides actual stone below sill",
+          "origin": [
+            8.950000000000001,
+            57.67999999999999,
+            1.4000000000000008
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 1.15,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -2.7475000000000005,
+            45.03999999999999,
+            7.6512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -2.8175000000000003,
+            45.66999999999999,
+            8.440000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -2.7475000000000005,
+            48.3,
+            7.6512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -2.8175000000000003,
+            48.92999999999999,
+            8.440000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -2.7475000000000005,
+            51.559999999999995,
+            7.6512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -2.8175000000000003,
+            52.18999999999999,
+            8.440000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -2.7475000000000005,
+            54.81999999999999,
+            7.6512
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -2.8175000000000003,
+            55.44999999999999,
+            8.440000000000001
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -9.0012,
+            41.779999999999994,
+            2.9000000000000004
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -9.790000000000001,
+            42.40999999999999,
+            2.8300000000000005
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -9.0012,
+            45.03999999999999,
+            2.9000000000000004
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -9.790000000000001,
+            45.66999999999999,
+            2.8300000000000005
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -9.0012,
+            51.559999999999995,
+            2.9000000000000004
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -9.790000000000001,
+            52.18999999999999,
+            2.8300000000000005
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual weathered solid projecting balcony slab",
+          "origin": [
+            -9.0012,
+            54.81999999999999,
+            2.9000000000000004
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.9,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual physically continuous projected guard top rail",
+          "origin": [
+            -9.790000000000001,
+            55.44999999999999,
+            2.8300000000000005
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            -6.123233995736766e-17
+          ],
+          "length": 0.55,
+          "first": "weathered-malachite-iron",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "exposed roof apron solid",
+          "origin": [
+            8.040000000000001,
+            60.93999999999999,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 0.7,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "rounded corner mineral solid on physical diagonal",
+          "origin": [
+            8.950000000000001,
+            42.559999999999995,
+            7.6000000000000005
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            -1.0
+          ],
+          "length": 3.0,
+          "first": "rose-aged-plaster",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "final roof complete opaque cap",
+          "origin": [
+            2.8,
+            64.83999999999999,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 5.0,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "final roof complete opaque cap",
+          "origin": [
+            -3.3,
+            64.83999999999999,
+            2.1
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 5.0,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "final roof complete opaque cap",
+          "origin": [
+            0.0,
+            64.83999999999999,
+            -3.4
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 5.0,
+          "first": "limestone-belt",
+          "hits": 2,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "three-curved-tapered-steel-lattice-crown-limbs-and-open-central-bearing-ring.glb",
+      "actualSHA256": "6f6ffeb7275f1f1b4d56282bbd2b4d57fab421fd5ffd52dff37d3db870701b27",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            30.5,
+            1.0,
+            -1.34
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            1.38,
+            14.28,
+            -0.37
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            28.073333333333334,
+            3.727735232558879,
+            -1.2591666666666668
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            23.22,
+            7.030634918610405,
+            -1.0975000000000001
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            15.94,
+            11.15,
+            -0.8550000000000001
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            8.66,
+            13.980634918610406,
+            -0.6125
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            3.8066666666666684,
+            15.311068565892214,
+            -0.4508333333333334
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 15,
+          "pass": true
+        },
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            30.5,
+            1.0,
+            1.34
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "charcoal-crown-chord",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            1.38,
+            14.28,
+            0.37
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 13,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            28.073333333333334,
+            3.727735232558879,
+            1.2591666666666668
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            23.22,
+            7.030634918610405,
+            1.0975000000000001
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            15.94,
+            11.15,
+            0.8550000000000001
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            8.66,
+            13.980634918610406,
+            0.6125
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            3.8066666666666684,
+            15.311068565892214,
+            0.4508333333333334
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            -14.089525958928846,
+            1.0,
+            27.08377481542538
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "iron-oxide-crown",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            -0.36957060059975727,
+            14.28,
+            1.3801150572225251
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -12.946196345734755,
+            3.727735232558879,
+            24.941803168908475
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -10.659537119346572,
+            7.030634918610405,
+            20.657859875874664
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -7.229548279764301,
+            11.15,
+            14.231944936323952
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 5,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -3.7995594401820294,
+            13.980634918610406,
+            7.806029996773239
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -1.5129002137938488,
+            15.311068565892214,
+            3.522086703739432
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 15,
+          "pass": true
+        },
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            -16.41047404107114,
+            1.0,
+            25.743774815425382
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            -1.010429399400242,
+            14.28,
+            1.0101150572225255
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 13,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -15.127136987598565,
+            3.727735232558879,
+            23.68263650224181
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -12.560462880653416,
+            7.030634918610405,
+            19.560359875874667
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -8.71045172023569,
+            11.15,
+            13.376944936323952
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -4.860440559817967,
+            13.980634918610406,
+            7.19352999677324
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -2.2937664528728177,
+            15.311068565892214,
+            3.0712533704060982
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 11,
+          "pass": true
+        },
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            -16.41047404107116,
+            1.0,
+            -25.74377481542537
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "charcoal-crown-chord",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            -1.010429399400243,
+            14.28,
+            -1.0101150572225248
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -15.127136987598584,
+            3.727735232558879,
+            -23.682636502241802
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -12.560462880653432,
+            7.030634918610405,
+            -19.560359875874656
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 14,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -8.710451720235701,
+            11.15,
+            -13.376944936323946
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 7,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -4.860440559817972,
+            13.980634918610406,
+            -7.193529996773236
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 16,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -2.2937664528728203,
+            15.311068565892214,
+            -3.071253370406097
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 15,
+          "pass": true
+        },
+        {
+          "case": "each fixed foot seat actual geometry",
+          "origin": [
+            -14.089525958928867,
+            1.0,
+            -27.08377481542537
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "iron-oxide-crown",
+          "hits": 9,
+          "pass": true
+        },
+        {
+          "case": "terminal chord seats beneath actual central ferrule annulus",
+          "origin": [
+            -0.36957060059975844,
+            14.28,
+            -1.380115057222525
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.82,
+          "first": "iron-oxide-crown",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -12.946196345734775,
+            3.727735232558879,
+            -24.941803168908468
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -10.659537119346588,
+            7.030634918610405,
+            -20.65785987587466
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -7.229548279764312,
+            11.15,
+            -14.231944936323947
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 10,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -3.799559440182035,
+            13.980634918610406,
+            -7.806029996773237
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 8,
+          "pass": true
+        },
+        {
+          "case": "curved solid upper chord across each of three limbs",
+          "origin": [
+            -1.5129002137938516,
+            15.311068565892214,
+            -3.5220867037394306
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.45,
+          "first": "charcoal-crown-chord",
+          "hits": 12,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            1.35,
+            16.1,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            1.1691342951089922,
+            16.1,
+            0.6749999999999999
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            0.6750000000000002,
+            16.1,
+            1.1691342951089922
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            8.266365894244634e-17,
+            16.1,
+            1.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -0.6749999999999997,
+            16.1,
+            1.1691342951089922
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -1.169134295108992,
+            16.1,
+            0.6750000000000005
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -1.35,
+            16.1,
+            1.6532731788489269e-16
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -1.1691342951089925,
+            16.1,
+            -0.6749999999999997
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -0.6750000000000006,
+            16.1,
+            -1.1691342951089918
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 6,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            -2.4799097682733903e-16,
+            16.1,
+            -1.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            0.6749999999999992,
+            16.1,
+            -1.1691342951089927
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "physical center ferrule wall",
+          "origin": [
+            1.1691342951089918,
+            16.1,
+            -0.6750000000000006
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 2.4,
+          "first": "iron-oxide-crown",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "central ferrule remains open for separate original hardware",
+          "origin": [
+            0.0,
+            16.3,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 3.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "central ferrule remains open for separate original hardware",
+          "origin": [
+            0.35,
+            16.3,
+            0.35
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 3.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "central ferrule remains open for separate original hardware",
+          "origin": [
+            -0.4,
+            16.3,
+            0.3
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 3.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "central ferrule remains open for separate original hardware",
+          "origin": [
+            0.2,
+            16.3,
+            -0.6
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 3.9,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk.glb",
+      "actualSHA256": "e5889b7dd059cb9da2e193b170c6269d5028d9312eb9adbcc4c0163d6d62b892",
+      "allPassed": true,
+      "probes": [
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -7.3999999999999995,
+            9.8,
+            -14.899999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-plum",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -7.3999999999999995,
+            9.8,
+            -5.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-gold",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -7.3999999999999995,
+            9.8,
+            8.2
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-teal",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -7.3999999999999995,
+            9.8,
+            18.099999999999998
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-plum",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -6.1,
+            12.7,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -6.1,
+            12.7,
+            -5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -6.1,
+            12.7,
+            5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -6.1,
+            12.7,
+            16.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -3.2,
+            9.8,
+            -14.469999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-rust",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -3.2,
+            9.8,
+            -4.57
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-teal",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -3.2,
+            9.8,
+            8.629999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-indigo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            -3.2,
+            9.8,
+            18.529999999999998
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-rust",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -1.9,
+            12.7,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -1.9,
+            12.7,
+            -5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -1.9,
+            12.7,
+            5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            -1.9,
+            12.7,
+            16.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            3.1000000000000005,
+            9.8,
+            -14.899999999999999
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-gold",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            3.1000000000000005,
+            9.8,
+            -5.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-indigo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            3.1000000000000005,
+            9.8,
+            8.2
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-plum",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual dye textile panel is opaque at working height",
+          "origin": [
+            3.1000000000000005,
+            9.8,
+            18.099999999999998
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 2.5,
+          "first": "cloth-dye-gold",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            4.4,
+            12.7,
+            -14.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            4.4,
+            12.7,
+            -5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 3,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            4.4,
+            12.7,
+            5.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "long overhead bamboo bearing crosses each row",
+          "origin": [
+            4.4,
+            12.7,
+            16.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.2,
+          "first": "dried-bamboo",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            -4.0,
+            1.0,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            -4.0,
+            2.1,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            -4.0,
+            3.1,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            1.0,
+            1.0,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            1.0,
+            2.1,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full lower working aisle between hung cloth rows",
+          "origin": [
+            1.0,
+            3.1,
+            -19.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "length": 38.0,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            7.550000000000001,
+            3.25,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            8.48,
+            3.25,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            9.25,
+            3.25,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            4.15,
+            5.6499999999999995,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            5.08,
+            5.6499999999999995,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            5.85,
+            5.6499999999999995,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            0.85,
+            8.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            1.78,
+            8.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual stepped scaffold deck boards",
+          "origin": [
+            2.55,
+            8.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -9.683333333333334,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -9.25,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -8.816666666666666,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -8.383333333333333,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -7.95,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -7.5166666666666675,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -7.083333333333334,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -6.65,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -6.216666666666667,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -5.783333333333334,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -5.3500000000000005,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -4.916666666666667,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -4.483333333333333,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -4.05,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -3.6166666666666663,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -3.1833333333333327,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -2.750000000000001,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -2.3166666666666673,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -1.8833333333333329,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -1.4499999999999993,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -1.0166666666666657,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -0.5833333333333339,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            -0.15000000000000036,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 2,
+          "pass": true
+        },
+        {
+          "case": "actual continuous elevated catwalk floor plank at every bay",
+          "origin": [
+            0.2833333333333332,
+            10.05,
+            -22.0
+          ],
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "length": 1.1,
+          "first": "aged-board-catwalk",
+          "hits": 4,
+          "pass": true
+        },
+        {
+          "case": "clear full center catwalk passage",
+          "origin": [
+            -9.85,
+            10.0,
+            -22.28
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full center catwalk passage",
+          "origin": [
+            -9.85,
+            10.0,
+            -22.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        },
+        {
+          "case": "clear full center catwalk passage",
+          "origin": [
+            -9.85,
+            10.0,
+            -21.72
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "length": 10.3,
+          "first": null,
+          "hits": 0,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

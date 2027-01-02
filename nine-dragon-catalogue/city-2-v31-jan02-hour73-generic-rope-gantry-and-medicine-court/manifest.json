@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent original generic static major city architectures in freely chosen local scenic metres; no source geometry, placement, installation, route activation or functional machinery.",
+  "distinctDesignFamilies": 2,
+  "triangles": 23980,
+  "bytes": 3052840,
+  "models": [
+    {
+      "file": "long-open-rope-production-portal-gantry-and-anchored-deck.glb",
+      "sha256": "b1a3f772b1d7c9866d7daf9152cd98c0e47abaf5207bb279113d063e706d69ce",
+      "triangles": 19040,
+      "bytes": 2063692,
+      "localBounds": [
+        [
+          -5.400000095367432,
+          -0.9800000190734863,
+          -17.0
+        ],
+        [
+          5.400000095367432,
+          5.949999809265137,
+          17.0
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "paired-mineral-archfoot-abutments-split-level-medicine-court-and-timber-store.glb",
+      "sha256": "95030dd3e0dc8e2eee5f1023ecceec10541b2a7049978c958ed0ca4ac9e78f05",
+      "triangles": 4940,
+      "bytes": 989148,
+      "localBounds": [
+        [
+          -13.614999771118164,
+          -0.699999988079071,
+          -11.0
+        ],
+        [
+          13.614999771118164,
+          9.050000190734863,
+          11.0
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}

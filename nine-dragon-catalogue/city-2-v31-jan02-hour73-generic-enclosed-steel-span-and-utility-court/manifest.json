@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent generic architecture assemblies. No original source fit or gameplay installation.",
+  "distinctDesignFamilies": 2,
+  "triangles": 20164,
+  "bytes": 2737760,
+  "models": [
+    {
+      "file": "long-folded-steel-enclosed-structural-mass-with-panelled-shoulders-and-bearing-shoes.glb",
+      "sha256": "7220286b474851193336c808d1dee4b219c3a100d8520d82328d638d84ad1821",
+      "triangles": 5916,
+      "bytes": 884440,
+      "localBounds": [
+        [
+          -23.975000381469727,
+          -2.430000066757202,
+          -2.6449999809265137
+        ],
+        [
+          23.975000381469727,
+          2.1500000953674316,
+          2.6449999809265137
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "large-rock-court-with-tricolour-boards-wire-perimeter-and-diagonal-pipe-crossover.glb",
+      "sha256": "665d13f3dee41219df274c6b59f6fba1cd4b50c7777d04606f88a2cabbd72e19",
+      "triangles": 14248,
+      "bytes": 1853320,
+      "localBounds": [
+        [
+          -7.666615009307861,
+          -0.45790895819664,
+          -11.8100004196167
+        ],
+        [
+          6.809999942779541,
+          5.832172393798828,
+          12.567181587219238
+        ]
+      ],
+      "materials": 15
+    }
+  ]
+}

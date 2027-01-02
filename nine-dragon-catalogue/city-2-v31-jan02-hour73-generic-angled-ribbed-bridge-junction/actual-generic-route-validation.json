@@ -1,0 +1,9 @@
+{
+  "scope": "Actual emitted generic GLB triangle rays for local selected scenic floor, clear route and physical opening; no source fit, collision or engineering certification.",
+  "models": {
+    "open-angled-seaview-bridge-junction-ribbed-deep-side-structure.glb": {
+      "actualContinuousAngledOpenDeckFloorAndHeadroomRays": 1035,
+      "actualDeckUndersidePresenceRays": 135
+    }
+  }
+}
