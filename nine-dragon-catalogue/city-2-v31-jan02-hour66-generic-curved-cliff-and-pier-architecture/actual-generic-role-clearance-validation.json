@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual generic geometry, physical bearing, local protected clear route, true cut openings and closed-volume material contacts. No actual gameplay, engineering or original source fit.",
+  "models": [
+    {
+      "file": "ascending-curved-crown-boardwalk-with-mineral-cantilever-bearing-sector.glb",
+      "bearingTests": 37,
+      "roleTests": 776,
+      "closedVolumeContactTests": 122,
+      "exposedPlaneTests": 325,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "folded-leaning-mineral-cliff-with-two-real-cut-mouth-interfaces.glb",
+      "bearingTests": 14,
+      "roleTests": 300,
+      "closedVolumeContactTests": 8,
+      "exposedPlaneTests": 84,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "bent-porter-approach-four-red-foot-mineral-pier-shafts-and-shelter.glb",
+      "bearingTests": 49,
+      "roleTests": 238,
+      "closedVolumeContactTests": 32,
+      "exposedPlaneTests": 105,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 100,
+  "roleTests": 1314,
+  "closedVolumeContactTests": 162,
+  "exposedPlaneTests": 514,
+  "failureCount": 0
+}

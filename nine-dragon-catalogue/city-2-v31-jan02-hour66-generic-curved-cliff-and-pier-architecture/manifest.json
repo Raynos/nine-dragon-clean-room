@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored static generic infrastructure architecture modules, no source placement, function or original dimensions.",
+  "distinctDesignFamilies": 3,
+  "triangles": 32180,
+  "bytes": 4365128,
+  "models": [
+    {
+      "file": "ascending-curved-crown-boardwalk-with-mineral-cantilever-bearing-sector.glb",
+      "sha256": "bb2ed9f2f8d098fa4e1a5a780f39d2a9eae25c5658113e5c0c1299ec058f2063",
+      "triangles": 20232,
+      "bytes": 2132748,
+      "localBounds": [
+        [
+          -14.36811637878418,
+          -0.30000001192092896,
+          8.452136039733887
+        ],
+        [
+          17.69977378845215,
+          12.420000076293945,
+          19.484752655029297
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "folded-leaning-mineral-cliff-with-two-real-cut-mouth-interfaces.glb",
+      "sha256": "9da3ba18549459d548a3d1ef8b13a2a654c3af6b6a82bf05f3a0630313851db7",
+      "triangles": 8148,
+      "bytes": 1372096,
+      "localBounds": [
+        [
+          -11.600000381469727,
+          -0.30000001192092896,
+          -9.29427433013916
+        ],
+        [
+          11.600000381469727,
+          16.73625946044922,
+          2.7503695487976074
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "bent-porter-approach-four-red-foot-mineral-pier-shafts-and-shelter.glb",
+      "sha256": "9bc1a34b1ff2837ae502c2104377cc316d3f17487957f82932f14fee3ce50bc4",
+      "triangles": 3800,
+      "bytes": 860284,
+      "localBounds": [
+        [
+          -13.252418518066406,
+          -0.30000001192092896,
+          -7.333862781524658
+        ],
+        [
+          13.960338592529297,
+          14.449999809265137,
+          9.38257884979248
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}

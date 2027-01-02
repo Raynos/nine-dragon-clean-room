@@ -1,0 +1,78 @@
+{
+  "scope": "Independent earlier/new source-neutral generic binary comparison; actual exact texture and attribute index bytes, normalized signed zero only for oriented position records; no source or actual navigation claim.",
+  "priorHeldGenericCliffModelSHA256": "de812f80922133e8874382a6a9d01b95f0a8718f8e517de577b81803b5b51805",
+  "newGenericCliffModelSHA256": "9da3ba18549459d548a3d1ef8b13a2a654c3af6b6a82bf05f3a0630313851db7",
+  "unchangedOtherTwoGLBHashes": [
+    "bb2ed9f2f8d098fa4e1a5a780f39d2a9eae25c5658113e5c0c1299ec058f2063",
+    "9bc1a34b1ff2837ae502c2104377cc316d3f17487957f82932f14fee3ce50bc4"
+  ],
+  "unchangedPortchSlabsBracesRailsExactTriangleCount": 1376,
+  "unchangedExactProtectedMaterialRecords": [
+    {
+      "genericRoleMaterial": "coffin_nose",
+      "triangles": 48,
+      "exactIndexAndAttributesSHA256": "ec88f09e2fb279a76d03a88130d08436e3f3849fe2e840cfe9e11acbbe231161",
+      "exactBaseORMNormalSHA256": [
+        "02ccdb3a09603621d151eed35c5289e13c77f777260f8e1a7f27b4005ca1ed44",
+        "45b13111bbd72487d69e16f9394b1d63c5801a36ac6e63dae9dc1a440471755f",
+        "9b2fa4bd9c2ad2e2db9e3ea727155f13db196e2b50a772be8ecceb608fd9cb20"
+      ]
+    },
+    {
+      "genericRoleMaterial": "coffin_oxide",
+      "triangles": 48,
+      "exactIndexAndAttributesSHA256": "9892673910d11e772af02447456d961e775f65ed61ba391da1dc031c33b9e689",
+      "exactBaseORMNormalSHA256": [
+        "de57b9029f0d2561351aab4aa400efbcb837fd643f507961d33115f090a19171",
+        "f0646150d026d3a1366d6b443b7d67198408ffb6ed9c3c4bf216bbc0fe5d6f2f",
+        "f92d5835487ba9abf8e9bd8a67de8539498cbca5ca6ef08d42abe9b2941f8501"
+      ]
+    },
+    {
+      "genericRoleMaterial": "coffin_iron",
+      "triangles": 1280,
+      "exactIndexAndAttributesSHA256": "57fc1e64ca31debd015201886b071e09d5c217e8713c1e03fade8273811bc109",
+      "exactBaseORMNormalSHA256": [
+        "4aece50e486dce66b397ecda8af1e97d66cfdc5d9ff9145f19fccaf03ed32fe2",
+        "f50dcdc395524839aa8e23e2c20144aceccb3449afeb184835784cd34fb51bff",
+        "a9cf0091b2e469a0b5822cf5385be9b7f29ba040afb7843f071f263051a28873"
+      ]
+    }
+  ],
+  "allRevealTrianglesProjectedXYExactOriented": 112,
+  "exactSillOrientedPositionRecords": [
+    {
+      "genericLocalSillY": 1.55,
+      "exactOrientedPositionTriangles": 14
+    },
+    {
+      "genericLocalSillY": 7.6,
+      "exactOrientedPositionTriangles": 14
+    }
+  ],
+  "oldGenericRockBounds": [
+    [
+      -11.600000381469727,
+      -0.30000001192092896,
+      -8.188912391662598
+    ],
+    [
+      11.600000381469727,
+      16.23668670654297,
+      2.7503695487976074
+    ]
+  ],
+  "newGenericRockBounds": [
+    [
+      -11.600000381469727,
+      -0.30000001192092896,
+      -9.29427433013916
+    ],
+    [
+      11.600000381469727,
+      16.73625946044922,
+      2.7503695487976074
+    ]
+  ],
+  "changedRoles": "Only rock natural rear/front/side relief, depth-only revealed cut surfaces (same x/y envelope), and associated vegetation following geological surface. All porch/rail/brace texture and geometry bytes exact."
+}

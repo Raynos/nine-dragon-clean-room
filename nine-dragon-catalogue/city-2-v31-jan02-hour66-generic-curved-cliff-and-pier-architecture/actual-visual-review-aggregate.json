@@ -1,0 +1,291 @@
+{
+  "scope": "Actual full independent generic GLBs, approximate CPU PBR orthographic and local perspective camera views, no native/source placement.",
+  "orthographicViews": 15,
+  "perspectiveViews": 3,
+  "exactCanonicalHashes": true,
+  "orthographic": [
+    {
+      "file": "ascending-curved-crown-boardwalk-with-mineral-cantilever-bearing-sector.glb",
+      "sha256": "bb2ed9f2f8d098fa4e1a5a780f39d2a9eae25c5658113e5c0c1299ec058f2063",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 72887,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 11062,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 75692,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 36487,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 73516,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "folded-leaning-mineral-cliff-with-two-real-cut-mouth-interfaces.glb",
+      "sha256": "9da3ba18549459d548a3d1ef8b13a2a654c3af6b6a82bf05f3a0630313851db7",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 166142,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 25336,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 165767,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 62689,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 165669,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "bent-porter-approach-four-red-foot-mineral-pier-shafts-and-shelter.glb",
+      "sha256": "9bc1a34b1ff2837ae502c2104377cc316d3f17487957f82932f14fee3ce50bc4",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 49565,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 7582,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 51238,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 60446,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 46562,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "perspective": [
+    {
+      "file": "ascending-curved-crown-boardwalk-with-mineral-cantilever-bearing-sector.glb",
+      "sha256": "bb2ed9f2f8d098fa4e1a5a780f39d2a9eae25c5658113e5c0c1299ec058f2063",
+      "view": "ACTUAL STEPPED CROWN BOARDWALK",
+      "eye": [
+        11.4803606044705,
+        8.84,
+        12.80786166349878
+      ],
+      "aim": [
+        7.648178087957357,
+        9.5,
+        15.406017393696818
+      ],
+      "fov": 78,
+      "actualVisiblePixels": 185138
+    },
+    {
+      "file": "folded-leaning-mineral-cliff-with-two-real-cut-mouth-interfaces.glb",
+      "sha256": "9da3ba18549459d548a3d1ef8b13a2a654c3af6b6a82bf05f3a0630313851db7",
+      "view": "ACTUAL CUT MOUTH AND NATURAL ROCK REVEAL",
+      "eye": [
+        -6.08,
+        3.18,
+        3.6
+      ],
+      "aim": [
+        -6.08,
+        3.18,
+        -4.0
+      ],
+      "fov": 76,
+      "actualVisiblePixels": 438560
+    },
+    {
+      "file": "bent-porter-approach-four-red-foot-mineral-pier-shafts-and-shelter.glb",
+      "sha256": "9bc1a34b1ff2837ae502c2104377cc316d3f17487957f82932f14fee3ce50bc4",
+      "view": "ACTUAL RED-FOOT PIER APPROACH",
+      "eye": [
+        -10.5,
+        2.0,
+        -0.82
+      ],
+      "aim": [
+        4.4,
+        3.92,
+        1.1
+      ],
+      "fov": 80,
+      "actualVisiblePixels": 271793
+    }
+  ],
+  "visualJudgments": [
+    "Actual stepped curved timber promenade with complete real angular transitions, warm exterior tapered mineral buttresses and correctly attached radial cantilever braces; complete lower radial arrival seam and clear rail gap.",
+    "Actual deeply fractured, angular mineral strata; the former uniform slab has genuine projecting geological ledges and distinct warm/cool green-weathered layers, revised rear/side and irregular crest. TWO complete original generic clear mouth envelopes and exact porch/rail/brace geometry preserved. Stylized bounded mineral support, not a mountain or original source fit.",
+    "Four independently supported tapered/chamfered weathered mineral pillar sections with actual red ceramic lower foot collars and fixed gold bands, attached lantern runs, open roofed low shelter and bent clear paved approach. No assumed original overhead load or structure."
+  ],
+  "additionalMatchedViewCount": 6,
+  "matchedFixedRockComparison": {
+    "scope": "Actual full exported generic model CPU matched fixed-view before/after (same pair camera union bounds and corresponding key/fill), no source placement.",
+    "oldModelSHA256": "de812f80922133e8874382a6a9d01b95f0a8718f8e517de577b81803b5b51805",
+    "newModelSHA256": "9da3ba18549459d548a3d1ef8b13a2a654c3af6b6a82bf05f3a0630313851db7",
+    "views": [
+      {
+        "view": "FIXED FRONT",
+        "cameraLook": [
+          0.29,
+          0.12,
+          1
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 237041,
+        "significantPixelsMaxRGB8gt10": 222156,
+        "visiblePixels": [
+          245302,
+          249188
+        ]
+      },
+      {
+        "view": "FIXED REAR",
+        "cameraLook": [
+          0.31,
+          0.16,
+          -1
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 244407,
+        "significantPixelsMaxRGB8gt10": 225859,
+        "visiblePixels": [
+          249391,
+          252981
+        ]
+      },
+      {
+        "view": "FIXED SIDE",
+        "cameraLook": [
+          1,
+          0.1,
+          0.18
+        ],
+        "sameUnionModelBounds": true,
+        "sameLight": true,
+        "changedRGB8Pixels": 112596,
+        "significantPixelsMaxRGB8gt10": 105515,
+        "visiblePixels": [
+          105783,
+          120065
+        ]
+      }
+    ]
+  },
+  "exactAllCanonicalHashes": true
+}
