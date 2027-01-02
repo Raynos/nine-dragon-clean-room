@@ -1,0 +1,68 @@
+{
+  "scope": "Three independent generic local metre industrial and retail architecture assemblies. Source provenance and fits held separately.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "period-five-panel-weathered-enamel-equipment-locker-bank.glb",
+      "sha256": "570541e21d0c2139813c84b4fed7f11cba089d8122f6db000708ddbd864d49ff",
+      "triangles": 420,
+      "bytes": 82688,
+      "localBounds": [
+        [
+          -2.200000047683716,
+          0.3199999928474426,
+          -5.880000114440918
+        ],
+        [
+          2.200000047683716,
+          1.940000057220459,
+          -5.816500186920166
+        ]
+      ],
+      "materials": 3,
+      "role": "locker-bank"
+    },
+    {
+      "file": "period-industrial-mineral-lining-and-green-dado.glb",
+      "sha256": "84ef8212e1e70dc2fa0ceb4c623de5305f6bfa0b7052dfdc29282de463399cdf",
+      "triangles": 216,
+      "bytes": 67348,
+      "localBounds": [
+        [
+          -3.590250015258789,
+          0.02199999988079071,
+          -5.879000186920166
+        ],
+        [
+          3.590250015258789,
+          2.994999885559082,
+          -0.30399999022483826
+        ]
+      ],
+      "materials": 2,
+      "role": "spar-wall"
+    },
+    {
+      "file": "period-ceramic-and-mineral-retail-opening-cheek-cladding.glb",
+      "sha256": "011d5da054c805bf64b760e79afc81921e0ae0e725b66327f036d5d049cd7ce6",
+      "triangles": 72,
+      "bytes": 67860,
+      "localBounds": [
+        [
+          -2.494999885559082,
+          0.017999999225139618,
+          0.00011999999696854502
+        ],
+        [
+          2.494999885559082,
+          2.4649999141693115,
+          0.00039999998989515007
+        ]
+      ],
+      "materials": 3,
+      "role": "portal"
+    }
+  ],
+  "triangles": 708,
+  "bytes": 217896
+}

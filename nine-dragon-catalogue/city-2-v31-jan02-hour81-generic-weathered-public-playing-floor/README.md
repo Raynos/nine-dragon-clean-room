@@ -1,0 +1,2 @@
+# Aged timber public playing floor — lighter oak V2
+One independently authored static timber floor. Source-neutral local metres, Y up; geometry of complete segmented oak playing-floor backing and boards. Embedded material textures. Excludes game lines, glyphs, masts, stands, movement, lamps and routes. Standalone original build.py reproduces the mesh and textures. Independent manifold/winding, Blender import and deterministic rebuild all passed. No game integration.

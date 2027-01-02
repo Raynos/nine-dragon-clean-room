@@ -1,0 +1,504 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 3,
+  "triangleTotal": 708,
+  "byteTotal": 217896,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "period-five-panel-weathered-enamel-equipment-locker-bank.glb",
+      "sha256": "570541e21d0c2139813c84b4fed7f11cba089d8122f6db000708ddbd864d49ff",
+      "triangles": 420,
+      "vertices": 840,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "locker_frame-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0038677508040253134,
+            0.0024892364353148668
+          ]
+        },
+        {
+          "name": "locker_frame-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028724452744060534,
+            0.0029904554414358284
+          ],
+          "normalDecodeMaxUnitError": 0.0012448998526628507
+        },
+        {
+          "name": "locker_frame-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007881393298059966,
+            0.00851099699138915
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.803921568627451,
+            0.9294117647058824
+          ],
+          "metallicRange": [
+            0.1803921568627451,
+            0.1803921568627451
+          ]
+        },
+        {
+          "name": "locker_painted-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006628669986513123,
+            0.004315151986720614
+          ]
+        },
+        {
+          "name": "locker_painted-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028983815748521587,
+            0.0031382923539786233
+          ],
+          "normalDecodeMaxUnitError": 0.0013677689485345201
+        },
+        {
+          "name": "locker_painted-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007886580558149186,
+            0.008844278452121589
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.7803921568627451,
+            0.9058823529411765
+          ],
+          "metallicRange": [
+            0.1411764705882353,
+            0.1411764705882353
+          ]
+        },
+        {
+          "name": "locker_rim-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006067797489366118,
+            0.003354212055192448
+          ]
+        },
+        {
+          "name": "locker_rim-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028484541964934073,
+            0.0031331050938894025
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "locker_rim-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007688816267247639,
+            0.008454585537918871
+          ],
+          "occlusionMin": 0.8705882352941177,
+          "roughnessRange": [
+            0.7568627450980392,
+            0.8862745098039215
+          ],
+          "metallicRange": [
+            0.10196078431372549,
+            0.10196078431372549
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 1,
+      "minimumAbsoluteUVTriangleDeterminant": 1.140617183637005e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 82688,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    },
+    {
+      "file": "period-industrial-mineral-lining-and-green-dado.glb",
+      "sha256": "84ef8212e1e70dc2fa0ceb4c623de5305f6bfa0b7052dfdc29282de463399cdf",
+      "triangles": 216,
+      "vertices": 432,
+      "textureDimensions": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "wall_lime-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004470530902419448,
+            0.004233172801284257
+          ]
+        },
+        {
+          "name": "wall_lime-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0011199977066850093,
+            0.001072124756335279
+          ],
+          "normalDecodeMaxUnitError": 0.0002614037425383575
+        },
+        {
+          "name": "wall_lime-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0061690173145281515,
+            0.007045350303864236
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.9058823529411765,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wall_dado-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007010377250315331,
+            0.006877364981080151
+          ]
+        },
+        {
+          "name": "wall_dado-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0015600275197798384,
+            0.0015634674922600585
+          ],
+          "normalDecodeMaxUnitError": 0.0009991164156815113
+        },
+        {
+          "name": "wall_dado-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006480048159614724,
+            0.007004643962848297
+          ],
+          "occlusionMin": 0.8352941176470589,
+          "roughnessRange": [
+            0.796078431372549,
+            0.9254901960784314
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 1,
+      "minimumAbsoluteUVTriangleDeterminant": 0.00018254470693257474,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 67348,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    },
+    {
+      "file": "period-ceramic-and-mineral-retail-opening-cheek-cladding.glb",
+      "sha256": "011d5da054c805bf64b760e79afc81921e0ae0e725b66327f036d5d049cd7ce6",
+      "triangles": 72,
+      "vertices": 144,
+      "textureDimensions": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "portal_ceramic-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008154741428735237,
+            0.008864522417153997
+          ]
+        },
+        {
+          "name": "portal_ceramic-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0016253869969040215,
+            0.0017540993005389256
+          ],
+          "normalDecodeMaxUnitError": 0.0009991164156815113
+        },
+        {
+          "name": "portal_ceramic-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006214310285517716,
+            0.007256335282651072
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8156862745098039,
+            0.9411764705882353
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "portal_pale-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.004357011810572182,
+            0.004082674005274624
+          ]
+        },
+        {
+          "name": "portal_pale-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.001110251117991052,
+            0.001064958147001487
+          ],
+          "normalDecodeMaxUnitError": 0.00019990312586770642
+        },
+        {
+          "name": "portal_pale-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006325536062378167,
+            0.007277835110652448
+          ],
+          "occlusionMin": 0.8196078431372549,
+          "roughnessRange": [
+            0.8901960784313725,
+            1.0
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "portal_band-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0008150482415188296,
+            0.0065748521630874576
+          ]
+        },
+        {
+          "name": "portal_band-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0030844745305529555,
+            0.004088209357817193
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "portal_band-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008306748625376075,
+            0.008592047930283226
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.796078431372549,
+            0.9215686274509803
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 1,
+      "minimumAbsoluteUVTriangleDeterminant": 3.5490465828333373e-07,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 67860,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}

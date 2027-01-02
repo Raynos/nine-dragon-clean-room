@@ -1,0 +1,11 @@
+[
+  {
+    "file": "large-inset-weathered-wood-public-playing-floor.glb",
+    "triangles": 2604,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 1.4039691021561858,
+    "sha256": "16d95614febb87a731b981e4e30b5209fbaf434b343b06cb9381af67c5209157",
+    "embeddedMaterialCount": 4
+  }
+]

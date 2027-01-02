@@ -1,0 +1,26 @@
+[
+  {
+    "file": "period-five-panel-weathered-enamel-equipment-locker-bank.glb",
+    "sha256": "570541e21d0c2139813c84b4fed7f11cba089d8122f6db000708ddbd864d49ff",
+    "exactConnectedWeldedClosedComponents": 35,
+    "minimumPositiveVolumeM3": 6.74839569114738e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-industrial-mineral-lining-and-green-dado.glb",
+    "sha256": "84ef8212e1e70dc2fa0ceb4c623de5305f6bfa0b7052dfdc29282de463399cdf",
+    "exactConnectedWeldedClosedComponents": 18,
+    "minimumPositiveVolumeM3": 0.00014386842150587067,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "period-ceramic-and-mineral-retail-opening-cheek-cladding.glb",
+    "sha256": "011d5da054c805bf64b760e79afc81921e0ae0e725b66327f036d5d049cd7ce6",
+    "exactConnectedWeldedClosedComponents": 2,
+    "minimumPositiveVolumeM3": 0.000709329475071643,
+    "maximumWeldedEdgesIncidence": 4,
+    "evenBoundaryEdges": true
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "file": "large-inset-weathered-wood-public-playing-floor.glb",
+    "sha256": "16d95614febb87a731b981e4e30b5209fbaf434b343b06cb9381af67c5209157",
+    "triangles": 2604,
+    "bytes": 688040,
+    "localBounds": [
+      [
+        0.0,
+        -0.006000000052154064,
+        0.0
+      ],
+      [
+        14.899999618530273,
+        0.0,
+        16.549999237060547
+      ]
+    ],
+    "materials": 4
+  }
+]
