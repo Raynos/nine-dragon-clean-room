@@ -1,0 +1,168 @@
+[
+  {
+    "file": "monumental-four-face-station-clock-pole-and-case.glb",
+    "sha256": "3337537c646fb05bfb2a865848660fa87f112e23dfa52d3cc754bccdd7c2fb28",
+    "triangles": 1728,
+    "materials": [
+      {
+        "name": "slate_mineral_plinth",
+        "triangles": 128,
+        "minTriangleAreaM2": 0.0001552017347421497,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "patinated_dark_iron",
+        "triangles": 640,
+        "minTriangleAreaM2": 2.0504870917648077e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "antique_dark_brass",
+        "triangles": 384,
+        "minTriangleAreaM2": 1.4376146282302216e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_red_enamel",
+        "triangles": 128,
+        "minTriangleAreaM2": 3.6934441595803946e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "worn_gilt_cornice",
+        "triangles": 128,
+        "minTriangleAreaM2": 0.00010591398313408718,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "smoked_brown_oak",
+        "triangles": 64,
+        "minTriangleAreaM2": 7.510704745072871e-05,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "deep_oxide_lacquer",
+        "triangles": 256,
+        "minTriangleAreaM2": 1.7394881069776602e-05,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "1afcd39179a99ef40b1db5233f6d41c2401d8b875ed452db2548e0d75eb90797",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "caa552963701dd04a2d67a4ac0ed10f6c5791f5686fb37dc6615797496b4118c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d9a6a4cddd50340c1b5b34717479d9213ae0842f587d3317af239032f60354a9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ffea0e8bff60f647d63192078ecc23c3b4d69f5210abe664ade513c32f9923fc",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "877df13899391b0600ae1bd7b9020b6c474af16444e03557cbce84697008f9cb",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "9442d1c66c7815ac5a05df884494c3be478a2a8d4ea2f31375b8c4d682277ecf",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "36105c6b988208cc14dd8b885771aacb7370d9c8ca1f6ba32c5cb5ccb83efbb3",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "ea68ae941047b43de0daca57de023ddcb77eb3fb7f8f5cd5e7ddf8a7e0429143",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6e49f1db9b73a58025b080c08296390d0620194a99dc88ab1334f4389d6a08df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6fef38945a9f41441b774a89fe5f2ee4c1f76054ca5181d827fa1046bf1bcf63",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

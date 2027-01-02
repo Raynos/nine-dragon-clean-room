@@ -1,0 +1,271 @@
+{
+  "scope": "Independent local disjoint author component reserved bounds",
+  "components": [
+    {
+      "material": "slate_mineral_plinth",
+      "region": "box",
+      "minimum": [
+        -1.64,
+        0.004,
+        -1.64
+      ],
+      "maximum": [
+        1.64,
+        0.115,
+        1.64
+      ]
+    },
+    {
+      "material": "patinated_dark_iron",
+      "region": "box",
+      "minimum": [
+        -1.61,
+        0.117,
+        -1.61
+      ],
+      "maximum": [
+        1.61,
+        0.155,
+        1.61
+      ]
+    },
+    {
+      "material": "slate_mineral_plinth",
+      "region": "box",
+      "minimum": [
+        -1.63,
+        0.157,
+        -1.63
+      ],
+      "maximum": [
+        1.63,
+        0.296,
+        1.63
+      ]
+    },
+    {
+      "material": "patinated_dark_iron",
+      "region": "shaft",
+      "minimum": [
+        -0.261,
+        0.301,
+        -0.261
+      ],
+      "maximum": [
+        0.261,
+        4.895,
+        0.261
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        -1.24,
+        4.903,
+        -1.24
+      ],
+      "maximum": [
+        1.24,
+        4.953,
+        1.24
+      ]
+    },
+    {
+      "material": "warm_red_enamel",
+      "region": "box",
+      "minimum": [
+        -1.27,
+        4.955,
+        -1.27
+      ],
+      "maximum": [
+        1.27,
+        5.006,
+        1.27
+      ]
+    },
+    {
+      "material": "worn_gilt_cornice",
+      "region": "box",
+      "minimum": [
+        -1.24,
+        5.008,
+        -1.24
+      ],
+      "maximum": [
+        1.24,
+        5.098,
+        1.24
+      ]
+    },
+    {
+      "material": "smoked_brown_oak",
+      "region": "box",
+      "minimum": [
+        -1.075,
+        5.112,
+        -1.075
+      ],
+      "maximum": [
+        1.075,
+        7.787,
+        1.075
+      ]
+    },
+    {
+      "material": "deep_oxide_lacquer",
+      "region": "box",
+      "minimum": [
+        -1.075,
+        5.118,
+        -1.115
+      ],
+      "maximum": [
+        1.075,
+        7.782,
+        -1.08
+      ]
+    },
+    {
+      "material": "deep_oxide_lacquer",
+      "region": "box",
+      "minimum": [
+        -1.115,
+        5.118,
+        -1.075
+      ],
+      "maximum": [
+        -1.08,
+        7.782,
+        1.075
+      ]
+    },
+    {
+      "material": "deep_oxide_lacquer",
+      "region": "box",
+      "minimum": [
+        -1.075,
+        5.118,
+        1.08
+      ],
+      "maximum": [
+        1.075,
+        7.782,
+        1.115
+      ]
+    },
+    {
+      "material": "deep_oxide_lacquer",
+      "region": "box",
+      "minimum": [
+        1.08,
+        5.118,
+        -1.075
+      ],
+      "maximum": [
+        1.115,
+        7.782,
+        1.075
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        -1.112,
+        5.131,
+        -1.112
+      ],
+      "maximum": [
+        -1.078,
+        7.769,
+        -1.078
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        -1.112,
+        5.131,
+        1.078
+      ],
+      "maximum": [
+        -1.078,
+        7.769,
+        1.112
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        1.078,
+        5.131,
+        -1.112
+      ],
+      "maximum": [
+        1.112,
+        7.769,
+        -1.078
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        1.078,
+        5.131,
+        1.078
+      ],
+      "maximum": [
+        1.112,
+        7.769,
+        1.112
+      ]
+    },
+    {
+      "material": "antique_dark_brass",
+      "region": "box",
+      "minimum": [
+        -1.35,
+        7.803,
+        -1.35
+      ],
+      "maximum": [
+        1.35,
+        7.866,
+        1.35
+      ]
+    },
+    {
+      "material": "warm_red_enamel",
+      "region": "box",
+      "minimum": [
+        -1.37,
+        7.868,
+        -1.37
+      ],
+      "maximum": [
+        1.37,
+        7.934,
+        1.37
+      ]
+    },
+    {
+      "material": "worn_gilt_cornice",
+      "region": "box",
+      "minimum": [
+        -1.35,
+        7.936,
+        -1.35
+      ],
+      "maximum": [
+        1.35,
+        8.047,
+        1.35
+      ]
+    }
+  ]
+}

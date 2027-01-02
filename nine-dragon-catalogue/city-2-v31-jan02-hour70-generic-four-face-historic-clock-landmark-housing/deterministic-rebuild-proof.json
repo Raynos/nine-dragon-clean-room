@@ -1,0 +1,10 @@
+{
+  "allExact": true,
+  "models": [
+    {
+      "file": "monumental-four-face-station-clock-pole-and-case.glb",
+      "sha256": "3337537c646fb05bfb2a865848660fa87f112e23dfa52d3cc754bccdd7c2fb28",
+      "byteExactDeterministicRebuild": true
+    }
+  ]
+}

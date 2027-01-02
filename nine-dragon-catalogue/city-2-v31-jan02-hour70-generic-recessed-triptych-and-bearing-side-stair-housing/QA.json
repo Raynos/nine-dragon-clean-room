@@ -1,0 +1,81 @@
+{
+  "scope": "Original source-neutral generic architecture, actual local geometry verification; no original source mesh, address, placement, collision, or engine integration. Openings are local preview apertures and glazing depth is authored, not source stock.",
+  "canonicalStructuralDesigns": 2,
+  "files": [
+    {
+      "file": "01-broad-triptych-occupied-slab-with-recessed-loggia-spine-and-shear-blades.glb",
+      "sha256": "69f7614239dbb35e1ca7923bcb3eea709d6f6710149422ab9cc04db94dbf56da",
+      "bytes": 7463288,
+      "actualTriangleCount": 56928,
+      "geometryNormalizedByTranslationSHA256": "f56057cff6362df8cfb9857fc84e2bdb6dbadc45891aa2521fb7911c27c8a7f0",
+      "actualClosedPositiveVolumeComponents": 4740,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.766129481024393e-08,
+      "localApertureGuards": 360,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -10.520000457763672,
+          -6.800000190734863,
+          0.0
+        ],
+        [
+          10.319999694824219,
+          6.425000190734863,
+          66.69000244140625
+        ]
+      ],
+      "status": "PASS",
+      "independentBearingChecks": {
+        "actualStatus": "PASS",
+        "actualFullBearingFloorDecks": 19,
+        "actualContinuousShearBlades": 2,
+        "minimumActualMasonryContactsEachDeck": 8,
+        "all19DecksContactBothShearBlades": true,
+        "minimumPositiveSupportOverlapM": 0.0049999999999954525,
+        "realDeepBackedGlazingComponents": 303
+      }
+    },
+    {
+      "file": "02-deep-occupied-rowhouse-with-bearing-side-switchback-stair-spine.glb",
+      "sha256": "cb0728f0557bd1fd222b010b240464f8a2fde257bfe88d11cad719edeb932792",
+      "bytes": 2848920,
+      "actualTriangleCount": 16664,
+      "geometryNormalizedByTranslationSHA256": "e36f5627c7589693a939a0ed6fbf8e13bd8e5fbe1f57d20322dd25e9b91e24ee",
+      "actualClosedPositiveVolumeComponents": 1388,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.8041275967893853e-08,
+      "localApertureGuards": 63,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -4.170000076293945,
+          -5.179999828338623,
+          0.0
+        ],
+        [
+          7.579999923706055,
+          4.869999885559082,
+          24.31999969482422
+        ]
+      ],
+      "status": "PASS",
+      "independentBearingChecks": {
+        "actualStatus": "PASS",
+        "actualTreads": 120,
+        "trueTwoStringerContactsEach": 240,
+        "stringerContactPenetrationRangeM": [
+          0.05596499618426165,
+          0.055964996184268756
+        ],
+        "actualLandingDecks": 13,
+        "actualPositiveBeamDeckContacts": 26,
+        "minContactOverlapM": 0.04499999999999815,
+        "actualHalfLandingLongitudinalJoists": 12,
+        "allJoistsJoinTwoTransverseBeams": true
+      }
+    }
+  ]
+}
