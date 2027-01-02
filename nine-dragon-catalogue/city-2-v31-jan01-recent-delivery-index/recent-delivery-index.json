@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1127,
+  "canonicalDesignFamilies": 1130,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1289,
+  "standardGLBFilesInThisDeliveryIndex": 1292,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2068732568,
-  "totalCanonicalSceneInstanceTriangles": 19766150,
+  "totalCanonicalBytes": 2071364860,
+  "totalCanonicalSceneInstanceTriangles": 19782024,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -10365,6 +10365,34 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour74-generic-monumental-curved-gilded-fish-sign/README.md"
     },
     {
+      "name": "monumental-industrial-roof-soffit-and-cross-beams",
+      "category": "monumental-wheel-nave-roof-and-sidewalls",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-monumental-wheel-nave-roof-and-sidewalls/roof-v2/models/monumental-industrial-roof-soffit-and-cross-beams.glb",
+      "gitBlobSHA": "6f00250bc45833de42e81cd88667e59895022f44",
+      "bytes": 488856,
+      "indexedMeshTriangles": 3468,
+      "sceneInstanceTriangles": 3468,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "35faffdc770a70b85b0f33491ef3b284c7092224",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-monumental-wheel-nave-roof-and-sidewalls/README.md"
+    },
+    {
+      "name": "paired-broad-mineral-lined-industrial-sidewalls",
+      "category": "monumental-wheel-nave-roof-and-sidewalls",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-monumental-wheel-nave-roof-and-sidewalls/canonical/models/paired-broad-mineral-lined-industrial-sidewalls.glb",
+      "gitBlobSHA": "abe8d35f351a3762067a5bf0083881c05b6e2ebf",
+      "bytes": 537988,
+      "indexedMeshTriangles": 4632,
+      "sceneInstanceTriangles": 4632,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "35faffdc770a70b85b0f33491ef3b284c7092224",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-monumental-wheel-nave-roof-and-sidewalls/README.md"
+    },
+    {
       "name": "multidepth-residential-backs-and-clear-stepped-landing-roofs",
       "category": "multidepth-rear-residential-landing-roofs",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour63-generic-multidepth-rear-residential-landing-roofs/models/multidepth-residential-backs-and-clear-stepped-landing-roofs.glb",
@@ -12468,6 +12496,20 @@
       "firstPublishedCommit": "9d667946ebcab564c9a972be652b4b1b2a3599c7",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour70-generic-recessed-triptych-and-bearing-side-stair-housing/README.md"
+    },
+    {
+      "name": "reclaimed-metal-and-timber-rooftop-corner-screen",
+      "category": "reclaimed-rooftop-corner-screen-architecture",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-reclaimed-rooftop-corner-screen-architecture/models/reclaimed-metal-and-timber-rooftop-corner-screen.glb",
+      "gitBlobSHA": "f9b13e18f6796dcf177af2dbdc6c999c24615bf6",
+      "bytes": 1605448,
+      "indexedMeshTriangles": 7774,
+      "sceneInstanceTriangles": 7774,
+      "embeddedImageCount": 10,
+      "firstPublishedCommit": "732a637b82f4ac9abd973412f8fbcebbca223261",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour84-generic-reclaimed-rooftop-corner-screen-architecture/README.md"
     },
     {
       "name": "paired-oblique-occupied-room-wings-with-deep-tall-party-wall-shelters-and-open-roof-terrace-court",
