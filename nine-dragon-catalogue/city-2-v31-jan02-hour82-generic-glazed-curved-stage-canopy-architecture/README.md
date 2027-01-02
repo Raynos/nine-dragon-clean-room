@@ -1,0 +1,2 @@
+# Upturned glazed ceramic stage canopy
+One independently generated static local-metre architectural canopy with raised ceramic rows and aged green glazed finish, curved eave and metal edge. Embedded PBR textures. Source-neutral design in build.py, no game source, stage decoration, movement mechanisms, interactive sheet or actors. Closed manifold welded geometry/winding, Blender import and deterministic binary rebuild validation. No native gameplay integration. Y-up metres.

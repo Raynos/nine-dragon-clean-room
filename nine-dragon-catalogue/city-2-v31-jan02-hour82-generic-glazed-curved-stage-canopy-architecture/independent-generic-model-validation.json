@@ -1,0 +1,11 @@
+[
+  {
+    "file": "wide-upturned-glazed-tile-shadow-stage-canopy.glb",
+    "triangles": 5440,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 2.363469439291989,
+    "sha256": "9b5d9c17ce70f44eb00f3232364388d2783204c15be900b9f839384565471be8",
+    "embeddedMaterialCount": 6
+  }
+]
