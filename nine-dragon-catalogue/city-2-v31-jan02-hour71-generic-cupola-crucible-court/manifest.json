@@ -1,0 +1,46 @@
+{
+  "scope": "Two independent generic static visual environment model designs in freely chosen local scenic dimensions, no copied source geometry/fit/installation or mechanical function.",
+  "distinctDesignFamilies": 2,
+  "triangles": 31996,
+  "bytes": 3656936,
+  "models": [
+    {
+      "file": "twin-metal-clad-cupola-towers-and-elevated-service-charging-deck.glb",
+      "sha256": "88ce2a7c80a7b4d566187db9c0e57b33a038e2896a82f6d727b4b867ed066f6c",
+      "triangles": 17168,
+      "bytes": 1845592,
+      "localBounds": [
+        [
+          -8.899999618530273,
+          -0.47999998927116394,
+          -9.995400428771973
+        ],
+        [
+          8.899999618530273,
+          10.550000190734863,
+          7.699999809265137
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "triple-open-refractory-well-court-and-raised-iron-inspection-crossing.glb",
+      "sha256": "583856566246599b8631d87edaad61e92725d1535489ec4c41093cd6ec5c59f0",
+      "triangles": 14828,
+      "bytes": 1811344,
+      "localBounds": [
+        [
+          -10.75,
+          -0.5199999809265137,
+          -6.0
+        ],
+        [
+          10.75,
+          3.515000104904175,
+          6.0
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}

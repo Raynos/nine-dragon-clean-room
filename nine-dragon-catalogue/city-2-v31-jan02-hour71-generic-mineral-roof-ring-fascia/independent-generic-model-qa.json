@@ -1,0 +1,146 @@
+[
+  {
+    "file": "monumental-moulded-stone-roof-ledge-fascia.glb",
+    "sha256": "ccaf2d18a9dd9df5a63fc03929a5872f72f9242d6984b72a7da949cef9f6c24c",
+    "triangles": 1320,
+    "materials": [
+      {
+        "name": "dark_mineral_dado",
+        "triangles": 516,
+        "minTriangleAreaM2": 0.0018441759748384356,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "green_patinated_perimeter_iron",
+        "triangles": 168,
+        "minTriangleAreaM2": 0.0011477309744805098,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "old_bronze_narrow_trim",
+        "triangles": 168,
+        "minTriangleAreaM2": 0.0009169341064989567,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "weathered_ochre_limestone",
+        "triangles": 304,
+        "minTriangleAreaM2": 0.0024191990960389376,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "pale_age_stone",
+        "triangles": 80,
+        "minTriangleAreaM2": 0.004192208871245384,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "muted_red_oxide_mineral",
+        "triangles": 84,
+        "minTriangleAreaM2": 0.0034582095686346292,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "43c310c80dac868380d012c4fa608d88e7279a6eebd72d50b2d49af8fbb4e955",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "972ff0c4cea16a62917f62a3a69b199e0747ee6915bdff9ae06e43a7c3ba7e9e",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "93f52b32c00d2d8edd594de9c360f2ce168f38aceec4ae07792b662a59d325d8",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "11e489514229f94cd46ba414a117cf071d6469afb2ee304b3d0a1495cc64cec1",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "77353fe9dd9ec80ce31b1a6ded11d51c648a972a3faa2c77c815d0da02ed1687",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "3ce8004f76138568a96d3f759292fa71743b24dd2129c867498f1f9ae4ddbc12",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6660759631138eba31338e01ff41e79dee9a028e5188248393874639d977514c",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "25b1eb6a4d8fd3ab365b80cfc4e89e64cfd7a979ae11077afbeb5c444c6c8eff",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "5cf975ebe02bd00ee57720359f94dbf5f5be9ef7d7ab595d7a542f997ed9a11a",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "02dc6b561461e17f1cdc903a0e16d06364506e58ff0557a7a3f4f9e5f495f39b",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]

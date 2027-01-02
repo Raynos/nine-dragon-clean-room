@@ -1,0 +1,43 @@
+{
+  "scope": "One independent original source-neutral structural model. Actual decoded local binary closed geometry, local aperture and bearing checks. Not a source fit, placement, collision, gameplay or structural certification.",
+  "canonicalStructuralDesigns": 1,
+  "newMaterialDesigns": 0,
+  "model": {
+    "file": "01-mitered-double-tier-deep-steel-home-bank-and-recessed-weather-gallery.glb",
+    "sha256": "c27ebb672ed2a095815166f3c126090e550ae3a553dab986f7b228088f920551",
+    "bytes": 2513504,
+    "actualTriangleCount": 16476,
+    "geometryNormalizedByTranslationSHA256": "75f24c53b5c8b12d25f04775a3ed0ce599df298974c2395b57efa7eabb2f560c",
+    "actualClosedPositiveVolumeComponents": 1373,
+    "nonmanifoldComponentEdges": 0,
+    "invalidNormals": 0,
+    "maxUnitNormalError": 3.036155904467819e-08,
+    "localApertureGuards": 120,
+    "guardViolations": [],
+    "localBoundsXYZ": [
+      [
+        -7.980000019073486,
+        -10.53250789642334,
+        0.0
+      ],
+      [
+        7.980000019073486,
+        10.529999732971191,
+        23.610000610351562
+      ]
+    ],
+    "status": "PASS"
+  },
+  "localBearing": {
+    "status": "PASS",
+    "actualGLBSHA256": "c27ebb672ed2a095815166f3c126090e550ae3a553dab986f7b228088f920551",
+    "actualFloorSectors": 24,
+    "actualContinuousBearingMembers": 10,
+    "sectorsWithPositiveBearingAndShellContact": 24,
+    "minimumStrongestBearingContactM2": 1.088,
+    "minimumStrongestShellContactM2": 1.140000000000013,
+    "actualMiteredTierGirders": 12,
+    "girdersWithAtLeastTwoPositiveBearingContacts": 12,
+    "minGirderBearingContacts": 2
+  }
+}

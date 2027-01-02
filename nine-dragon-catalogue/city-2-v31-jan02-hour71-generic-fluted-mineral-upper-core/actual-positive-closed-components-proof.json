@@ -1,0 +1,18 @@
+[
+  {
+    "file": "monumental-fluted-mineral-structural-core.glb",
+    "sha256": "ffbe733843e93b6efd578d6ffb41fe924124ba712c3411677b67046d96afed9e",
+    "exactConnectedWeldedClosedComponents": 1,
+    "minimumPositiveVolumeM3": 419.6652438353911,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "monumental-fluted-mineral-structural-core-lod1.glb",
+    "sha256": "c703464cbfd37b414701bae772e75bac5e52bf682f9eabdb351960490c04eb15",
+    "exactConnectedWeldedClosedComponents": 1,
+    "minimumPositiveVolumeM3": 416.78232764467754,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

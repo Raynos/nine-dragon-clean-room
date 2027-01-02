@@ -1,0 +1,58 @@
+{
+  "scope": "Actual independent exported GLB local geometric ray probes only, no gameplay, no collision, no structural engineering, no original source fit.",
+  "models": [
+    {
+      "file": "cantilevered-weathered-cliff-industrial-portal-landing-and-returned-overhead-duct.glb",
+      "landingFloorRays": 72,
+      "landingClearHeadroomRays": 72,
+      "fixedClosedPortalRays": 18,
+      "openLateralApproachRays": 3,
+      "total": [
+        72,
+        72,
+        18,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "file": "long-side-grade-roof-service-terrace-and-through-louvered-shed-with-exposed-stair.glb",
+      "exposedStairFloorRays": 220,
+      "exposedStairClearHeightRays": 220,
+      "upperLandingFloorRays": 33,
+      "upperLandingClearanceRays": 33,
+      "bothRealDoorThroughRays": 15,
+      "actualInteriorFloorRays": 20,
+      "closedActualGableRays": 6,
+      "total": [
+        220,
+        220,
+        33,
+        33,
+        15,
+        20,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "file": "long-covered-patched-metal-urban-lane-and-boarded-homes-with-real-recess-and-air-gap.glb",
+      "actualClearLaneFloorRays": 180,
+      "actualClearLaneHeadroomRays": 180,
+      "deepRealRecessRays": 9,
+      "fixedShutFrontRays": 15,
+      "realOuterOpeningRays": 12,
+      "realEndOpeningRays": 12,
+      "total": [
+        180,
+        180,
+        9,
+        15,
+        12,
+        12
+      ],
+      "pass": true
+    }
+  ],
+  "allPass": true
+}

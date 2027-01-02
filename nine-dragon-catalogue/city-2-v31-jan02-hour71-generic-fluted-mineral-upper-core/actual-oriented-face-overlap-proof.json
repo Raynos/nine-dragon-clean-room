@@ -1,0 +1,16 @@
+[
+  {
+    "file": "monumental-fluted-mineral-structural-core.glb",
+    "sha256": "ffbe733843e93b6efd578d6ffb41fe924124ba712c3411677b67046d96afed9e",
+    "sameFacingPlaneCandidatePairs": 3644,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  },
+  {
+    "file": "monumental-fluted-mineral-structural-core-lod1.glb",
+    "sha256": "c703464cbfd37b414701bae772e75bac5e52bf682f9eabdb351960490c04eb15",
+    "sameFacingPlaneCandidatePairs": 992,
+    "positiveAreaCoplanarTriangleOverlapCount": 0,
+    "overlaps": []
+  }
+]

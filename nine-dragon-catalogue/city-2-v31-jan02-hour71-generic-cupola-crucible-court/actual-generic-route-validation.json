@@ -1,0 +1,16 @@
+{
+  "scope": "Actual emitted generic model triangle-ray local floor, selected clearance and open pit aperture. No source fit, functional engineering or physical collision certification/install.",
+  "models": {
+    "twin-metal-clad-cupola-towers-and-elevated-service-charging-deck.glb": {
+      "actualOpenStairTreadAndHeadroomRays": 198,
+      "actualServiceDeckFloorAndHeadroomRays": 290,
+      "localSelectedStairHeadroomM": 1.965
+    },
+    "triple-open-refractory-well-court-and-raised-iron-inspection-crossing.glb": {
+      "actualRaisedBridgeEndStairTreadAndHeadroomRays": 216,
+      "actualUpperCrossingFloorAndHeadroomRays": 350,
+      "actualLowerSideRoutesFloorAndHeadroomRays": 184,
+      "actualOpenRefractoryWellInteriorRays": 54
+    }
+  }
+}

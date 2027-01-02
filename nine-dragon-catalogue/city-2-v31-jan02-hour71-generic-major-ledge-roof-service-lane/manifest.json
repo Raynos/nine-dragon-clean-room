@@ -1,0 +1,65 @@
+{
+  "scope": "Three independently authored generic static major environment assemblies in independent local metres. No source geometry, source fit, source collision, functional machinery, route activation or game install.",
+  "distinctDesignFamilies": 3,
+  "triangles": 107760,
+  "bytes": 12009320,
+  "models": [
+    {
+      "file": "cantilevered-weathered-cliff-industrial-portal-landing-and-returned-overhead-duct.glb",
+      "sha256": "40a58143783240f064c04545efe693bb2a93af6c510f534967dcc4b84d0b5fd1",
+      "triangles": 11604,
+      "bytes": 1511396,
+      "localBounds": [
+        [
+          -4.510000228881836,
+          -4.679999828338623,
+          -1.6399999856948853
+        ],
+        [
+          4.510000228881836,
+          6.619999885559082,
+          5.699999809265137
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "long-side-grade-roof-service-terrace-and-through-louvered-shed-with-exposed-stair.glb",
+      "sha256": "2212b4996f139cb1c96e32e6ff6d78ab9ca05f011f1f7e392d7b7304c8a64a54",
+      "triangles": 67480,
+      "bytes": 7054580,
+      "localBounds": [
+        [
+          -16.0,
+          -0.550000011920929,
+          -2.125
+        ],
+        [
+          18.260000228881836,
+          12.369999885559082,
+          6.099999904632568
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "long-covered-patched-metal-urban-lane-and-boarded-homes-with-real-recess-and-air-gap.glb",
+      "sha256": "eaafa71bfc3a3774acaa229efbf0977dbf2bf967af5bdff68ddc619a6e2f6573",
+      "triangles": 28676,
+      "bytes": 3443344,
+      "localBounds": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -5.130000114440918
+        ],
+        [
+          30.479999542236328,
+          7.449999809265137,
+          3.108889102935791
+        ]
+      ],
+      "materials": 20
+    }
+  ]
+}

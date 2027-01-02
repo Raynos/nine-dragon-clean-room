@@ -1,0 +1,137 @@
+{
+  "scope": "Nine actual full exported GLB independent CPU studio views, six directional-shadow and three local perspective diagnostics, embedded PBR map approximations. No source placement or gameplay.",
+  "models": [
+    {
+      "file": "cantilevered-weathered-cliff-industrial-portal-landing-and-returned-overhead-duct.glb",
+      "sha256": "40a58143783240f064c04545efe693bb2a93af6c510f534967dcc4b84d0b5fd1",
+      "views": [
+        {
+          "view": "COMPLETE CAST ANCHOR AND LANDING",
+          "visiblePixels": 154559,
+          "cameraLook": [
+            0.35,
+            0.36,
+            1
+          ],
+          "fit": 0.87,
+          "perspective": false
+        },
+        {
+          "view": "UNDERSIDE / PAIRED DEEP STRUTS",
+          "visiblePixels": 127534,
+          "cameraLook": [
+            0.6,
+            -0.22,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "LOCAL PORTAL APPROACH",
+          "visiblePixels": 305233,
+          "eye": [
+            0.58,
+            1.7,
+            5.45
+          ],
+          "aim": [
+            0.02,
+            2.45,
+            0.15
+          ],
+          "fov": 76,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "long-side-grade-roof-service-terrace-and-through-louvered-shed-with-exposed-stair.glb",
+      "sha256": "2212b4996f139cb1c96e32e6ff6d78ab9ca05f011f1f7e392d7b7304c8a64a54",
+      "views": [
+        {
+          "view": "LONG SIDE-GRADE STAIR AND HUT",
+          "visiblePixels": 118367,
+          "cameraLook": [
+            0.55,
+            0.44,
+            -1
+          ],
+          "fit": 0.89,
+          "perspective": false
+        },
+        {
+          "view": "UPPER ROOF AND ARRIVAL",
+          "visiblePixels": 124024,
+          "cameraLook": [
+            1,
+            0.9,
+            -0.5
+          ],
+          "fit": 0.89,
+          "perspective": false
+        },
+        {
+          "view": "UPPER SERVICE ROOM APPROACH",
+          "visiblePixels": 435638,
+          "eye": [
+            16.9,
+            10.38,
+            2.86
+          ],
+          "aim": [
+            12.2,
+            10.3,
+            2.86
+          ],
+          "fov": 67,
+          "perspective": true
+        }
+      ]
+    },
+    {
+      "file": "long-covered-patched-metal-urban-lane-and-boarded-homes-with-real-recess-and-air-gap.glb",
+      "sha256": "eaafa71bfc3a3774acaa229efbf0977dbf2bf967af5bdff68ddc619a6e2f6573",
+      "views": [
+        {
+          "view": "COVERED URBAN ALLEY EXTERIOR",
+          "visiblePixels": 171296,
+          "cameraLook": [
+            0.6,
+            0.45,
+            1
+          ],
+          "fit": 0.92,
+          "perspective": false
+        },
+        {
+          "view": "SIDE GAP AND END WALL",
+          "visiblePixels": 169201,
+          "cameraLook": [
+            -0.9,
+            0.25,
+            1
+          ],
+          "fit": 0.9,
+          "perspective": false
+        },
+        {
+          "view": "LANE PERSON-HEIGHT INTERIOR",
+          "visiblePixels": 438984,
+          "eye": [
+            1.0,
+            1.75,
+            -0.65
+          ],
+          "aim": [
+            26.5,
+            1.6,
+            -0.35
+          ],
+          "fov": 79,
+          "perspective": true
+        }
+      ]
+    }
+  ]
+}

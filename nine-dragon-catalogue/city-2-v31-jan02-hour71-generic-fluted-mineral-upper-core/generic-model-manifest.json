@@ -1,0 +1,50 @@
+{
+  "scope": "One source-neutral closed historic monumental column design with two alternative LOD geometry variants. No source data, lights, fixtures or placements.",
+  "models": [
+    {
+      "file": "monumental-fluted-mineral-structural-core.glb",
+      "sha256": "ffbe733843e93b6efd578d6ffb41fe924124ba712c3411677b67046d96afed9e",
+      "triangles": 5120,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.5860249996185303,
+          0.004000000189989805,
+          -1.5860249996185303
+        ],
+        [
+          1.5860249996185303,
+          43.99599838256836,
+          1.5860249996185303
+        ]
+      ],
+      "bytes": 506828,
+      "designFamily": "monumental-fluted-mineral-structural-core",
+      "closedDisjointComponents": 1,
+      "lod": "LOD0"
+    },
+    {
+      "file": "monumental-fluted-mineral-structural-core-lod1.glb",
+      "sha256": "c703464cbfd37b414701bae772e75bac5e52bf682f9eabdb351960490c04eb15",
+      "triangles": 1600,
+      "materials": 5,
+      "localBounds": [
+        [
+          -1.5860249996185303,
+          0.004000000189989805,
+          -1.5860249996185303
+        ],
+        [
+          1.5860249996185303,
+          43.99599838256836,
+          1.5860249996185303
+        ]
+      ],
+      "bytes": 299548,
+      "designFamily": "monumental-fluted-mineral-structural-core",
+      "closedDisjointComponents": 1,
+      "lod": "LOD1",
+      "variantOf": "monumental-fluted-mineral-structural-core.glb"
+    }
+  ]
+}

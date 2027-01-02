@@ -1,0 +1,10 @@
+[
+  {
+    "file": "monumental-moulded-stone-roof-ledge-fascia.glb",
+    "sha256": "ccaf2d18a9dd9df5a63fc03929a5872f72f9242d6984b72a7da949cef9f6c24c",
+    "exactConnectedWeldedClosedComponents": 1,
+    "minimumPositiveVolumeM3": 135.9857350106295,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "scope": "One independent original source-neutral structural model. Actual decoded local binary closed geometry, local aperture and bearing checks. Not a source fit, placement, collision, gameplay or structural certification.",
+  "canonicalStructuralDesigns": 1,
+  "newMaterialDesigns": 0,
+  "model": {
+    "file": "01-narrow-occupied-masonry-tower-with-alternating-double-height-corner-weather-loggias.glb",
+    "sha256": "a581626b6c5eedc5ca700a67e15c9c57ef1d27597c5185dfe478eb16fe54db09",
+    "bytes": 4074060,
+    "actualTriangleCount": 32616,
+    "geometryNormalizedByTranslationSHA256": "3d46e5d1a0b88a7e4d22a9c57a57fb4555e9fef7f8d452d05c3c444b6cbb16aa",
+    "actualClosedPositiveVolumeComponents": 2718,
+    "nonmanifoldComponentEdges": 0,
+    "invalidNormals": 0,
+    "maxUnitNormalError": 0.0,
+    "localApertureGuards": 254,
+    "guardViolations": [],
+    "localBoundsXYZ": [
+      [
+        -4.840000152587891,
+        -6.550000190734863,
+        0.0
+      ],
+      [
+        4.840000152587891,
+        6.550000190734863,
+        70.2699966430664
+      ]
+    ],
+    "status": "PASS"
+  },
+  "localBearing": {
+    "status": "PASS",
+    "actualGLBSHA256": "a581626b6c5eedc5ca700a67e15c9c57ef1d27597c5185dfe478eb16fe54db09",
+    "actualCompleteRearAndFrontFloorSectors": 54,
+    "continuousBearingMembers": 7,
+    "allFloorSectorsWithBothBearingAndShellContact": 54,
+    "minimumStrongestBearingContactM2": 0.24479999999999963,
+    "minimumStrongestShellContactM2": 1.4525000000000006,
+    "trueUpperGalleryDeckOmissions": [
+      {
+        "floor": 4,
+        "emptyHalf": -1,
+        "retainedFloorSectors": 2
+      },
+      {
+        "floor": 9,
+        "emptyHalf": 1,
+        "retainedFloorSectors": 2
+      },
+      {
+        "floor": 14,
+        "emptyHalf": -1,
+        "retainedFloorSectors": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "One source-neutral closed independent historic architectural stone ledge fascia module. No source geometry, original floor or collision, no source placements.",
+  "models": [
+    {
+      "file": "monumental-moulded-stone-roof-ledge-fascia.glb",
+      "sha256": "ccaf2d18a9dd9df5a63fc03929a5872f72f9242d6984b72a7da949cef9f6c24c",
+      "triangles": 1320,
+      "materials": 6,
+      "localBounds": [
+        [
+          -7.064000129699707,
+          -1.4880000352859497,
+          -1.6859999895095825
+        ],
+        [
+          7.064000129699707,
+          1.4880000352859497,
+          1.6859999895095825
+        ]
+      ],
+      "bytes": 294984,
+      "designFamily": "monumental-moulded-stone-roof-ledge-fascia",
+      "closedDisjointComponents": 1
+    }
+  ]
+}

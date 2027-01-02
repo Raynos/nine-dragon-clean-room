@@ -1,0 +1,246 @@
+[
+  {
+    "file": "monumental-fluted-mineral-structural-core.glb",
+    "sha256": "ffbe733843e93b6efd578d6ffb41fe924124ba712c3411677b67046d96afed9e",
+    "triangles": 5120,
+    "materials": [
+      {
+        "name": "aged_warm_mineral_concrete",
+        "triangles": 1040,
+        "minTriangleAreaM2": 0.0023042536340653896,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "shaded_vertical_mineral",
+        "triangles": 624,
+        "minTriangleAreaM2": 0.003475444158539176,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_collar_mineral",
+        "triangles": 896,
+        "minTriangleAreaM2": 0.003394119208678603,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "oxidized_bronze_edge",
+        "triangles": 1280,
+        "minTriangleAreaM2": 0.00099687441252172,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "patinated_iron_collar",
+        "triangles": 1280,
+        "minTriangleAreaM2": 0.001139288884587586,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "230ea237f170f2f5beae0beb5edf025c556d50607e4c5e9fc71c8c194ddfa475",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "85c011767259113af998b764a13d5a5e6a507df58311e73551e4631c5b892538",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "04be56622a69a8d01e5de231bfb873a49658c33d625b3aa695d0bf11ecf5d6b9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fc2200bf3997ccf134fa4c03dca5ad0eae678af79d87ed83986b81665d83c62b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "74f8ded0d44bb914fdab54009f04b91875f346c3afb5b36f112d49fcc6321ea5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "89b5fb645550ffd588e2494d0641a39247881b74582e84656095a9533bb2a418",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a5ccc315eaccfb446ab0926a01d904293b23208a186158e9a24fbf129ba354b0",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fc242a3e5869e7ec3a04c2398951c98ef061f5609b02c9a86c31d829f0de8c19",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  },
+  {
+    "file": "monumental-fluted-mineral-structural-core-lod1.glb",
+    "sha256": "c703464cbfd37b414701bae772e75bac5e52bf682f9eabdb351960490c04eb15",
+    "triangles": 1600,
+    "materials": [
+      {
+        "name": "aged_warm_mineral_concrete",
+        "triangles": 624,
+        "minTriangleAreaM2": 0.0023042536340653896,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "shaded_vertical_mineral",
+        "triangles": 208,
+        "minTriangleAreaM2": 0.010300949215888977,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "warm_collar_mineral",
+        "triangles": 128,
+        "minTriangleAreaM2": 0.003394119208678603,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "patinated_iron_collar",
+        "triangles": 320,
+        "minTriangleAreaM2": 0.009968743659555912,
+        "normalizedVertexNormals": true
+      },
+      {
+        "name": "oxidized_bronze_edge",
+        "triangles": 320,
+        "minTriangleAreaM2": 0.002027203794568777,
+        "normalizedVertexNormals": true
+      }
+    ],
+    "embeddedImages": [
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "230ea237f170f2f5beae0beb5edf025c556d50607e4c5e9fc71c8c194ddfa475",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "85c011767259113af998b764a13d5a5e6a507df58311e73551e4631c5b892538",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "04be56622a69a8d01e5de231bfb873a49658c33d625b3aa695d0bf11ecf5d6b9",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fc2200bf3997ccf134fa4c03dca5ad0eae678af79d87ed83986b81665d83c62b",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "74f8ded0d44bb914fdab54009f04b91875f346c3afb5b36f112d49fcc6321ea5",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "89b5fb645550ffd588e2494d0641a39247881b74582e84656095a9533bb2a418",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fc242a3e5869e7ec3a04c2398951c98ef061f5609b02c9a86c31d829f0de8c19",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "a5ccc315eaccfb446ab0926a01d904293b23208a186158e9a24fbf129ba354b0",
+        "mode": "RGB"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "6d433f880f36c70783028b4eb5e8768973ef3219ac655063e7f4d6c5a88ad2df",
+        "mode": "RGB"
+      }
+    ],
+    "geometryFiniteAndPositive": true,
+    "opaqueStaticOneMesh": true,
+    "sourceNeutral": true
+  }
+]
