@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1130,
+  "canonicalDesignFamilies": 1134,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1292,
+  "standardGLBFilesInThisDeliveryIndex": 1296,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2071364860,
-  "totalCanonicalSceneInstanceTriangles": 19782024,
+  "totalCanonicalBytes": 2074084172,
+  "totalCanonicalSceneInstanceTriangles": 19794636,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -1725,6 +1725,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour67-generic-coffer-roof-timber-pavilion-occupied-cassettes/README.md"
     },
     {
+      "name": "coffered-bearing-cassette",
+      "category": "coffered-stair-bearing-cassette",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-coffered-stair-bearing-cassette/coffered-bearing-cassette.glb",
+      "gitBlobSHA": "b9df1c0ba3cd7229c18c8d6daf9c79f4b4f9882f",
+      "bytes": 720888,
+      "indexedMeshTriangles": 3348,
+      "sceneInstanceTriangles": 3348,
+      "embeddedImageCount": 5,
+      "firstPublishedCommit": "ba4931ba79f3f9e1e445dfd55a1ce5d430949b87",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-coffered-stair-bearing-cassette/README.md"
+    },
+    {
       "name": "01-tiered-shallow-occupied-cells-and-deep-support-terrace",
       "category": "coherent-weathered-housing-assemblies",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-coherent-weathered-housing-assemblies/01-tiered-shallow-occupied-cells-and-deep-support-terrace.glb",
@@ -2697,6 +2711,20 @@
       "firstPublishedCommit": "e7115d6c202fefe29f8927645ff719e949d66315",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour66-generic-curved-cliff-and-pier-architecture/README.md"
+    },
+    {
+      "name": "curved-patinated-jade-metal-canopy-and-warm-boarded-soffit",
+      "category": "curved-jade-canopy-and-boarded-soffit",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-curved-jade-canopy-and-boarded-soffit/models/curved-patinated-jade-metal-canopy-and-warm-boarded-soffit.glb",
+      "gitBlobSHA": "80529c47743a893031c07f7e3da79333010e5974",
+      "bytes": 707492,
+      "indexedMeshTriangles": 4704,
+      "sceneInstanceTriangles": 4704,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "177bf0e1476478f2dd5312f14aafac1ea6159fa0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-curved-jade-canopy-and-boarded-soffit/README.md"
     },
     {
       "name": "broad-continuous-curved-registered-occupied-exterior-wall-sector-with-recessed-bays-and-stepped-roof-ledges",
@@ -10152,6 +10180,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour75-generic-mineral-endwall-and-opaque-arcade-strip/README.md"
     },
     {
+      "name": "period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank",
+      "category": "mineral-road-parapet-and-pier-bank",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-mineral-road-parapet-and-pier-bank/models/period-angled-mineral-road-retaining-parapet-and-weathered-pier-bank.glb",
+      "gitBlobSHA": "a4a472b65807a5fcf824675ff5e3518dfbcfbb10",
+      "bytes": 329244,
+      "indexedMeshTriangles": 1296,
+      "sceneInstanceTriangles": 1296,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "177bf0e1476478f2dd5312f14aafac1ea6159fa0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-mineral-road-parapet-and-pier-bank/README.md"
+    },
+    {
       "name": "monumental-moulded-stone-roof-ledge-fascia",
       "category": "mineral-roof-ring-fascia",
       "assetKind": "structural",
@@ -14906,6 +14948,20 @@
       "firstPublishedCommit": "531e1dabfdc278993c318d8fb059c76af47dae1b",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour72-generic-three-occupied-housing-silhouette-systems/README.md"
+    },
+    {
+      "name": "three-sided-aged-painted-timber-craft-hall-lining",
+      "category": "three-wall-aged-timber-and-jade-lining",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-three-wall-aged-timber-and-jade-lining/models/three-sided-aged-painted-timber-craft-hall-lining.glb",
+      "gitBlobSHA": "ff2c59b1e890d87ab54b7f69595490bb1acd8c2b",
+      "bytes": 961688,
+      "indexedMeshTriangles": 3264,
+      "sceneInstanceTriangles": 3264,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "447864ab2669791b10aef858bd62ae76ee8abb11",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour85-generic-three-wall-aged-timber-and-jade-lining/README.md"
     },
     {
       "name": "tall-historic-square-column-open-core-facade-cladding-assembly",
