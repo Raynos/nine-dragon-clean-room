@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1147,
+  "canonicalDesignFamilies": 1149,
   "optionalSameFamilyVariants": 163,
-  "standardGLBFilesInThisDeliveryIndex": 1310,
+  "standardGLBFilesInThisDeliveryIndex": 1312,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2083518280,
-  "totalCanonicalSceneInstanceTriangles": 19854894,
+  "totalCanonicalBytes": 2084598428,
+  "totalCanonicalSceneInstanceTriangles": 19859226,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -62,6 +62,20 @@
       "firstPublishedCommit": "74e9f0358f34ab758cbd7740bb69b2c06a4d3588",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour78-generic-aged-ceramic-service-stall/README.md"
+    },
+    {
+      "name": "continuous-aged-metal-extraction-canopy-and-riser",
+      "category": "aged-metal-kitchen-extraction",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour94-generic-aged-metal-kitchen-extraction/models/continuous-aged-metal-extraction-canopy-and-riser.glb",
+      "gitBlobSHA": "df4d7f079f989b4972e28f8b0a5d3bd40180eed5",
+      "bytes": 785292,
+      "indexedMeshTriangles": 2052,
+      "sceneInstanceTriangles": 2052,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "81c57aed8f1477f00a4c26a27a29c91a97b6aa19",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour94-generic-aged-metal-kitchen-extraction/README.md"
     },
     {
       "name": "aged-vertical-cast-pier-relief-facing",
@@ -15203,6 +15217,20 @@
       "firstPublishedCommit": "47e7ad28b8f5605b8550ee92008826ce1db0fe73",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour59-generic-tiled-ring-cliff-housing-and-gate-architecture/README.md"
+    },
+    {
+      "name": "timber-hall-structural-underlay",
+      "category": "timber-public-hall-underlay",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour94-generic-timber-public-hall-underlay/timber-hall-structural-underlay.glb",
+      "gitBlobSHA": "7e75f7e952078109d61c95ced2449f8ad771f173",
+      "bytes": 294856,
+      "indexedMeshTriangles": 2280,
+      "sceneInstanceTriangles": 2280,
+      "embeddedImageCount": 1,
+      "firstPublishedCommit": "81c57aed8f1477f00a4c26a27a29c91a97b6aa19",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour94-generic-timber-public-hall-underlay/README.md"
     },
     {
       "name": "large-patina-copper-jacketed-vertical-decorative-tank",
