@@ -1,0 +1,26 @@
+[
+  {
+    "file": "three-period-glazed-ceramic-bearing-columns-and-moulded-capitals.glb",
+    "sha256": "87d429a5459f0bbca8ecd1bedfde552f912aeff7643e955ff7de76b8619c7763",
+    "exactConnectedWeldedClosedComponents": 27,
+    "minimumPositiveVolumeM3": 0.02472528511190585,
+    "maximumWeldedEdgesIncidence": 4,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "complete-warm-ceramic-transit-lobby-side-dado-and-wall-lining.glb",
+    "sha256": "1ff5c8c2c9c61343983600383547a580e148dcaafda1bfff0ec02facde33eb04",
+    "exactConnectedWeldedClosedComponents": 14,
+    "minimumPositiveVolumeM3": 0.0009037352518796968,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "complete-period-luggage-stall-double-trunk-counter-and-stock-frame.glb",
+    "sha256": "3a817501537f5d885154a1a4960c2b6dbe2af4711f67a85cd24161eec8a3c503",
+    "exactConnectedWeldedClosedComponents": 32,
+    "minimumPositiveVolumeM3": 0.00021869969082830668,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

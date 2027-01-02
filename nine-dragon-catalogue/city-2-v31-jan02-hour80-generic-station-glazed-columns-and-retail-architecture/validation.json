@@ -1,0 +1,1219 @@
+{
+  "format": "glTF 2.0",
+  "scope": "Independent standard embedded PBR binary validation including geometric edge pairing, not global nonintersecting manifold, source fit or game integration.",
+  "designCount": 3,
+  "triangleTotal": 3288,
+  "byteTotal": 666872,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "three-period-glazed-ceramic-bearing-columns-and-moulded-capitals.glb",
+      "sha256": "87d429a5459f0bbca8ecd1bedfde552f912aeff7643e955ff7de76b8619c7763",
+      "triangles": 2112,
+      "vertices": 4240,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "columnfoot_granite-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.012015639589168998,
+            0.011430776014109346
+          ]
+        },
+        {
+          "name": "columnfoot_granite-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.010093111318601513,
+            0.009854497354497354
+          ],
+          "normalDecodeMaxUnitError": 0.004128348802530546
+        },
+        {
+          "name": "columnfoot_granite-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007968928312065568,
+            0.0085609243697479
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.8431372549019608,
+            0.9725490196078431
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columnfoot_trim-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.009785117750804024,
+            0.010593681917211328
+          ]
+        },
+        {
+          "name": "columnfoot_trim-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005930983504512915,
+            0.006746031746031745
+          ],
+          "normalDecodeMaxUnitError": 0.004128348802530546
+        },
+        {
+          "name": "columnfoot_trim-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.00805905695611578,
+            0.0086730988691773
+          ],
+          "occlusionMin": 0.8392156862745098,
+          "roughnessRange": [
+            0.8352941176470589,
+            0.9607843137254902
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columnshaft_glazed-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008559224859534456,
+            0.009302258915262011
+          ]
+        },
+        {
+          "name": "columnshaft_glazed-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0016104804494897346,
+            0.001758972594885904
+          ],
+          "normalDecodeMaxUnitError": 0.0009991164156815113
+        },
+        {
+          "name": "columnshaft_glazed-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0061257309941520465,
+            0.00720473569544777
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.7058823529411765,
+            0.8313725490196079
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columnshaft_dark-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0018323996265172738,
+            0.001499766573295985
+          ]
+        },
+        {
+          "name": "columnshaft_dark-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0007113030397344097,
+            0.0008053221288515378
+          ],
+          "normalDecodeMaxUnitError": 0.0001383987273944065
+        },
+        {
+          "name": "columnshaft_dark-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008061002178649237,
+            0.00895839817408445
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.7803921568627451,
+            0.9098039215686274
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columnshaft_warm-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028510478265380223,
+            0.002526195663450565
+          ]
+        },
+        {
+          "name": "columnshaft_warm-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.000697686482000205,
+            0.000785221496005807
+          ],
+          "normalDecodeMaxUnitError": 7.689054642101567e-05
+        },
+        {
+          "name": "columnshaft_warm-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007954014939309056,
+            0.008774250440917107
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.6588235294117647,
+            0.7803921568627451
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columncap_low-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.009365598091088287,
+            0.010316811909949163
+          ]
+        },
+        {
+          "name": "columncap_low-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005823996265172735,
+            0.006637099284158106
+          ],
+          "normalDecodeMaxUnitError": 0.004250865111349311
+        },
+        {
+          "name": "columncap_low-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007722533457827576,
+            0.008949968876439465
+          ],
+          "occlusionMin": 0.8431372549019608,
+          "roughnessRange": [
+            0.8352941176470589,
+            0.9607843137254902
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "columncap_mineral-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.015149393090569561,
+            0.01668482207697894
+          ]
+        },
+        {
+          "name": "columncap_mineral-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006125505757858699,
+            0.00680698205208009
+          ],
+          "normalDecodeMaxUnitError": 0.004067085042079421
+        },
+        {
+          "name": "columncap_mineral-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008229588131548917,
+            0.00912309368191721
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.8588235294117647,
+            0.984313725490196
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999828314359,
+      "minimumAbsoluteUVTriangleDeterminant": 1.3004641587599508e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 316480,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    },
+    {
+      "file": "complete-warm-ceramic-transit-lobby-side-dado-and-wall-lining.glb",
+      "sha256": "1ff5c8c2c9c61343983600383547a580e148dcaafda1bfff0ec02facde33eb04",
+      "triangles": 168,
+      "vertices": 336,
+      "textureDimensions": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "sideupper_cream-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.018541738332760006,
+            0.0193260520582502
+          ]
+        },
+        {
+          "name": "sideupper_cream-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0016273936475174834,
+            0.0017701525054466193
+          ],
+          "normalDecodeMaxUnitError": 0.0009991164156815113
+        },
+        {
+          "name": "sideupper_cream-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0060038986354775834,
+            0.007475346863891756
+          ],
+          "occlusionMin": 0.8352941176470589,
+          "roughnessRange": [
+            0.8470588235294118,
+            0.9764705882352941
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "sidedado_terracotta-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008539158353399839,
+            0.008938195161105379
+          ]
+        },
+        {
+          "name": "sidedado_terracotta-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0016144937507166577,
+            0.0017540993005389254
+          ],
+          "normalDecodeMaxUnitError": 0.001122015676896293
+        },
+        {
+          "name": "sidedado_terracotta-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006230650154798762,
+            0.007147116156404082
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.7333333333333333,
+            0.8666666666666667
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "sidedado_top-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002637721755368815,
+            0.0019050212677663662
+          ]
+        },
+        {
+          "name": "sidedado_top-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0006639692914202695,
+            0.0007754953833385178
+          ],
+          "normalDecodeMaxUnitError": 7.689054642101567e-05
+        },
+        {
+          "name": "sidedado_top-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007831465919701214,
+            0.00816863782550057
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.7215686274509804,
+            0.8392156862745098
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "backdado_terracotta-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008501605320490768,
+            0.009048560944845775
+          ]
+        },
+        {
+          "name": "backdado_terracotta-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0016411535374383642,
+            0.0017647058823529376
+          ],
+          "normalDecodeMaxUnitError": 0.0009991164156815113
+        },
+        {
+          "name": "backdado_terracotta-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006148090815273478,
+            0.006758399266139205
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.7372549019607844,
+            0.8666666666666667
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "backdado_top-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0026675485008818343,
+            0.0021527129370266626
+          ]
+        },
+        {
+          "name": "backdado_top-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0007054673721340362,
+            0.0007839246809835018
+          ],
+          "normalDecodeMaxUnitError": 0.00019990312586770642
+        },
+        {
+          "name": "backdado_top-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007924188193796037,
+            0.008627710343396619
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.7137254901960784,
+            0.8431372549019608
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 1,
+      "minimumAbsoluteUVTriangleDeterminant": 7.224749789624951e-05,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 112160,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    },
+    {
+      "file": "complete-period-luggage-stall-double-trunk-counter-and-stock-frame.glb",
+      "sha256": "3a817501537f5d885154a1a4960c2b6dbe2af4711f67a85cd24161eec8a3c503",
+      "triangles": 1008,
+      "vertices": 2056,
+      "textureDimensions": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textureQA": [
+        {
+          "name": "trunkbase_leather-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0033748996674693266,
+            0.0026920651301456256
+          ]
+        },
+        {
+          "name": "trunkbase_leather-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0012925696594427204,
+            0.0011311776172457252
+          ],
+          "normalDecodeMaxUnitError": 0.0003843936332625919
+        },
+        {
+          "name": "trunkbase_leather-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006363662424033941,
+            0.0072428620571035425
+          ],
+          "occlusionMin": 0.8313725490196079,
+          "roughnessRange": [
+            0.796078431372549,
+            0.9254901960784314
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "trunkband_iron-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005883001348687623,
+            0.003693329183525262
+          ]
+        },
+        {
+          "name": "trunkband_iron-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002768051665110484,
+            0.0030844745305529564
+          ],
+          "normalDecodeMaxUnitError": 0.001122015676896293
+        },
+        {
+          "name": "trunkband_iron-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007781538541342463,
+            0.008830661894387384
+          ],
+          "occlusionMin": 0.8392156862745098,
+          "roughnessRange": [
+            0.7098039215686275,
+            0.8313725490196079
+          ],
+          "metallicRange": [
+            0.4588235294117647,
+            0.4588235294117647
+          ]
+        },
+        {
+          "name": "trunkupright_iron-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.005308512293806412,
+            0.002980080921257392
+          ]
+        },
+        {
+          "name": "trunkupright_iron-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002851696234049171,
+            0.003184329287270459
+          ],
+          "normalDecodeMaxUnitError": 0.001306336285238574
+        },
+        {
+          "name": "trunkupright_iron-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0078100684718331774,
+            0.008821584189231249
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.7254901960784313,
+            0.8549019607843137
+          ],
+          "metallicRange": [
+            0.4588235294117647,
+            0.4588235294117647
+          ]
+        },
+        {
+          "name": "trunkbase_green-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0036601307189542487,
+            0.002833390666208004
+          ]
+        },
+        {
+          "name": "trunkbase_green-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0012768031189083781,
+            0.0010916179337231936
+          ],
+          "normalDecodeMaxUnitError": 0.0003843936332625919
+        },
+        {
+          "name": "trunkbase_green-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006162997362687765,
+            0.0073400412796697624
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.8235294117647058,
+            0.9568627450980393
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "backshelf_hardwood-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0011852889303869696,
+            0.010286336756924992
+          ]
+        },
+        {
+          "name": "backshelf_hardwood-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0030313051146384426,
+            0.004174447556800491
+          ],
+          "normalDecodeMaxUnitError": 0.0017976921100162357
+        },
+        {
+          "name": "backshelf_hardwood-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008206245461147421,
+            0.009170427430231352
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.7764705882352941,
+            0.9019607843137255
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "backshelf_rim-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0007677144932046894,
+            0.006953522149600582
+          ]
+        },
+        {
+          "name": "backshelf_rim-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0031104108309990604,
+            0.00440268700072621
+          ],
+          "normalDecodeMaxUnitError": 0.0022888070556024154
+        },
+        {
+          "name": "backshelf_rim-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007787374208942837,
+            0.008426055607428158
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.807843137254902,
+            0.9333333333333333
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "canopypost_wood-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0011950150430542587,
+            0.00947777259051769
+          ]
+        },
+        {
+          "name": "canopypost_wood-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.003070209565307599,
+            0.004162776221599744
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "canopypost_wood-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.007699839194937235,
+            0.008845575267143895
+          ],
+          "occlusionMin": 0.8235294117647058,
+          "roughnessRange": [
+            0.7764705882352941,
+            0.9019607843137255
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "canopypost_foot-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.006109943977591036,
+            0.00388914825189335
+          ]
+        },
+        {
+          "name": "canopypost_foot-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0028743904969395118,
+            0.003081880900508346
+          ],
+          "normalDecodeMaxUnitError": 0.0017362858122673686
+        },
+        {
+          "name": "canopypost_foot-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.008173176678078639,
+            0.00892662620603797
+          ],
+          "occlusionMin": 0.8156862745098039,
+          "roughnessRange": [
+            0.7294117647058823,
+            0.8549019607843137
+          ],
+          "metallicRange": [
+            0.4196078431372549,
+            0.4196078431372549
+          ]
+        },
+        {
+          "name": "backpost_wood-base",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0008967475879240584,
+            0.007491700383857247
+          ]
+        },
+        {
+          "name": "backpost_wood-normal",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.002998884739080812,
+            0.004053195352214953
+          ],
+          "normalDecodeMaxUnitError": 0.0013677689485345201
+        },
+        {
+          "name": "backpost_wood-orm",
+          "repeatHorizontalVerticalMean": [
+            0.0,
+            0.0
+          ],
+          "adjacentInternalHorizontalVerticalMean": [
+            0.0077860773939205305,
+            0.008614093785662412
+          ],
+          "occlusionMin": 0.8274509803921568,
+          "roughnessRange": [
+            0.788235294117647,
+            0.9098039215686274
+          ],
+          "metallicRange": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999824883758,
+      "minimumAbsoluteUVTriangleDeterminant": 2.5686173188432804e-06,
+      "geometricEdgeParityOddAt1e5m": 0,
+      "bytes": 238232,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true,
+      "geometricEdgeParityAllEven": true
+    }
+  ]
+}

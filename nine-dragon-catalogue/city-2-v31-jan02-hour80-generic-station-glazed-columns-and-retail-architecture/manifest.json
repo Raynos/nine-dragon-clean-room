@@ -1,0 +1,68 @@
+{
+  "scope": "Independent generic period transit architecture and retail support systems, local metres; no source stock, prop binaries, dynamic effects or personal identifiers exported. Source fit proven separately.",
+  "distinctDesignFamilies": 3,
+  "models": [
+    {
+      "file": "three-period-glazed-ceramic-bearing-columns-and-moulded-capitals.glb",
+      "sha256": "87d429a5459f0bbca8ecd1bedfde552f912aeff7643e955ff7de76b8619c7763",
+      "triangles": 2112,
+      "bytes": 316480,
+      "localBounds": [
+        [
+          -3.8350000381469727,
+          0.013000000268220901,
+          2.674999952316284
+        ],
+        [
+          3.8350000381469727,
+          6.849999904632568,
+          3.7249999046325684
+        ]
+      ],
+      "materials": 7,
+      "role": "column-bank"
+    },
+    {
+      "file": "complete-warm-ceramic-transit-lobby-side-dado-and-wall-lining.glb",
+      "sha256": "1ff5c8c2c9c61343983600383547a580e148dcaafda1bfff0ec02facde33eb04",
+      "triangles": 168,
+      "bytes": 112160,
+      "localBounds": [
+        [
+          -6.598999977111816,
+          0.026000000536441803,
+          0.019999999552965164
+        ],
+        [
+          6.598999977111816,
+          6.885000228881836,
+          6.079999923706055
+        ]
+      ],
+      "materials": 5,
+      "role": "wall-lining"
+    },
+    {
+      "file": "complete-period-luggage-stall-double-trunk-counter-and-stock-frame.glb",
+      "sha256": "3a817501537f5d885154a1a4960c2b6dbe2af4711f67a85cd24161eec8a3c503",
+      "triangles": 1008,
+      "bytes": 238232,
+      "localBounds": [
+        [
+          -1.5269999504089355,
+          0.003000000026077032,
+          -1.8270000219345093
+        ],
+        [
+          1.5269999504089355,
+          2.7070000171661377,
+          0.6470000147819519
+        ]
+      ],
+      "materials": 9,
+      "role": "luggage"
+    }
+  ],
+  "triangles": 3288,
+  "bytes": 666872
+}
