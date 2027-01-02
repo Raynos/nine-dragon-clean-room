@@ -1,12 +1,25 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 862,
+  "canonicalDesignFamilies": 885,
   "optionalSameFamilyVariants": 160,
-  "standardGLBFilesInThisDeliveryIndex": 1022,
+  "standardGLBFilesInThisDeliveryIndex": 1045,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 1699451364,
-  "totalCanonicalSceneInstanceTriangles": 17054850,
+  "totalCanonicalBytes": 1726480140,
+  "totalCanonicalSceneInstanceTriangles": 17172182,
   "models": [
+    {
+      "name": "full-red-wood-pantry-cabinet-and-four-open-wall-shelves",
+      "category": "aged-pantry-cupboard-jar-wall",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-aged-pantry-cupboard-jar-wall/models/full-red-wood-pantry-cabinet-and-four-open-wall-shelves.glb",
+      "gitBlobSHA": "2786d402c80c1d2cab7746a03f81285e548f032a",
+      "bytes": 1256020,
+      "indexedMeshTriangles": 4416,
+      "sceneInstanceTriangles": 4416,
+      "embeddedImageCount": 16,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-aged-pantry-cupboard-jar-wall/README.md"
+    },
     {
       "name": "eight-flight-external-switchback-and-weathered-mineral-backwall",
       "category": "arched-gallery-stepped-stair-cantilever-frontage",
@@ -2141,6 +2154,58 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-deep-curved-row-four-face-roof-hall/README.md"
     },
     {
+      "name": "01-paired-deep-wing-and-slim-tall-masonry-volume",
+      "category": "deep-occupied-gallery-courtyard-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/01-paired-deep-wing-and-slim-tall-masonry-volume.glb",
+      "gitBlobSHA": "7a00dfab08fc328a070c67cb71ed8f827160b2e7",
+      "bytes": 2060364,
+      "indexedMeshTriangles": 7100,
+      "sceneInstanceTriangles": 7100,
+      "embeddedImageCount": 39,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/README.md"
+    },
+    {
+      "name": "02-long-deep-occupied-slab-and-two-receding-roof-wings",
+      "category": "deep-occupied-gallery-courtyard-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/02-long-deep-occupied-slab-and-two-receding-roof-wings.glb",
+      "gitBlobSHA": "500d2ad617753348b9e1d1cedfded7a354d88823",
+      "bytes": 2016760,
+      "indexedMeshTriangles": 7692,
+      "sceneInstanceTriangles": 7692,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/README.md"
+    },
+    {
+      "name": "03-tall-deep-terraced-inset-arcade-and-heavy-mineral-side",
+      "category": "deep-occupied-gallery-courtyard-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/03-tall-deep-terraced-inset-arcade-and-heavy-mineral-side.glb",
+      "gitBlobSHA": "a54a6b651a6715114714e53af8dbc17dfedb60eb",
+      "bytes": 1460768,
+      "indexedMeshTriangles": 3960,
+      "sceneInstanceTriangles": 3960,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/README.md"
+    },
+    {
+      "name": "04-open-vertical-court-and-two-unequal-occupied-wings",
+      "category": "deep-occupied-gallery-courtyard-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/04-open-vertical-court-and-two-unequal-occupied-wings.glb",
+      "gitBlobSHA": "3bbfb23cb134f37f1beb980c466b56d83bcc3956",
+      "bytes": 1662064,
+      "indexedMeshTriangles": 5084,
+      "sceneInstanceTriangles": 5084,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-deep-occupied-gallery-courtyard-housing/README.md"
+    },
+    {
       "name": "01-overlooking-tall-scale-house-and-two-lower-neighbors",
       "category": "deep-occupied-housing-volumes",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-deep-occupied-housing-volumes/01-overlooking-tall-scale-house-and-two-lower-neighbors.glb",
@@ -2712,6 +2777,58 @@
       "firstPublishedCommit": "7bd7399ee3680e7e722a2265cdf0b7d7d450834f",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour60-generic-existing-opposite-shore-and-landmark-architecture/README.md"
+    },
+    {
+      "name": "01-deep-faceted-occupied-mass-and-asymmetric-roof-crown",
+      "category": "faceted-and-deep-occupied-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/01-deep-faceted-occupied-mass-and-asymmetric-roof-crown.glb",
+      "gitBlobSHA": "4167e5d12685cbf2a02ca828dbeaaed6c9d02b6f",
+      "bytes": 1436992,
+      "indexedMeshTriangles": 3892,
+      "sceneInstanceTriangles": 3892,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/README.md"
+    },
+    {
+      "name": "02-asymmetric-deep-occupied-tower-and-two-projecting-room-bays",
+      "category": "faceted-and-deep-occupied-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/02-asymmetric-deep-occupied-tower-and-two-projecting-room-bays.glb",
+      "gitBlobSHA": "3368f678c0daa75b0d96ffdd4e9093bd46253c1d",
+      "bytes": 1878184,
+      "indexedMeshTriangles": 4176,
+      "sceneInstanceTriangles": 4176,
+      "embeddedImageCount": 42,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/README.md"
+    },
+    {
+      "name": "03-two-angled-low-occupied-pavilions-and-open-courtyard",
+      "category": "faceted-and-deep-occupied-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/03-two-angled-low-occupied-pavilions-and-open-courtyard.glb",
+      "gitBlobSHA": "ea12e44079b71e723e3950c13b708150b14fe41b",
+      "bytes": 1636104,
+      "indexedMeshTriangles": 2612,
+      "sceneInstanceTriangles": 2612,
+      "embeddedImageCount": 39,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/README.md"
+    },
+    {
+      "name": "04-long-folded-depth-backed-occupied-wall-bank-and-stepped-roof",
+      "category": "faceted-and-deep-occupied-housing",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/04-long-folded-depth-backed-occupied-wall-bank-and-stepped-roof.glb",
+      "gitBlobSHA": "6ddb2a9c3fc0c5ca93a162b6f1067e787862fbf4",
+      "bytes": 1376984,
+      "indexedMeshTriangles": 2212,
+      "sceneInstanceTriangles": 2212,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-faceted-and-deep-occupied-housing/README.md"
     },
     {
       "name": "descending-steel-access-wing-and-low-covered-landing",
@@ -4732,6 +4849,32 @@
       "firstPublishedCommit": "cea5b5870734af9876c141763182905867f8906b",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour40-generic-loom-bakery-service-architecture/README.md"
+    },
+    {
+      "name": "open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head",
+      "category": "lower-square-pier-hall-twin-utility-houses",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-lower-square-pier-hall-twin-utility-houses/models/open-lower-radial-square-pier-hall-bearing-bank-with-wet-ceramic-plinths-and-thick-mineral-head.glb",
+      "gitBlobSHA": "de6fbec719935f4ff396474a5ada77de60ad506c",
+      "bytes": 499296,
+      "indexedMeshTriangles": 4732,
+      "sceneInstanceTriangles": 4732,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-lower-square-pier-hall-twin-utility-houses/README.md"
+    },
+    {
+      "name": "paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard",
+      "category": "lower-square-pier-hall-twin-utility-houses",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-lower-square-pier-hall-twin-utility-houses/models/paired-low-cast-utility-houses-with-real-wired-recesses-aged-ceramic-bases-and-skewed-roof-courtyard.glb",
+      "gitBlobSHA": "acf8a2042d8022286394ab6b5f35cc7b8ce2f08a",
+      "bytes": 881152,
+      "indexedMeshTriangles": 5956,
+      "sceneInstanceTriangles": 5956,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-lower-square-pier-hall-twin-utility-houses/README.md"
     },
     {
       "name": "ceremonial-processional-hall-frontage",
@@ -8363,6 +8506,45 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour58-generic-mineral-civic-edge-and-rim-architecture/README.md"
     },
     {
+      "name": "four-pillar-lowered-cistern-and-dry-perimeter-vault",
+      "category": "mineral-terraces-roof-garden-cistern",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/models/four-pillar-lowered-cistern-and-dry-perimeter-vault.glb",
+      "gitBlobSHA": "c4d164d1b5fc5df5a29304d7ab140a11e147f4ff",
+      "bytes": 624380,
+      "indexedMeshTriangles": 1752,
+      "sceneInstanceTriangles": 1752,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/README.md"
+    },
+    {
+      "name": "river-facing-three-shelf-weathered-mineral-terrace-bank",
+      "category": "mineral-terraces-roof-garden-cistern",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/models/river-facing-three-shelf-weathered-mineral-terrace-bank.glb",
+      "gitBlobSHA": "e110e5a4dbe1048119e5c5100260b4f4ea096019",
+      "bytes": 1012208,
+      "indexedMeshTriangles": 5084,
+      "sceneInstanceTriangles": 5084,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/README.md"
+    },
+    {
+      "name": "wide-paved-rooftop-cultivation-court-and-ceramic-bearing-edge",
+      "category": "mineral-terraces-roof-garden-cistern",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/models/wide-paved-rooftop-cultivation-court-and-ceramic-bearing-edge.glb",
+      "gitBlobSHA": "8d0f03842c38eba9b8e4abef1d71afdb01c8c738",
+      "bytes": 1593424,
+      "indexedMeshTriangles": 8172,
+      "sceneInstanceTriangles": 8172,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-mineral-terraces-roof-garden-cistern/README.md"
+    },
+    {
       "name": "four-span-mitered-mineral-crossing-and-stepped-pier-bearings",
       "category": "mitered-crossing-shear-girders-wash-hall",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-mitered-crossing-shear-girders-wash-hall/models/four-span-mitered-mineral-crossing-and-stepped-pier-bearings.glb",
@@ -9227,6 +9409,19 @@
       "firstPublishedCommit": "64599cd0170267be1a92d8dc4d46139122ee6391",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-opaque-architectural-surface-components/README.md"
+    },
+    {
+      "name": "spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs",
+      "category": "open-waterline-trade-homes",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-open-waterline-trade-homes/models/spaced-curved-waterline-trade-shop-and-upper-home-bays-with-real-open-entrances-and-independent-roofs.glb",
+      "gitBlobSHA": "1410861c97508534be1f9ee964e5a0c915b3fb5e",
+      "bytes": 1261836,
+      "indexedMeshTriangles": 11336,
+      "sceneInstanceTriangles": 11336,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-open-waterline-trade-homes/README.md"
     },
     {
       "name": "marbled-pedestal-cafe-table",
@@ -11539,6 +11734,45 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour48-generic-suspended-stair-island-workshop-architecture/README.md"
     },
     {
+      "name": "empty-tall-red-lacquer-and-gold-trim-decorative-art-frame",
+      "category": "temple-hall-fixtures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/models/empty-tall-red-lacquer-and-gold-trim-decorative-art-frame.glb",
+      "gitBlobSHA": "edce61004d3fa52be1b09d04a406ef477c743e8e",
+      "bytes": 492064,
+      "indexedMeshTriangles": 832,
+      "sceneInstanceTriangles": 832,
+      "embeddedImageCount": 10,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/README.md"
+    },
+    {
+      "name": "large-red-lacquer-mortised-ceremonial-wood-table",
+      "category": "temple-hall-fixtures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/models/large-red-lacquer-mortised-ceremonial-wood-table.glb",
+      "gitBlobSHA": "e067a5e665a7ca2d52a78eb9fdb60caf2cee7d58",
+      "bytes": 916844,
+      "indexedMeshTriangles": 2304,
+      "sceneInstanceTriangles": 2304,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/README.md"
+    },
+    {
+      "name": "long-dark-timber-mortised-six-leg-hall-bench",
+      "category": "temple-hall-fixtures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/models/long-dark-timber-mortised-six-leg-hall-bench.glb",
+      "gitBlobSHA": "651913e0cc7f8b3cea863fc5117c0dc1a172fae3",
+      "bytes": 620976,
+      "indexedMeshTriangles": 1280,
+      "sceneInstanceTriangles": 1280,
+      "embeddedImageCount": 6,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-temple-hall-fixtures/README.md"
+    },
+    {
       "name": "01-paired-long-terrace-gallery-and-solid-coping-frontage",
       "category": "terrace-slit-shutter-housing",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour68-generic-terrace-slit-shutter-housing/01-paired-long-terrace-gallery-and-solid-coping-frontage.glb",
@@ -11641,6 +11875,45 @@
       "firstPublishedCommit": "47e7ad28b8f5605b8550ee92008826ce1db0fe73",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour59-generic-tiled-ring-cliff-housing-and-gate-architecture/README.md"
+    },
+    {
+      "name": "large-patina-copper-jacketed-vertical-decorative-tank",
+      "category": "tower-engine-bank-tanks-hall-pillars",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/models/large-patina-copper-jacketed-vertical-decorative-tank.glb",
+      "gitBlobSHA": "cb6867b67262723bd2119e058f71b837bf8ab762",
+      "bytes": 402848,
+      "indexedMeshTriangles": 3952,
+      "sceneInstanceTriangles": 3952,
+      "embeddedImageCount": 10,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/README.md"
+    },
+    {
+      "name": "large-ribbed-cast-iron-twin-drum-industrial-scenery-bank",
+      "category": "tower-engine-bank-tanks-hall-pillars",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/models/large-ribbed-cast-iron-twin-drum-industrial-scenery-bank.glb",
+      "gitBlobSHA": "8e568bed97b990367359a98aca94e015a3961125",
+      "bytes": 924672,
+      "indexedMeshTriangles": 7972,
+      "sceneInstanceTriangles": 7972,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/README.md"
+    },
+    {
+      "name": "tall-red-lacquer-column-with-three-aged-gold-collars",
+      "category": "tower-engine-bank-tanks-hall-pillars",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/models/tall-red-lacquer-column-with-three-aged-gold-collars.glb",
+      "gitBlobSHA": "13c0cdfa7636474a8219f9436af4cbfc68372200",
+      "bytes": 408332,
+      "indexedMeshTriangles": 3584,
+      "sceneInstanceTriangles": 3584,
+      "embeddedImageCount": 10,
+      "firstPublishedCommit": "0464764919557ace13729e3bc5cb15abfe193e44",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-tower-engine-bank-tanks-hall-pillars/README.md"
     },
     {
       "name": "asymmetric-nine-post-mineral-pedestal-and-perimeter-collar",
@@ -12352,6 +12625,32 @@
       "firstPublishedCommit": "5f509378511aacacdc0735ccd053f626cb055d85",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour38-generic-weathered-infrastructure/README.md"
+    },
+    {
+      "name": "deep-rock-cut-rung-shaft-with-alternating-bearing-ledges",
+      "category": "wet-stone-platform-rock-cut-shaft",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-wet-stone-platform-rock-cut-shaft/models/deep-rock-cut-rung-shaft-with-alternating-bearing-ledges.glb",
+      "gitBlobSHA": "fbd087802c2a3b0c30470b481f348d4e6e42ce5b",
+      "bytes": 1081160,
+      "indexedMeshTriangles": 8912,
+      "sceneInstanceTriangles": 8912,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-wet-stone-platform-rock-cut-shaft/README.md"
+    },
+    {
+      "name": "long-irregular-wet-stone-civic-platform-and-bearing-edge",
+      "category": "wet-stone-platform-rock-cut-shaft",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-wet-stone-platform-rock-cut-shaft/models/long-irregular-wet-stone-civic-platform-and-bearing-edge.glb",
+      "gitBlobSHA": "9c5f1cc7914c5bad029b0e16eb34f8a7d3724dbb",
+      "bytes": 1525344,
+      "indexedMeshTriangles": 10320,
+      "sceneInstanceTriangles": 10320,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "4276d12d5235203cd934b7830c998682a899bd6f",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour69-generic-wet-stone-platform-rock-cut-shaft/README.md"
     },
     {
       "name": "deep-multi-tier-caged-service-ledge-and-open-apertures",
