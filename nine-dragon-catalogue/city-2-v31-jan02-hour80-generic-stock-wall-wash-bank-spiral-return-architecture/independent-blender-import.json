@@ -1,0 +1,20 @@
+[
+  {
+    "file": "long-open-bay-painted-timber-dish-stock-wall.glb",
+    "blenderTriangleCount": 2412,
+    "sha256": "620050725bb841947e79f4a7096064a14177f16585756619c7eaff87212f3013",
+    "importSucceeded": true
+  },
+  {
+    "file": "paired-aged-timber-and-tin-open-scullery-trough-bank.glb",
+    "blenderTriangleCount": 1008,
+    "sha256": "f9bb89761d00a938403009f51579a1de7789011776446808bfa4eaf2cd77e071",
+    "importSucceeded": true
+  },
+  {
+    "file": "tall-open-tin-and-copper-spiral-return-channel-static.glb",
+    "blenderTriangleCount": 2716,
+    "sha256": "6b906cd486b69f9b70551a1aeabc28173c50d5b35be032b2534972a48f543590",
+    "importSucceeded": true
+  }
+]

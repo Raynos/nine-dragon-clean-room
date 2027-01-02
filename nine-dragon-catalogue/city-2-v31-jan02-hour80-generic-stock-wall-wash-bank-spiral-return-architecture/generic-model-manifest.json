@@ -1,0 +1,59 @@
+[
+  {
+    "file": "long-open-bay-painted-timber-dish-stock-wall.glb",
+    "sha256": "620050725bb841947e79f4a7096064a14177f16585756619c7eaff87212f3013",
+    "triangles": 2412,
+    "bytes": 886824,
+    "localBounds": [
+      [
+        -0.2680000066757202,
+        0.0,
+        -0.05999999865889549
+      ],
+      [
+        0.26899999380111694,
+        2.7200000286102295,
+        14.260000228881836
+      ]
+    ],
+    "materials": 6
+  },
+  {
+    "file": "paired-aged-timber-and-tin-open-scullery-trough-bank.glb",
+    "sha256": "f9bb89761d00a938403009f51579a1de7789011776446808bfa4eaf2cd77e071",
+    "triangles": 1008,
+    "bytes": 724320,
+    "localBounds": [
+      [
+        -0.6100000143051147,
+        0.0,
+        -0.039000000804662704
+      ],
+      [
+        4.610000133514404,
+        0.8799999952316284,
+        6.839000225067139
+      ]
+    ],
+    "materials": 5
+  },
+  {
+    "file": "tall-open-tin-and-copper-spiral-return-channel-static.glb",
+    "sha256": "6b906cd486b69f9b70551a1aeabc28173c50d5b35be032b2534972a48f543590",
+    "triangles": 2716,
+    "bytes": 885536,
+    "localBounds": [
+      [
+        -2.559999942779541,
+        -0.017999999225139618,
+        -2.7799999713897705
+      ],
+      [
+        2.559999942779541,
+        15.880000114440918,
+        2.559999942779541
+      ]
+    ],
+    "materials": 4
+  }
+]
