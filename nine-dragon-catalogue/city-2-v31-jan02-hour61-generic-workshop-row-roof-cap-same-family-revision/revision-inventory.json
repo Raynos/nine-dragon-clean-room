@@ -1,0 +1,22 @@
+{
+  "canonicalOldSHA256": "bc3c929d4724ce55ec21aff798a87aea6e29a4a6ac4f61b8e4b021fb260e0b0d",
+  "candidateSHA256": "199b2596ad573086c2594c8e6b7deffd429c961095c3f50d52a978dfc596ce44",
+  "actualTriangles": 23232,
+  "changedWallTopMemberCount": 96,
+  "changedOriginalGeneratorVertices": 384,
+  "wallTopPhysicalReductionM": 0.045,
+  "remainingOriginalPhysicalRoofCapInterlockM": 0.275,
+  "actualRevisedSameFamilyGLBBytes": 2169676,
+  "oldExposedExactRoofCapWallPairs": 228,
+  "candidateExposedExactRoofCapWallPairs": 0,
+  "oldActualProjectedOverlapPairAreaSumM2": 35.426396279989405,
+  "candidateActualProjectedOverlapPairAreaSumM2": 0,
+  "originalAll114ClearanceGuardsExactAndPass": true,
+  "originalAndCandidateGlobalBoundsExact": true,
+  "originalClosedComponentCount": 1680,
+  "newDesignFamilies": 0,
+  "actualMatchedCPUChangedRGB8": 1442,
+  "actualMatchedCPUChangedRGB16": 1376,
+  "remainingSameMaterialExposedParapetPairCountSeparate": 48,
+  "remainingSameMaterialParapetPairSummedProjectedAreaM2": 0.576599874979028
+}

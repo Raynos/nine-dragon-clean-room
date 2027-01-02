@@ -1,0 +1,2 @@
+# Optional same-family roof-wall interlock correction
+One original source-neutral six-house architectural model revision, not an additional design. Removes physically coincident top surfaces between original masonry walls and the retained roof cap by lowering only 96 affected original wall members 45 mm, preserving 275 mm positive cap interlock. All original cap geometry, overall bounds, materials/textures and 114 exact local opening and route checks are retained. Other original same-material parapet joints are unchanged; no game installation or source placement claim.

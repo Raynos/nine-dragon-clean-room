@@ -1,0 +1,86 @@
+{
+  "scope": "Nine independent source-neutral actual binary synthetic fixture tests; no gameplay claim",
+  "tests": [
+    {
+      "test": "positive",
+      "expectedPairAreaM2": 1,
+      "actualPairAreaM2": 1.0,
+      "expectedExposed": true,
+      "actualExposed": true,
+      "actualInputGLBSHA256": "74a1ecd6b35e79ba03313d73183919c1618dce6a5bfd5f1a6957bea9dd079df6",
+      "status": "PASS"
+    },
+    {
+      "test": "edge-only",
+      "expectedPairAreaM2": 0,
+      "actualPairAreaM2": 0,
+      "expectedExposed": false,
+      "actualExposed": false,
+      "actualInputGLBSHA256": "f25d597c5bb706e83be33c372e2d1fe6cc9dbac3d5990a09677bec05b7e9d850",
+      "status": "PASS"
+    },
+    {
+      "test": "hidden",
+      "expectedPairAreaM2": 1,
+      "actualPairAreaM2": 1.0,
+      "expectedExposed": false,
+      "actualExposed": false,
+      "actualInputGLBSHA256": "8564e1bcb3a6e6d61e3560ad5b9638b321551a4071fb1d4d1faace9e7f8ad196",
+      "status": "PASS"
+    },
+    {
+      "test": "separated",
+      "expectedPairAreaM2": 0,
+      "actualPairAreaM2": 0,
+      "expectedExposed": false,
+      "actualExposed": false,
+      "actualInputGLBSHA256": "ad3198e5eacbc81aa10d169d37419b52006eb12fcbdb763868f79376ede668bd",
+      "status": "PASS"
+    },
+    {
+      "test": "pitched-positive",
+      "expectedPairAreaM2": 1,
+      "actualPairAreaM2": 1.0,
+      "expectedExposed": true,
+      "actualExposed": true,
+      "actualInputGLBSHA256": "9783e5f03747b0818b21f3f10b398fd044095d06220767becf567ff0acb5510b",
+      "status": "PASS"
+    },
+    {
+      "test": "opposite-normal-internal-contact",
+      "expectedPairAreaM2": 0,
+      "actualPairAreaM2": 0,
+      "expectedExposed": false,
+      "actualExposed": false,
+      "actualInputGLBSHA256": "875fab0731472a50862eb326e003f09b1f36c1e72373928d565db7acc2858129",
+      "status": "PASS"
+    },
+    {
+      "test": "role-excluded",
+      "expectedPairAreaM2": 0,
+      "actualPairAreaM2": 0,
+      "expectedExposed": false,
+      "actualExposed": false,
+      "actualInputGLBSHA256": "5ff724944ffae7523f593c0b5faa96cb52ae34af4a180fa0ee09525653b54201",
+      "status": "PASS"
+    },
+    {
+      "test": "role-includes-overlap",
+      "expectedPairAreaM2": 1,
+      "actualPairAreaM2": 1.0,
+      "expectedExposed": true,
+      "actualExposed": true,
+      "actualInputGLBSHA256": "74a1ecd6b35e79ba03313d73183919c1618dce6a5bfd5f1a6957bea9dd079df6",
+      "status": "PASS"
+    },
+    {
+      "test": "same-material-overlap",
+      "expectedPairAreaM2": 1,
+      "actualPairAreaM2": 1.0,
+      "expectedExposed": true,
+      "actualExposed": true,
+      "actualInputGLBSHA256": "716418548492713c2c278dea71eacf192207b75537f7bc4f4bf50dffe61fdbc6",
+      "status": "PASS"
+    }
+  ]
+}
