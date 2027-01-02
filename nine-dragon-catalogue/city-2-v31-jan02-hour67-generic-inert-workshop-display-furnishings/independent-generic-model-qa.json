@@ -1,0 +1,55 @@
+{
+  "scope": "Generic independently authored model GLB geometry verification. No original source identities or room data.",
+  "models": [
+    {
+      "model": "period-industrial-thick-top-mortised-display-bench.glb",
+      "designFamily": "period-industrial-thick-top-mortised-display-bench",
+      "geometrySHA256": "165b8d98247d9935d49a2e67e9f67da6097140ad7aa04ebaeb694836813ce8ec",
+      "actualLocalBounds": [
+        [
+          -2.2300000190734863,
+          0.0,
+          -0.44999998807907104
+        ],
+        [
+          2.2300000190734863,
+          0.8600000143051147,
+          0.44999998807907104
+        ]
+      ],
+      "triangles": 2032,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.9999999828579731,
+      "minimumTriangleAreaM2": 4.694080499080279e-06,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "7581505d509c5a950be9d0f7d561f152806db7848acd4adb3ec97266acb5a7a9"
+    },
+    {
+      "model": "aged-riveted-steel-inert-display-tray.glb",
+      "designFamily": "aged-riveted-steel-inert-display-tray",
+      "geometrySHA256": "3f5839e15cfff13046b137af1a4e5558b746161e6d825285cbafadbef1efc87d",
+      "actualLocalBounds": [
+        [
+          -0.34599998593330383,
+          0.0,
+          -0.26600000262260437
+        ],
+        [
+          0.34599998593330383,
+          0.20000000298023224,
+          0.26600000262260437
+        ]
+      ],
+      "triangles": 2240,
+      "materials": 6,
+      "embeddedImages": 12,
+      "minNormalFaceDot": 0.999999982873393,
+      "minimumTriangleAreaM2": 1.1735542202104045e-06,
+      "maximumUnitNormalError": 2.5092692146344575e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "ceaff5268df194f56ba143a436b671dac7d0620f0987e62c1516cfdbb1e6a0d3"
+    }
+  ]
+}

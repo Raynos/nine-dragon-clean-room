@@ -1,0 +1,174 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "four-root-steel-shaft-transition-and-crossbrace-bearing-frame.glb",
+      "sha256": "a3ed7106f8c8b748f21c4f30fe21411aca38f959db2326965be00a2fc4983820",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 32998,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 4977,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 35676,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 45547,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 30512,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "asymmetric-nine-post-mineral-pedestal-and-perimeter-collar.glb",
+      "sha256": "029f17b4be20e3168cb4362878a24d4ce7b1b118565576ddc668fb473a75220a",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 95540,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 14529,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 90689,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 68371,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 88817,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "three-course-deep-mineral-blind-facade-with-ceramic-relief.glb",
+      "sha256": "728843d4d9f1a0c04e9c541ebdf2943531b5638cf4de351fdc45b39a8cabfa7c",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 156602,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 23902,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 140980,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 50509,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 161896,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanReview": "All fifteen near/far, rear, top and lower views of actual final GLBs inspected. Four tall unequal mineral roots with high green/oxidized red braced shaft frame show clear open center. Asymmetrical raised footing and nine posts carry distinctive upper perimeter pavilion collar, solid core and a truly open ring. Broad blind three-course wall has recessed mineral siding, stepped coping, colored glazed tile, red brick, actual proud pilasters and coherent return detail; no fabricated door/window. Private review photos excluded."
+}

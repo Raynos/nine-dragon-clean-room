@@ -1,0 +1,87 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent 100m and 300m using 52 degree 600px reference full viewport scale and internal 2x rasterization. First-hit samples and visible materials, not native gameplay or runtime performance.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "actualSHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 121017,
+          "pixelBoundsAtEquivalentViewportScale": [
+            137.0,
+            323.0
+          ],
+          "distinctVisibleActualMaterials": 17,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 13458,
+          "pixelBoundsAtEquivalentViewportScale": [
+            46.0,
+            107.5
+          ],
+          "distinctVisibleActualMaterials": 17,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "actualSHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 152282,
+          "pixelBoundsAtEquivalentViewportScale": [
+            384.0,
+            163.0
+          ],
+          "distinctVisibleActualMaterials": 24,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 16941,
+          "pixelBoundsAtEquivalentViewportScale": [
+            128.0,
+            54.5
+          ],
+          "distinctVisibleActualMaterials": 24,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "actualSHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 235066,
+          "pixelBoundsAtEquivalentViewportScale": [
+            370.0,
+            236.5
+          ],
+          "distinctVisibleActualMaterials": 25,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 26165,
+          "pixelBoundsAtEquivalentViewportScale": [
+            123.0,
+            79.0
+          ],
+          "distinctVisibleActualMaterials": 25,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "scope": "Independent source-neutral local architecture model validation; each checked solid is an individual closed positive-volume component; intentional structural contacts, open rear attachments and true windows stay. No original source fit, placement, gameplay or engineering claim.",
+  "uniqueIndependentModels": 4,
+  "GLB2": true,
+  "embeddedTextureMapDimensions": [
+    192,
+    192
+  ],
+  "textureMapRoles": [
+    "base colour",
+    "tangent normal",
+    "occlusion roughness metallic"
+  ],
+  "triangleCount": 4904,
+  "closedPositiveVolumeComponents": 406,
+  "localClearApertureGuardCount": 27,
+  "nonmanifoldComponentEdges": 0,
+  "invalidNormals": 0,
+  "guardViolationCount": 0,
+  "actualFinalImportedModelCPUReviewCount": 8,
+  "models": [
+    {
+      "file": "01-offset-five-cell-interlocking-cliff-envelope.glb",
+      "sha256": "4f22e9f943812f638e6d14cc36e686b257b06ff251fbd1ff53802de75f08ad56",
+      "bytes": 1171444,
+      "actualTriangleCount": 1092,
+      "geometryNormalizedByTranslationSHA256": "63beb593e26db5ffd14bb344bc8d224ba0074a3dee57f2939712e838e568058a",
+      "actualClosedPositiveVolumeComponents": 91,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 0.0,
+      "localApertureGuards": 5,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.5299999713897705,
+          -1.809999942779541,
+          0.0
+        ],
+        [
+          3.5850000381469727,
+          2.0199999809265137,
+          11.649999618530273
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "02-paired-folded-side-attached-annex-envelopes.glb",
+      "sha256": "0d78408869fb99e7d8b3131a3d3e24a948abb038fc4741592c1aefdd49943307",
+      "bytes": 826648,
+      "actualTriangleCount": 836,
+      "geometryNormalizedByTranslationSHA256": "4e1cfc5f877feaa13e8b4b13712b7e91b8fccf77bd6dc5a4b05edd50b3c2d356",
+      "actualClosedPositiveVolumeComponents": 67,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.897843520699439e-08,
+      "localApertureGuards": 3,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -4.259726047515869,
+          -1.6996980905532837,
+          0.0
+        ],
+        [
+          4.160087585449219,
+          1.904893159866333,
+          6.269999980926514
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "03-deep-stepped-tall-rear-wall-service-riser.glb",
+      "sha256": "6bcc47c8d579a37fcbbfc8552c748f99d2928f5723e49930a9ad216cdf81a1d8",
+      "bytes": 1135560,
+      "actualTriangleCount": 1848,
+      "geometryNormalizedByTranslationSHA256": "f1180b9b47114a77f59158d8747140c0238a67ea24bf2384d7eb04dbd0d96f30",
+      "actualClosedPositiveVolumeComponents": 154,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 1.711427100037355e-08,
+      "localApertureGuards": 10,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -3.369999885559082,
+          -1.4500000476837158,
+          0.0
+        ],
+        [
+          3.3399999141693115,
+          1.7350000143051147,
+          18.729999542236328
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    },
+    {
+      "file": "04-three-separated-perpendicular-corner-cassettes-and-solid-riser.glb",
+      "sha256": "b99455bdc5d54ef4c4a59e088b7ce9a557b139d04b6dc4a4e19f9e4d359988d4",
+      "bytes": 963008,
+      "actualTriangleCount": 1128,
+      "geometryNormalizedByTranslationSHA256": "afa0c5f0af9a21a80ef5785b5caffb67d2db500bc948595e317d12c16d292d3f",
+      "actualClosedPositiveVolumeComponents": 94,
+      "nonmanifoldComponentEdges": 0,
+      "invalidNormals": 0,
+      "maxUnitNormalError": 2.2324117443517366e-08,
+      "localApertureGuards": 9,
+      "guardViolations": [],
+      "localBoundsXYZ": [
+        [
+          -2.9100000858306885,
+          -2.744999885559082,
+          0.0
+        ],
+        [
+          2.815000057220459,
+          2.759999990463257,
+          16.834999084472656
+        ]
+      ],
+      "status": "PASS",
+      "actualFrontRearCPUReview": "PASS"
+    }
+  ],
+  "additionalActualLocalGeometryProof": [
+    {
+      "file": "01-offset-five-cell-interlocking-cliff-envelope.glb",
+      "sha256": "4f22e9f943812f638e6d14cc36e686b257b06ff251fbd1ff53802de75f08ad56",
+      "actualLocalUnderbodyToOffsetCellBaseOverlapXYZMeters": [
+        3.070000112056732,
+        3.009999990463257,
+        0.010000228881835938
+      ],
+      "actualRectangularSolidContactPositive": true
+    },
+    {
+      "file": "02-paired-folded-side-attached-annex-envelopes.glb",
+      "sha256": "0d78408869fb99e7d8b3131a3d3e24a948abb038fc4741592c1aefdd49943307",
+      "actualIndependentFoldedAttachmentHullSeparationLowerMeters": 0.441586278421756,
+      "bothActualBodyComponentCounts": [
+        30,
+        37
+      ]
+    },
+    {
+      "file": "03-deep-stepped-tall-rear-wall-service-riser.glb",
+      "sha256": "6bcc47c8d579a37fcbbfc8552c748f99d2928f5723e49930a9ad216cdf81a1d8",
+      "actualDeepSteppedButtContactSlabs": [
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 3.0399999618530273
+        },
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 6.0
+        },
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 8.960000038146973
+        },
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 11.920000076293945
+        },
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 14.880000114440918
+        },
+        {
+          "actualExactButtGapXMetres": 0.0,
+          "actualSharedRectangularCrossSectionAreaM2": 0.4899999871850014,
+          "localFloorZ": 17.84000015258789
+        }
+      ],
+      "noCoplanarTopAreaOverlap": true
+    },
+    {
+      "file": "04-three-separated-perpendicular-corner-cassettes-and-solid-riser.glb",
+      "sha256": "b99455bdc5d54ef4c4a59e088b7ce9a557b139d04b6dc4a4e19f9e4d359988d4",
+      "actualBearingRiserToVisibleThreeCellContact": [
+        {
+          "actualSolidLedgedCoreOverlapXYZMeters": [
+            0.3199999928474426,
+            3.6850000619888306,
+            0.39000000059604645
+          ],
+          "actualSolidLedgedCellBaseOverlapXYZMeters": [
+            1.6300000548362732,
+            4.289999961853027,
+            0.11500000953674316
+          ]
+        },
+        {
+          "actualSolidLedgedCoreOverlapXYZMeters": [
+            0.3199999928474426,
+            3.640000104904175,
+            0.3899998664855957
+          ],
+          "actualSolidLedgedCellBaseOverlapXYZMeters": [
+            1.4450000524520874,
+            3.640000104904175,
+            0.11499977111816406
+          ]
+        },
+        {
+          "actualSolidLedgedCoreOverlapXYZMeters": [
+            0.3199999928474426,
+            3.2850000858306885,
+            0.3900003433227539
+          ],
+          "actualSolidLedgedCellBaseOverlapXYZMeters": [
+            1.3949999809265137,
+            3.590000033378601,
+            0.11499977111816406
+          ]
+        }
+      ],
+      "allRectangularActualStructuralContactsPositive": true
+    }
+  ]
+}

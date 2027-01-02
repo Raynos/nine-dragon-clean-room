@@ -1,0 +1,2160 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "actualSHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "roofFootprintTests": [
+        {
+          "label": "deep continuous broad mineral foundation footing",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            20.22,
+            9.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.42,
+          "mode": "flat",
+          "expectedAreaM2": 190.4724,
+          "actualUnionCoverageM2": 190.4723999999999,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "full weathered mineral lower bearing bed",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            19.37,
+            7.62
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.8650000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 147.5994,
+          "actualUnionCoverageM2": 147.5993999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "solid major crown support seat",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            13.92,
+            5.57
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.54,
+          "mode": "flat",
+          "expectedAreaM2": 77.5344,
+          "actualUnionCoverageM2": 77.53439999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "whole weathered opaque crown head roof",
+          "localCenter": [
+            -1.65,
+            -0.32
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            11.67,
+            5.82
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 49.945,
+          "mode": "flat",
+          "expectedAreaM2": 67.9194,
+          "actualUnionCoverageM2": 67.91939999999997,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual deep exposed cantilever side maintenance deck",
+          "localCenter": [
+            5.04,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.0200000000000005,
+            7.0200000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.84,
+          "mode": "flat",
+          "expectedAreaM2": 49.28040000000001,
+          "actualUnionCoverageM2": 49.2804,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "actualSHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "roofFootprintTests": [
+        {
+          "label": "whole deep shared upper street grade bearing slab",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            58.82,
+            23.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat",
+          "expectedAreaM2": 1359.9184,
+          "actualUnionCoverageM2": 1359.9183999999996,
+          "uncoveredAreaM2": 4.547473508864641e-13,
+          "passed": true
+        },
+        {
+          "label": "actual continuous central narrow public service passage",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            58.44,
+            5.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 0.97,
+          "mode": "flat",
+          "expectedAreaM2": 296.2908,
+          "actualUnionCoverageM2": 296.29079999999976,
+          "uncoveredAreaM2": 2.2737367544323206e-13,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -24.24,
+            -6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.58,
+            6.08
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.870000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 40.0064,
+          "actualUnionCoverageM2": 40.0064,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -24.24,
+            -6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.829999999999999,
+            6.3
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 7.58,
+          "mode": "slope",
+          "expectedAreaM2": 43.028999999999996,
+          "actualUnionCoverageM2": 43.02899999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -24.24,
+            -3.130000000000001
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.18,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 6.921600000000001,
+          "actualUnionCoverageM2": 6.921599999999997,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -15.18,
+            -6.75
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.08,
+            6.180000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.19,
+          "mode": "flat",
+          "expectedAreaM2": 43.754400000000004,
+          "actualUnionCoverageM2": 43.75439999999997,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -15.18,
+            -3.1799999999999997
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.68,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 7.4816,
+          "actualUnionCoverageM2": 7.481599999999999,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -4.8,
+            -6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.130000000000001,
+            6.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.03,
+          "mode": "flat",
+          "expectedAreaM2": 45.48940000000001,
+          "actualUnionCoverageM2": 45.48939999999998,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -4.8,
+            -6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.38,
+            6.6000000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 10.74,
+          "mode": "slope",
+          "expectedAreaM2": 48.708000000000006,
+          "actualUnionCoverageM2": 48.708,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -4.8,
+            -3.1800000000000006
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.73,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 7.537600000000001,
+          "actualUnionCoverageM2": 7.537599999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            6.72,
+            -6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.130000000000001,
+            6.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.870000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 39.10940000000001,
+          "actualUnionCoverageM2": 39.1094,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            6.72,
+            -6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.38,
+            6.6000000000000005
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 7.58,
+          "mode": "slope",
+          "expectedAreaM2": 42.108000000000004,
+          "actualUnionCoverageM2": 42.10799999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            6.72,
+            -2.9800000000000004
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.73,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 6.417600000000001,
+          "actualUnionCoverageM2": 6.417599999999998,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            16.919999999999998,
+            -6.75
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.78,
+            6.03
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.349999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 46.9134,
+          "actualUnionCoverageM2": 46.91339999999997,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            16.919999999999998,
+            -3.255
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.38,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 8.265600000000001,
+          "actualUnionCoverageM2": 8.265599999999997,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            26.34,
+            -6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.680000000000001,
+            5.760000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.03,
+          "mode": "flat",
+          "expectedAreaM2": 26.95680000000001,
+          "actualUnionCoverageM2": 26.956799999999998,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            26.34,
+            -6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.93,
+            5.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 10.74,
+          "mode": "slope",
+          "expectedAreaM2": 29.4814,
+          "actualUnionCoverageM2": 29.481399999999994,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            26.34,
+            -3.49
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.28,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 4.7936000000000005,
+          "actualUnionCoverageM2": 4.793599999999995,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -24.3,
+            6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.58,
+            5.98
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.03,
+          "mode": "flat",
+          "expectedAreaM2": 39.348400000000005,
+          "actualUnionCoverageM2": 39.3484,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -24.3,
+            6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.829999999999999,
+            6.2
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 10.74,
+          "mode": "slope",
+          "expectedAreaM2": 42.346,
+          "actualUnionCoverageM2": 42.346,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -24.3,
+            3.1800000000000006
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.18,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 6.921600000000001,
+          "actualUnionCoverageM2": 6.921599999999998,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -14.04,
+            6.75
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.58,
+            6.340000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.870000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 48.05720000000001,
+          "actualUnionCoverageM2": 48.05719999999999,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -14.04,
+            3.0999999999999996
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.18,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 8.0416,
+          "actualUnionCoverageM2": 8.041599999999994,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -4.08,
+            6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.880000000000001,
+            6.03
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.19,
+          "mode": "flat",
+          "expectedAreaM2": 41.4864,
+          "actualUnionCoverageM2": 41.48639999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -4.08,
+            6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.13,
+            6.25
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 13.9,
+          "mode": "slope",
+          "expectedAreaM2": 44.5625,
+          "actualUnionCoverageM2": 44.562499999999986,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            -4.08,
+            3.3550000000000004
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.48,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 7.257600000000001,
+          "actualUnionCoverageM2": 7.257599999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            6.792,
+            6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.08,
+            6.23
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 11.03,
+          "mode": "flat",
+          "expectedAreaM2": 37.878400000000006,
+          "actualUnionCoverageM2": 37.8784,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            6.792,
+            6.65
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.329999999999999,
+            6.45
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 10.74,
+          "mode": "slope",
+          "expectedAreaM2": 40.8285,
+          "actualUnionCoverageM2": 40.82849999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            6.792,
+            3.0550000000000006
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.68,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 6.3616,
+          "actualUnionCoverageM2": 6.361599999999999,
+          "uncoveredAreaM2": 8.881784197001252e-16,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            16.8,
+            6.75
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            7.03,
+            6.08
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 7.870000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 42.7424,
+          "actualUnionCoverageM2": 42.74239999999997,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            16.8,
+            3.2300000000000004
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            6.63,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 7.4256,
+          "actualUnionCoverageM2": 7.425599999999998,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            25.92,
+            6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.08,
+            5.930000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 14.19,
+          "mode": "flat",
+          "expectedAreaM2": 30.124400000000005,
+          "actualUnionCoverageM2": 30.124399999999998,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            25.92,
+            6.8500000000000005
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            5.329999999999999,
+            6.15
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 13.9,
+          "mode": "slope",
+          "expectedAreaM2": 32.7795,
+          "actualUnionCoverageM2": 32.779499999999985,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "individual true narrow timber weatherhood facing central alley",
+          "localCenter": [
+            25.92,
+            3.4050000000000002
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.68,
+            1.12
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.11,
+          "mode": "flat",
+          "expectedAreaM2": 5.2416,
+          "actualUnionCoverageM2": 5.2416,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "actualSHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "roofFootprintTests": [
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            -26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": 0.59,
+          "closedInteriorFootprint": [
+            6.2,
+            8.620000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 53.44400000000001,
+          "actualUnionCoverageM2": 53.44399999999999,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            -26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": 0.59,
+          "closedInteriorFootprint": [
+            6.1,
+            6.24
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 38.064,
+          "actualUnionCoverageM2": 38.06399999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": 0.59,
+          "closedInteriorFootprint": [
+            5.78,
+            5.78
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 24.159999999999993,
+          "mode": "flat",
+          "expectedAreaM2": 33.4084,
+          "actualUnionCoverageM2": 33.40839999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": 0.59,
+          "closedInteriorFootprint": [
+            6.029999999999999,
+            6.0
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 23.869999999999994,
+          "mode": "slope",
+          "expectedAreaM2": 36.17999999999999,
+          "actualUnionCoverageM2": 36.179999999998245,
+          "uncoveredAreaM2": 1.7479351299698465e-12,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            -28.530193254967553,
+            -5.389361975743615
+          ],
+          "localAngleRad": 0.59,
+          "closedInteriorFootprint": [
+            5.4,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 5.7780000000000005,
+          "actualUnionCoverageM2": 5.777999999999999,
+          "uncoveredAreaM2": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            -18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": 0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.8500000000000005,
+            9.72
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 66.58200000000001,
+          "actualUnionCoverageM2": 66.58199999999998,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            -18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": 0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.75,
+            7.340000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 49.545,
+          "actualUnionCoverageM2": 49.544999999999995,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": 0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.430000000000001,
+            6.880000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 30.259999999999994,
+          "mode": "flat",
+          "expectedAreaM2": 44.238400000000006,
+          "actualUnionCoverageM2": 44.238400000000006,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            -19.86484924212055,
+            -0.12791351332362666
+          ],
+          "localAngleRad": 0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.050000000000001,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 6.473500000000001,
+          "actualUnionCoverageM2": 6.473499999999997,
+          "uncoveredAreaM2": 4.440892098500626e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            -9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": 0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.550000000000001,
+            9.42
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 61.70100000000001,
+          "actualUnionCoverageM2": 61.70099999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            -9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": 0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.450000000000001,
+            7.04
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 45.40800000000001,
+          "actualUnionCoverageM2": 45.40800000000001,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            -9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": 0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.130000000000001,
+            6.58
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.209999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 40.33540000000001,
+          "actualUnionCoverageM2": 40.3354,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            -9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": 0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.38,
+            6.8
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 26.919999999999998,
+          "mode": "slope",
+          "expectedAreaM2": 43.384,
+          "actualUnionCoverageM2": 43.38399999999981,
+          "uncoveredAreaM2": 1.9184653865522705e-13,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            -10.098341485546317,
+            2.683783395098814
+          ],
+          "localAngleRad": 0.19666666666666666,
+          "closedInteriorFootprint": [
+            5.750000000000001,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 6.152500000000002,
+          "actualUnionCoverageM2": 6.152499999999999,
+          "uncoveredAreaM2": 2.6645352591003757e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.800000000000001,
+            9.22
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 62.69600000000001,
+          "actualUnionCoverageM2": 62.69599999999997,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.700000000000001,
+            6.840000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 45.82800000000001,
+          "actualUnionCoverageM2": 45.828,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            0.0,
+            0.0
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.380000000000001,
+            6.380000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 33.31,
+          "mode": "flat",
+          "expectedAreaM2": 40.70440000000001,
+          "actualUnionCoverageM2": 40.70440000000001,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            0.0,
+            3.58
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            6.000000000000001,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 6.420000000000002,
+          "actualUnionCoverageM2": 6.419999999999996,
+          "uncoveredAreaM2": 5.329070518200751e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": -0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.6000000000000005,
+            9.67
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 63.822,
+          "actualUnionCoverageM2": 63.82199999999995,
+          "uncoveredAreaM2": 4.973799150320701e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": -0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.5,
+            7.29
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 47.385,
+          "actualUnionCoverageM2": 47.384999999999984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": -0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.180000000000001,
+            6.83
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 24.159999999999993,
+          "mode": "flat",
+          "expectedAreaM2": 42.2094,
+          "actualUnionCoverageM2": 42.209399999999995,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            9.379264537659118,
+            -0.9252785804035781
+          ],
+          "localAngleRad": -0.19666666666666666,
+          "closedInteriorFootprint": [
+            6.43,
+            7.05
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 23.869999999999994,
+          "mode": "slope",
+          "expectedAreaM2": 45.3315,
+          "actualUnionCoverageM2": 45.33149999999982,
+          "uncoveredAreaM2": 1.7763568394002505e-13,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            10.122766653613137,
+            2.8063738154623463
+          ],
+          "localAngleRad": -0.19666666666666666,
+          "closedInteriorFootprint": [
+            5.800000000000001,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 6.206000000000001,
+          "actualUnionCoverageM2": 6.205999999999997,
+          "uncoveredAreaM2": 4.440892098500626e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": -0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.800000000000001,
+            9.870000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 67.11600000000001,
+          "actualUnionCoverageM2": 67.11599999999997,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": -0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.700000000000001,
+            7.49
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 50.18300000000001,
+          "actualUnionCoverageM2": 50.18299999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            18.396927717958448,
+            -3.665441802807912
+          ],
+          "localAngleRad": -0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.380000000000001,
+            7.03
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 30.259999999999994,
+          "mode": "flat",
+          "expectedAreaM2": 44.851400000000005,
+          "actualUnionCoverageM2": 44.85139999999999,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            19.89359444167986,
+            -0.05864076614051461
+          ],
+          "localAngleRad": -0.3933333333333333,
+          "closedInteriorFootprint": [
+            6.000000000000001,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 6.420000000000002,
+          "actualUnionCoverageM2": 6.419999999999997,
+          "uncoveredAreaM2": 4.440892098500626e-15,
+          "passed": true
+        },
+        {
+          "label": "full deep individual lower podium base slab",
+          "localCenter": [
+            26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": -0.59,
+          "closedInteriorFootprint": [
+            6.25,
+            8.92
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 1.335,
+          "mode": "flat",
+          "expectedAreaM2": 55.75,
+          "actualUnionCoverageM2": 55.749999999999964,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "whole bearing head slab beneath occupied cell",
+          "localCenter": [
+            26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": -0.59,
+          "closedInteriorFootprint": [
+            6.15,
+            6.54
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 5.404999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 40.221000000000004,
+          "actualUnionCoverageM2": 40.22099999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "complete continuous closed upper occupied floor plate",
+          "localCenter": [
+            26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": -0.59,
+          "closedInteriorFootprint": [
+            5.83,
+            6.08
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 27.209999999999997,
+          "mode": "flat",
+          "expectedAreaM2": 35.446400000000004,
+          "actualUnionCoverageM2": 35.44639999999998,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "real layered upper building rain roof exact full sloping weather roof projected inset",
+          "localCenter": [
+            26.70532909981362,
+            -8.114847403192151
+          ],
+          "localAngleRad": -0.59,
+          "closedInteriorFootprint": [
+            6.079999999999999,
+            6.3
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 12,
+          "planeHeightOrSlopeMinimum": 26.919999999999998,
+          "mode": "slope",
+          "expectedAreaM2": 38.303999999999995,
+          "actualUnionCoverageM2": 38.303999994051146,
+          "uncoveredAreaM2": 5.948848524894856e-09,
+          "passed": true
+        },
+        {
+          "label": "deep continuous exterior lower rain ledge of individual bank",
+          "localCenter": [
+            28.613647408404468,
+            -5.26472087387859
+          ],
+          "localAngleRad": -0.59,
+          "closedInteriorFootprint": [
+            5.45,
+            1.07
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.67,
+          "mode": "flat",
+          "expectedAreaM2": 5.8315,
+          "actualUnionCoverageM2": 5.831499999999994,
+          "uncoveredAreaM2": 6.217248937900877e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -26.337106216017908,
+              -16.402024934829456
+            ],
+            [
+              -24.810512920858088,
+              -15.189732694522554
+            ],
+            [
+              -33.07786259852909,
+              -4.230311482290905
+            ],
+            [
+              -35.1388569737571,
+              -5.866980198396795
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142876,
+          "actualUnionCoverageM2": 31.435620430142833,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -24.734342935456603,
+              -15.13227309952548
+            ],
+            [
+              -23.14939232696566,
+              -13.997340884201844
+            ],
+            [
+              -30.86191229346358,
+              -2.6406239393109923
+            ],
+            [
+              -33.0016926131276,
+              -4.17285188729383
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014279,
+          "actualUnionCoverageM2": 31.43562043014278,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -23.07046106342998,
+              -13.943737457352881
+            ],
+            [
+              -21.431069556488467,
+              -12.888969685896406
+            ],
+            [
+              -28.56970216559927,
+              -1.163019469724592
+            ],
+            [
+              -30.7829810299279,
+              -2.58702051246203
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142734,
+          "actualUnionCoverageM2": 31.435620430142723,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -21.34957205406676,
+              -12.83935488132847
+            ],
+            [
+              -19.659790587081478,
+              -11.867357886184813
+            ],
+            [
+              -26.206896268948963,
+              0.19885076402749924
+            ],
+            [
+              -28.488204663177562,
+              -1.113404665156657
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014279,
+          "actualUnionCoverageM2": 31.435620430142766,
+          "uncoveredAreaM2": 2.4868995751603507e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -19.575928226201306,
+              -11.821854302140316
+            ],
+            [
+              -17.839932251231602,
+              -10.93502988906622
+            ],
+            [
+              -23.77933309975596,
+              1.4416215789419269
+            ],
+            [
+              -26.12303390806879,
+              0.2443543480719974
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142805,
+          "actualUnionCoverageM2": 31.435620430142766,
+          "uncoveredAreaM2": 3.907985046680551e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -17.753912255888665,
+              -10.893749964956655
+            ],
+            [
+              -15.975991421099296,
+              -10.094289478155007
+            ],
+            [
+              -21.29301116956275,
+              2.5622220868240886
+            ],
+            [
+              -23.693313104413022,
+              1.482901503051492
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142862,
+          "actualUnionCoverageM2": 31.43562043014284,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -15.888026346806663,
+              -10.057335216723036
+            ],
+            [
+              -14.07257389674198,
+              -9.34721412402872
+            ],
+            [
+              -18.754074182881688,
+              3.5578832824565803
+            ],
+            [
+              -21.205046095270117,
+              2.5991763482560586
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142762,
+          "actualUnionCoverageM2": 31.43562043014274,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -13.982881105305179,
+              -9.314676839299274
+            ],
+            [
+              -12.134383025176497,
+              -8.69564985079569
+            ],
+            [
+              -16.16879585609368,
+              4.426144885814491
+            ],
+            [
+              -18.664381391444888,
+              3.590420567186028
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014279,
+          "actualUnionCoverageM2": 31.4356204301428,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -12.043184147592214,
+              -8.667609942438892
+            ],
+            [
+              -10.166208078402926,
+              -8.141206674567238
+            ],
+            [
+              -13.543564415087385,
+              5.164861421420292
+            ],
+            [
+              -16.077596978509398,
+              4.454184794171289
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142748,
+          "actualUnionCoverageM2": 31.435620430142748,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -10.073728467208552,
+              -8.117733429230727
+            ],
+            [
+              -8.17291241910763,
+              -7.685254625105906
+            ],
+            [
+              -10.884866809945256,
+              5.772207519816386
+            ],
+            [
+              -13.45108480389301,
+              5.188334666756802
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142798,
+          "actualUnionCoverageM2": 31.435620430142794,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -8.07938059153486,
+              -7.666406045207448
+            ],
+            [
+              -6.159421483288163,
+              -7.328920360480265
+            ],
+            [
+              -8.199272685682025,
+              6.246682428055209
+            ],
+            [
+              -10.791334982372486,
+              5.791056099714844
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142755,
+          "actualUnionCoverageM2": 31.43562043014275,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -6.065068556596648,
+              -7.314743020883706
+            ],
+            [
+              -4.130710609494919,
+              -7.073084383091431
+            ],
+            [
+              -5.493418148643867,
+              6.587113718061662
+            ],
+            [
+              -8.104919758990508,
+              6.260859767651769
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142773,
+          "actualUnionCoverageM2": 31.43562043014277,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -4.035769729881224,
+              -7.06361331602015
+            ],
+            [
+              -2.0917927447635294,
+              -6.918378863950578
+            ],
+            [
+              -2.7739893686815584,
+              6.7926601837042275
+            ],
+            [
+              -5.398477269030172,
+              6.5965847851329436
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014278,
+          "actualUnionCoverageM2": 31.43562043014278,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              -1.9964985112566098,
+              -6.913637472422822
+            ],
+            [
+              -0.04770605761664548,
+              -6.8651860805835785
+            ],
+            [
+              -0.04770605761664548,
+              6.862813919416419
+            ],
+            [
+              -2.678695135174639,
+              6.797401575231983
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142777,
+          "actualUnionCoverageM2": 31.435620430142773,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              0.04770605761664548,
+              -6.8651860805835785
+            ],
+            [
+              1.9964985112566098,
+              -6.913637472422822
+            ],
+            [
+              2.678695135174639,
+              6.797401575231983
+            ],
+            [
+              0.04770605761664548,
+              6.862813919416419
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142777,
+          "actualUnionCoverageM2": 31.435620430142773,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              2.0917927447635294,
+              -6.918378863950578
+            ],
+            [
+              4.035769729881224,
+              -7.06361331602015
+            ],
+            [
+              5.398477269030172,
+              6.5965847851329436
+            ],
+            [
+              2.7739893686815584,
+              6.7926601837042275
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014278,
+          "actualUnionCoverageM2": 31.435620430142766,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              4.130710609494919,
+              -7.073084383091431
+            ],
+            [
+              6.065068556596648,
+              -7.314743020883706
+            ],
+            [
+              8.104919758990508,
+              6.260859767651769
+            ],
+            [
+              5.493418148643867,
+              6.587113718061662
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142777,
+          "actualUnionCoverageM2": 31.435620430142777,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              6.159421483288163,
+              -7.328920360480265
+            ],
+            [
+              8.07938059153486,
+              -7.666406045207448
+            ],
+            [
+              10.791334982372486,
+              5.791056099714844
+            ],
+            [
+              8.199272685682025,
+              6.246682428055209
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142748,
+          "actualUnionCoverageM2": 31.43562043014274,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              8.17291241910763,
+              -7.685254625105906
+            ],
+            [
+              10.073728467208552,
+              -8.117733429230727
+            ],
+            [
+              13.45108480389301,
+              5.188334666756802
+            ],
+            [
+              10.884866809945256,
+              5.772207519816386
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014279,
+          "actualUnionCoverageM2": 31.43562043014279,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              10.166208078402926,
+              -8.141206674567238
+            ],
+            [
+              12.043184147592214,
+              -8.667609942438892
+            ],
+            [
+              16.077596978509398,
+              4.454184794171289
+            ],
+            [
+              13.543564415087385,
+              5.164861421420292
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142748,
+          "actualUnionCoverageM2": 31.435620430142755,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              12.134383025176497,
+              -8.695649850795691
+            ],
+            [
+              13.982881105305182,
+              -9.314676839299281
+            ],
+            [
+              18.664381391444895,
+              3.5904205671860208
+            ],
+            [
+              16.16879585609368,
+              4.42614488581449
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142876,
+          "actualUnionCoverageM2": 31.435620430142908,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              14.072573896741986,
+              -9.347214124028728
+            ],
+            [
+              15.888026346806665,
+              -10.057335216723036
+            ],
+            [
+              21.205046095270117,
+              2.5991763482560577
+            ],
+            [
+              18.754074182881695,
+              3.557883282456574
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142663,
+          "actualUnionCoverageM2": 31.43562043014265,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              15.975991421099296,
+              -10.094289478155007
+            ],
+            [
+              17.753912255888658,
+              -10.893749964956648
+            ],
+            [
+              23.693313104413015,
+              1.482901503051492
+            ],
+            [
+              21.29301116956275,
+              2.5622220868240886
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142748,
+          "actualUnionCoverageM2": 31.43562043014269,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              17.8399322512316,
+              -10.935029889066213
+            ],
+            [
+              19.575928226201306,
+              -11.821854302140316
+            ],
+            [
+              26.12303390806879,
+              0.2443543480719974
+            ],
+            [
+              23.779333099755956,
+              1.4416215789419269
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142848,
+          "actualUnionCoverageM2": 31.435620430142876,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              19.659790587081478,
+              -11.867357886184813
+            ],
+            [
+              21.349572054066766,
+              -12.83935488132847
+            ],
+            [
+              28.488204663177566,
+              -1.113404665156664
+            ],
+            [
+              26.206896268948963,
+              0.19885076402749924
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142848,
+          "actualUnionCoverageM2": 31.435620430142812,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              21.431069556488474,
+              -12.888969685896406
+            ],
+            [
+              23.070461063429985,
+              -13.943737457352881
+            ],
+            [
+              30.7829810299279,
+              -2.58702051246203
+            ],
+            [
+              28.569702165599274,
+              -1.1630194697245981
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.43562043014265,
+          "actualUnionCoverageM2": 31.435620430142638,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              23.14939232696566,
+              -13.997340884201844
+            ],
+            [
+              24.734342935456603,
+              -15.13227309952548
+            ],
+            [
+              33.0016926131276,
+              -4.172851887293823
+            ],
+            [
+              30.86191229346358,
+              -2.6406239393109923
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142762,
+          "actualUnionCoverageM2": 31.43562043014274,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "continuous solid weathered radial base bearing apron whole convex projected part",
+          "actualInsetPolygonFootprint": [
+            [
+              24.810512920858088,
+              -15.189732694522554
+            ],
+            [
+              26.337106216017908,
+              -16.402024934829456
+            ],
+            [
+              35.1388569737571,
+              -5.866980198396795
+            ],
+            [
+              33.07786259852909,
+              -4.230311482290899
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 0.86,
+          "mode": "flat-convex",
+          "expectedAreaM2": 31.435620430142876,
+          "actualUnionCoverageM2": 31.435620430142826,
+          "uncoveredAreaM2": 4.973799150320701e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

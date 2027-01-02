@@ -1,0 +1,225 @@
+{
+  "scope": "Actual six-angle isolated CPU raster using actual exported model vertices for camera fit; first-hit-only bounds of internal framing, including below and above roof. No source occlusion or runtime placement claim.",
+  "allThreeAllSixAnglesFullFrame": true,
+  "models": [
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "actualSHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 306629,
+          "internalRasterBoundsXY": [
+            522,
+            111,
+            917,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 273068,
+          "internalRasterBoundsXY": [
+            514,
+            122,
+            925,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 147163,
+          "internalRasterBoundsXY": [
+            592,
+            117,
+            847,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 284147,
+          "internalRasterBoundsXY": [
+            510,
+            121,
+            929,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 276189,
+          "internalRasterBoundsXY": [
+            484,
+            153,
+            955,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 265674,
+          "internalRasterBoundsXY": [
+            515,
+            141,
+            924,
+            1091
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "actualSHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 285246,
+          "internalRasterBoundsXY": [
+            130,
+            403,
+            1309,
+            799
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 360582,
+          "internalRasterBoundsXY": [
+            130,
+            397,
+            1309,
+            897
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 666847,
+          "internalRasterBoundsXY": [
+            130,
+            294,
+            1309,
+            1071
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 327932,
+          "internalRasterBoundsXY": [
+            130,
+            443,
+            1309,
+            862
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 487686,
+          "internalRasterBoundsXY": [
+            134,
+            255,
+            1305,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 380434,
+          "internalRasterBoundsXY": [
+            130,
+            343,
+            1309,
+            932
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "actualSHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "allSixAnglesFullyInFrame": true,
+      "firstHitBoundingProof": [
+        {
+          "angle": "front",
+          "actualFirstHitInternal2xSamples": 456970,
+          "internalRasterBoundsXY": [
+            130,
+            322,
+            1309,
+            899
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "oblique",
+          "actualFirstHitInternal2xSamples": 580757,
+          "internalRasterBoundsXY": [
+            148,
+            270,
+            1309,
+            1013
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "side",
+          "actualFirstHitInternal2xSamples": 374220,
+          "internalRasterBoundsXY": [
+            439,
+            222,
+            1095,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "rear",
+          "actualFirstHitInternal2xSamples": 539089,
+          "internalRasterBoundsXY": [
+            145,
+            259,
+            1309,
+            999
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "upper",
+          "actualFirstHitInternal2xSamples": 519167,
+          "internalRasterBoundsXY": [
+            168,
+            186,
+            1291,
+            1091
+          ],
+          "allWithinFrame": true
+        },
+        {
+          "angle": "under",
+          "actualFirstHitInternal2xSamples": 590675,
+          "internalRasterBoundsXY": [
+            149,
+            234,
+            1309,
+            1075
+          ],
+          "allWithinFrame": true
+        }
+      ]
+    }
+  ]
+}

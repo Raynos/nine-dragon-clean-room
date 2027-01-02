@@ -1,0 +1,74 @@
+[
+  {
+    "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+    "sha256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+    "triangles": 2296,
+    "bytes": 526612,
+    "materialPrimitives": 17,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.199999809265137,
+        0.0,
+        -4.800000190734863
+      ],
+      [
+        10.199999809265137,
+        49.94499969482422,
+        4.800000190734863
+      ]
+    ]
+  },
+  {
+    "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+    "sha256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+    "triangles": 38152,
+    "bytes": 3358892,
+    "materialPrimitives": 25,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -29.5,
+        0.0,
+        -11.675000190734863
+      ],
+      [
+        29.5,
+        17.780000686645508,
+        11.670000076293945
+      ]
+    ]
+  },
+  {
+    "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+    "sha256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+    "triangles": 50540,
+    "bytes": 4318724,
+    "materialPrimitives": 25,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -35.359596252441406,
+        0.0,
+        -16.651182174682617
+      ],
+      [
+        35.359596252441406,
+        33.7400016784668,
+        7.150000095367432
+      ]
+    ]
+  }
+]

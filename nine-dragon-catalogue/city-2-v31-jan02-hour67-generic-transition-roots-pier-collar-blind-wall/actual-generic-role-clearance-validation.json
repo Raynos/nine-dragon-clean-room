@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof; true open bearing frames and gallery paths, positive closed construction contacts, actual continuous blind walls and exposed planes. Not source placement, engineering or gameplay.",
+  "models": [
+    {
+      "file": "four-root-steel-shaft-transition-and-crossbrace-bearing-frame.glb",
+      "bearingTests": 36,
+      "roleTests": 126,
+      "closedVolumeContactTests": 68,
+      "exposedPlaneTests": 4,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "asymmetric-nine-post-mineral-pedestal-and-perimeter-collar.glb",
+      "bearingTests": 27,
+      "roleTests": 272,
+      "closedVolumeContactTests": 71,
+      "exposedPlaneTests": 129,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "three-course-deep-mineral-blind-facade-with-ceramic-relief.glb",
+      "bearingTests": 58,
+      "roleTests": 1099,
+      "closedVolumeContactTests": 96,
+      "exposedPlaneTests": 85,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 121,
+  "roleTests": 1497,
+  "closedVolumeContactTests": 235,
+  "exposedPlaneTests": 218,
+  "failureCount": 0
+}

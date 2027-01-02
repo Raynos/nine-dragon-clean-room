@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architecture models in freely chosen local dimensions; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 10572,
+  "bytes": 2013700,
+  "models": [
+    {
+      "file": "four-root-steel-shaft-transition-and-crossbrace-bearing-frame.glb",
+      "sha256": "a3ed7106f8c8b748f21c4f30fe21411aca38f959db2326965be00a2fc4983820",
+      "triangles": 4616,
+      "bytes": 693792,
+      "localBounds": [
+        [
+          -6.875,
+          -0.30000001192092896,
+          -5.775000095367432
+        ],
+        [
+          6.875,
+          38.400001525878906,
+          5.775000095367432
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "asymmetric-nine-post-mineral-pedestal-and-perimeter-collar.glb",
+      "sha256": "029f17b4be20e3168cb4362878a24d4ce7b1b118565576ddc668fb473a75220a",
+      "triangles": 1632,
+      "bytes": 539800,
+      "localBounds": [
+        [
+          -9.029999732971191,
+          -0.30000001192092896,
+          -10.15999984741211
+        ],
+        [
+          10.779999732971191,
+          27.209999084472656,
+          10.15999984741211
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "three-course-deep-mineral-blind-facade-with-ceramic-relief.glb",
+      "sha256": "728843d4d9f1a0c04e9c541ebdf2943531b5638cf4de351fdc45b39a8cabfa7c",
+      "triangles": 4324,
+      "bytes": 780108,
+      "localBounds": [
+        [
+          -13.850000381469727,
+          -0.30000001192092896,
+          -3.7699999809265137
+        ],
+        [
+          13.850000381469727,
+          23.399999618530273,
+          3.7699999809265137
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

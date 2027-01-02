@@ -1,0 +1,30 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "actualSHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "exactCandidatePairChecks": 16196,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "actualSHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "exactCandidatePairChecks": 1006,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "actualSHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "exactCandidatePairChecks": 26424,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

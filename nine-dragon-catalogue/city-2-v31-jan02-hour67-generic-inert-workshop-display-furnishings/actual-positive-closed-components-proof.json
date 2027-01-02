@@ -1,0 +1,18 @@
+[
+  {
+    "file": "period-industrial-thick-top-mortised-display-bench.glb",
+    "sha256": "7581505d509c5a950be9d0f7d561f152806db7848acd4adb3ec97266acb5a7a9",
+    "exactConnectedWeldedClosedComponents": 37,
+    "minimumPositiveVolumeM3": 1.469455155727527e-06,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "aged-riveted-steel-inert-display-tray.glb",
+    "sha256": "ceaff5268df194f56ba143a436b671dac7d0620f0987e62c1516cfdbb1e6a0d3",
+    "exactConnectedWeldedClosedComponents": 41,
+    "minimumPositiveVolumeM3": 4.3202070370161627e-07,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

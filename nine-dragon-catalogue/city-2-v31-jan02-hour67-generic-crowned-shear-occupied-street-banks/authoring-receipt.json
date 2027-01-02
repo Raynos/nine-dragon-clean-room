@@ -1,0 +1,145 @@
+[
+  {
+    "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+    "sha256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+    "components": 102,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2296,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -10.2,
+        0.0,
+        -4.8
+      ],
+      [
+        10.2,
+        49.945,
+        4.8
+      ]
+    ],
+    "bytes": 526612,
+    "roles": {
+      "deep continuous broad mineral foundation footing": 1,
+      "full weathered mineral lower bearing bed": 1,
+      "whole thick battered structural shear-course body": 3,
+      "continuous tapered structural shear face rib": 24,
+      "complete deeply seated outer flange reinforcement": 6,
+      "opaque mineral stepped transition compression collar": 2,
+      "actual lower iron compression belt across front and rear": 4,
+      "broad weathered formwork ledge across solid structural wall": 12,
+      "solid major crown support seat": 1,
+      "whole large opaque offset service head mass": 1,
+      "true external closed service head vertical metal-bearing rib": 6,
+      "broad oxide aged service head upper spandrel belt": 2,
+      "whole weathered opaque crown head roof": 1,
+      "actual deep exposed cantilever side maintenance deck": 1,
+      "deep external weathered terrace fascia": 1,
+      "large exposed diagonal maintenance terrace bearing bracket": 2,
+      "cast side bracket bearing shoe": 2,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 20,
+      "balcony newel": 6
+    }
+  },
+  {
+    "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+    "sha256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+    "components": 2542,
+    "componentClosedPositiveVolume": true,
+    "triangles": 38152,
+    "materialPrimitives": 25,
+    "bounds": [
+      [
+        -29.5,
+        0.0,
+        -11.674999999999999
+      ],
+      [
+        29.5,
+        17.779999999999998,
+        11.67
+      ]
+    ],
+    "bytes": 3358892,
+    "roles": {
+      "whole deep shared upper street grade bearing slab": 1,
+      "continuous highly weathered exposed outer foundation fascia": 1,
+      "continuous dark rear foundation fascia": 1,
+      "actual continuous central narrow public service passage": 1,
+      "long real outer walkway bearing wearing course": 2,
+      "balcony upper handrail": 6,
+      "balcony lower rail": 6,
+      "balcony baluster": 108,
+      "balcony newel": 12,
+      "continuous heavy opaque wall foot substrate": 12,
+      "genuine recessed rectilinear occupied front and rear wall ports": 476,
+      "actual framed deeply inset opaque window closure": 938,
+      "genuine closed side room walls with actual opening recesses": 296,
+      "separate opaque room-side glazing and sill": 518,
+      "broad weathered floor separation spandrel": 32,
+      "complete continuous closed upper occupied floor plate": 12,
+      "real layered upper building rain roof whole ceramic slope": 16,
+      "real layered upper building rain roof exterior weathered soffit eave": 16,
+      "real layered upper building rain roof closed triangular gable end cheek": 16,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 8,
+      "individual true narrow timber weatherhood facing central alley": 12,
+      "individual lower weatherhood iron tie": 12,
+      "weathered exposed alley house step": 12,
+      "long roof weather coping": 8,
+      "side roof weather coping": 8,
+      "real narrow projecting occupied exterior service balcony": 4,
+      "real diagonal metal balcony bearing brace": 8
+    }
+  },
+  {
+    "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+    "sha256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+    "components": 3533,
+    "componentClosedPositiveVolume": true,
+    "triangles": 50540,
+    "materialPrimitives": 25,
+    "bounds": [
+      [
+        -35.35959748610987,
+        0.0,
+        -16.651181710134438
+      ],
+      [
+        35.35959748610987,
+        33.74,
+        7.149999999999999
+      ]
+    ],
+    "bytes": 4318724,
+    "roles": {
+      "continuous solid weathered radial base bearing apron": 28,
+      "full deep individual lower podium base slab": 7,
+      "complete broad cast mineral podium shoulder wall": 14,
+      "full deep thick podium transfer head beam": 7,
+      "whole bearing head slab beneath occupied cell": 7,
+      "continuous heavy opaque wall foot substrate": 7,
+      "genuine recessed rectilinear occupied front and rear wall ports": 714,
+      "actual framed deeply inset opaque window closure": 1428,
+      "genuine closed side room walls with actual opening recesses": 408,
+      "separate opaque room-side glazing and sill": 714,
+      "broad weathered floor separation spandrel": 38,
+      "real narrow projecting occupied exterior service balcony": 10,
+      "real diagonal metal balcony bearing brace": 20,
+      "balcony upper handrail": 10,
+      "balcony lower rail": 10,
+      "balcony baluster": 30,
+      "balcony newel": 20,
+      "complete continuous closed upper occupied floor plate": 7,
+      "real layered upper building rain roof whole ceramic slope": 8,
+      "real layered upper building rain roof exterior weathered soffit eave": 8,
+      "real layered upper building rain roof closed triangular gable end cheek": 8,
+      "real layered upper building rain roof long fitted ceramic ridge seam": 4,
+      "deep continuous exterior lower rain ledge of individual bank": 7,
+      "deep underlying mineral ledge support fascia": 7,
+      "long roof weather coping": 6,
+      "side roof weather coping": 6
+    }
+  }
+]

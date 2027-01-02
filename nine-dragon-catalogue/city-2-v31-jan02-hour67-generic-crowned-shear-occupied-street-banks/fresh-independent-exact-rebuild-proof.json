@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh independent generator process in separate empty folder; exact complete actual binary bytes and declared generic witness data from independent deterministic replay.",
+  "allThreeExact": true,
+  "authoringReceiptWholeBytesExact": true,
+  "declaredWitnessWholeBytesExact": true,
+  "models": [
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "exactActualBinarySHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "bytes": 526612,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "exactActualBinarySHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "bytes": 3358892,
+      "independentWholeBytesExact": true
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "exactActualBinarySHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "bytes": 4318724,
+      "independentWholeBytesExact": true
+    }
+  ]
+}

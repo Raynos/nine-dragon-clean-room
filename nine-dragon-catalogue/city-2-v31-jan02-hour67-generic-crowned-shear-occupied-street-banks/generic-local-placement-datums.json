@@ -1,0 +1,53 @@
+{
+  "scope": "Exact generic local model-metre AABBs only; no world mapping, source placement or source collision approval.",
+  "models": [
+    {
+      "file": "massive-tapered-three-course-shear-support-with-offset-opaque-crown-and-supported-side-maintenance-ledge.glb",
+      "actualSHA256": "aa29b06c23fdde549c4c625368537b0a794ded8831a5eea57688fb294869aeec",
+      "localBoundsMetres": [
+        [
+          -10.2,
+          0.0,
+          -4.8
+        ],
+        [
+          10.2,
+          49.945,
+          4.8
+        ]
+      ]
+    },
+    {
+      "file": "long-opposing-upper-street-house-banks-with-variable-roofline-and-clear-central-service-alley.glb",
+      "actualSHA256": "4ca9ddf6a3f6eab2e1f6b76a7f65689cf388df374ad93eff48ac2369e214b2ee",
+      "localBoundsMetres": [
+        [
+          -29.5,
+          0.0,
+          -11.674999999999999
+        ],
+        [
+          29.5,
+          17.779999999999998,
+          11.67
+        ]
+      ]
+    },
+    {
+      "file": "seven-angled-tall-occupied-wall-banks-with-stepped-roofs-and-individual-deep-podium-bearing-cells.glb",
+      "actualSHA256": "afcedc28bf0f38748f8c032e6a3d291b53c640124735afe59869f23159e19851",
+      "localBoundsMetres": [
+        [
+          -35.35959748610987,
+          0.0,
+          -16.651181710134438
+        ],
+        [
+          35.35959748610987,
+          33.74,
+          7.149999999999999
+        ]
+      ]
+    }
+  ]
+}
