@@ -1,0 +1,10 @@
+[
+  {
+    "file": "period-long-warm-mineral-terrace-soffit-and-service-edge-lining.glb",
+    "sha256": "538d3e0c8adc4aa11752e1d8208f0abf07c17d106b95f59cee57eea9eab651f6",
+    "exactConnectedWeldedClosedComponents": 36,
+    "minimumPositiveVolumeM3": 0.023711979018214313,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]

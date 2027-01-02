@@ -1,0 +1,28 @@
+{
+  "scope": "Independent source-neutral visual closed local-metre period concrete terrace soffit with service edge lining; no source placement or install.",
+  "distinctDesignFamilies": 1,
+  "models": [
+    {
+      "file": "period-long-warm-mineral-terrace-soffit-and-service-edge-lining.glb",
+      "sha256": "538d3e0c8adc4aa11752e1d8208f0abf07c17d106b95f59cee57eea9eab651f6",
+      "triangles": 432,
+      "bytes": 296468,
+      "localBounds": [
+        [
+          -4.582005977630615,
+          0.038001831620931625,
+          -26.98200035095215
+        ],
+        [
+          3.9820001125335693,
+          0.21300183236598969,
+          29.181997299194336
+        ]
+      ],
+      "materials": 6,
+      "role": "wall"
+    }
+  ],
+  "triangles": 432,
+  "bytes": 296468
+}

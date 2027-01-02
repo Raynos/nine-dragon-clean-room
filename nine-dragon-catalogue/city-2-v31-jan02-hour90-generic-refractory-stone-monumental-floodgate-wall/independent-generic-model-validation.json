@@ -1,0 +1,11 @@
+[
+  {
+    "file": "monumental-aged-fireclay-and-mineral-floodgate-wall.glb",
+    "triangles": 12060,
+    "closedManifoldWeldedEdgeDefectCount": 0,
+    "normalWindingAgreesAllTriangles": true,
+    "positiveSignedVolume": 597.2995506321762,
+    "sha256": "da204a4481f36a6ab34ce980e52f3e0a1eb620b78557602003f8c193883d84d2",
+    "embeddedMaterialCount": 5
+  }
+]
