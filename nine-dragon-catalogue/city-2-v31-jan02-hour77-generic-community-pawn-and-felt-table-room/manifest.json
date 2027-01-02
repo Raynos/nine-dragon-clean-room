@@ -1,0 +1,27 @@
+{
+  "scope": "Independent complete closed local room design including fixed furnishings. Original gameplay or authored source fit not claimed. Generic local dimensions and model tests only.",
+  "distinctDesignFamilies": 1,
+  "triangles": 21996,
+  "bytes": 2593144,
+  "models": [
+    {
+      "file": "complete-period-felt-game-and-ticketed-pawn-counter-room.glb",
+      "sha256": "69af8a5101830cccb9792d91793b80cfb97232bac82aadc6c393b7fa61fe56fe",
+      "triangles": 21996,
+      "bytes": 2593144,
+      "localBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.7699999809265137
+        ],
+        [
+          2.2200000286102295,
+          2.619999885559082,
+          1.7699999809265137
+        ]
+      ],
+      "materials": 29
+    }
+  ]
+}

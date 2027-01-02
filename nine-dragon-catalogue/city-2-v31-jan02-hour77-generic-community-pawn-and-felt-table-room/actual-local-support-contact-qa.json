@@ -1,0 +1,404 @@
+{
+  "scope": "Actual generic model binary local zero-height floor support rays and positive two-material wall/ceiling contact witnesses. Not source fit or globally nonintersecting manifold.",
+  "models": [
+    {
+      "file": "complete-period-felt-game-and-ticketed-pawn-counter-room.glb",
+      "SHA256": "69af8a5101830cccb9792d91793b80cfb97232bac82aadc6c393b7fa61fe56fe",
+      "supportContactTests": 32,
+      "allPassed": true,
+      "checks": [
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "game table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.14999999999999997,
+            0.015,
+            -0.7
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.06,
+            0.015,
+            -1.4900000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000001057797658
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.8099999999999999,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000000735860044
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.6900000000000001,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000735860044
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "drinks bank steel upright",
+          "mat": "old_iron",
+          "footWitness": [
+            2.035,
+            0.015,
+            -1.55
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "game table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -0.14999999999999997,
+            0.015,
+            0.0
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.06,
+            0.015,
+            -1.21
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999996348299944
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.8099999999999999,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.01500000044151599
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.6900000000000001,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.01500000044151599
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "drinks bank steel upright",
+          "mat": "old_iron",
+          "footWitness": [
+            1.625,
+            0.015,
+            -1.55
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "game table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.55,
+            0.015,
+            -0.7
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.34,
+            0.015,
+            -1.4900000000000002
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000001250961
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.0899999999999999,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015000003826464573
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.41000000000000003,
+            0.015,
+            -0.49
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000001250960904
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "drinks bank steel upright",
+          "mat": "old_iron",
+          "footWitness": [
+            2.035,
+            0.015,
+            -0.44999999999999996
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "game table timber leg",
+          "mat": "dark_walnut",
+          "footWitness": [
+            0.55,
+            0.015,
+            0.0
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            0.34,
+            0.015,
+            -1.21
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999996541465178
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            1.0899999999999999,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000003532121699
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "individual steel stool leg",
+          "mat": "old_iron",
+          "footWitness": [
+            -0.41000000000000003,
+            0.015,
+            -0.20999999999999996
+          ],
+          "floorHit": 0.014999999999999998,
+          "supportHit": 0.015000000956617103
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "drinks bank steel upright",
+          "mat": "old_iron",
+          "footWitness": [
+            1.625,
+            0.015,
+            -0.44999999999999996
+          ],
+          "floorHit": 0.015000000000000001,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "transaction counter continuous plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.78,
+            0.015,
+            -0.8
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015000000000000001
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "ticket pigeonholes closed plinth",
+          "mat": "dark_walnut",
+          "footWitness": [
+            -1.85,
+            0.015,
+            1.1
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.015
+        },
+        {
+          "kind": "zero-height support underside and physical floor ray",
+          "role": "drinks crate base",
+          "mat": "dark_walnut",
+          "footWitness": [
+            1.78,
+            0.015,
+            1.3
+          ],
+          "floorHit": 0.015,
+          "supportHit": 0.014999999999999998
+        },
+        {
+          "kind": "real stationary vessel bottom on felt table",
+          "role": "decorative bottle",
+          "material": "jade_green_bottle",
+          "footWitness": [
+            -0.08,
+            0.758,
+            -0.62
+          ],
+          "vesselHit": 0.013999982357025152,
+          "feltHit": 0.013999982357025157
+        },
+        {
+          "kind": "real stationary vessel bottom on felt table",
+          "role": "decorative glass",
+          "material": "clear_opaque_glass",
+          "footWitness": [
+            0.035,
+            0.758,
+            -0.58
+          ],
+          "vesselHit": 0.013999982357025154,
+          "feltHit": 0.013999982357025157
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "back cloth pole physical wall bracket",
+          "materials": [
+            "old_iron",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            -0.55,
+            2.23,
+            -1.658
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "back cloth pole physical wall bracket",
+          "materials": [
+            "old_iron",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            0.95,
+            2.23,
+            -1.658
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "clock case actual rear wall penetration",
+          "materials": [
+            "dark_walnut",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            -2.107,
+            1.96,
+            0.1
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "extractor case actual wall penetration",
+          "materials": [
+            "old_iron",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            1.5,
+            2.055,
+            -1.655
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "small wall shrine open cabinet mounted rear plate",
+          "materials": [
+            "pawn_red_lacquer",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            2.104,
+            1.55,
+            0.35
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling pendant lamp cord",
+          "materials": [
+            "old_iron",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            0.2,
+            2.503,
+            -0.35
+          ]
+        },
+        {
+          "kind": "positive material overlap at mount",
+          "role": "ceiling pendant lamp cord",
+          "materials": [
+            "old_iron",
+            "pawn_plaster"
+          ],
+          "localWitness": [
+            -1.05,
+            2.503,
+            0.8
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Independent fresh process deterministic actual candidate binary rebuild check.",
+  "models": [
+    {
+      "file": "complete-period-felt-game-and-ticketed-pawn-counter-room.glb",
+      "SHA256": "69af8a5101830cccb9792d91793b80cfb97232bac82aadc6c393b7fa61fe56fe",
+      "bytes": 2593144,
+      "bitIdentical": true
+    }
+  ],
+  "allByteIdentical": true
+}

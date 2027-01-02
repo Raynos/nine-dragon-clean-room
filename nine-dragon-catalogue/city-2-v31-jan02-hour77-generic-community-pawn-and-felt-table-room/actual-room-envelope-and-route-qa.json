@@ -1,0 +1,36 @@
+{
+  "scope": "Actual binary local shell, floor, ceiling and genuine access/window openings. Local static model only; source placement and gameplay collision not claimed.",
+  "models": [
+    {
+      "file": "complete-period-felt-game-and-ticketed-pawn-counter-room.glb",
+      "actualLocalBounds": [
+        [
+          -2.2200000286102295,
+          -0.10000000149011612,
+          -1.7699999809265137
+        ],
+        [
+          2.2200000286102295,
+          2.619999885559082,
+          1.7699999809265137
+        ]
+      ],
+      "checks": 364,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "routeEndZ": 0.3,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 42,
+        "clear-front-access-and-walkway": 63,
+        "closed-front-exterior": 43,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 55,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 42
+      },
+      "sampleChecksSHA256": "7c68e928dd889925a6c1a9e391148eac8808008e0954f2dfe470a31349f3a32d"
+    }
+  ]
+}
