@@ -1,0 +1,2776 @@
+{
+  "scope": "Existing independently modeled local H60 generic model. 20 original roof slabs trim adjacent overlaps only and recolor top sheet faces. No source fit or gameplay.",
+  "originalH60SHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "candidateSHA256": "db21343261fba215f73f3edaab0450a1de5e1c11f83011bd0e33ab87435776e7",
+  "targetComponentCount": 20,
+  "targetTriangles": 240,
+  "topNewMaterialTriangles": 40,
+  "upperRidgeMiter": "Trim original crossing bottom edge to z0 on both existing slopes; same underside planes, opposite vertical ridge contact faces, top apex unchanged.",
+  "components": [
+    {
+      "localPart": 40,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -9.859999656677246,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          -5.820000171661377,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "b4a156e764952ee84248b48e2263cf50477feca937f20907c95c900cb410d432",
+        "84f8fbd0599a073d28a7c29378d3ec460b362093b8bf09521012b9094e8c19aa",
+        "5ad36831e1c4c59b13826a95ee509064b4f270cb707c066b6208e964958058b3",
+        "1796b30a53e5cb4d25ee984be12a32f5d78d34db7092aa217e7a29f659d30f2e",
+        "f17ec6272e53e087762b7d8653dcc8723ee5dec8b5179383ec10bf6485d82fa5",
+        "037e29e473d496a2a0ec365b8478b0f3b6bd3b5afd3c9f0c465fab2cb7ac431c",
+        "d0bd3f5b844c69ca94628a63d697577958482c40c5bb02b6d681858f30e8837a",
+        "2cd572f1546d4e050ab1082c493cb30297905f91370273805cbda4a589d6648a",
+        "b9e446fac1128013c93986f1c17546eb439a7f67802caec72586373adf0c9312",
+        "d479b420cdf7f10ddc0715a6a6b6bc90fc05d3f148bb7ce3aa8046312c7979fb",
+        "9686023a162183734fa8e13f89899dc786a07e1ac1f6f88f0b56c15dd216233e",
+        "52f431791c724eb80d7bc55e064f1a515bf2de56e671413d9cba46107edcf225"
+      ],
+      "topTriangles": [
+        "84f8fbd0599a073d28a7c29378d3ec460b362093b8bf09521012b9094e8c19aa",
+        "1796b30a53e5cb4d25ee984be12a32f5d78d34db7092aa217e7a29f659d30f2e"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -9.859999656677246,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "lower--1-1",
+      "newMaterial": "repaired-weathered-roof-sheet-lower--1-1",
+      "newMaterialId": 27,
+      "albedoSHA256": "910f82df54604d82748ade29e5a8ff8fd4438c5facc77fa1c18af225d8369e05",
+      "normalSHA256": "a0a2ccc0803d922f63bd4dedd3d93f47a81ad32f01a03f41e142d9ce3fc2fbdb",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "b4a156e764952ee84248b48e2263cf50477feca937f20907c95c900cb410d432",
+          "newPositionKey": "23f1f9fa32e0f872fb6e28ab2cb4f5516b36fa5b7fe4fec39ba80e3251a367da",
+          "oldFullKey": "82811c0ac8f2ae388aeedb722e04bb92305737c7c85f2b871162cfae4c3628b4",
+          "newFullKey": "72bf2d58fe8cfd73275ea6686f5db75ed7b865d13a1444a93f8273429bb1badb",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "84f8fbd0599a073d28a7c29378d3ec460b362093b8bf09521012b9094e8c19aa",
+          "newPositionKey": "db505b1d7835ea0e14f694c6c4452587f490f71abaa51923804dd3684df8a54c",
+          "oldFullKey": "c9cdb18768be986fcbd0be60aae08cc65598d80f027244cc0944618089a78ae6",
+          "newFullKey": "54adc1806e84ee3e356715febce618241416aa3d5b30568168b6d1d963379bd1",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "5ad36831e1c4c59b13826a95ee509064b4f270cb707c066b6208e964958058b3",
+          "newPositionKey": "62fab4e7de61a52c056b680a504b433319aa49cb73a1af2d52c9ae53e453098d",
+          "oldFullKey": "cce8dd2c136be1b5aa632950013f91c84ba95c9e4d6df7ecf7cf016d5149826c",
+          "newFullKey": "6340112a9b1413bc597889020a1ae37effd9a40384f315fe9a41879432bf6862",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "1796b30a53e5cb4d25ee984be12a32f5d78d34db7092aa217e7a29f659d30f2e",
+          "newPositionKey": "fee9d75b27df6d1da580a06d024ca09ab6ef997484d2d27fb18f7bf59fe9c293",
+          "oldFullKey": "081be2b7cfc01fa87d43a9d7753e18ef4e609f48b939dc6671a37bd90514c39f",
+          "newFullKey": "f805c32eab63468dd90b59fc37995655c989f92b7ae3d86bef8b63215ff9e880",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "f17ec6272e53e087762b7d8653dcc8723ee5dec8b5179383ec10bf6485d82fa5",
+          "newPositionKey": "fcdb14061ef7770cf7ed35d516af34961830ef487fe3cc90fc0fe7e61ffc7f41",
+          "oldFullKey": "d523d3ee17fac433f6925593b547ca2eb97fc59f0f6c87b3e7e37d8a193c9c18",
+          "newFullKey": "bfbfee1cc4da7cf7deea023e5c4de142fa5fccf5cf503e1961b9bae3b598ec49",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "037e29e473d496a2a0ec365b8478b0f3b6bd3b5afd3c9f0c465fab2cb7ac431c",
+          "newPositionKey": "408c9024bd00109ef607296ae932d098a1b0a379656f3d42231b51db3c79e55b",
+          "oldFullKey": "e4ffbfa5547322a4aebb4460ba9e699d78e0bdf9c7b5c4a668f61cab3c0345ca",
+          "newFullKey": "ac035b83c6545802c4d9957f995eddbd4508adddf5bff160913ced2c8993c6c3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d0bd3f5b844c69ca94628a63d697577958482c40c5bb02b6d681858f30e8837a",
+          "newPositionKey": "4db3da746e44ded133b27abe2b7af3b3551b3f0183daed00f12b709b3d035064",
+          "oldFullKey": "4e974e0c966e6c61db84e1699ee4e275a77b0a51683e5d1c46877b8793f3ce78",
+          "newFullKey": "1626215e57055514fc51dc25376f6d224cde9c8e369707e32a477b42083fd386",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2cd572f1546d4e050ab1082c493cb30297905f91370273805cbda4a589d6648a",
+          "newPositionKey": "5288ada04b2d917208b5f499f1b27a2e8c356d72e82371fd1cd8716ba7c05eea",
+          "oldFullKey": "0bd41b72d268aa17866cbc861132f75b99ac4eda2148f867336be24650f2f660",
+          "newFullKey": "0f8e9e945d1bcac0f79280704982a125e2f7c8dd34ff8de30ba96a3406c71f8c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b9e446fac1128013c93986f1c17546eb439a7f67802caec72586373adf0c9312",
+          "newPositionKey": "6e291e899010871e2837b1f5e4bd2e5821e4e9ed6e71d411a977cc59931093f0",
+          "oldFullKey": "796824e8f803c5e300faef79cb529a5bf703533f38557067bf20a4e16bb31c7f",
+          "newFullKey": "0c2e13ba5f6b57f5b27df20d28505e24d50f67d78625ab99637926f88990b0ac",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d479b420cdf7f10ddc0715a6a6b6bc90fc05d3f148bb7ce3aa8046312c7979fb",
+          "newPositionKey": "f42d4dafb6095378111e5fd16370df432052a9beaea3a3eacbbf5a359b6d230d",
+          "oldFullKey": "ca46e3ffd9b2fae39e43699e3603191c5545dccffc8250e78294933b1c9dd107",
+          "newFullKey": "36b1d7076df7f0498e435f1d09290bc34ab87190b18a1221c7146df2811508b5",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9686023a162183734fa8e13f89899dc786a07e1ac1f6f88f0b56c15dd216233e",
+          "newPositionKey": "9686023a162183734fa8e13f89899dc786a07e1ac1f6f88f0b56c15dd216233e",
+          "oldFullKey": "535e6c4dfe42aab5c10b4995f43543970ecfca632d611ecc7fc23f023e22b567",
+          "newFullKey": "535e6c4dfe42aab5c10b4995f43543970ecfca632d611ecc7fc23f023e22b567",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "52f431791c724eb80d7bc55e064f1a515bf2de56e671413d9cba46107edcf225",
+          "newPositionKey": "52f431791c724eb80d7bc55e064f1a515bf2de56e671413d9cba46107edcf225",
+          "oldFullKey": "7e447a247108931af7566c366b7543ed8194eb1d8c6b6e0ca8a835038e4d7fd2",
+          "newFullKey": "7e447a247108931af7566c366b7543ed8194eb1d8c6b6e0ca8a835038e4d7fd2",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 57,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -5.940000057220459,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          -1.899999976158142,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "a84683f4f52523e7aa6de6f390c06a3c1ea51c38a90f0c9c56fd29e7ff7b2707",
+        "dbf5b9206d1aa84ae231427b0a359c463c21af8b49821fd59a4a01596063278d",
+        "b7ceda93dc8cfd4e262bea0de4912682333c9e2d80049693e25d3272523a7941",
+        "6e3d6f9e0214b86d42da2ac69f87e962173183f1dba6a7d0c3b7f4abeb3ffba4",
+        "41a4fca35bf50a695a9b8460801376dedd554c3095db97b9ce39ec8d794d86b8",
+        "bdc2ec2634cd1b9fbe955ffa892884e0724967210cca42c2a8adfd986f74d75d",
+        "a96760c9b36b2a43c505e160e193c2e8a7b78073c6d00955652870c882019546",
+        "2d131c3fde318d5a38445fe7dc0cbc09b7412c5d0f4b860025383a07edb536b5",
+        "c7a11bf3ffd46a5704bec7e8a3be54181c5623e78a723d2ccc97243da6d6e91e",
+        "17ff1031cc84d06f4055dcc67cf9621a2eff59b10e17e17308a99499504b51cd",
+        "2cb3cfd66aee3ffd24f868b8c80a97f7762a083649bfafbe47b6eb38e19db12a",
+        "48c06cb199ff462022e70d548cc86bfe7c8654de78e15270a08272f9209811fb"
+      ],
+      "topTriangles": [
+        "dbf5b9206d1aa84ae231427b0a359c463c21af8b49821fd59a4a01596063278d",
+        "6e3d6f9e0214b86d42da2ac69f87e962173183f1dba6a7d0c3b7f4abeb3ffba4"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "lower--1-2",
+      "newMaterial": "repaired-weathered-roof-sheet-lower--1-2",
+      "newMaterialId": 28,
+      "albedoSHA256": "6e6ffafcb4471fa82b0602ece0ba245614a8fb2027c0afaf857010ceb9a74e87",
+      "normalSHA256": "744548449122ffd22a8f004dd9ea33459aaf3caf86e84becec44dbb7890a7ef9",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "a84683f4f52523e7aa6de6f390c06a3c1ea51c38a90f0c9c56fd29e7ff7b2707",
+          "newPositionKey": "660355f63fafbf37c0547f4c0d3cf27ab13abc7343b27ab0a01c69ca2201b532",
+          "oldFullKey": "d9c8e04363963b9a9423602eae44222cb031e3b723b712229eeef84554a29cae",
+          "newFullKey": "d927fc3811ced2d8f1d4e514261451e8e3b197be083941f4c00bad7871867bcd",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "dbf5b9206d1aa84ae231427b0a359c463c21af8b49821fd59a4a01596063278d",
+          "newPositionKey": "a20866220600c590cdf8e877f7738fd6d1aa92e8b40a4cc5e358985813aba1e4",
+          "oldFullKey": "ae63c10fb529fe505a6676628a95a354fd85d4ddfc62919715af8a8f3a8abff0",
+          "newFullKey": "f4a94c534473c506eb78fe31d75fa81a3da925a51c6c60dc9e5f155e9f9bbbdb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "b7ceda93dc8cfd4e262bea0de4912682333c9e2d80049693e25d3272523a7941",
+          "newPositionKey": "6221cbde417fbdce876f1114a91c504ebece6061cfe61106a39f63c5dac50abc",
+          "oldFullKey": "6b80f067e6f463a5f5afcd67d92910385726b1b17b314e2fd2ffe2ad8cbde964",
+          "newFullKey": "ec76d1298c5ccde0a29f74267b24e03c6e12609efca5af1f472d5a4b0c9b78cd",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6e3d6f9e0214b86d42da2ac69f87e962173183f1dba6a7d0c3b7f4abeb3ffba4",
+          "newPositionKey": "4c8aef79752b3318749f60bcf42c9c43f07ab8aa491fca4b824b42e657599e89",
+          "oldFullKey": "95339b660ae1e64bfae5c5addff21b2aa214b8ea25efeca9be2d7b8c21751330",
+          "newFullKey": "501334ce046dc2221b41bb7f9f2c36ea8b87c5b07216893782f240f5d53f9c73",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "41a4fca35bf50a695a9b8460801376dedd554c3095db97b9ce39ec8d794d86b8",
+          "newPositionKey": "b271aa8e510f9f21271dd82206012c9d5f0654ac41984333d77f45668a31e36d",
+          "oldFullKey": "7b010be128aadde29ef87a9012f06bfeea2869add8922e6707107b8f96efc7d5",
+          "newFullKey": "22c9646a5c693f56a7a3de785e8da7e75799776d5299083bbf209d1b86f8ad54",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "bdc2ec2634cd1b9fbe955ffa892884e0724967210cca42c2a8adfd986f74d75d",
+          "newPositionKey": "7e29b63f23c70cfc98ae1f7febb7974e4b4f374fc48c3f0ddae776903e4715b3",
+          "oldFullKey": "7ad861cfa6b5e9410b67ee3049dd0b0738d84c7e18c43274291059bb3e2ca48d",
+          "newFullKey": "a494f5a00a49c13af93ba6b8348f2405c7b673322932bfc4d5f93415d1f4d439",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a96760c9b36b2a43c505e160e193c2e8a7b78073c6d00955652870c882019546",
+          "newPositionKey": "7d023a9a5650466182a030a7390159f42e176d9ce7878f8c9d21032dc15569fc",
+          "oldFullKey": "e9781c42486a1e92d35e1f0ad79f4809e7477143885391badf7191889c63b235",
+          "newFullKey": "9c68edd36e1564797950e3a737fc37fc2603ac5ff596923b09daa6ddc0cf1519",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2d131c3fde318d5a38445fe7dc0cbc09b7412c5d0f4b860025383a07edb536b5",
+          "newPositionKey": "82bbd23908c493d0672978358c43d0ee7c6f591d2c025983644c9ce8c0c53bc5",
+          "oldFullKey": "e90fc6dd3fe3336a816cf8ca81503bfa807a36a53805498fa16ca3c6d963378d",
+          "newFullKey": "e955b419f9b2a60e3c3b3769ae9e877384b90944bda907d73972e3e00b4535f6",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c7a11bf3ffd46a5704bec7e8a3be54181c5623e78a723d2ccc97243da6d6e91e",
+          "newPositionKey": "cef39e7e5bd0b4fc4aa7d14c80fd22bddfafd621b4107c7e5bb16012c5f1dbc7",
+          "oldFullKey": "3d450e3f5a4ccb6570ddcfd57ac7a34bcd6698463ec8966b756187d3eda4019c",
+          "newFullKey": "693a0a254191468a2c3a5404b1d599380209b0582d392c39508af267f601b15d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "17ff1031cc84d06f4055dcc67cf9621a2eff59b10e17e17308a99499504b51cd",
+          "newPositionKey": "2466d7de5b6bc49c44cd58fd453a087e1da22245a210ad84aeba5b6296b88289",
+          "oldFullKey": "c0cb751df575a231aa6ebd06fa60a723ad3adaf2f118cd963eb6a028bb107d00",
+          "newFullKey": "ded2fd6afeca2044cfd53109bf4b8a4e84fc41d569d53477db31d86f64c88fd1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2cb3cfd66aee3ffd24f868b8c80a97f7762a083649bfafbe47b6eb38e19db12a",
+          "newPositionKey": "1e226b128de4b8734cca9626ce6dca88d841fdcc69b07062bdf2a8b6cfa6af1d",
+          "oldFullKey": "431bebda237fc2a73b8d881ad14f9818f15ca2decf712b263c13969b1bb3c00f",
+          "newFullKey": "e4e07f55fe3d30e4a8689c417fb5e5013cc9fe9be2c48a4c932ddd95db80ffa5",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "48c06cb199ff462022e70d548cc86bfe7c8654de78e15270a08272f9209811fb",
+          "newPositionKey": "0ae403a5e5bf5678bd9ffe22d825245981e18f1ad591da71f51da5edf29a0c90",
+          "oldFullKey": "6bbf381ab0de6c7c59123b3300c3c336f164e48fc0f9d0e3f3babfe899a7198f",
+          "newFullKey": "9f06672db78b78f4b0082e67d381e418ef0492d5b04ab4260e5c2fe98a98ea98",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 74,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -2.0199999809265137,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          2.0199999809265137,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "8a241a090ca47ff2ac0fc722b2eff80c52cc7b3665b4167263a4058659807c67",
+        "8498ce57662580383c190b4e38767d2a104c80b6908c69db93bb9be15382e8b4",
+        "789619fae0cc6ca573e9d691dd0463f7b1b50d0278e8b85a9a78850781f77db0",
+        "7beecd65c3828960b2d11bad2acc0a656421ea5dcc15f9ce5c7672d9bd6eaa64",
+        "c9e52e4826574ad45158f8ba00066d8d1f319ae25669411b895c9681c7b8db70",
+        "206f63619ad9344e90d09531ec2ef2b661634dfe2f438469e809843d290f4739",
+        "48f810501fbe304fb2646198d46633894e7554ad5ae38b97990cac6d757f4dd0",
+        "9cbe983ed356c4cb42daf6c53a0af5bd277e4a918f469af52a0f188ddce2b0b0",
+        "fd164cdd1ec592ec6fba549a52439be815236eb06d463371b03e80ec8b9ed11a",
+        "c6f0eca5cf534c47beafd7866946639c7d398aa3489d76c01f6af22eb8c15939",
+        "0c95ddf79a967ea36a49aea86a40b5287dd2a1f17d1507af83f541673fc3acb4",
+        "d8cbf2105567a170dd02b16780497a8eac81d963e1a80d64bf661e2abec925e8"
+      ],
+      "topTriangles": [
+        "8498ce57662580383c190b4e38767d2a104c80b6908c69db93bb9be15382e8b4",
+        "7beecd65c3828960b2d11bad2acc0a656421ea5dcc15f9ce5c7672d9bd6eaa64"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "lower--1-3",
+      "newMaterial": "repaired-weathered-roof-sheet-lower--1-3",
+      "newMaterialId": 29,
+      "albedoSHA256": "81b0447be6c1f498a95087bfb32ce4617c329d6c7d9d08f26fc4cf3ae354e572",
+      "normalSHA256": "db236d6989e3c8250b5d2ef8b05d0270fc870d7586cf75932c34c09dd3a04317",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "8a241a090ca47ff2ac0fc722b2eff80c52cc7b3665b4167263a4058659807c67",
+          "newPositionKey": "274535d16d139d6b9bd710929c0e4f4efa7587aeb3385839884438150bd5a234",
+          "oldFullKey": "33f592c501ab73b3b11e0587f101d2149bfd62e23b219e2da730c7ec7726ee0d",
+          "newFullKey": "291dbf39969f099c7348458ccfb2a9fb1ac17a67b4a0752eed5a99fabb0808f2",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "8498ce57662580383c190b4e38767d2a104c80b6908c69db93bb9be15382e8b4",
+          "newPositionKey": "80c8ec01c1c227998ff44c34435275bcad2fbf50f4a149b0e85a9a85ca23059a",
+          "oldFullKey": "8ebc1bc16ded801c9c6d88214b06f867ef5a1b825d1bc4dccef425c1402d55a5",
+          "newFullKey": "498c387b82ee420e89b7a0a1e79cfbbd6e24b5debbdabc111e2739b5eba3a798",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "789619fae0cc6ca573e9d691dd0463f7b1b50d0278e8b85a9a78850781f77db0",
+          "newPositionKey": "410eb90b9af5b25bda225e97a2960efe16b0974ff7ae43adf0282ac2c830f9c5",
+          "oldFullKey": "d79f8c56ada794e615afe8d6bdc522ca37e06e32d7005660173da537adb35d72",
+          "newFullKey": "d7da8c601af42409a4053394185fa91fcd79b9a3c8e8806045232f88aaa7da43",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "7beecd65c3828960b2d11bad2acc0a656421ea5dcc15f9ce5c7672d9bd6eaa64",
+          "newPositionKey": "b9914345b71a97030be87fc24e2805b64cfac1a6c493ac7b99f2c7b4043cf9bd",
+          "oldFullKey": "acbdcc8c4e98749814627d784d979c32e6922e8ff0b8216713d97de18906536c",
+          "newFullKey": "121dc1bda3b87f496a96f1b4b367af4cd61221838a4ad43e5615cdd83bc4e092",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "c9e52e4826574ad45158f8ba00066d8d1f319ae25669411b895c9681c7b8db70",
+          "newPositionKey": "ba84ddc4d8f1a8c02bbccf915530246d94063710a32681d0a1c4db2930442515",
+          "oldFullKey": "a977b5ccb539972d12580f37ec22c75935a46d3923953df7fc31ef64d5732901",
+          "newFullKey": "9c3bc83dd05ba6b765fa1e5ea916b90b438345a17fad10b9d6e08b585aede962",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "206f63619ad9344e90d09531ec2ef2b661634dfe2f438469e809843d290f4739",
+          "newPositionKey": "00c5877e9689150f2935f7bbf9a45b82d8bb7191067f53ae4756bdd3bd01cde5",
+          "oldFullKey": "0fd65ab1b1bedcd026153d1361ec1c0fbf5c4be303e2e64df9277f8209f17085",
+          "newFullKey": "cb274115d3cb3d324233b24697a33927fb653a5fe3a7b3eb72c4084cebc7de6b",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "48f810501fbe304fb2646198d46633894e7554ad5ae38b97990cac6d757f4dd0",
+          "newPositionKey": "259679eb951e3d559c6a7c0dd65159c8aace0f863edc147f3542cce9b9facd70",
+          "oldFullKey": "32742c5d0ee4e424ba1db10afc3c854c8420b80b0e4d5641d156e58e93d95540",
+          "newFullKey": "9217d113fb0568590870fd6fbbe37cfba672bd6d76b43abc7a35408be405ecdf",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9cbe983ed356c4cb42daf6c53a0af5bd277e4a918f469af52a0f188ddce2b0b0",
+          "newPositionKey": "7644741a66d97d6803ed26515243c3fe10c6b5ffa1c421edea95add4e0ef77b4",
+          "oldFullKey": "21bf019fdf91d3bae8de8e08b9be906f5206aca70a920ab431b033dbd3e124f9",
+          "newFullKey": "43df51f1502c065cfd54cd723826dfabb4f92f1cff95b093689d8061d099aa9e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "fd164cdd1ec592ec6fba549a52439be815236eb06d463371b03e80ec8b9ed11a",
+          "newPositionKey": "d859f57ca32d29dd198a2309552134947cb852b29611a77ce29388c1ab829926",
+          "oldFullKey": "587ab8202c01dd2e50942447b67dc7ff7ecd619193517962e3271c87caaec6b8",
+          "newFullKey": "976927e4bf75c1a63a24f7f2f3b9753b8cf5a0f786b875956dcbf57355e92db3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c6f0eca5cf534c47beafd7866946639c7d398aa3489d76c01f6af22eb8c15939",
+          "newPositionKey": "b3b9a08c723a77762457fc68c010a312836327da0f67800852e943428f1be457",
+          "oldFullKey": "8235b25f326f3b25fa7382f25267d37c22e19c52214c5140db31011fca74749a",
+          "newFullKey": "e3defda70107513e3ea9c6f6c8cc7da677ecdef2ffd0ccaa3af5eba49c7ce803",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "0c95ddf79a967ea36a49aea86a40b5287dd2a1f17d1507af83f541673fc3acb4",
+          "newPositionKey": "4fee7c55817c6dc0f4189a8ae1b373aa12732297306a96a1873ece0c4507477d",
+          "oldFullKey": "a6321fb0e3d952d9d5a368cad2b2bacd12f1fc5c4b4acadc030126c61c0a613b",
+          "newFullKey": "00bc9aa1795897f9b52ce3a3ebba1c7acce91f8fac81be14a4a31544b1e751d3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d8cbf2105567a170dd02b16780497a8eac81d963e1a80d64bf661e2abec925e8",
+          "newPositionKey": "d1a9cc434da9f3684d9bef333c19118bab714c057de49f42bf5d21630bf534a9",
+          "oldFullKey": "1184249fb5197c780fb4beb85d3a81477bd5755cccb99fabe80a60507faf0735",
+          "newFullKey": "ad4b9f798e5b8851fa93389effe2073ab1351b0016a6dc21ccbdc6af60c97ae2",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 91,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          1.899999976158142,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          5.940000057220459,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "94d853da6d1fbe741debd89520ba8eb83c3056a93b276f15ebb5937724d57007",
+        "0d5eba134ab9ed3eebfd337ff93fa16084d5af758c09e5146580daf79649b4b7",
+        "7459ecceacd86177c05a449a2091e342c3b622c93e4069419778635bba80beee",
+        "50835dbc5792bba83541ddc023f51425073a16d0d6e9eff6c1177439fe67dfcb",
+        "80bb5276b3e117a83bc18bcefaf6a2ed61bf2904c44fe25e617302a4081c2bbb",
+        "cb649e7b77cd41bbca6ad5288cd97f022ded369d7d6b8340f790e5716d765c51",
+        "57ec584551810cda6f2c0bdeebe685e5250d893000023f2337e374fb3be36c0c",
+        "1ffd6b91c34ad15f31534159ef03a21831d6bccddec8325da1d8466fbba11b8f",
+        "e6c0c98dc8ad9f2efc07fb886ae4a8f44df0715872501c3d739d830f8d8f6e21",
+        "3f7afedf3f1dc3b3462154e77d1c78423c563d8f258267af49b5eae003830b52",
+        "ad560834a44a964a2432dc8593cd00c5f5217ad60e25d310a1aa264c50039f6b",
+        "9141b5745a1b7b173631f9f31e75520b4fb490d7a5c82843b9e7d5909673a90b"
+      ],
+      "topTriangles": [
+        "0d5eba134ab9ed3eebfd337ff93fa16084d5af758c09e5146580daf79649b4b7",
+        "50835dbc5792bba83541ddc023f51425073a16d0d6e9eff6c1177439fe67dfcb"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "lower--1-4",
+      "newMaterial": "repaired-weathered-roof-sheet-lower--1-4",
+      "newMaterialId": 30,
+      "albedoSHA256": "a9bcdb4dbb23fc4738cf1564c8cc6d866bd51bb9408a074d0f7e3a0fa654bd81",
+      "normalSHA256": "e3f6de37aa4452faca9a9439a3234572fa4b23c8b6f4d6e0fb17f90c46fc9edf",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "94d853da6d1fbe741debd89520ba8eb83c3056a93b276f15ebb5937724d57007",
+          "newPositionKey": "eee03adfe1d0b0b2daefa87bad7fdcba34be5fdcd0207d1bd07b69a0bf28c2a5",
+          "oldFullKey": "c871bf6036b464679f1af36168393d44e6eba33790e4e068383baf3be6d774ce",
+          "newFullKey": "db43934e6a04a5c21f287b5a755433fdfc06a1ab42afbb6d3557fcea3385dc95",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "0d5eba134ab9ed3eebfd337ff93fa16084d5af758c09e5146580daf79649b4b7",
+          "newPositionKey": "22eaeeed5059f6135e1fb0413d088767d066ef2f66e3b3de5554a2b74b5e4838",
+          "oldFullKey": "fb46c5ca1a3febefa9ac53fd09b02f3d0f9d7ce0afe4f41f03cd9e41f270bb92",
+          "newFullKey": "b14cb88302e2cc6f5bcb46f4bba66c4a1d31f2ef4c05aa15fe3377e9aecf02b7",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "7459ecceacd86177c05a449a2091e342c3b622c93e4069419778635bba80beee",
+          "newPositionKey": "a2bf3867c01d9474ce704a7a6f7a265da5e99294e2ab27c0628ccddb5f27d494",
+          "oldFullKey": "c498f6711b5d9e10d62a34989c088379c4f46bfdd4bcb0273e7f204b4a268f04",
+          "newFullKey": "84985667514985be6079b7a4da1142a6161f4744a27680784b8d6afa3020d3d0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "50835dbc5792bba83541ddc023f51425073a16d0d6e9eff6c1177439fe67dfcb",
+          "newPositionKey": "cfbdf63f5f2e9011d9bcb0510509b6e59e2edd635bef4fd7e675969ef8825c7d",
+          "oldFullKey": "7e2bd8ad441c2d510ed599c5a3d11cc2aeb665ca0fb2f062eb01ab5ae042e131",
+          "newFullKey": "6f4e5f57ca6769e6fe2a7add7a15be6ba2f5d907122ccd80ad38f6e22d8f6cdb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "80bb5276b3e117a83bc18bcefaf6a2ed61bf2904c44fe25e617302a4081c2bbb",
+          "newPositionKey": "cb92d1c87b2413413a6f9053010f734708dc7fce138cfe43bf6851995403b5f4",
+          "oldFullKey": "0f3ce086d280a34b19ff8920d4e37f0b76e4ceacca48dbadafc27a72d7b88771",
+          "newFullKey": "28daee763885ce2d78566e895e13ba9174e331db05300504b40e6b2f5c698a97",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "cb649e7b77cd41bbca6ad5288cd97f022ded369d7d6b8340f790e5716d765c51",
+          "newPositionKey": "1bf61b0799b90bf984ddd56bc5b054633dfe79c415210091fd106e2460a2a5f6",
+          "oldFullKey": "3c23b2fcab63d5085caf62bcff6a12b44994cb72505dddf26e4c8ec272c449b2",
+          "newFullKey": "9c85a22912c7ba272feae00ca3fcbc9897fe8e01f4168a20d4cfe6aebbbe8960",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "57ec584551810cda6f2c0bdeebe685e5250d893000023f2337e374fb3be36c0c",
+          "newPositionKey": "663c2925d4c6a975ed91be587632685d361b636a176f3612b47b7b46f1d4de01",
+          "oldFullKey": "6befbc4057ac5f08d43d02299ea4ae7a598fddd27da76aae8c55c36edafbf8ca",
+          "newFullKey": "501da2034c34876edf1bd1f6bfe3dd8a60aa5a89dcde70a27a1cdc114be3fd1b",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "1ffd6b91c34ad15f31534159ef03a21831d6bccddec8325da1d8466fbba11b8f",
+          "newPositionKey": "d1554f4bd8c29f411ccf778aa12707e2a8a2b3926b3bbb0a6c2bd1344b16604a",
+          "oldFullKey": "db0d135a7d98409bf3dbc1c77052edc6be297371b544fe3b2dd43cf65a164b81",
+          "newFullKey": "a3cbe87610a68107ce0b77859a585036bf8239683aedde19da909e1fc5cdf920",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e6c0c98dc8ad9f2efc07fb886ae4a8f44df0715872501c3d739d830f8d8f6e21",
+          "newPositionKey": "c22f362ad5def55376d0f0183982ddfef3a46e419f8c817cf64a90274aad43f4",
+          "oldFullKey": "f838aaf8889f52951b2926ff173b707cede6387201efe19018a8a3a542e78fa0",
+          "newFullKey": "1cf763c9fd10862546282f2c283af921db36098c075c8406d1f8b0045e99aff9",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "3f7afedf3f1dc3b3462154e77d1c78423c563d8f258267af49b5eae003830b52",
+          "newPositionKey": "7fb6291f1ab11e9cd104d397c021420d9719f3a1197d96d159d4dfe5406f704d",
+          "oldFullKey": "d5d38e235864ab6f390d7b6fbabd6db4e40f81a177a58c99e0007de426b611a8",
+          "newFullKey": "ac2277d90530de26ea0afe4fa7fdf20a8f0a85dd6c8825f7d1d734fdb635d9cd",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "ad560834a44a964a2432dc8593cd00c5f5217ad60e25d310a1aa264c50039f6b",
+          "newPositionKey": "e6a7d0cc93cd3fff11884a0a9f81d47619d7f04e9c3b6c17e65027466e75cf41",
+          "oldFullKey": "0881bf7490276c0bc949a69d81a701604e35b6086c1eeee679b2516b07f731e0",
+          "newFullKey": "998d39fb7a830473b4deee1c7093a83082eb14987e5cf6ff12dcb0a9e48dcc33",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9141b5745a1b7b173631f9f31e75520b4fb490d7a5c82843b9e7d5909673a90b",
+          "newPositionKey": "8bb738196918baff77ceb5238f3a39bd5e0b34769457fdb589fc20c8038375a7",
+          "oldFullKey": "24adf858128d0ee2d5411fe0e52217dbf21824fb9eb7193c48bce01d09f15959",
+          "newFullKey": "6764d61f219151ebcafceb016738f0210a362d254535f8ce32a862df19d0b8f9",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 108,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          5.820000171661377,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          9.859999656677246,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "747355d627774017fd21db8d44d171c57683d61a5c17421b9dcfad1f77a85d98",
+        "30de9d20a8e4ec082e9d123a77056b56430d43ea6dfb0d33315ed58c688709ca",
+        "bc0b74e8916baba51f059ac2b29f85335b2e8c7a7cd92d2001851d2f5b361906",
+        "bcbb5488c99788b3057a7fd54137313e2546a94d4eaa3a986ebf8a22b86a7211",
+        "b4467ce7ba640f70c9d906e5ce6c5d8ac3b6be5cbd70873f6da142edda0e15e6",
+        "6622410e6bc0e2bd96246e87f2b6230301ebac82d0eacb276dee523f6535d7b2",
+        "6bef398fd2c724ea976fdd5f5dae4dd6eee678b2a2d20b4ca8506d602a94a7e9",
+        "b1f6324ac57639e7ab13af14925d948583e811184d0ffc374e5d3a5138e2b490",
+        "a1268bd58c021bfde34abc1c426fdf4b95effc7c9c61f14c50119d730aec3fea",
+        "b7a0c7412a52796a933e51d5d905f01f1384faceae384152958c1af37ec445b4",
+        "9c3c5f141216409834c80f8a7616595f50d7a68405e342cf8075fc18466f9856",
+        "35ec2d61662b7ea310bf6d43b6f710fadd49e797eea695f43985443b34c1a746"
+      ],
+      "topTriangles": [
+        "30de9d20a8e4ec082e9d123a77056b56430d43ea6dfb0d33315ed58c688709ca",
+        "bcbb5488c99788b3057a7fd54137313e2546a94d4eaa3a986ebf8a22b86a7211"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.859999656677246,
+      "bay": 5,
+      "localPanelName": "lower--1-5",
+      "newMaterial": "repaired-weathered-roof-sheet-lower--1-5",
+      "newMaterialId": 31,
+      "albedoSHA256": "a1aa3311c86bca7ae40ff599c5053fabdb059b4ff8187a4f8a2372e53d1ec6e3",
+      "normalSHA256": "c4d203d095eb709c05023f4ab9f256cc944bfdfa6a4abe4fc22598e321dc0f20",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "747355d627774017fd21db8d44d171c57683d61a5c17421b9dcfad1f77a85d98",
+          "newPositionKey": "8abe4fe13da1358e17da6241da43a133ac2fa1e59460516ebed69f8865f6f0c5",
+          "oldFullKey": "141047c3983ac2aa90c68767e1b650e78c3e8e112aa4aeee91d73f0e2a97d0f2",
+          "newFullKey": "4fcda4130286bc030bc00d9bbaac7a140425675a219d1b3dfe73800287861408",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "30de9d20a8e4ec082e9d123a77056b56430d43ea6dfb0d33315ed58c688709ca",
+          "newPositionKey": "28561838fe0678f95783ba3a7294109fd2e17ee0377e4f603e28d577199000cb",
+          "oldFullKey": "66182aeae8d24efa33d993c3cb95aeb57fcb7a8477ea8e3c61eb0f10921d0490",
+          "newFullKey": "526da3774162cbe8cbbce6ed19cc3020571768bcd3549a9e60334d26de0f9aaa",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "bc0b74e8916baba51f059ac2b29f85335b2e8c7a7cd92d2001851d2f5b361906",
+          "newPositionKey": "92bd6dbb6e4eb2cc808241d11de416019cfe48b63bd9193c3e0d8431436591b7",
+          "oldFullKey": "f57ab195588d6f61d8eaadf92f161c7e25b7fda8f05ffc7538dabbfc6fda16e1",
+          "newFullKey": "775a9b988dd3caef4c1ef908114ba6eb049982c27f6b1bbbefb98c5653817fce",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "bcbb5488c99788b3057a7fd54137313e2546a94d4eaa3a986ebf8a22b86a7211",
+          "newPositionKey": "2221344288b220f9a675608c0ad9f53b2bb230003785f3d9401b0a3aa503f3ca",
+          "oldFullKey": "b57a011ed4e0d1079803c45d79e249b30bc2c9a8a5b3617810ec714be22ae75d",
+          "newFullKey": "58793e1d336fabff39727a81703880ab0e60c47312a099032c960127a53ccda1",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "b4467ce7ba640f70c9d906e5ce6c5d8ac3b6be5cbd70873f6da142edda0e15e6",
+          "newPositionKey": "92eac77ea352c3b2e088feb96874148a2e78dbdf24c8d6e32e5abb73d723422f",
+          "oldFullKey": "112588f69c66e28a471cb1559967b392a9a19b8feaa91e9a476755adaa88c587",
+          "newFullKey": "ef32bbd070fad5a5e68bacfb19102b1b1417d2914f6a92c1bdfb364bbacd321d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6622410e6bc0e2bd96246e87f2b6230301ebac82d0eacb276dee523f6535d7b2",
+          "newPositionKey": "2dd4437213f980d8d8507c0aeb532f23115a7f833f92996dd77979f66c21abc8",
+          "oldFullKey": "ef1f77802ffa490ff8444eefad9b6d577165e4a2bf1da085512921f03f178d08",
+          "newFullKey": "b69fc91a2a83b0af1003873afbcfd6c8d4a13ac8c86b12c4299017b7cadf50f9",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6bef398fd2c724ea976fdd5f5dae4dd6eee678b2a2d20b4ca8506d602a94a7e9",
+          "newPositionKey": "6bef398fd2c724ea976fdd5f5dae4dd6eee678b2a2d20b4ca8506d602a94a7e9",
+          "oldFullKey": "6da7d00fd4bf531923d7e8ed1e4643e163c74007f5ac810357a75913388fb84e",
+          "newFullKey": "6da7d00fd4bf531923d7e8ed1e4643e163c74007f5ac810357a75913388fb84e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b1f6324ac57639e7ab13af14925d948583e811184d0ffc374e5d3a5138e2b490",
+          "newPositionKey": "b1f6324ac57639e7ab13af14925d948583e811184d0ffc374e5d3a5138e2b490",
+          "oldFullKey": "dcf5f8404875cb10b8be1448a17784ba627023f030a7c350adb9c5bb3998c518",
+          "newFullKey": "dcf5f8404875cb10b8be1448a17784ba627023f030a7c350adb9c5bb3998c518",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a1268bd58c021bfde34abc1c426fdf4b95effc7c9c61f14c50119d730aec3fea",
+          "newPositionKey": "156ad3df4b8610c39622a6ee33e72c39ad9e8ab80381a54b9dba5dbee036c485",
+          "oldFullKey": "65783446a580b78cc462cdbd4dc11dc50bba21693a0d07e03f56346b3ec292e6",
+          "newFullKey": "992001eda11cca786c31513d1322b14a20632f4e9ef950481544e26336feb81d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b7a0c7412a52796a933e51d5d905f01f1384faceae384152958c1af37ec445b4",
+          "newPositionKey": "01b6250746bc3730c70e702105d9d1eb7c4e186d7dc832ced28c885d0a6b5a80",
+          "oldFullKey": "44850f3cb3503a41cadc7b3b50611a58cc068d936d75195b79c057cb91c2e42e",
+          "newFullKey": "5a1a3b38c4985954f073e321607e4b6bbd2de4def732775f005b223ff4935e56",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9c3c5f141216409834c80f8a7616595f50d7a68405e342cf8075fc18466f9856",
+          "newPositionKey": "5ff82010e9cc5e6a1d3a4a1c07c6be7bc53f3f2c70ae77d56073897416fb747b",
+          "oldFullKey": "5cf8ed76d5f1ca1e6a444a5685c812ca3bea7346d0b341dbe8b6320d6c1afc59",
+          "newFullKey": "f95fdd39f35e186efff9e8b506d09df78e8faaa7de96ccbbaafb6738deb0028d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "35ec2d61662b7ea310bf6d43b6f710fadd49e797eea695f43985443b34c1a746",
+          "newPositionKey": "2b888f4afadea12b2d18486b44093418287aca9eaafa57012d5b848252dd4a2a",
+          "oldFullKey": "76cdc03b2fde648beb50bf838f79d2771c8bc0c0fe92283b18b55442179b82d8",
+          "newFullKey": "ac3c1452aaa30d13975cc2344748c19da868c8daf6c77454c8d5ea0014aabd36",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 166,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -9.859999656677246,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          -5.820000171661377,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "68aed90693debd526e30b52205f3892de3408f8efa5e7e29cf0b38e566ec9c2c",
+        "c7d0bf8b96136158f5937c24e88c6fb2617d18d8b4d7230c02853277776f37dd",
+        "6fae4c44cc03633f3c0b73f3205d23555c46f066f3c23a19087747b87ea05e00",
+        "e05cdfdd9c0bde900b58b5dfa968e65ac31f2672d420458613fac84d27ce9d53",
+        "6c5bc61f44531b8c66f78d21378d84588e4500a316ab16d61a4739b553a1090c",
+        "4b52e8cf5fe19b3523a436e451b47524daadbe1553942b10c8632ed93334d98b",
+        "2d654e58fb3231a3f6c3a06a114904b48513338d1dd6fe6a946e99d37b820faa",
+        "6d378a5a43af9d811108eebf1be5b2fe8d27537a20a5e1b261059da841c11e05",
+        "063aa7185c99905ceed808765dc906ceb82d71b2a520e8ca41216077d5076d5b",
+        "a4dd0cb3abfffcc107623ea72857eacd42ff617304b5a8305c9424bb9bd6baec",
+        "45ca00f8bd2d310671f6c7b1fe40f48cc8e480a13612937c0dac4f3b4f2da10f",
+        "fe3cbac2423f2c9efc15829483c9c28b69f9c9616e9e0b1ed83887d315adf7e1"
+      ],
+      "topTriangles": [
+        "c7d0bf8b96136158f5937c24e88c6fb2617d18d8b4d7230c02853277776f37dd",
+        "e05cdfdd9c0bde900b58b5dfa968e65ac31f2672d420458613fac84d27ce9d53"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -9.859999656677246,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "lower-+1-1",
+      "newMaterial": "repaired-weathered-roof-sheet-lower-+1-1",
+      "newMaterialId": 22,
+      "albedoSHA256": "e91843375ca46139da992fdb0c1123ec266d2a96aa5208b281130a7164f43923",
+      "normalSHA256": "f02a6ce2355d4ce6fd90ba5a8def12605d19bf5e02c164669e9afb0c599e63fe",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "68aed90693debd526e30b52205f3892de3408f8efa5e7e29cf0b38e566ec9c2c",
+          "newPositionKey": "3a968e13aef04a8fb1bbb5d8275e52c64d868e1788e8a464cf55de9b58b50869",
+          "oldFullKey": "0593c149bc3c3cefd61d20eaae1c7d865b85bbccb31635390bfaebfbbe9271f8",
+          "newFullKey": "6ae2c9ff401d0c5dff5d08d643ed2e5b7066882f9d9be94873d178221c2c98b3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c7d0bf8b96136158f5937c24e88c6fb2617d18d8b4d7230c02853277776f37dd",
+          "newPositionKey": "d3602b10a8181916ab5784a84fc14342f1cf492fd7dfdddf2bebf2561563132a",
+          "oldFullKey": "d29dd88c103c6671149e0cbc1fdc55f38609ae9f4f3b30ae7c408cf55fe5c7f1",
+          "newFullKey": "5c12ab3561608044f792599839a4d59d4897529216edf0d3491201ce7a301882",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "6fae4c44cc03633f3c0b73f3205d23555c46f066f3c23a19087747b87ea05e00",
+          "newPositionKey": "a8baf4984ff423a18c34e5362b189e86c6f2d27b9506eddb3d56670994efc960",
+          "oldFullKey": "3178c60d5ac2f5f12d7af9901dbf3f8c597cc576613d8742d1e08ab188d21379",
+          "newFullKey": "4866238e7e9a501627317ca999cad9f430020af48a6b217e1aa5bb509fc497c6",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e05cdfdd9c0bde900b58b5dfa968e65ac31f2672d420458613fac84d27ce9d53",
+          "newPositionKey": "21ba15f784df560f57796c9413b38504f4c7c47b938bfd462118dcff16d0d7e4",
+          "oldFullKey": "223179d2c2ff3ac871d553d9923fee77002684ef805bd48f1f815ffbb6a28a1b",
+          "newFullKey": "0cad53bd92654f304639d1e8035e8d0115a53e4e52d226b98bbfbbf7f2dd6f76",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "6c5bc61f44531b8c66f78d21378d84588e4500a316ab16d61a4739b553a1090c",
+          "newPositionKey": "7093b6036e5aeed39dbaae3c7925b8e3b02bc4e251bab0629dd2909340894640",
+          "oldFullKey": "3c17f49e81747d88c4f40fa765e73114cad9566cecb95053b70913baf47d7fb0",
+          "newFullKey": "39b4e6cb8894ab71b047cb456b1ff4e0109231047055f77d533f1d872a7cbe42",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4b52e8cf5fe19b3523a436e451b47524daadbe1553942b10c8632ed93334d98b",
+          "newPositionKey": "7719a59a94676d64f601924b7e82f284450da961395ada5d0fa24e29565a9d4e",
+          "oldFullKey": "d7a6643b3f943e2c40669dedb8fc433a6872d278ed345dee13d24fd1d107a8b8",
+          "newFullKey": "bb6a156bfe7ed4a31c0736ee7f04b81cee5312fd98ed1d7e2a08e8b2c1f10010",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2d654e58fb3231a3f6c3a06a114904b48513338d1dd6fe6a946e99d37b820faa",
+          "newPositionKey": "84d7857e65a0b03060b9aa5d6e7f2c3ca4806908e490999409bce7dd588588b7",
+          "oldFullKey": "cffa39f72c1525fc4396ee7e0e2a45bf8ba9a66affe5ca49c13f906b4c6937c5",
+          "newFullKey": "b3cc90162086b8f4968156b77412f4a369cefc57344da1b3635f4eadd8c44d60",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6d378a5a43af9d811108eebf1be5b2fe8d27537a20a5e1b261059da841c11e05",
+          "newPositionKey": "f49a615aea39b00cfc9b10d9c48341267e305419a5f2fd51ac5672a98db626cb",
+          "oldFullKey": "f82aefff241ecbcc71d23bcde8da83860fe931c17c8a3b340c60fe0c71af3292",
+          "newFullKey": "c1d3a4b3529660d8c80ba155ac30cc4b206345f8a687e3a027ee7d8d8bca0024",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "063aa7185c99905ceed808765dc906ceb82d71b2a520e8ca41216077d5076d5b",
+          "newPositionKey": "eedc0fb3630348c07e43047ac8c2130a77a3f9456cdb033e1b313267ec813fa3",
+          "oldFullKey": "8928cda657ba61eecd6fa2ff565646ed14712ee229c0e0f9b033a71dad6d9a11",
+          "newFullKey": "e9a29796d705b6fd75c14226713fc4b4a3a4a1ad5ae6dacb37e9aa8305057702",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a4dd0cb3abfffcc107623ea72857eacd42ff617304b5a8305c9424bb9bd6baec",
+          "newPositionKey": "636653c4410f066b2cccf0603dae1794d635a0520b6c350179c467d02003722f",
+          "oldFullKey": "805971f44430873acbfa2d1ea1df0da3ec2d16481c52b2e36ac0ea64c75b5d34",
+          "newFullKey": "fd7a68a3d51e65cc84fae66c65c0cb6661971df03a3c5e894ed8593754857bf9",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "45ca00f8bd2d310671f6c7b1fe40f48cc8e480a13612937c0dac4f3b4f2da10f",
+          "newPositionKey": "45ca00f8bd2d310671f6c7b1fe40f48cc8e480a13612937c0dac4f3b4f2da10f",
+          "oldFullKey": "e31665a0a19c899fd5e64687072b888e4f816afb7812a5a5a71448a51adc05cb",
+          "newFullKey": "e31665a0a19c899fd5e64687072b888e4f816afb7812a5a5a71448a51adc05cb",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "fe3cbac2423f2c9efc15829483c9c28b69f9c9616e9e0b1ed83887d315adf7e1",
+          "newPositionKey": "fe3cbac2423f2c9efc15829483c9c28b69f9c9616e9e0b1ed83887d315adf7e1",
+          "oldFullKey": "293116b19d07502b6c86ca7dec11771a77edfbb3125be5d880c57a408b2fe751",
+          "newFullKey": "293116b19d07502b6c86ca7dec11771a77edfbb3125be5d880c57a408b2fe751",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 183,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -5.940000057220459,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          -1.899999976158142,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "3d983d9a5d2da1750cb5587c45e6b897c5c76eb5176a3c80746ca887927f30ce",
+        "b61bd064f9655acaac99741ad255fc9ae2a4c4228f4b0575527c65205ed532a4",
+        "a56dfaa54086ea7c4353376aad786cfee71599b4b7fe4c7973fd9ff36241fe5b",
+        "67eb21b6f7e54c38387b65fc110252a4ad18ea29a50cbc01dc671d4bc3af081e",
+        "1f86960879a3132cb9f6037726334f43e9f77246e7611087ef7fdbbdbdc59418",
+        "a268b37efaba569df170b772e41d48583449b1c3f09271a62cffdcadb251b343",
+        "4cc086970d1ee567dda827145634dcec7efa37a4972b3324b4006b9d4d5b8a43",
+        "eb50a4dd78b09c417795b8d179486484edb8504a1faf594d8dce6548635bc7c9",
+        "6d47186d5f172fcd38946de22264a7a70ae0c99409dd59f856fbe2685a1c295e",
+        "6eaa35357d60977043b73abe4053c4ec3b0c9e28e341cf46c6398ade4035303e",
+        "686548df898ff0fa68cc1cc983cf279e5fd30d15af49f0ccdf7d06f1482c7bb2",
+        "dfe928cd9f7233e2744c5f6b46bb5dd059dab5667b8d42304e4167cf225854e5"
+      ],
+      "topTriangles": [
+        "b61bd064f9655acaac99741ad255fc9ae2a4c4228f4b0575527c65205ed532a4",
+        "67eb21b6f7e54c38387b65fc110252a4ad18ea29a50cbc01dc671d4bc3af081e"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "lower-+1-2",
+      "newMaterial": "repaired-weathered-roof-sheet-lower-+1-2",
+      "newMaterialId": 23,
+      "albedoSHA256": "7313fe887694b8405858a118f52cecf13a5ab1ea401d1ea3625b9519071ab24f",
+      "normalSHA256": "c600cbd59c58b977d5f8c181227860b26e8131228378b64fe198f02da610dd2b",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "3d983d9a5d2da1750cb5587c45e6b897c5c76eb5176a3c80746ca887927f30ce",
+          "newPositionKey": "65622eda4ca8cbab154d7b27ec2686cb744255a867788375dfa7ba134243af32",
+          "oldFullKey": "8fe7dd8d8df5923d01de7f97fc51a1a05f3722338cba7ed8d57169c5b0e2f1ed",
+          "newFullKey": "784bd491d770978a6a46246ce63d73c1258a027bda014464cb4ecebc218b12d3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b61bd064f9655acaac99741ad255fc9ae2a4c4228f4b0575527c65205ed532a4",
+          "newPositionKey": "b4b7b234d70c05aaef0ce19086e8f5ce52b219021bbe9498754808e41a660ba9",
+          "oldFullKey": "98fdec681df18ebf3a41dfd8de1e7610fe8b2a4e99881d1beba093d0cf970047",
+          "newFullKey": "0121c3255d4f42a213e61b63b1dfe45c359967252688faada5945de2a335a5fb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "a56dfaa54086ea7c4353376aad786cfee71599b4b7fe4c7973fd9ff36241fe5b",
+          "newPositionKey": "f59589fa8d2024c3b7dc5e1b0f936794c607e4119369b0664d3125eabc753fe6",
+          "oldFullKey": "509ddb9ad5e29eb1d8aa6900c8a48b5de0b6940285b3bfcf39a7a891b47a9ca9",
+          "newFullKey": "1a273cb5622d3b034cd46108d1f01a74bef70cd110bde2a83e418b8d610234c0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "67eb21b6f7e54c38387b65fc110252a4ad18ea29a50cbc01dc671d4bc3af081e",
+          "newPositionKey": "fafd24498260d985d63998b194066da55390d75e11c960936b4a8b3e9aee6f45",
+          "oldFullKey": "686a5ba5ee4af61b4cde91a99f40297aca2403c13fc0cdf1736cdfe9afa9f639",
+          "newFullKey": "5d32174c4d22f6cdecfe9b4ffb717f8ec7474867610ba4414a77323ef2efd7e8",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "1f86960879a3132cb9f6037726334f43e9f77246e7611087ef7fdbbdbdc59418",
+          "newPositionKey": "6f55479f16a7c5c718b90aac01791a053e27e0455dacc85fb352b890ec42b19a",
+          "oldFullKey": "9b184431cf6d0bbc9839434e4d5e91d4ff2756d30dd38be0f36fb479ad4fd7a9",
+          "newFullKey": "eae2559234a3c0bb9684925af70432d3af89fe407dfa3667a3a71a266423dc1e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a268b37efaba569df170b772e41d48583449b1c3f09271a62cffdcadb251b343",
+          "newPositionKey": "d8bfe5cab72c858c241e8dcaa9371888da4390e7391040fa14f446adfab44031",
+          "oldFullKey": "3c8802cd7c12a08e06c1352e3af7df503e059ffecba8a018829c8ca68362a7e6",
+          "newFullKey": "86bedd213ab7b44475cbec6050aaa397144799f5b67441945b090913ce27fda1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4cc086970d1ee567dda827145634dcec7efa37a4972b3324b4006b9d4d5b8a43",
+          "newPositionKey": "004aa223caf95dd0a5811c2406006209e50e5d04c915872c11365d628613b135",
+          "oldFullKey": "a0b6f353e98a2415ee6d18487a400861ed5a89991f3f92fc16c036535b221722",
+          "newFullKey": "e5289044a877cb5510a41b830b494f648be7b84db3cd0ddcdac2f36f98919efc",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "eb50a4dd78b09c417795b8d179486484edb8504a1faf594d8dce6548635bc7c9",
+          "newPositionKey": "cb721a3e93b8398a1fc51fe64c875056b862ef163e66e373afb65ccc3ea3a516",
+          "oldFullKey": "ba8d0deeea702382d2933113dadfd3149bd1b2c4ecf14964368db398b08aed79",
+          "newFullKey": "c56b8b0e1bb35ea69aaac2a18843b527f9f95e9b64bc82a26ffbbce4361a033f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6d47186d5f172fcd38946de22264a7a70ae0c99409dd59f856fbe2685a1c295e",
+          "newPositionKey": "b9d012d8d5758e73e2c4f5c97d11bf675dbf2aa287175df335b689538cf18ba7",
+          "oldFullKey": "76b90f99b5dc7c0aa4315e3d0d1e395840b01c0332e740068f177afb1c889edc",
+          "newFullKey": "96dd82803b6404e39fc9f561ccaaf5b15e6fce45a77d3e90b753c6dbdcf88c22",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6eaa35357d60977043b73abe4053c4ec3b0c9e28e341cf46c6398ade4035303e",
+          "newPositionKey": "d10c06a3d4b7ebd4c31cc480fd6600382b6b060645d4121edd19b512fe0e1aed",
+          "oldFullKey": "d458ee395ee2dd44ef61cc9bc52549fa9537ea92579bec25307c7fd3699829fa",
+          "newFullKey": "28219ff6689ec8f4903d2c8d801f35627789728c526d8c0f08c9ec2b376ba63d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "686548df898ff0fa68cc1cc983cf279e5fd30d15af49f0ccdf7d06f1482c7bb2",
+          "newPositionKey": "7d894dce993d15662d2556db5bb186cbc061448883957d872fb413f8e8d69066",
+          "oldFullKey": "804444f4a478e76fe90beea2e6b01bd89ddd3d16ec6ac056b22626aa382f236b",
+          "newFullKey": "bfeb8e6418c6832a87e79f99bcd484fb245b182369df96893a97abf1183be5d0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "dfe928cd9f7233e2744c5f6b46bb5dd059dab5667b8d42304e4167cf225854e5",
+          "newPositionKey": "0e3e24fe1fcad0032b3e3b9055fd637eb5abb034317ba5797b2882c45584f191",
+          "oldFullKey": "319a533c33c091208307c71272ff13f522cf155490e91c2cc6c761b781d70503",
+          "newFullKey": "de17974b6f03e6b0c5206578d46fb4a711b228aa2b69f044fa86210e83027e1b",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 200,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -2.0199999809265137,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          2.0199999809265137,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "c7d6418dfae1f432ab5fa570c808ed780358ba6f3d5b4962fff10387d15370c5",
+        "a154c51a8859e6c8f591296bdb3888430aff966a03739935a927a0184b70ce95",
+        "357c04e2743ce9f19dec7f0c71d528406a8916bdaa1cd14f95ed0e729a3360a5",
+        "ed00a33e3634edd137883accd665813dd812ebccf2dc8322b1d242ca0abce714",
+        "1d6752909f058c1359962a24a4e2fc71170a09722d337e30382c27da027032a2",
+        "85255df271e0cd6b3dc324038a0db7aed5130e3e4191996f5d24f9e01ec4ef0e",
+        "00b51d4bbc73344dfcceaf9e9e56e29fb0aef6264a6ca9b5d1a30698dd23fd17",
+        "f4c9059f4168db255c081af9868bcd60721a008b392ddab58231971b11b3885f",
+        "ef69e6ad5fc66148cf73838c6e4a1e740531b193874371fd3af34ae032fbde8a",
+        "9dc9bc9ee55446231f224cd227ecc58bfb8edca02ccd2181139a889dda6c5b7d",
+        "f4292b2df2a0a1c981042e7ea8de13a32ec6d550c0a7421b0cb628feee823cf0",
+        "7d8a75559df3487bf7d49eb079186105494132994055e17fd5b99836b40674c5"
+      ],
+      "topTriangles": [
+        "a154c51a8859e6c8f591296bdb3888430aff966a03739935a927a0184b70ce95",
+        "ed00a33e3634edd137883accd665813dd812ebccf2dc8322b1d242ca0abce714"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "lower-+1-3",
+      "newMaterial": "repaired-weathered-roof-sheet-lower-+1-3",
+      "newMaterialId": 24,
+      "albedoSHA256": "7454864f11f4c6bc308e98164ea3c0ef6e5b46f05ad60ae2f8b56ee15d9c2ab4",
+      "normalSHA256": "90d72edbd3f63863694de4662d889db1bf6056a31995b2a74a2d04fbeae5d861",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "c7d6418dfae1f432ab5fa570c808ed780358ba6f3d5b4962fff10387d15370c5",
+          "newPositionKey": "3eb39fe35b661b5f113fad3bee3880bcd3670176f0d4892652b43a270f6da6e8",
+          "oldFullKey": "218d4a51059391dbc3bea327b55525102a7bc51099cb5d2418c47aa79d208f0e",
+          "newFullKey": "2358b325986c039486c14c1e811af3d3c0a7a0d6396a2560eb747dd7de5a9cd1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a154c51a8859e6c8f591296bdb3888430aff966a03739935a927a0184b70ce95",
+          "newPositionKey": "9b6bbde035493646d5bb7adfaf8671a665ebf0fccb1f7e34f3cbdcfac83edb84",
+          "oldFullKey": "c89b9ff92eebf939708e00aafc5a1d958e827d871e3718752145c329f8a1e786",
+          "newFullKey": "ac85639f4cf9dcd5b42395c568607353ae825eb37ef0fad4f830cb7d9ee688b1",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "357c04e2743ce9f19dec7f0c71d528406a8916bdaa1cd14f95ed0e729a3360a5",
+          "newPositionKey": "7cf94a7d6a03e61a8de315732018a590f1d618817b919d096fa9e7e08b797306",
+          "oldFullKey": "3aff335bcf1880724175b501c03901be125bb3686d5242906ab95a8ed18ad6d0",
+          "newFullKey": "e73ae66fa8434d169019cec3eba1ad0fdb85a5e76948d6383d6605b82d4d3d8e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "ed00a33e3634edd137883accd665813dd812ebccf2dc8322b1d242ca0abce714",
+          "newPositionKey": "03f3ffa2880786bc0bcb70dc46a692f250f28b6babd610e173f0674913a6be05",
+          "oldFullKey": "3085979b5d6d1aab8866a0f77e3f23fe1b187b0c0ffb5c2062348fb9199f8627",
+          "newFullKey": "b62e87558646106772d88005561a11b18ee45f629785859f05542891a1e6b0fb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "1d6752909f058c1359962a24a4e2fc71170a09722d337e30382c27da027032a2",
+          "newPositionKey": "720f7de106d244cd73c0efbb6491ccc397fb39dd7a46be3ae9f3c37ab382ffd2",
+          "oldFullKey": "73bb8649dfcb5ce47ba7a5515f923cb2efa98f1f44f4bd9bea0b91e56720e80d",
+          "newFullKey": "0937a281d2a273c13509ff3400355c68d55aaadd01d74ef9488706074bcaa30f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "85255df271e0cd6b3dc324038a0db7aed5130e3e4191996f5d24f9e01ec4ef0e",
+          "newPositionKey": "cb78d0ed749139aeac57a6cf32069d0e5cdd1dce24a2f19f8b3d1d5d23b069a2",
+          "oldFullKey": "12f88a9e97c9608f377a064ff77696f313c3ebf03eca5937bfaee848b1005daf",
+          "newFullKey": "e672c12255e21880cc7027906d5d1871435d52a7a9bffe4abe614cf563675fc4",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "00b51d4bbc73344dfcceaf9e9e56e29fb0aef6264a6ca9b5d1a30698dd23fd17",
+          "newPositionKey": "8e7d16e185bb2de92ab0ccea23383058811274fe9e85b36ceaea00990d590474",
+          "oldFullKey": "d4b99b0158a144826e7807a60b2119f6ef607cee2746d3b9c99a0bd1e7f55444",
+          "newFullKey": "26577999b40c042926f74ff384788a9a726bc73ba01ba8d371910e6c60186594",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f4c9059f4168db255c081af9868bcd60721a008b392ddab58231971b11b3885f",
+          "newPositionKey": "9eed9457eefbb491c5dfc77e6e755165e0b18ef219e904dede4264d4f517d0dd",
+          "oldFullKey": "c97b67d427bd21af296fa2585c4732697f00a028afade5def5a2da0a9784e81f",
+          "newFullKey": "458d2a24b7617357d6e48437dd388d710df13ca18db3c3a02ba7619c50d0d010",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "ef69e6ad5fc66148cf73838c6e4a1e740531b193874371fd3af34ae032fbde8a",
+          "newPositionKey": "f22b0fb81b54d312d854d03f48f1ad6750d721cb72b9d025987c8484ad6943e0",
+          "oldFullKey": "bc956a1c9b14fa56073d92eef9e4528b06fe979a389ba811a27ca333d8b160ea",
+          "newFullKey": "055ffb2f7e1ff6e06370bb7d4c228d924b2d12793dcaef328dc0559608678531",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9dc9bc9ee55446231f224cd227ecc58bfb8edca02ccd2181139a889dda6c5b7d",
+          "newPositionKey": "588f0a69bccd553bac31a9b4d6ca59a63c6d78118085486bae480f66e37e5b60",
+          "oldFullKey": "5dbe3411a3fcc33c75e766c0560ff7074555c118f805cdae5460d6495512cd8a",
+          "newFullKey": "b6de7736a14589103fcddbce8463b8c7e27ba5406fa097fa43638a3dcd770b93",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f4292b2df2a0a1c981042e7ea8de13a32ec6d550c0a7421b0cb628feee823cf0",
+          "newPositionKey": "d65e886488aceb78c37c59e575f8cc91609145b1540800492548b9c9b016f4a7",
+          "oldFullKey": "85ae2d40c0fb2b227d2f892aa8eff0f3c9ec2597912940ea6d110fe3d96ff5fa",
+          "newFullKey": "61e31749431d0b8dee4626271506fdc6536a7806adc0f96f5d427f1193d1b7e2",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "7d8a75559df3487bf7d49eb079186105494132994055e17fd5b99836b40674c5",
+          "newPositionKey": "acbb179b51febf5acc95d76304066456cb16ea40029aa9be3a30d98e97144ddf",
+          "oldFullKey": "88a2e61bc76194d21391002fb849ebcf6f518e39611a5394d33f6d1a337210d8",
+          "newFullKey": "fb35b36ae432e61ef9b524d00eabfdd0bc62121c0743ff62740e2ce344361ac8",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 217,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          1.899999976158142,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          5.940000057220459,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "2b8ac155b8ea8b9ffc069cd8a097e06d72db3608658fb321eb4ded0a0e762525",
+        "72985ae27545d583bf95898bdd68dc789caecae9ee38818d3fa43e9c2432408a",
+        "3bd1e2e311e66fb3cc07876fa26600d0a344f700fd2982f389fe3aa45d6fbb0c",
+        "87751d0062da574f6cae8a9113233ac3a1f6fa33e75c12a56b40f8344a7831ab",
+        "e69ba1e15e3226adadfdfb56f540992a2fc812dc86976fc60ec8dd2cc7882ff2",
+        "078720b762bcd3d562b624ff8bad753faaeef23dc73e968df802a4dfc656611e",
+        "cd6ef748fe8218b3ce4a4c6827af32f8036e3847830084ca086c75d8ae42d20a",
+        "599627640e33937f4a0a2aea5b98995a0aa26955578909447a0a2e2b9df7bc38",
+        "4f5f1d193ff3ddeddab56118495dd34b21f6a7176333f746646220e5af7dab29",
+        "7e77a8d9453f6e4c1f490c81777c162a542336d9dac4a7f0852abdf68c1c7bf9",
+        "64addf452c623bfd66fd01fd9997e97df88b84d30419e77a7e1a0b78747d4569",
+        "6783fc49cca98a161676bc2d2d5ff3747a436a47e87df905a4642587d606229d"
+      ],
+      "topTriangles": [
+        "72985ae27545d583bf95898bdd68dc789caecae9ee38818d3fa43e9c2432408a",
+        "87751d0062da574f6cae8a9113233ac3a1f6fa33e75c12a56b40f8344a7831ab"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "lower-+1-4",
+      "newMaterial": "repaired-weathered-roof-sheet-lower-+1-4",
+      "newMaterialId": 25,
+      "albedoSHA256": "67b935e609f7e9e5465af7391bbb90b0cc71bba647644fcbcdc80a02ad489939",
+      "normalSHA256": "080c400d8ebb1acc851c4dac2832094c0ed4562a9e6bef87d00780caf5e87db7",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "2b8ac155b8ea8b9ffc069cd8a097e06d72db3608658fb321eb4ded0a0e762525",
+          "newPositionKey": "c4a438fa90730b3373038e9b76acf64c71eebddec54047f137e127bb27d19518",
+          "oldFullKey": "108e4dbbbd6830d37ed1a1c6b6081b210e6e3f42f10d88b6f706339bd3cebc24",
+          "newFullKey": "250ac70aefeb88ac0e3f8f5279679758d8ab9c40d887e7a4c70db2af3e152aa2",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "72985ae27545d583bf95898bdd68dc789caecae9ee38818d3fa43e9c2432408a",
+          "newPositionKey": "d05ba3e3746820577a8cae0599ff3c5d47d938c55e579fba9fbe21115b234ad7",
+          "oldFullKey": "ff29a58fddda5b3c9d734b2ba913e6cbe55c6c1f26addc1766879384d754431b",
+          "newFullKey": "d63135ee5245e7898b8aea2b59688b76ab7ba6cb94ab10d4eb7492159cd8dfb0",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "3bd1e2e311e66fb3cc07876fa26600d0a344f700fd2982f389fe3aa45d6fbb0c",
+          "newPositionKey": "12b9a4e884eaf46c0573774dd1c21247f3ad9fabf0baa57b34d76cc253d43d85",
+          "oldFullKey": "0521065c44901d32bd39f298516ca4f195339172f32e8dfc6c3d2929f21b4f2e",
+          "newFullKey": "544cb3ddbe274e799185d14d5b16f75b30c5e960c3da86ad1f8ea63a07cff589",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "87751d0062da574f6cae8a9113233ac3a1f6fa33e75c12a56b40f8344a7831ab",
+          "newPositionKey": "6db326589106f0900d4811b56fb4598ef8789665b708bb1f49013b9a4a458971",
+          "oldFullKey": "668347bc56c6e694c7043e8fca9000740ad30f52555e84be51ecb9ed385c6a1b",
+          "newFullKey": "4735d12040788e3aa0e14c082600d748956a8279c56af94a74d8528ecb7add19",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "e69ba1e15e3226adadfdfb56f540992a2fc812dc86976fc60ec8dd2cc7882ff2",
+          "newPositionKey": "7a40f6b71b2a7a29b698fe9fd76765e5dd2a8332b306696cf11901fb3422699c",
+          "oldFullKey": "1f426e5621f8aa88ecadcea93acb11a40fb90059c86eff2736842fc4904a1e00",
+          "newFullKey": "114694c5da8344646f0f5fa2f5cc42a9131dc286a8a97aefce88439bc3acff0a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "078720b762bcd3d562b624ff8bad753faaeef23dc73e968df802a4dfc656611e",
+          "newPositionKey": "da1e4d07c15e659adf9801f19a61bc62aa9e67d9dd5969f487156fe100ada30c",
+          "oldFullKey": "1cc234d79fce42d08cbca5caa1717c97ef020ba2d1c6c1da922ead503a7fb1e8",
+          "newFullKey": "e79e6823d0b1975cd2f50a44f8650dccd170ca8a6531a0c7dedcfa40fe470d90",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "cd6ef748fe8218b3ce4a4c6827af32f8036e3847830084ca086c75d8ae42d20a",
+          "newPositionKey": "5c99ffe1a3490d020b573c1c498762d4a638183b833d5577ed6291ac9942667b",
+          "oldFullKey": "d9ad76aaa9aa09b8017e2cd451e5f73d409e75bfee7f9fe3f6dd265ed5d66ae5",
+          "newFullKey": "d5dcd2636e7c96bf86cb29453de89da766f426df230cf5c9319ce2719aeb4c5a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "599627640e33937f4a0a2aea5b98995a0aa26955578909447a0a2e2b9df7bc38",
+          "newPositionKey": "0620c4311cfcf13079f75e83e0436b42a1185fb5437c486033447d08a7c6bec9",
+          "oldFullKey": "eee60cc38dbf6050dafd9e4541f665eb6e89e9e5ecb1360db2e461a9143d0651",
+          "newFullKey": "82c278ee1256e4b504fd015bec8493588c7696d577be8de36d99414995b09a9a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4f5f1d193ff3ddeddab56118495dd34b21f6a7176333f746646220e5af7dab29",
+          "newPositionKey": "5c1b813d29f5ee7395feeff85b4ddd039fc8710311204d67926e53228e837e78",
+          "oldFullKey": "30e742106085674fa161748cb2bfaf1b4a577d8e7782acf074c6fa319a607920",
+          "newFullKey": "096a414fc93b31e9d4ea11615cd4d6e584f8be1bb59eeb86cc0148a6d128c858",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "7e77a8d9453f6e4c1f490c81777c162a542336d9dac4a7f0852abdf68c1c7bf9",
+          "newPositionKey": "be0b7ac234924621ddd6dc8f945d3f2506cfd40e11d8371d9d3adce61f7b0e57",
+          "oldFullKey": "1a670d012931317db2029ea514505801ffe0a8a23ceea3788478f8483e0e2c45",
+          "newFullKey": "93fe8bd2cfd56798c50313b27abe982afc77a5535ac61fbcf9a99a565f57ff85",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "64addf452c623bfd66fd01fd9997e97df88b84d30419e77a7e1a0b78747d4569",
+          "newPositionKey": "8b6ec05bdcc0df4cdb511e05621cb32d0c0bf2449cfb7ba262de283496089aa3",
+          "oldFullKey": "437b2a2823545843e9dba16d67634d54f747c475dd1b59a72d8b58d4fd4e82fb",
+          "newFullKey": "301340cc3277cbc5827d2883216504fe9fa1e3acfff13a966940df26a525e312",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6783fc49cca98a161676bc2d2d5ff3747a436a47e87df905a4642587d606229d",
+          "newPositionKey": "df1e290c2965cfe11a3ce3b37487f17f0ed402208b65e223facd0d07439f4259",
+          "oldFullKey": "9a9595ad70d341f15b6ca8a128d6863dfc64ca57fcd5d80d7c2e071f18d327ee",
+          "newFullKey": "55ee52adbf7af8d19fc046a577d3002f2cdd2ba54a5b050962fbd5f67e2f13a2",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 234,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          5.820000171661377,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          9.859999656677246,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "708a273e594770643e46d1f0cd1371e3c63d9f1996faac3a2ed16b08e7bd3f7e",
+        "a3f00c1bdbb82a0112b1e996bd300ab1a81821efa0bf8f23e45519248b1ceb02",
+        "0a819229717842b7caa491518da4f45ab07048c6c295b085eecb7a9a4c20f887",
+        "1716c38b8c03fddf54cce79fa10958749c8e6e0471b9f2c7cf67d2d307659971",
+        "b92049b165b0aa8efd7c59bbc122663c27dd1e16183a72ebb489e949bb83f773",
+        "50dc2473ddfd7a4298cb177a00a625a90e9dc738e9284e6596e34726f34a3c6b",
+        "4b9299513700c3692ae8ff40645dff2549a0b7211ace46dc5072f9c2d30c46a2",
+        "456849107cfb0ba6a93d841309002cb7e2e950e4f64cf823b1ab91bc8f8b5fce",
+        "e568246ee5524d96eff4b783ab827978696e27f7521b002b3a8ccaa4db772b8e",
+        "d145e6d3404baccd307ddc3f28a075e02f9bbf53626e47464fc835ab767b5241",
+        "393aed45acb5c5624776d3459b11df84509c6732ef69fdfd145139cbfede0172",
+        "4ddd55e3e265d4897fa1b4b83831e760ef9fac63f7c9921c2ad165cf82a844c6"
+      ],
+      "topTriangles": [
+        "a3f00c1bdbb82a0112b1e996bd300ab1a81821efa0bf8f23e45519248b1ceb02",
+        "1716c38b8c03fddf54cce79fa10958749c8e6e0471b9f2c7cf67d2d307659971"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.859999656677246,
+      "bay": 5,
+      "localPanelName": "lower-+1-5",
+      "newMaterial": "repaired-weathered-roof-sheet-lower-+1-5",
+      "newMaterialId": 26,
+      "albedoSHA256": "eaab28a6178058a13536eb5ddad3e42bdfd2f80b34e31d0110f27fc900c29628",
+      "normalSHA256": "724a8fe8e75493f6526be523fac5c3800f64e44b9f0d2c8b2b32f71fdeb9db7a",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "708a273e594770643e46d1f0cd1371e3c63d9f1996faac3a2ed16b08e7bd3f7e",
+          "newPositionKey": "32be74e94af6bde1a2c543dc7424a7790c0f8922269ccf3367e1f49136c2b5b8",
+          "oldFullKey": "73201f0d3851c18041ccde00b3644015562f90afe2448f90cca164fb028096a2",
+          "newFullKey": "b14de9b9f6b278ecc703f227b47c61d7d0692e77282cd795ec1f988621b7a882",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a3f00c1bdbb82a0112b1e996bd300ab1a81821efa0bf8f23e45519248b1ceb02",
+          "newPositionKey": "53c272a768b87fbdd794b6385901c6589f61c7a659a5ffbe1c4a56e971b0c924",
+          "oldFullKey": "e9fcb12db0fa9cccc0a1d6066674ed1cd94e0d94914c8aacc096ac88a2ad3db4",
+          "newFullKey": "924ff277f0e14242c217e39d6a7bf7f0e4af7adbff33b2a1d8b9e282008d646a",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "0a819229717842b7caa491518da4f45ab07048c6c295b085eecb7a9a4c20f887",
+          "newPositionKey": "4efe5b38fedb79e32acd23eeb4dc91b156a31c70b3c2e40bcd3ed24d0af5dc0a",
+          "oldFullKey": "618badd7ca29637fe3a4c79a7db7814154ef665bcdbb231c3e5172cc79c14c73",
+          "newFullKey": "26c53d9e9616f0e35cd3dfdba4e836a649c9911830d98f320326c34d65a7fc51",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "1716c38b8c03fddf54cce79fa10958749c8e6e0471b9f2c7cf67d2d307659971",
+          "newPositionKey": "53a70809ae0e54a9ca2d39a9821e018ca122c3201c4da0475cee4162b6cca0fa",
+          "oldFullKey": "cbd49d8931caf5c1df632c991688f617d1ff943db1840c5e6e7b2c50f8bec6a5",
+          "newFullKey": "5181c40fdfc09df3e4b60905c4fa623d105ef55153af16af3f5baa9fe56347ca",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "b92049b165b0aa8efd7c59bbc122663c27dd1e16183a72ebb489e949bb83f773",
+          "newPositionKey": "00076e6ad2188bf75d27065e79baebce937e9ddee26ff7355e9fdf0ed72c2bb4",
+          "oldFullKey": "279297f8f149472762e423ec96f5f0ae502ff7cb05c149dfeca9097d0d3cf336",
+          "newFullKey": "91c715226feb18c6c34c6cd844ef0a370ae74d71453467599fc31f46e4346da9",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "50dc2473ddfd7a4298cb177a00a625a90e9dc738e9284e6596e34726f34a3c6b",
+          "newPositionKey": "211043570575e32d7111f5b60aa778428fec2b8295d07be1090c95ad74252da9",
+          "oldFullKey": "f46a514b7519e8ec03674af02a92b2f2f381b091d03cebc654b1ff68b5afd91e",
+          "newFullKey": "1e82903fb921509cf083e970af3830be385e8c521c346ac3c225a36679bec230",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4b9299513700c3692ae8ff40645dff2549a0b7211ace46dc5072f9c2d30c46a2",
+          "newPositionKey": "4b9299513700c3692ae8ff40645dff2549a0b7211ace46dc5072f9c2d30c46a2",
+          "oldFullKey": "55041af9664263a98591e63eeb4f697b6c5fef30788d65020bcaa5e9172f3558",
+          "newFullKey": "55041af9664263a98591e63eeb4f697b6c5fef30788d65020bcaa5e9172f3558",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "456849107cfb0ba6a93d841309002cb7e2e950e4f64cf823b1ab91bc8f8b5fce",
+          "newPositionKey": "456849107cfb0ba6a93d841309002cb7e2e950e4f64cf823b1ab91bc8f8b5fce",
+          "oldFullKey": "13ec424771b849958637987d8c954f993796069cccf4fefeb867631456bfce82",
+          "newFullKey": "13ec424771b849958637987d8c954f993796069cccf4fefeb867631456bfce82",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e568246ee5524d96eff4b783ab827978696e27f7521b002b3a8ccaa4db772b8e",
+          "newPositionKey": "6c1c115c74036609ed37ea180b8fcd9d5307ebc7a246e70f555266df9381d46b",
+          "oldFullKey": "df5dee6f1433f6c050d385135bfa6ed54c278d0ab29f46f06609d184d915b88e",
+          "newFullKey": "a6f8ea3b951dac1045990daaee28a2aab6d5b19ababb5770b59615d75a0cd31d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d145e6d3404baccd307ddc3f28a075e02f9bbf53626e47464fc835ab767b5241",
+          "newPositionKey": "6f1092195894c98044b16a4c0ee751f48321898ed3d18d4084f0780bc9123647",
+          "oldFullKey": "4b9c814a3c926f2447d6d60300e4a9450d2a09a06e215719d99b19026c42f62c",
+          "newFullKey": "7c1248c591fe312cc4a8d92c9216bbc9594608374233c608a164b4c18124a637",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "393aed45acb5c5624776d3459b11df84509c6732ef69fdfd145139cbfede0172",
+          "newPositionKey": "2c1cbdae3ff50c8f0d5a882d3f9222ddccf162fad85e54aad27f98d988ffa4f0",
+          "oldFullKey": "6c8ff2d384d2d81bb5a0afea9e611862a04d6ee8736bedfbc6341c258f9f4bb4",
+          "newFullKey": "d288fefb91fd036f8eee615c54822edaae4d162f2f285770afa6965f295897ca",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4ddd55e3e265d4897fa1b4b83831e760ef9fac63f7c9921c2ad165cf82a844c6",
+          "newPositionKey": "6fff81836247a2b7163da178c12c438baecf967017f9a8dc9d53f3f86e5dd1c7",
+          "oldFullKey": "0d107acef34c2076f5dfd540d51fe157dcb216ea5a979499a9af16f6bbe2bfdb",
+          "newFullKey": "7ea015c8455e01be2336abc9475539aa6ad9014e0fbb38ea708f64bc15e2c1fb",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 277,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -9.84000015258789,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          -5.840000152587891,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "4695ab24992158608babab4826379d0a3b4eb8f5cc5088a139873c72457b1986",
+        "61e57c385dcd90c96a6710eb1ae105aef84e535aa2e09b8e0b0cbdd1ab6ea272",
+        "0e484ce0c015e94e51eaea140ceeec8d43c5f7f3e20f0efeef16ef4d73c17db0",
+        "95805494048a1e0244df1b6e501273ba51cf0af62fdb5fa98d670c326d005b7d",
+        "4fef4d7dcfce3223b0bb3c756efefa4611724ebf2298256ccb2526d542001151",
+        "df0d73dd3f239b989ce715e42c6b6cc70e5880a168f8977b02e1121f075a43c5",
+        "4475695e904f336978e1d5ab01a8de64d84145c27fa47214db38c84bbfb54a23",
+        "3700fdb58cede2250aa06cce97373abc2a8e0dde3f3f43264501246f34889930",
+        "78cc46d249112074fc756fff4cad6f5e96814c960939e2884f819cebfba9d3ef",
+        "08f97e6d7d68174ce103f763845670d7e96cecb883c771ab266efab041847910",
+        "f12fc40bce6d31870563239609bb372d4c1ff01734e22ea9ef960a483bb32a9c",
+        "21d356c367022a40ca3b2a8fca0eac57cd056cdb834effff3ad15b6a6b1532b6"
+      ],
+      "topTriangles": [
+        "61e57c385dcd90c96a6710eb1ae105aef84e535aa2e09b8e0b0cbdd1ab6ea272",
+        "95805494048a1e0244df1b6e501273ba51cf0af62fdb5fa98d670c326d005b7d"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -9.84000015258789,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "upper--1-1",
+      "newMaterial": "repaired-weathered-roof-sheet-upper--1-1",
+      "newMaterialId": 37,
+      "albedoSHA256": "c3bec49a7d68cd37d298034898bce89df64ab9f8a8d8706b867cb58c25d727a4",
+      "normalSHA256": "76bdb099bc41bc06dc1d6ba18e3abf3a13ce4452366fb6fa91e3edd58652d6fa",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "4695ab24992158608babab4826379d0a3b4eb8f5cc5088a139873c72457b1986",
+          "newPositionKey": "aace18fc3f88fa0d0bf8cb3aef7d0e0320796f4e70f74ececea3b21d3a321e28",
+          "oldFullKey": "5363d4fecf76845580d73cc54eadba23475a44403d1966a66a0d57837ed7d669",
+          "newFullKey": "6616eec4b78bf3f74777bcf36802b324a3f743f39ed5017810537ceeb2c78867",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "61e57c385dcd90c96a6710eb1ae105aef84e535aa2e09b8e0b0cbdd1ab6ea272",
+          "newPositionKey": "049e31a0b03147aa4fdaefcd6bf1347339e7afa824e9f3cc3237939dc7385c66",
+          "oldFullKey": "ebb66fc55cd2a3f5ab23eded7cd6136008d79837cd392c15edd18fa83612bd63",
+          "newFullKey": "af1a361d3f22433ee58f69810f8f6ce8a6a29900f1d507081a1f1a8fceb1775a",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "0e484ce0c015e94e51eaea140ceeec8d43c5f7f3e20f0efeef16ef4d73c17db0",
+          "newPositionKey": "0c9864cfa2735f0813479200072ab66954d0d073b7d03a651ce2bbebf1261f29",
+          "oldFullKey": "c190a26861863049c2b64e39c83075244716e8e21925698d90486076ba58e43e",
+          "newFullKey": "48a3fe1fbe6134b1f94c22064cd1e41511a9cad26222cefaadb64a215279a70b",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "95805494048a1e0244df1b6e501273ba51cf0af62fdb5fa98d670c326d005b7d",
+          "newPositionKey": "663ef1055596288fb44d7a70288ea1c7a4a06ed4d6e5815b5dd82061807f88c2",
+          "oldFullKey": "4ecbf1b97a29d856bc2bace44cfbd24873bd247d9b4d914d4988ba7f631f56b8",
+          "newFullKey": "e507ae85202e48e3c3f74188ba0ed2e46843fe93bb49d3b04a6f16cfa10993e7",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "4fef4d7dcfce3223b0bb3c756efefa4611724ebf2298256ccb2526d542001151",
+          "newPositionKey": "ce3a4c602a91fb85a1dd41eaa2c9040d9b2070fcb55382ca1579639334853979",
+          "oldFullKey": "066e8d0f393263d94129835d4978a8cc283ebab6ee3fb328d229ada27c60238d",
+          "newFullKey": "e3d4144d82a76bdc485f4e982df446cf60374d505727aa7090a6464c697cf37c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "df0d73dd3f239b989ce715e42c6b6cc70e5880a168f8977b02e1121f075a43c5",
+          "newPositionKey": "f41616ffb0a6ae4aba4a2e4aa23a189cc2fd73888df4179769b4e1fa5d5a93b3",
+          "oldFullKey": "bac8c7d6da716866e14bcbfd68bbf4c04abd462068e2f486ccd79b9b4d62b058",
+          "newFullKey": "09d8be21df534e77bb97e7fe30aa5e0efccd65641b405e7aaebe02f5cb34a724",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "4475695e904f336978e1d5ab01a8de64d84145c27fa47214db38c84bbfb54a23",
+          "newPositionKey": "495a64b0145f182f7ae6fa33f36e00fdddfe961096df252908314d5f94f1a240",
+          "oldFullKey": "fb5698460c6b84290453afe32f8e77dea41f84ddf23b162c8d9338001d89aef5",
+          "newFullKey": "1f4008d517eafdd15d1e6e82a60e3acf251756d9b98f0798488da27fd165933f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "3700fdb58cede2250aa06cce97373abc2a8e0dde3f3f43264501246f34889930",
+          "newPositionKey": "d46099bddb09dd57e7bd10f1f4dbd1c290c515893bc8c53a6bffa7b4aa5d04c8",
+          "oldFullKey": "7e698dbd02460a75ad874f64ab40c7acb0543e413deecb786914d8feb0bfd52c",
+          "newFullKey": "21e8d00bc49e9d9aa60d5b8b90a651a924c392963b69c589c97cb3f1140445e4",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "78cc46d249112074fc756fff4cad6f5e96814c960939e2884f819cebfba9d3ef",
+          "newPositionKey": "644518baf2c5ecc850ee33a20524f7d7888d0a75f55b06ff021d5a59ad6823ef",
+          "oldFullKey": "364369ea90fcfa1868d936a94fbc61b09acca9a75d5a1b68b70a05e5bbc4c800",
+          "newFullKey": "030aac622181dd6e7b2888320671dadab1f0ec2eb87e700818fc318d23bd99ac",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "08f97e6d7d68174ce103f763845670d7e96cecb883c771ab266efab041847910",
+          "newPositionKey": "47ea360a31c4a385350256d81d1d4be92e59509d15b79d3dcd15edbedddf6517",
+          "oldFullKey": "e3415ea2f87ced99b27e715f5ae62d965081b6dc90461203b208ea2d694a2f70",
+          "newFullKey": "39aba557907e22d845a26e7b524f831c4f20931376b18052e9afcc8c4790b63f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f12fc40bce6d31870563239609bb372d4c1ff01734e22ea9ef960a483bb32a9c",
+          "newPositionKey": "1a801073999eb75d91501a7b94ef25d196d416ea8e41769052c736face3e35d8",
+          "oldFullKey": "592a1c5c0dcd7f57ad2c7b856424a8bdce533fc2dee20ec7d900a578d55f611c",
+          "newFullKey": "8eb0cc4021de4fc9a0266d9fa9de2ea0140631028229078a20677ca52ddecbae",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "21d356c367022a40ca3b2a8fca0eac57cd056cdb834effff3ad15b6a6b1532b6",
+          "newPositionKey": "21d356c367022a40ca3b2a8fca0eac57cd056cdb834effff3ad15b6a6b1532b6",
+          "oldFullKey": "7752af00e4eb645398a2b9ea22573eebb8bf014c579cfbebcc03d974588a4e6b",
+          "newFullKey": "7752af00e4eb645398a2b9ea22573eebb8bf014c579cfbebcc03d974588a4e6b",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 291,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -9.84000015258789,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          -5.840000152587891,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "7834b9352730aa704df96bdb6d3734aba5502bba1fbbc241ba95a3a50270c630",
+        "87e18dce600d2c7d12384d8908365aa280a22e4420d983c81cbc3e62d3147add",
+        "22be2bdafafd1703daced53f48088d8f0bbbea955c3a4af190b2eada8d71cab0",
+        "2eae70347e83f2d06dc4a94416faa175084e62e86b0c8b77f770f50660ed5d25",
+        "b504e23147161775a04c9980a46761fd87ff2521800adc0ac544696daea34d83",
+        "499be617576aaf5125e03290b37cf94257647c2dad5ee3ea7f8c0cf549b0f588",
+        "ab5a0c58f2061e1a97eca4a80e0f017a55b019024aa909f20c5c6c5aa82778b5",
+        "6585c6f5543b69ff11f0e6bf8b798a29fc20e0239d7f448399390ed26deab9cb",
+        "d8a2e95cf17be3a9ac8b425314f426360a37fcdaf5837d3927a4a6f54f1f3bff",
+        "f50cc142a00308533fa52a49d97e935002567dfa59b20126acfa234d3ab0b0f6",
+        "dbac3e8b8f334065f98f1c37674b9b3646e13b50aea27f3fdd74fbd26b3c54de",
+        "3952643ee0d54e1ece188cdacdad6578a6d604ae28ae8c0a295e74c176295b0c"
+      ],
+      "topTriangles": [
+        "87e18dce600d2c7d12384d8908365aa280a22e4420d983c81cbc3e62d3147add",
+        "2eae70347e83f2d06dc4a94416faa175084e62e86b0c8b77f770f50660ed5d25"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -9.84000015258789,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "upper-+1-1",
+      "newMaterial": "repaired-weathered-roof-sheet-upper-+1-1",
+      "newMaterialId": 32,
+      "albedoSHA256": "4881503a7a70d4cde6362e279e366e0bce942d624aa07ea123ce74b94f64a802",
+      "normalSHA256": "e3dcaa9f983e49c127b167be0f0337692536f0e4e5556966f2ab0546f02618f5",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "7834b9352730aa704df96bdb6d3734aba5502bba1fbbc241ba95a3a50270c630",
+          "newPositionKey": "a76f84459460f4821f80c62397fba1dd2ac2912a2e849d164e9c1dd3d8a2af5e",
+          "oldFullKey": "cf106e00ec7c2037ef60ad73368890e1c61d34ffdbf16acaeaf64ef2eba5a838",
+          "newFullKey": "76899d727dd17bc449eff215fabbc57d0ccc75bee59a4adcc37e0f4c71a36630",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "87e18dce600d2c7d12384d8908365aa280a22e4420d983c81cbc3e62d3147add",
+          "newPositionKey": "7d24534cd3fd4fdc4d2e6e8390ca457da104fac33499b000587ec0d8ce2ae9ca",
+          "oldFullKey": "63a7b915722148a7f40a3a93966e9c4dff3b357b1c07434fc1c3569b5cfa810a",
+          "newFullKey": "bbf46234b564a4367af6595707c46c3c67549d616decd7fa9f5ffd54eb0e8a23",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "22be2bdafafd1703daced53f48088d8f0bbbea955c3a4af190b2eada8d71cab0",
+          "newPositionKey": "0b2135b6cfb496532f860bae8d1285dcaf36b299eba6dafcf0784de925d95b2f",
+          "oldFullKey": "1545242019c87a1fb02291b7afacd8cfad5898d7695de876b8a2eed42242d2e6",
+          "newFullKey": "33b558613b349ea552d7851af0059fc7721f60de3eedc902d49945cd0d162fec",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2eae70347e83f2d06dc4a94416faa175084e62e86b0c8b77f770f50660ed5d25",
+          "newPositionKey": "548d7a58648e063551fd404ff568f6e6bd5a07eeb2e28211594b501ce76e5b81",
+          "oldFullKey": "dcef7692bdf391d61f5ee2ca76c399ec9516d03f1c3c416a448ff81f05fbed08",
+          "newFullKey": "a6285d1773d906772ae784690400afc9e235e7544804d0529a02f243b86d2786",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "b504e23147161775a04c9980a46761fd87ff2521800adc0ac544696daea34d83",
+          "newPositionKey": "97bf3511d05fea90272fcb327fb999ce6877d2e3542e60763237af2f4f1fd490",
+          "oldFullKey": "2dcb3cd04f262807ce90ada167925dfe070cb2db37453bcdc1338238943169ed",
+          "newFullKey": "1e171972e01cdd9fa2e9621409bc71658dd13bfcf546ddfffac3d2bde842e037",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "499be617576aaf5125e03290b37cf94257647c2dad5ee3ea7f8c0cf549b0f588",
+          "newPositionKey": "e4aa3292e8148ce9b4b25eb2647f1d64c340e501c15aae0978487f1364f2e889",
+          "oldFullKey": "62f40ec92877f3167f90d5404f6f9c205cb26dae321ac77c781d9edfe648f149",
+          "newFullKey": "7781c1ddbcf3dbb635edff3841cfe8b57b5e9911efe5c16bdcf5de861d60aef7",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "ab5a0c58f2061e1a97eca4a80e0f017a55b019024aa909f20c5c6c5aa82778b5",
+          "newPositionKey": "bd07ff3051bad09a4cd0bea42863e65891f83dcf0d00126e84c0c2c7aed5e08c",
+          "oldFullKey": "91ed6c6bf25480bbb01b1e730619840421b243f79219d63d91b9eeb1b8abf6c0",
+          "newFullKey": "59d0bb2ba95033922e360b3fae176e9094c7bc5f0b40406c5c06568e5762a4cb",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6585c6f5543b69ff11f0e6bf8b798a29fc20e0239d7f448399390ed26deab9cb",
+          "newPositionKey": "709a07b6a12e001b994f132e6fb53d3355f6ffa3b02a5a1874179102aa449fb7",
+          "oldFullKey": "d67d5079cb4b886eed62b08a0983d1e9a381b30a2aac79461b0f935e95b7d86e",
+          "newFullKey": "8702d17b95ae2b1060182a67ca9946ad20e1063ba291fd0ea030fbe1572893bb",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d8a2e95cf17be3a9ac8b425314f426360a37fcdaf5837d3927a4a6f54f1f3bff",
+          "newPositionKey": "9fb22def013dcbe472e7d97eda6acc7656d1e09b4cd3121f77c3691901be02b9",
+          "oldFullKey": "05a4cee33dc5d31492096576747fc95421bf0c950510a2af1d60c6e827b20f61",
+          "newFullKey": "2f4fea0d83dedf5d1d6c92c96f5b76352a26e7b36fd005ab05c47793d2cc942a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f50cc142a00308533fa52a49d97e935002567dfa59b20126acfa234d3ab0b0f6",
+          "newPositionKey": "ecd85a872583c2983553a0959f418f76de2a24490a7ea7210f1be0903d3b935e",
+          "oldFullKey": "92c019d41845efdae9694517f0f9b2db731c43b7ef03fb92b5f5d8f0849e0865",
+          "newFullKey": "2b8ae9e19efae434254523af803cb95bb7795647c5d72981db5422ca5fed3654",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "dbac3e8b8f334065f98f1c37674b9b3646e13b50aea27f3fdd74fbd26b3c54de",
+          "newPositionKey": "4f297f322fdd25f7ce62c72f8f85f605d2326282e042361a160902190a055739",
+          "oldFullKey": "9c3ca6dfb8c1c3e0c2d2ac6e7279e19cf61bbc92d3eea23306bc02e14d51eca8",
+          "newFullKey": "58811edad4ae8402ea0322c408f872d16c5acefd5bb46fac8abc4c38296a450c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "3952643ee0d54e1ece188cdacdad6578a6d604ae28ae8c0a295e74c176295b0c",
+          "newPositionKey": "b08c0a425a8ff9fbf6470b9da817bf8ef3ca049dee8c874dec1b3142fe9490bd",
+          "oldFullKey": "e90b81c20f498bffd5e3b8eadc2e96d0ed2e914ca405971eaa162204504623bd",
+          "newFullKey": "b52f078817036af38254c44fd4f77b15f04805b5826076c95da86c919dc01c9f",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 305,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -5.920000076293945,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          -1.9199999570846558,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "94fd0fd78689a3391b6b51f1cd23cf68f2f31d949fce91dce2499964caedf9fb",
+        "940ffc59e7e4c5ba2b4350ba8d39d28a4a3dbc76ea2783a73ea7e44f0f8073d6",
+        "ffd87abf9fad2c26791cc597a52107257b52abd42b899b4c790039e9bd83c808",
+        "d938651780fd922f247060020e58cec110f3001cf2cd0c4f0191cb41895b623e",
+        "1eb07f0ca486eac2f4585f8d89a909e08a3477a6f1edf6ef117367f9cf5c50a1",
+        "b3de23921ca77e8ba81e79adaa426b66e93ae8f66e6ac45c973a1131a694e1c7",
+        "c788eb1011729f8ba5753144b9e88ae3e8f5ff6b61110381dc2ad1db53abc480",
+        "14d8e5599beca5affc30e1a350b93ae866d72a087c69d21834865cf18636ff88",
+        "9e08bece6f8b03497846d120da3315d63e035c5e03bbaf21e4a5c3d751ac2401",
+        "edfb3ed23657f4b6b85e5d2875e1e3579ae42ca59431779c42ab5dab6d165aaa",
+        "84335d59af3928fefb54a6eb9d1488225fcd3c99da416da2d3b8505543a4cacc",
+        "0e7552fa1807f24960b42f0ba8e43b743adb56a09275b53e6947c7a107955a15"
+      ],
+      "topTriangles": [
+        "940ffc59e7e4c5ba2b4350ba8d39d28a4a3dbc76ea2783a73ea7e44f0f8073d6",
+        "d938651780fd922f247060020e58cec110f3001cf2cd0c4f0191cb41895b623e"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "upper--1-2",
+      "newMaterial": "repaired-weathered-roof-sheet-upper--1-2",
+      "newMaterialId": 38,
+      "albedoSHA256": "a180df17d97e5acd116cfe5cf5bb79832eeb063ed1a6579be60efb524c54c176",
+      "normalSHA256": "dad5bc5b4314d92cc9b169220632c561da2b6bda20c1b63b967e61a5f2745c8b",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "94fd0fd78689a3391b6b51f1cd23cf68f2f31d949fce91dce2499964caedf9fb",
+          "newPositionKey": "300c448674c00d280f86d36daa4e7f4971f19c4f05e27fd1fa1d15b7dce18396",
+          "oldFullKey": "ac8ae3376d29c2bcebf24ea90ebe08a73e1597a7de01d6c8ab3ae2769b64c79e",
+          "newFullKey": "97032f6b27cea9fa458e0f78d12bd314954df6c76863dd29d7183d4aa13c7fa5",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "940ffc59e7e4c5ba2b4350ba8d39d28a4a3dbc76ea2783a73ea7e44f0f8073d6",
+          "newPositionKey": "488d332b93f41b1fb62872c97abf4a273069864975150b681d84ef53410dc691",
+          "oldFullKey": "c72cf34f2f8e6a65950a509b91adf43ccf9546c8cf4684b0c7a0569f41c2c9e8",
+          "newFullKey": "0ae5d71f4f904139c5d32223621b576cc877f9847d88a530244fec92d52b6e5f",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "ffd87abf9fad2c26791cc597a52107257b52abd42b899b4c790039e9bd83c808",
+          "newPositionKey": "649c217c147527b3df6b0df54fd85883b9876b6bbf765c6d85b889d3d741c821",
+          "oldFullKey": "cde4a797ea31306b36f75199f352ca4079cebdbf99a35d3777ad5d498b63a638",
+          "newFullKey": "eba797340c59965cdcfab6de54ff6b36d2a5a452c018a4eb100d681019d36b6a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d938651780fd922f247060020e58cec110f3001cf2cd0c4f0191cb41895b623e",
+          "newPositionKey": "9470cb0e34226e1907f63b4d2388c3ecdd53bc9cc34b405cfb82f2b710db3218",
+          "oldFullKey": "6017baf191c089769dea789f8979058af6be20977d1139d694f9e15328959875",
+          "newFullKey": "d5d3a2b7320eff37b7434b23cc7d7b5147067f9765b587b0cca421bb56ae44c8",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "1eb07f0ca486eac2f4585f8d89a909e08a3477a6f1edf6ef117367f9cf5c50a1",
+          "newPositionKey": "2af7ec7212e0187ead2411ccadd36c9fee02a2ee78a48fbff7b9f73deda671c1",
+          "oldFullKey": "3b89707eab4755cd52ff681ba1f7acf311abb28aef3f3669e431065c88aac9c5",
+          "newFullKey": "8e75ddc88d88c4831efe916b8c61a6c58300f6a815ab15878a9e4b7724ed28d3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b3de23921ca77e8ba81e79adaa426b66e93ae8f66e6ac45c973a1131a694e1c7",
+          "newPositionKey": "9e27f07d3c192e99d467f1fe47b1822dcf2156c78ab2278bb5efbd1fe1efa5a4",
+          "oldFullKey": "1b6846eaa8b3dbd84da7fcb2a7185e36025033a08d67cfe07542db44de2810e5",
+          "newFullKey": "6a134b0092f8a23b61ded185e1f4b918c6c42e3b4fea23e170ab9e6ca28d6dfc",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c788eb1011729f8ba5753144b9e88ae3e8f5ff6b61110381dc2ad1db53abc480",
+          "newPositionKey": "7c48bd8d6546d3d5895ff517496b3fa8c8fd2cafe57d098af2500746dcc9effb",
+          "oldFullKey": "714ae7ab4e1b651c8a1fb289a252ac761248a09f7ce28eda4b002e297cb09009",
+          "newFullKey": "1d27c0fc5d81d49a6bb3760a167cc9dd4eba63ee310db2acd84836c35539723c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "14d8e5599beca5affc30e1a350b93ae866d72a087c69d21834865cf18636ff88",
+          "newPositionKey": "fd8843100cb08466cde635ad6876b78bcd935ff47fe247d5fce44a7245fbc97a",
+          "oldFullKey": "227cc4377441a3914bbb2478e77492181f6911969ed8dbf5af5e6ee0821b44a6",
+          "newFullKey": "6ae3483764529f316f03c7f96716271937a2e47cbc305a851adffbb64b76dcd8",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9e08bece6f8b03497846d120da3315d63e035c5e03bbaf21e4a5c3d751ac2401",
+          "newPositionKey": "d799bfe0a304abae561d97ac0519baafa370115f9fe8fc9adb921e28bff74f75",
+          "oldFullKey": "e77373f2a01fa957b24a62c73884a2500dc39a3e87765ff60acbc5c32f0bf407",
+          "newFullKey": "f983f0f571d9601d840269a4abd27967f11c4d78de3f63d0c475cbf968337c50",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "edfb3ed23657f4b6b85e5d2875e1e3579ae42ca59431779c42ab5dab6d165aaa",
+          "newPositionKey": "736a794a68e1669d138f6aa314bcec2525bad149c805eceb08e254041df42988",
+          "oldFullKey": "24d805d95b7d7d0b6b29efd69a14f1f14588cf5b2ccbc20f91e56d146b0c8002",
+          "newFullKey": "b816efd96d8150aff10349f0b9644286d0649dc08f115d08f2a25e0f6c688fb3",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "84335d59af3928fefb54a6eb9d1488225fcd3c99da416da2d3b8505543a4cacc",
+          "newPositionKey": "f560212dc901913bf0e7c0c59ef8a2b75243dd99e9da47f74e9c0b119a1d9549",
+          "oldFullKey": "9506852896a8ce8892c3c926593d0124c4f66ee027d6f724e0e8ec886d77f01e",
+          "newFullKey": "b01f7f424f37ac89237ed757636133866e5a3f82d0341a7230e68c406756bdc0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "0e7552fa1807f24960b42f0ba8e43b743adb56a09275b53e6947c7a107955a15",
+          "newPositionKey": "e122c21dcb7c7776a4f8351a3212a9aee6b514a5e7e4a96b176ba5dbb8756c0d",
+          "oldFullKey": "7a25a5a5250a2ebe042b173b454dc566c0c3c7c5e37b299c0d63e238fce58f2f",
+          "newFullKey": "0e83616a1803c068fe3c15f8d20e7b3d18d9d8cdbf936db45e60a7ef9a67a902",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 319,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -5.920000076293945,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          -1.9199999570846558,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "09f46136b4979413cfd20b449e97d27312ddd4a2c4b1be824cf8055bf706c1ef",
+        "73a28fe53310c0db2482efefb4afb60cf81eb6213e28c475142f27fd00af794b",
+        "62f94421608a925bac446e2a4e5a1d5b4bca0f30e8824c196ff5263d5d2d398b",
+        "e6647d2400d960cea1e1eb0abcb57cd7420b9be891b19d105991fbbc70fff350",
+        "9fddb094d4fe27d1aa096e092837bd822407c97536a4e5d7add543e6316e1282",
+        "26dde252b81047fefe033c83381cfa92917fbde08e3f720b80e6b6d52fd323d9",
+        "c81f1be45b70c4e621164e8a0acc7873a76ca85e301b2c0a554067a19273f141",
+        "8bc2a97f876bb95eab910df52990fd82268e4d2d7de6e0084687be12341efea3",
+        "850cfab163107accea7273a0a17cf1593756cd64c1d4eae3a2aefb7be87a57f4",
+        "435ba12873fc551432d60834090ef746a6bbe3b0bf421c0f90c42f4b7d81b89b",
+        "42856bfea4d21b9faf542c358093a0f109b868f9538294de27ca31a10cd532c7",
+        "983925caa3c65180e054d5517aa7ffc8763dddc08be67518e90e932efeee3250"
+      ],
+      "topTriangles": [
+        "73a28fe53310c0db2482efefb4afb60cf81eb6213e28c475142f27fd00af794b",
+        "e6647d2400d960cea1e1eb0abcb57cd7420b9be891b19d105991fbbc70fff350"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "upper-+1-2",
+      "newMaterial": "repaired-weathered-roof-sheet-upper-+1-2",
+      "newMaterialId": 33,
+      "albedoSHA256": "ee67c9702ab4afcc55e13c4c32bcbac7a4fe0694ebd0960dae097852d4d0619b",
+      "normalSHA256": "2ff0b23eae99331ad23c46defde404f4d01ba1cde7a62bd6ce7f5c9e0583e457",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "09f46136b4979413cfd20b449e97d27312ddd4a2c4b1be824cf8055bf706c1ef",
+          "newPositionKey": "d6730d02d30b8458c4691ea392f339253f2139caa9fcc64425e5c40b0a5270a4",
+          "oldFullKey": "a7cd91cebd6009d97b08995b25c9c6f271c370b1a69de29161f3a76de88b4ac9",
+          "newFullKey": "a2b684d997cf42f71faa84d29e3df56d257c3899e2c23720753a490da7c7d210",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "73a28fe53310c0db2482efefb4afb60cf81eb6213e28c475142f27fd00af794b",
+          "newPositionKey": "13c2c3586caccbc9f5a2ee30a969232f9bf7c8f74f9d949bafd6640d298146d7",
+          "oldFullKey": "a5d3297807f9de8306967000f5ea7e44882d217938382ba8dfab29cbcaa3438e",
+          "newFullKey": "65c271c11feb5529f8712198d832f6be97bfabea593b40036bbb969cd4f53020",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "62f94421608a925bac446e2a4e5a1d5b4bca0f30e8824c196ff5263d5d2d398b",
+          "newPositionKey": "0c0b30edeff05f94e7582e4878f0587e6cd6332eba5ca09f9ae64a9fe8310b14",
+          "oldFullKey": "a7bafd2d6e18909cc331648a9d840daff82e410ec65711f318231eeab1d570bb",
+          "newFullKey": "25b8f450dcdd84df5c85d6afc2aa1e32c3a58c4a1f9a353d6de9a9523b6577c9",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e6647d2400d960cea1e1eb0abcb57cd7420b9be891b19d105991fbbc70fff350",
+          "newPositionKey": "749522e86ec4029e98e3776b539dd18e21e5403e83ed221d43c6adf466f065c3",
+          "oldFullKey": "cf40e99109fa10b5f4afbd3c837e09ee56ed11e16385bfeecc2f30f527db612f",
+          "newFullKey": "73243c077c6013ce73a8eb55c06d8d4f117fa0fc20ff2516946913c0b27d0e5e",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "9fddb094d4fe27d1aa096e092837bd822407c97536a4e5d7add543e6316e1282",
+          "newPositionKey": "177c7dc7439738256d04516351c69a180151df7c9461eac021741c3b2c2add12",
+          "oldFullKey": "a7cdfe9639838a69d4d9cb0f96012084e47305d71d1a9914b35c93e9a3bf2e8d",
+          "newFullKey": "efad3fb82d563667cda0bf317062a04d3eaa28c62a4857aa4516d93084d4ca87",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "26dde252b81047fefe033c83381cfa92917fbde08e3f720b80e6b6d52fd323d9",
+          "newPositionKey": "10d3761ef7f55d06dd15c1445fc03a504aafc9e7d072f68b114cf03395072fad",
+          "oldFullKey": "abe5ce96e9590d23c51b6dc414b6a98b73c10cfc76320c043631df8ef2b994dd",
+          "newFullKey": "e45a02aa1e12844525d7fb24faff1bca983e3fbe9d9bdb9c70c3bb73ddb9fabb",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c81f1be45b70c4e621164e8a0acc7873a76ca85e301b2c0a554067a19273f141",
+          "newPositionKey": "2d99f874900b39a4176bec9da413643f079867ad80ba0af0a09f3fafc1e5cf05",
+          "oldFullKey": "89aa496f84c75438c5f9ea2bb8b0fca2e9f88bfc926b43b459c89a263489de9c",
+          "newFullKey": "ca412c68f01232cbd3e75ffc8d7236230501831fa150c45c0bcdb8ef1377ddc6",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "8bc2a97f876bb95eab910df52990fd82268e4d2d7de6e0084687be12341efea3",
+          "newPositionKey": "9723f4667c52589a1c251ecf7b0c648894f5f63659efd7b9341bb0df3b08b9d5",
+          "oldFullKey": "2968a2fc71179079fe77f7dd68eac5867244efcbbe8a442b238feb7568558f25",
+          "newFullKey": "d3f1b9de8317db619467bd22fafccfe4af9285b253f99ba05aa305307a24a505",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "850cfab163107accea7273a0a17cf1593756cd64c1d4eae3a2aefb7be87a57f4",
+          "newPositionKey": "8e9998465e4031a5eb627a8655a186604d1344bd20ba61e7a38671836adc0b61",
+          "oldFullKey": "f7cebb0b424b179761dd5224924f0c9bf6c776aadba63c733f45d8e027404571",
+          "newFullKey": "f53994180d225aa96665745384d7eb41f8b13f99fef04d54cd243875d073b61d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "435ba12873fc551432d60834090ef746a6bbe3b0bf421c0f90c42f4b7d81b89b",
+          "newPositionKey": "a07a6adb6629c25c034b32b6e5b298149844106c934f18b7b476bcfafc9bf0a0",
+          "oldFullKey": "e34412d8c07c841a561c0321c3694a7c1073ecd9ff4584343c53fb1bf37805e4",
+          "newFullKey": "982c6df3bc7a88e3da0fddd5aaf773810cfb1c1409a0a98c8a952b5462bcc623",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "42856bfea4d21b9faf542c358093a0f109b868f9538294de27ca31a10cd532c7",
+          "newPositionKey": "7c28beabf5d96eff55b737d1f3f47695344427b4699fb0f80e8c29cd4afb2430",
+          "oldFullKey": "717ee7d13561952b3735318d3e624a00975ded457733cd252511b416ae1cfe9a",
+          "newFullKey": "98368c999561b610a9334b6bde6453c968532f7156c7b9017bf5bf1b74074eb0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "983925caa3c65180e054d5517aa7ffc8763dddc08be67518e90e932efeee3250",
+          "newPositionKey": "02b829fe65dac2a380a307caea3669cd319c2616c04991e3d40292ef39ac0e30",
+          "oldFullKey": "d5b1b6947759615a6cf35f574ddd2e915bc7a03c46769d473316882bd5273f84",
+          "newFullKey": "8c09b0fab65e337056f62fca80ca20012a521cf217b0ffdc3c1894b30c23e0d9",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 333,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -2.0,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          2.0,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "e9b5ce7625f8f0fb5889463f802b0b775e82c9bc7300cd461ee29da833318a40",
+        "c07d6eb30ec423d0a3a1a95d3fb10f7a3b50abd7e0723d98b6365b3b308660e7",
+        "02e1f57ddee47a26147f94d6420b4fa97196879e886b46602ae2ad2ba3eb8370",
+        "9173e42edc0ba42208fe2666f7e0fc368d7ef18f6a0a15325f6af983b499142a",
+        "92fed347d5a56e7617c4672eb1eff6dc499901bd92cc4f201320f49685e023fe",
+        "b3b4929088fda775c7dcb4c8bad8858ee6c42f3b986d11d3beb3a8dee4bca90b",
+        "93bb89dd19d20358281782354b11dde1ee0a685bb4e2a4e8f527929968e1acf2",
+        "a7462ea74835e7f58f48806ab7f2921df1c586bb688f134e457460508130f24a",
+        "2ffd5094e0fe54c086d11922bcacc8528a390d46ffb72dd1daeedebc56230c1f",
+        "59a6eeea0c64b5ead22ba2f9ee3f3eb8174484014527e33c775f7a868d82bc00",
+        "b5cd56c74fab2b90a8d5d5706c30cea68ef78460b61152b60460513166bcd5f8",
+        "191f383e0d363c21e80a1750f631fbb765a7aa8eed9acf470f8858eec84912fc"
+      ],
+      "topTriangles": [
+        "c07d6eb30ec423d0a3a1a95d3fb10f7a3b50abd7e0723d98b6365b3b308660e7",
+        "9173e42edc0ba42208fe2666f7e0fc368d7ef18f6a0a15325f6af983b499142a"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "upper--1-3",
+      "newMaterial": "repaired-weathered-roof-sheet-upper--1-3",
+      "newMaterialId": 39,
+      "albedoSHA256": "b0f5f28e838d075f78ebe986e117c571b23dc1afe3c0ab5b15c0184d50b8eb2a",
+      "normalSHA256": "54148422aed75ad6062b3bd794c9bf682988dae8e974d9e1bee45d81ec3609eb",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "e9b5ce7625f8f0fb5889463f802b0b775e82c9bc7300cd461ee29da833318a40",
+          "newPositionKey": "7f9f70959c11ddb952f9e98e767fab4da2b5f4c9d65d7e4373a8fadf69855418",
+          "oldFullKey": "8d45f900b977a538d4cb20e21f65f90bd29f97c169b78efb1dfad13e296ad671",
+          "newFullKey": "d360b93fef76226595f9606c5c23d758e8d13ed7818bfdef15517ccc5bf5d09c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c07d6eb30ec423d0a3a1a95d3fb10f7a3b50abd7e0723d98b6365b3b308660e7",
+          "newPositionKey": "e6215e5255c4ca32489528dda0f1751a7f413109f94924e794cf95df020544e5",
+          "oldFullKey": "27aea6ef8be377728899059184d98b55c36645f891b255082a8ebf3db9582092",
+          "newFullKey": "203ff51b30e653807fd7ae0fc51ce49515f956f80f4fab2b6726f57f45e81bbb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "02e1f57ddee47a26147f94d6420b4fa97196879e886b46602ae2ad2ba3eb8370",
+          "newPositionKey": "7d745fbc7b6b96eb9e818a86e653739bc9e58c406bd36659e2688271ff9b04b1",
+          "oldFullKey": "7b4d818d1ba3d9d51c9c89f9afcb79d462a042378a887224db99ab1e9c2939f9",
+          "newFullKey": "d922fdbe79c3dc57253ad778e87ed17ec532e94ac3bb7856fb0963380162c7ce",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9173e42edc0ba42208fe2666f7e0fc368d7ef18f6a0a15325f6af983b499142a",
+          "newPositionKey": "d75954719dc46725139b73b698a585abb957fe8762611f08e061a58a6c464270",
+          "oldFullKey": "63e19375491acf4b1bd4356706299e6214539c173d4e72527362019c188508b4",
+          "newFullKey": "c17617d39a7cb8676bdab15e0f406d0c1099106d46d9049b54b46c79a3e32e7b",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "92fed347d5a56e7617c4672eb1eff6dc499901bd92cc4f201320f49685e023fe",
+          "newPositionKey": "7eaf9cb21382568441b9741485bd82d9153b328f20bdbb7f228db76230f074b2",
+          "oldFullKey": "16915862db848dc93eb33bbdb026301fe1df77623638f06bcc17bf12e5e0e42f",
+          "newFullKey": "10a86a467395ba23bdfcd4f3227185fb8409d3c9c992dc65b8b6e6efa88c7ba0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b3b4929088fda775c7dcb4c8bad8858ee6c42f3b986d11d3beb3a8dee4bca90b",
+          "newPositionKey": "c1a8a722e14d547a2ee7ba493ba8bf0a26580efecae6096a6af88c70c67277d1",
+          "oldFullKey": "90f5b9975f3919b63f0782c43e6dc9d371337d6fa7a6dc4d805d4f7c38a89f3b",
+          "newFullKey": "322776101c82518db3404ffd28cbc4482f85502116119ba7068312d7bb09290a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "93bb89dd19d20358281782354b11dde1ee0a685bb4e2a4e8f527929968e1acf2",
+          "newPositionKey": "64cb3c0bfa375b2be96a2f7cdec4a3b97b9f089777e22d7bf75a7c257b8fd768",
+          "oldFullKey": "b149cb32e7adeb18d274125114a6daac9267327e70dfc52996fd4ae48d2449ce",
+          "newFullKey": "6e29a7fa5a05b126ce4c30e69b5a2907511d8bd57db6bd32a5f1b820ddefe4b2",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a7462ea74835e7f58f48806ab7f2921df1c586bb688f134e457460508130f24a",
+          "newPositionKey": "40f3da058bfc29312f02a9cc6c5f76456535b108ef5c7854f9a83a37a9afa254",
+          "oldFullKey": "c93baf9e4793225cd00252ab3d336f93e7530ac72e5f51117fa8be576ab1cf1a",
+          "newFullKey": "05aafcb5539125b3a5d017e438a966a2f363c6f1eb0fd06f33a52c31de06eeb6",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2ffd5094e0fe54c086d11922bcacc8528a390d46ffb72dd1daeedebc56230c1f",
+          "newPositionKey": "37296ce7dd2abf76969d0f503a56fbcf6da2ac8bce29323cd15ce2d84c514565",
+          "oldFullKey": "ff98753c687a398d6a4bd2ed5025a15a2fa81894f5096be822d9eee60611a24f",
+          "newFullKey": "31cf09b5479130992029d4fa54b00273b4f42203f87e8a7ea3c266bf8f944d68",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "59a6eeea0c64b5ead22ba2f9ee3f3eb8174484014527e33c775f7a868d82bc00",
+          "newPositionKey": "59040d1f784a91086e7f77cd81009d35c05b5c2b8a337e8aadd3f20a45161526",
+          "oldFullKey": "676fb0dc00525ecd599e4dc4c118d13e16603162ba61d64b8c0c32277f155495",
+          "newFullKey": "b994e87560c9624e67ac50633e19bc6ae3ee35332c0e917ff2ec98207e3fc6aa",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b5cd56c74fab2b90a8d5d5706c30cea68ef78460b61152b60460513166bcd5f8",
+          "newPositionKey": "7ffd3df6f43f2266e953a2160d6feaed9b7934e55a743648ae8172053d24137a",
+          "oldFullKey": "56deef573b51d8943b100e1996fc897b9f0688e21c719977861dfa7a8ac32847",
+          "newFullKey": "69735dd5a486afb492e099d22f3869cf7be1c3420b811cf2fd29a7e8a0267fc4",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "191f383e0d363c21e80a1750f631fbb765a7aa8eed9acf470f8858eec84912fc",
+          "newPositionKey": "aa2ba7b526e04dfcb398e834c18bbf6952b8cac3c990452db30ce4417830dc8e",
+          "oldFullKey": "e7c7af3b4eac3d44f5a8f06defcc6633da69a03dd91f613d24b3c4497c44da04",
+          "newFullKey": "e13842b909d2ca2885c4902aba67205a1928e29b79193a6dec1be97f5a4f83c7",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 347,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -2.0,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          2.0,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "75291079cc38a124dcf533c0d5f5692fccad820673e47e536d7a1addc196c831",
+        "48bdb214023fe825390dbf30ae9568936e1792da456acf7e7891aa9df6e07cad",
+        "9614a58981236ebcf97c1fd94a2cc4790ef73c3e679e82669fe7302cce7cf916",
+        "ba25b9b7912cb3205aa3d0a24de45cf98209a65e45dbae3bb36f79a50a4df861",
+        "547aabad7396f23666d646629a96a7cf075bd76aeb5d891957aad4ffa563af4f",
+        "b78653c7ed408144e5694650cadcf8faa3f88268209cdd1e7f3ee2a91ceaefe4",
+        "362cb8e9266fb30133925373275584f4049e11cd2ac8dbc7c2569a75ca45b118",
+        "66e7d464370866d315baff964ff67fd11e2a0a5c5f668dadc87f80b3f18b346c",
+        "0ec0ef713a1bbe5f5b9ba52394bb0d6cf5c38d90a3f11f6e542b1db65e861116",
+        "e6691604c3e1f07d4ae8d217b1f420493162184b20426452032a31b9e396ee4e",
+        "471f70ab2be940f4c7bb1da1c0458cde8c987200ae7f65a8cdd376c474a61774",
+        "f0e130ef24cb1b5c051e459c066bff940b6de728e0e31ee77068199829101b87"
+      ],
+      "topTriangles": [
+        "48bdb214023fe825390dbf30ae9568936e1792da456acf7e7891aa9df6e07cad",
+        "ba25b9b7912cb3205aa3d0a24de45cf98209a65e45dbae3bb36f79a50a4df861"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "upper-+1-3",
+      "newMaterial": "repaired-weathered-roof-sheet-upper-+1-3",
+      "newMaterialId": 34,
+      "albedoSHA256": "dd73dbab2c02f04296e276c22c75dfcbd17b00d27dbe88451115394d76a4a8f6",
+      "normalSHA256": "b53930bbb041a8eac60bf9e10f95ab0ffb44bb6823e09a979e151c31ec94e909",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "75291079cc38a124dcf533c0d5f5692fccad820673e47e536d7a1addc196c831",
+          "newPositionKey": "32254b83d4391ed433fcc5e3014b4be7b10f9e4e9201863db102e4bb41c29083",
+          "oldFullKey": "817186d70f6fff3a96c9d5905985030678969287b8c9c5a0989520f040b6599d",
+          "newFullKey": "023f5efbe11ebc3bb2df7c528e24042ad1b9fafb5fd0ed3de6d59f1eba13e000",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "48bdb214023fe825390dbf30ae9568936e1792da456acf7e7891aa9df6e07cad",
+          "newPositionKey": "23bb1548430bbb13e68af139989dd089835235c160cc60ced01553dd340f72c3",
+          "oldFullKey": "c27d20ec70631afb98d04c573e01a31e9ee7ffe06adfe3de058f14453e070c3c",
+          "newFullKey": "80367b00a7c9c9b514255fbd95d5488558d40b92165edcdf250b5e366bfa0d0e",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "9614a58981236ebcf97c1fd94a2cc4790ef73c3e679e82669fe7302cce7cf916",
+          "newPositionKey": "73190ca3ae5d66e869e62b40700d4d51f01f64a21b4284ae75a5872fd4d26191",
+          "oldFullKey": "a9bf0394a1faefa4a353c0be09eac78e3146e1d56ac9b631dd0ca880869fc33e",
+          "newFullKey": "5e136291dda73e614ed610bbaa32d60d24ceb1f6b4d69e77f371a1e8b32d5f29",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "ba25b9b7912cb3205aa3d0a24de45cf98209a65e45dbae3bb36f79a50a4df861",
+          "newPositionKey": "419c84b82772b6500369693c8c5508d93a64bfe20d9e21c5d0a58943b4af51aa",
+          "oldFullKey": "7bcda9aac7064de780be211daa75134e0587dbb38a72ba66e6491cd45dee3dd5",
+          "newFullKey": "c755f78ec265981d33d09019a8685547c2a7b0a214653d7ae25a01e29acbb7b2",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "547aabad7396f23666d646629a96a7cf075bd76aeb5d891957aad4ffa563af4f",
+          "newPositionKey": "3710766317c477cd12fc80edaa8f256991518efd1d1cd5a0c044ec6be5d79586",
+          "oldFullKey": "2ae03d9523bdeaecf16d62cffd751b0cf7a14ce40add8049ab7516807932471f",
+          "newFullKey": "1a1c31d76195b990be91344d3229f68c652c4ec0bf6ac098122eafcf04937ed1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b78653c7ed408144e5694650cadcf8faa3f88268209cdd1e7f3ee2a91ceaefe4",
+          "newPositionKey": "ee32459735eb2940930f0c641773d9e711b96e00532a3ca10421be553a57e9a4",
+          "oldFullKey": "f121d00de455835304d30b4e2771f1f3c8ec4b9174f8198f3bf7bc6aca83fc64",
+          "newFullKey": "ab22e022cd6e43e6a6b0e04d3ba347ac9f942d9b45c831fee7b07edbd77accbf",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "362cb8e9266fb30133925373275584f4049e11cd2ac8dbc7c2569a75ca45b118",
+          "newPositionKey": "05746bd5c23f5471541b53c1958fd49ab19cb4b3ab7ec0c61bc5cb4967fdf225",
+          "oldFullKey": "77c0a6e76b3764c3af79d6f0465a71e476d4f9672477cad12f45eeb5500af39e",
+          "newFullKey": "8de47aafb4739a71d569a6b24c0746f80cdb3431d85593564aeb5eade9001d1c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "66e7d464370866d315baff964ff67fd11e2a0a5c5f668dadc87f80b3f18b346c",
+          "newPositionKey": "307af758b453ba7877f2937b445dc6b0811f655167f22516ffb539e479335adb",
+          "oldFullKey": "de9a6c027556af9bbb7bcb834d87741fa64aa2858c9e83add25799e7d200f33c",
+          "newFullKey": "b2626c6a5840cbe8d24e1b4b1e31056a8f2c1dbc88bf37f7b2508d3cc1a04532",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "0ec0ef713a1bbe5f5b9ba52394bb0d6cf5c38d90a3f11f6e542b1db65e861116",
+          "newPositionKey": "5c4adb7fcbdd810cd7f5ef5cac90444be61c717f4f680fe35e153d1dc63a550d",
+          "oldFullKey": "e00a8959108aaff47ed35c487224ebfa067b053c851910c918dc5acde94b3728",
+          "newFullKey": "cc9fb735fdfe43f3a0eb5a4830d98b4a39f4d69ad6b1dc37784ee6c578b4e193",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e6691604c3e1f07d4ae8d217b1f420493162184b20426452032a31b9e396ee4e",
+          "newPositionKey": "c024162e9cb468931f0c0f8f2f230f1f71e4b2b87cce99301232b80185c04ecd",
+          "oldFullKey": "c82e675a629b68c6ee26bfd3fdde801d180c1458b164586b4bd3b27e7fc52860",
+          "newFullKey": "08ae42aa5234a99c92b323aadfcbabb1cc8f722e0a506d86f28dca2827569c04",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "471f70ab2be940f4c7bb1da1c0458cde8c987200ae7f65a8cdd376c474a61774",
+          "newPositionKey": "8e09789719dcfb0e195aa9f6f4c2c7fa3d17d47af3ef4e13af8afbb922f13df1",
+          "oldFullKey": "bfe76207755565da721b5624995da214ef56eb06c83960362d607350832a3392",
+          "newFullKey": "67ea601f1f705dba68508bf5f1b9045770442f989a5ef498e62b31dfcd527ff0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f0e130ef24cb1b5c051e459c066bff940b6de728e0e31ee77068199829101b87",
+          "newPositionKey": "09f572b97dbaf238ac0e77281d2cffeaa509603c0acc33f983097cf26a0ef177",
+          "oldFullKey": "df819ea526b057e00fe27b54250d17ffce65f3138dda9f3371dbb6df21000615",
+          "newFullKey": "877208353dc50e2df3344ffe69d03cec170520aaec0e8c4839a758129b3c4b79",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 361,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          1.9199999570846558,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          5.920000076293945,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "8f8baa542423407339f106a3e03efe5b4421b98dfba683d3b7822c4ab7dd5c0e",
+        "62045a1a38b1bf978275fe193939bfb4d20af82bd56ba394d8cb3c86ca4e7d64",
+        "235fa9c41eaa2edeb4440dbad8f0edf6a9e72daf749b840c2e1d536c4053b528",
+        "89e29b7727489e5f41582b28c7efee9bbb6ca2579956a9843d385787cfa2e97d",
+        "e283e1cbf7947de220faab1c0cfacc28ac67d8e046582f5b088726a75134953d",
+        "b95e14fff7ad695795f82d7eed29dcb802a24ca2453367f0bc6c3e339c6ae789",
+        "f09e58632f19dfb5fe623154661e4ddc01f24a14bfe0dad2e5debd1966e0665a",
+        "2ad5b989778049a3a173c40bccededcc8cf8e9df7b9aba60ef10579c0734f8d5",
+        "f639286e92dbba8973a8c357c86a54d2d86b047431d06569033a71ce5636ff41",
+        "c9440ed6c9ed940dba81dff9e5d753022821d4bcbcf7655684fbfad88907934d",
+        "bc32a724312a2e3fa7cc1b8c994ef2cfebe81de14fad0e62ef142fb2b57a4328",
+        "8e193560d2b406a2951fbf3ca31340fda80ee8a6b56a3519471f15b3bdbd7bf2"
+      ],
+      "topTriangles": [
+        "62045a1a38b1bf978275fe193939bfb4d20af82bd56ba394d8cb3c86ca4e7d64",
+        "89e29b7727489e5f41582b28c7efee9bbb6ca2579956a9843d385787cfa2e97d"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "upper--1-4",
+      "newMaterial": "repaired-weathered-roof-sheet-upper--1-4",
+      "newMaterialId": 40,
+      "albedoSHA256": "489f7dea6cceaffe46311bde2d54b849aaaf4c181024bafa7b8b03d8f8d31c77",
+      "normalSHA256": "e67cd08d85367d20a42de406f838a44e0e440f6683386f25bec8a64c5d70291e",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "8f8baa542423407339f106a3e03efe5b4421b98dfba683d3b7822c4ab7dd5c0e",
+          "newPositionKey": "ae226a99350c5cf71c7bfbbb69e378b7a146b2369dead1825203eac47da8cda1",
+          "oldFullKey": "c75201fc9760da109b333aac85e92c0a28c1b284071ab4f1927006c5c8d41af9",
+          "newFullKey": "51f547dc981db6049f9b9c965bf7c7f20d67dd14e99e5d2d61c72465d79f9a68",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "62045a1a38b1bf978275fe193939bfb4d20af82bd56ba394d8cb3c86ca4e7d64",
+          "newPositionKey": "0a95d745d07105f02375c6740f0728120f636e45d77b15a2fbb4dcb38ee8c902",
+          "oldFullKey": "85c5d356c0c94cccbba04102448db788c76e4c232ce46c9e6bd462911adfb6b3",
+          "newFullKey": "31ba0f0e44a2baaa08c77246ff3655c97722d759d512d4f79e3e846056dd55eb",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "235fa9c41eaa2edeb4440dbad8f0edf6a9e72daf749b840c2e1d536c4053b528",
+          "newPositionKey": "9d6bc0fdbf17c6d63455691f05801d60becb1833d48331401572e41af740d350",
+          "oldFullKey": "1e295638794e952f83cf59b4de15cf398dabddf6991b076e7cf1ebf70a076c3e",
+          "newFullKey": "2a664a9df2fac84fa921a319ae6d24d95b39a285b1c69e0eaf8b4e555da1be66",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "89e29b7727489e5f41582b28c7efee9bbb6ca2579956a9843d385787cfa2e97d",
+          "newPositionKey": "39c224ee91939cf087f28bf6ca8c55c82c4682f596d1152d376ef159a711a9e9",
+          "oldFullKey": "6dde1660cda25ebf8ce3329f8459ddb3b9ccc01c0a1c03e33ecb01c5f55d8ca2",
+          "newFullKey": "2d5fdc312df7565e90db502fbb9fe99af2e0ead146925df17f0f9c4bc4f4832a",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "e283e1cbf7947de220faab1c0cfacc28ac67d8e046582f5b088726a75134953d",
+          "newPositionKey": "ae335f7638a57a834ef83abae58b209d48d6683fef94fab92a2da93515f0ba47",
+          "oldFullKey": "e42491ac0d905183aa4526564cd8739f4ae542fe54444297f484106e8299da8c",
+          "newFullKey": "7ea8edb9bc064545f7d5ceb4de3de082603ac9b77348e9f5a91c8e43ddbefb9b",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "b95e14fff7ad695795f82d7eed29dcb802a24ca2453367f0bc6c3e339c6ae789",
+          "newPositionKey": "111dc5e57bda98878deca8dcac357d7a98e3cd2b917838a9c2044159722dddcc",
+          "oldFullKey": "1ba04a5478e4dd758cd4d8540c1aece342f09d20bd3d3898a99a01a3db1ce11f",
+          "newFullKey": "fa4156f10a15529e6a86eeed51793e5b3e7693365f7696924ba417f616f584bf",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f09e58632f19dfb5fe623154661e4ddc01f24a14bfe0dad2e5debd1966e0665a",
+          "newPositionKey": "33bdd3ff18cd08c6027ddc9af3f5b069f9c29aeac6d20c2471d0f8414b904b82",
+          "oldFullKey": "6229d33c7fb38eaa594932022dcdcd9cc0e17c09c06e571406086e4f1e60edf8",
+          "newFullKey": "78c6719fa89ade7ecb388b6076f14b40634de3ec3482fb398726b2b0e022e2c1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "2ad5b989778049a3a173c40bccededcc8cf8e9df7b9aba60ef10579c0734f8d5",
+          "newPositionKey": "8dc9c3a154177341aef3134d6239c75067a6c57458daa5d42b5f0081372bfd0b",
+          "oldFullKey": "c0dbbb53cb70c07bec1ba6693876a146653b842d86bc325b276778507dcdb7a7",
+          "newFullKey": "937257cd1ace5bd4d5bb19218265f1fc5b099d937fbd7d73ca1d079d1fd67c5c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f639286e92dbba8973a8c357c86a54d2d86b047431d06569033a71ce5636ff41",
+          "newPositionKey": "55968e894b478bdaa597f933fc15049388a48aed847a48da459463f33388aa7f",
+          "oldFullKey": "c4e29f963f27a235f86021d876d6507cd3094ecae2a579b0c33c594f80c856e9",
+          "newFullKey": "1c3f2b581e5f33a237b8de6a2cc063eae7fbab1d7d96a26ddd2a1ead0be723dc",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c9440ed6c9ed940dba81dff9e5d753022821d4bcbcf7655684fbfad88907934d",
+          "newPositionKey": "bd9017f5c4666ce70e2afacce4c6af4a6c59a9027140c599a6c10f0b945d38b9",
+          "oldFullKey": "602f8c55698c476fbcce8b923685e126008f0c7c95335ed8fe8b1016679f5610",
+          "newFullKey": "f0db447baab25a40b4a2288f58be98dfc46ed2c3bd6a665a692140e5c254dd4d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "bc32a724312a2e3fa7cc1b8c994ef2cfebe81de14fad0e62ef142fb2b57a4328",
+          "newPositionKey": "ed69265cab5508002ec97c836b0facbfa8365455f8115a3bb54d4ec903f96976",
+          "oldFullKey": "20dfe08c1eb088a6a93117c53106acf4eaf769b00a5d1c8110e52ac309464648",
+          "newFullKey": "261cfdd8e81f96387b4046210fa9df98ab733e79cdef8483c1faea57a110afe4",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "8e193560d2b406a2951fbf3ca31340fda80ee8a6b56a3519471f15b3bdbd7bf2",
+          "newPositionKey": "a71062d451969c192fe557de70c13b29e4548e9914d3f1a4edebbab648ff9b00",
+          "oldFullKey": "b76db8c4eced55f058755d27e9038897c2e443478d3ae1c888de1f4fb067084f",
+          "newFullKey": "d32f997a16f1cc3eb69850e651667b6993feb382eeaeca7bf20f0978279857fb",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 375,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          1.9199999570846558,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          5.920000076293945,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "df186123e9c24acd6cefc5946126028b63e93eb71721c14d278e9294a16d97ce",
+        "9de951a62adf403d58353c0c68bb73de10023be49638f7c170d40ff6537f3150",
+        "2b31f6c8379cc0340dc8f1e2e7ca6d74b310e2f6176e8cbbab1e60ae15ac6779",
+        "7cbeaa0b0c62aa4f8f6a5d28d78870f0dc1f3e3cc67f65e4318d8951030a90de",
+        "56bd4bc4b3e3baeb67be9585560511f57ece502cc5ff2944fc8c1e1c010d4d38",
+        "3f19e7c2d8e5f7e5789658c6bf524ba889dbb1cd7588361883cdef9828c97126",
+        "f85e9581149f7d891910ed178c647cf65d2cddb76aa5ff7ad0155a72efbef9a3",
+        "f354fbfd680147b9c418fa834226b082fff7b748c7e14045e182e809b71ce10d",
+        "477353c6026519626d8f38bd714a2ba057e3deb1b6d5665c19e9869d9768082d",
+        "5528e774752395d3c39394f8888a365c0e2786dc1e20e2e4a3f891400fbffc49",
+        "6b140573433e6eccff3dcaaa99c12fc73fb1e43bfcad7902ee05ddada3e30562",
+        "1ed50dbb86360137b111fd9cbcf8c3513f7e5098e03ed6fbd050ab758b5a73d0"
+      ],
+      "topTriangles": [
+        "9de951a62adf403d58353c0c68bb73de10023be49638f7c170d40ff6537f3150",
+        "7cbeaa0b0c62aa4f8f6a5d28d78870f0dc1f3e3cc67f65e4318d8951030a90de"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "upper-+1-4",
+      "newMaterial": "repaired-weathered-roof-sheet-upper-+1-4",
+      "newMaterialId": 35,
+      "albedoSHA256": "d1a30b5bc9f7bac02051eb9b91c84377df00b38d9515308fdcbc22b9d1e2c45e",
+      "normalSHA256": "4796ab13b462e643097326d9d00c3fbea39d4cecb2a904ae09669c10df9df76d",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "df186123e9c24acd6cefc5946126028b63e93eb71721c14d278e9294a16d97ce",
+          "newPositionKey": "fbcc0adeea1866fa2b240dbac23891e6c63c913f11e0815bc41f532ed6af0822",
+          "oldFullKey": "971004f80eb440e146b5888dcded674508fac0953a4dbca411af7eac461d60ab",
+          "newFullKey": "37edda2ae3714e28b80404739955768bd469423b712182b64d8019f102d375e2",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9de951a62adf403d58353c0c68bb73de10023be49638f7c170d40ff6537f3150",
+          "newPositionKey": "155d47c7178da7d065b994b4f701b505be6a7ee33a4d1675d824f8a80a2f4e9c",
+          "oldFullKey": "ac1683368745ab6f901f6b088edfb9bd6878b61c1f1081e22992fa9eb16d998e",
+          "newFullKey": "690c7b7e49b0b96d21f80f5e93e78b694a9541d0ce2237409d85874271356422",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "2b31f6c8379cc0340dc8f1e2e7ca6d74b310e2f6176e8cbbab1e60ae15ac6779",
+          "newPositionKey": "5942a637bdfe4e8ebac3b7a18843c3c9d2a61da9fcbfbddf34f2425dee0e7fbd",
+          "oldFullKey": "2b91da05b63739d51fc8ab355f9bc20478bf33a890cee69893f585098d4b4a11",
+          "newFullKey": "a21dd562ee145225639d37f19c06e9807053343191d6ff37c42ad2aab7e675ef",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "7cbeaa0b0c62aa4f8f6a5d28d78870f0dc1f3e3cc67f65e4318d8951030a90de",
+          "newPositionKey": "8c6df69980916146f15e42a93fc33ff9498b415414dbc5e33c66a8446c978b7d",
+          "oldFullKey": "3ffd3078724314474eb73066bf0900284518d90d3a2d3bc9cb4b7cefb53206af",
+          "newFullKey": "29166cb8cb4d8af7e53466ab4ac272e126fd63203393d62815a0b8ac1423062d",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "56bd4bc4b3e3baeb67be9585560511f57ece502cc5ff2944fc8c1e1c010d4d38",
+          "newPositionKey": "c32af71d426817e315dd41389747016a29c64b9857a5aacd895a4881edb961c0",
+          "oldFullKey": "c85401e643b1d22785608634931813858c4b31cc0c0beb09fe67472e0f001b89",
+          "newFullKey": "05f9884a6599a3073ff705a1d69ce3efd5ba59e0b32d05823d30267b01ad4b5c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "3f19e7c2d8e5f7e5789658c6bf524ba889dbb1cd7588361883cdef9828c97126",
+          "newPositionKey": "cb3fa2a998e6245c2ac362b3aca6e9d94e599b6ebad67bf967806286b8e36189",
+          "oldFullKey": "03481bcdd594e1778447ccf9ddbbc42e03ff4113dae61f3b90efc39d6df0b293",
+          "newFullKey": "d675ade7763fe72e3b1c0bffe80ea09c848c2a62126fcf152236c22ae5d97dc4",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f85e9581149f7d891910ed178c647cf65d2cddb76aa5ff7ad0155a72efbef9a3",
+          "newPositionKey": "dc8bf289d06f4168a4615f8876c51528f3409e96098b4a1654267a489e570d5a",
+          "oldFullKey": "93437baf9d021a563d1cd0d0fec993a6950db13d440ae94ddea95c41d08c4b2e",
+          "newFullKey": "8c1a10e03f9408bd2b525f7fffb615dbf94d6ab1a21c886d0b4188565313a970",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "f354fbfd680147b9c418fa834226b082fff7b748c7e14045e182e809b71ce10d",
+          "newPositionKey": "bd47da2929a25f04248954fafe3bb08c84eb81ffe5bc693aa5c2193843ea82d2",
+          "oldFullKey": "17210a44ef00e99f0937ca40d828647ac886cf6fdbc28ca32acceb14292d4ff8",
+          "newFullKey": "0835378c5b36b0aede857569f48d25cd9f381df3237b36de496d991270aaa85a",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "477353c6026519626d8f38bd714a2ba057e3deb1b6d5665c19e9869d9768082d",
+          "newPositionKey": "52ce6c32becc98ac256e679ee5eab43503f35d530e325cda637cc3ece7be58a8",
+          "oldFullKey": "74a70eeee26e4db4a2e462e0ccbe89b0f9f68ef9f9c0c550155a775872d3bdc9",
+          "newFullKey": "a039998936c179bdfbbfebaf4575114d1c495da5604eaacb8d503e2d9494247f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "5528e774752395d3c39394f8888a365c0e2786dc1e20e2e4a3f891400fbffc49",
+          "newPositionKey": "1885a149946993d07f0d1937d5bdeb2aefa816105bc9f0821f66db45f6a437e7",
+          "oldFullKey": "12868a84c306404d629dfcd6856971d6f2bcead75b0da9abd76ec29fa1731ee9",
+          "newFullKey": "11da490cf39b0805a3769b5f0aa53a848d3d1cbe5c479f580d483f4b85d85a4c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "6b140573433e6eccff3dcaaa99c12fc73fb1e43bfcad7902ee05ddada3e30562",
+          "newPositionKey": "3fe12f93d2206783603b2f517c5b79aeebe72e18c36403808f01c6d27d09f54f",
+          "oldFullKey": "aa2f1bc9a23348418287e795f3e4f93894193541d48ec6431fe6b89223bbae79",
+          "newFullKey": "79094c1833a099dace7b289f028116960b45e555eba67a2b1d219a9999d4d6d5",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "1ed50dbb86360137b111fd9cbcf8c3513f7e5098e03ed6fbd050ab758b5a73d0",
+          "newPositionKey": "55a2987d44263296ca52e7d5fb8eaa09fbb16c3498d35b0fed754f8cfc944db2",
+          "oldFullKey": "170108bbe91e0257ea01cda99980b19db25b19c3f87059212bb9afc809dcadd7",
+          "newFullKey": "b92f12ad8f718bbe93158560725da8ed780482c716a84ea3c4d655c7ba33e2fc",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 389,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          5.840000152587891,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          9.84000015258789,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "fc496f1e372a3bfc9e94ef45add714b13740779bbaf5596f1387a9c71bdeb87d",
+        "231041fdcfd722a5d5bac70b4c9377dbfdce4092f4b4e1a1ca19b4f4923641ce",
+        "7b9501041c57f39222f193f29d9e82eaf97525f401464cc57fcee6aa0e7fd37f",
+        "fb3b63b12af123b5945c9e7454fb88dfc15b001b9c48a0274e363d1a10b356db",
+        "d974a662a0e19c8baf12b2f84e482999c0edf7393cefeef533aca9ccd1326215",
+        "509aab18c1d56fdeb0e7795bb4ad4770701ed38cbd507eedda7d22b49c82f159",
+        "de586f8e37e995b46e7365c63e3729787986ad36d6f6cfa8b5f2ed28d3db6de7",
+        "d594caa7d10e8e02da28211ad418038c3f476731931ddd4c71f495c7b898b1a3",
+        "13fcdfc3bab3da2203ccf3cffeeb1cb24310e6d3ee74c0f1488ce750045efcb6",
+        "fbcd0f2807ad38874010fed9e1555c20f03265a37fc416a4b3689f347fec2875",
+        "d97445f6f6df1b9e47bfb9b88710bf4a84b78a9b90a30cc75c2d30013c3eb284",
+        "bc019a689cdce3f0f51a156f9c1267cf192908963d88eb9ffb0a7fe11532af44"
+      ],
+      "topTriangles": [
+        "231041fdcfd722a5d5bac70b4c9377dbfdce4092f4b4e1a1ca19b4f4923641ce",
+        "fb3b63b12af123b5945c9e7454fb88dfc15b001b9c48a0274e363d1a10b356db"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.84000015258789,
+      "bay": 5,
+      "localPanelName": "upper--1-5",
+      "newMaterial": "repaired-weathered-roof-sheet-upper--1-5",
+      "newMaterialId": 41,
+      "albedoSHA256": "6625c60e04e0ed49d4b32afd19953bec274260643a8c3cef44d92615c496b495",
+      "normalSHA256": "3fa2d499dbd0335d41f7bb251528aef654b862d6071568be3840fbc35108a759",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "fc496f1e372a3bfc9e94ef45add714b13740779bbaf5596f1387a9c71bdeb87d",
+          "newPositionKey": "3e8e2f93cdfae00c00cc6b78ce6bc14e2b239e94dc673b4b74f39e3aada70d1e",
+          "oldFullKey": "cdb81affb3714f888fbbb76874fb5583139c61083a1a1f21f2e0464733a53196",
+          "newFullKey": "5061bbd08fcc9898a5c06d38293dffb53900271de03428faefcf526deff9953f",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "231041fdcfd722a5d5bac70b4c9377dbfdce4092f4b4e1a1ca19b4f4923641ce",
+          "newPositionKey": "6f2ff7cba2dca65d998d90cc04ac84665a644aa6480bc699af05b147f94a2513",
+          "oldFullKey": "585b336143686a449aeb6db8e0e8890ff17912a3e5d9d625d4ffc58061ce01c6",
+          "newFullKey": "1645a25f66fdd8c894c6563cd2dccd50613962d6a47a7110cebaa992be992c83",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "7b9501041c57f39222f193f29d9e82eaf97525f401464cc57fcee6aa0e7fd37f",
+          "newPositionKey": "9e58569bfada7855683f603e890cb39afaa23d6692e0075acb87054f537ffc2c",
+          "oldFullKey": "4cf08912df572fe6140e16dde0c26859fec79448e9f4f290378c2a159b42342a",
+          "newFullKey": "5b4cd5052e67b9e404e9a7832442fb235b651fde787de0a1e212633fab4cc35c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "fb3b63b12af123b5945c9e7454fb88dfc15b001b9c48a0274e363d1a10b356db",
+          "newPositionKey": "27c7e61175525c85c92c5361a383e7b89098e6ca57b0fadc4cfb2d8279252d98",
+          "oldFullKey": "f8994c9dc712c64115f00959df1154b755bc601fc616fd221d50bdde05a750a9",
+          "newFullKey": "6aaedf8a12e1e104060bca365bb0e0230121aaaed4559a2ab2c2661106af5c92",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "d974a662a0e19c8baf12b2f84e482999c0edf7393cefeef533aca9ccd1326215",
+          "newPositionKey": "81bf953719572db8fea72a7f840f1f4535d61501c0536e41e611e9aafce5d598",
+          "oldFullKey": "65ec3a3ebd6ec3f3e42a870a84bc13e7c44ddec4fae56c1fa97756b0848ff91d",
+          "newFullKey": "c6840963cbb9b1d27476e27cd8e613d4d308701c51d968ecfbe962818601b463",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "509aab18c1d56fdeb0e7795bb4ad4770701ed38cbd507eedda7d22b49c82f159",
+          "newPositionKey": "51214c30ab6938706741bc14ab555447aee3435582d7f07f37dceb14e1636776",
+          "oldFullKey": "8357f1e094055f26c46975b34e1a5c2b558a34626e8afb2c86bcff854b4be889",
+          "newFullKey": "efd2e475bdad2c6d6f41f88201fa54794cc8a6dc00b83fa1ecbe208ffa250853",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "de586f8e37e995b46e7365c63e3729787986ad36d6f6cfa8b5f2ed28d3db6de7",
+          "newPositionKey": "b1d44ef7c65e723492dca48d75fe49a7f4beaf0688ec0fcec01b3004e89ab7a5",
+          "oldFullKey": "64c3e18c01f03ed43c20e6fea275640fee91a038d7b8f25027e6f6feb120cabf",
+          "newFullKey": "0d407d012de851c82386cb7ec30c5060575c3b2741cfc349e25224b8da1081a8",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d594caa7d10e8e02da28211ad418038c3f476731931ddd4c71f495c7b898b1a3",
+          "newPositionKey": "ea69d1e1c972bf5cab6ce765ca09277df87e94a4963554e671ded9a39d99ae2d",
+          "oldFullKey": "9157b3d69c7c3c32141be03182f071045dc6283cee62625377bb459cb98cf13e",
+          "newFullKey": "a35ecc22be5eff18f9e2fe990ac84e525f045ec9015d04b3ed1986afc185e365",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "13fcdfc3bab3da2203ccf3cffeeb1cb24310e6d3ee74c0f1488ce750045efcb6",
+          "newPositionKey": "e8549b217b3a1de6cb0b8db4ba7cab1ba0da3bc51437d688616d5989cb023670",
+          "oldFullKey": "fe6ac4cab8c47638853731c632af45d47adaf90df9687398368379d9695b5d7d",
+          "newFullKey": "63b245e205bbb96ff9ebfa6114b0dd15a7bfae50cc7f893169d2d81dec82070c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "fbcd0f2807ad38874010fed9e1555c20f03265a37fc416a4b3689f347fec2875",
+          "newPositionKey": "e6582d52bcb8c90a87a96e736f67e72af854ea36b5eb7e6262368a15c83648ac",
+          "oldFullKey": "5f16322a845be17daee973a453a142b5be4742d9807d80d77da2facda967fd88",
+          "newFullKey": "2fb68665a286638a69fe475d30c51fef8c7078d525e11600303b498620fd609d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "d97445f6f6df1b9e47bfb9b88710bf4a84b78a9b90a30cc75c2d30013c3eb284",
+          "newPositionKey": "bbd48044fd47b379b15b5d212c2db17985f1b40149ce4a3cf75e2fddfaab201d",
+          "oldFullKey": "ce23cd6c49fdd2efbf98036a1a31eecf9959794976f5292c5b2ea317a41fdf3e",
+          "newFullKey": "7a60a7024f1462b71202547589e592517ed878d2367e2eae6b3cedabb523502e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "bc019a689cdce3f0f51a156f9c1267cf192908963d88eb9ffb0a7fe11532af44",
+          "newPositionKey": "7497a54c3178d766bc82cfb3520844f15ec4257134665f9fac353d56708796b3",
+          "oldFullKey": "a4d61af25ff539cb14a5c8703e9c12db5736052da09fa36e5385f0f55b1e03db",
+          "newFullKey": "2851da70bfaaf10444188791f5e588a8b513018a6b5a4782b4f340b6bd2836a3",
+          "roofTop": false
+        }
+      ]
+    },
+    {
+      "localPart": 403,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          5.840000152587891,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          9.84000015258789,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "41fdf982573f93509776f96b6434aec290e6c24f5a625f2c642ca0f3d4273498",
+        "c82b89a344d8c81980acdd152dda321dda2b2d3340251a9a1dd183e9c7ebb8ee",
+        "08c20bd030be22aeb9d562e346164180f2ae6dcf260af4ca9d8de7ee4b86cc49",
+        "bd4deeef4ef7d1f25ad38c58c99b750107d2980faf4213db37266c5a6c3b3909",
+        "fa283355c5c107616c888945d6f9d2015cef765f313db5b222465ba5efc6b8e3",
+        "31806bdbbf611e2975db81ca476ba35a690ab7b35968819b8099b6e033e357e3",
+        "9f0aa544bd1d789e27d67be8388ebe51aa41e17e0fa6fb3a618d8d5fe6e4b229",
+        "e1be58e96cb64997d170181ac62ab6fc0ddbe6be72d8facb35edb59444e50cf7",
+        "a19112ebb2376708acfae83361d1e0cbd25d6304e829b8d632f5406b91c1f0ab",
+        "1e475cab14621a456c2db82f17c0162bf6503f5892cf203a43aa8713a200fcf6",
+        "dedf0cd3ee91e71f4291c8a58609ba85b7d32e0ec716933f178948f6855b3da1",
+        "50e51a13dcef4656eaa2740e8df86b619f81fbbef8b880ad8b47cb9ece7ed67e"
+      ],
+      "topTriangles": [
+        "c82b89a344d8c81980acdd152dda321dda2b2d3340251a9a1dd183e9c7ebb8ee",
+        "bd4deeef4ef7d1f25ad38c58c99b750107d2980faf4213db37266c5a6c3b3909"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.84000015258789,
+      "bay": 5,
+      "localPanelName": "upper-+1-5",
+      "newMaterial": "repaired-weathered-roof-sheet-upper-+1-5",
+      "newMaterialId": 36,
+      "albedoSHA256": "2edc63aab6cedae15b82f98b6532ae0039f0be02ccc03aaa30ddc72ee5ccd359",
+      "normalSHA256": "4edca1b3f28b624f4843afdf230f4567be1e3821c02002aa4cb7e5223a4ee362",
+      "triangleReceipts": [
+        {
+          "oldPositionKey": "41fdf982573f93509776f96b6434aec290e6c24f5a625f2c642ca0f3d4273498",
+          "newPositionKey": "a3160b3544d4c9ef50f148411cab21f01fde0a2879d7f437d30fc5158a2237ea",
+          "oldFullKey": "4e7335a08bf90ae798558816e597e116ea0075fdcff8d525e2a42f783da63a40",
+          "newFullKey": "8031a9fca87f79044cf6e740c81744d32248036f9a5064dc52442e00f4e2147c",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "c82b89a344d8c81980acdd152dda321dda2b2d3340251a9a1dd183e9c7ebb8ee",
+          "newPositionKey": "63ad97256f6bc07f6713b0d1c4cc27488bf3a79b2a3202b22672ab8eeef6efed",
+          "oldFullKey": "93bdd6112ac48b48ab38d06437af260e4aa20d4f86d93608f1d4f9ae8f4d02f8",
+          "newFullKey": "54a5a53567c31e3d37a8563b9c36f90d834553ef6ddac6fcfa2f7347c08c78fe",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "08c20bd030be22aeb9d562e346164180f2ae6dcf260af4ca9d8de7ee4b86cc49",
+          "newPositionKey": "ea964fb946f296ddf72f08b13544b1c76ee2a5502f79f43c7a5fe75806feb01a",
+          "oldFullKey": "a93949fe90d24c4968f659882b2c98b372a3f3c53a2ee23073f538f86cd54975",
+          "newFullKey": "59980a7de34dfcc6a9bef436c49866dd72e09d5cca7a0b59fded9ab45518928e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "bd4deeef4ef7d1f25ad38c58c99b750107d2980faf4213db37266c5a6c3b3909",
+          "newPositionKey": "4aa23e316b73ed89a9702f5168fc1af7c79f9f0e0f87f0f8b10b9f53200e7a3b",
+          "oldFullKey": "c6c5a33f0924446bb8363c9c9f61e4cf0ac559744cd66038ed096b42b56618d2",
+          "newFullKey": "700e91ecbd06b1dd42388bea4937cb75b6a8e70dc735973f0a7b65f54624762a",
+          "roofTop": true
+        },
+        {
+          "oldPositionKey": "fa283355c5c107616c888945d6f9d2015cef765f313db5b222465ba5efc6b8e3",
+          "newPositionKey": "001d223aa48b9f96db4eda7a8691e375d51a9a148c102c5431abbf1472e81bb5",
+          "oldFullKey": "8a50151674ce57c5973da8bb2280dac27a4f9dee357760f9f7b869cfb6b1d0ef",
+          "newFullKey": "3dc00c8d2c471d9ba3ff97cf7ffbd81d0eb5b81a0363e6f44fc6f4ee5fb1a4f1",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "31806bdbbf611e2975db81ca476ba35a690ab7b35968819b8099b6e033e357e3",
+          "newPositionKey": "a143c51539159402c7da741e6d1b0f95c1ecc40585506e04237a82bca39925f7",
+          "oldFullKey": "42dff6c8510e86253ed844e8281cb01f58b01085069cb2ebd130018038282177",
+          "newFullKey": "cfcd585aee37aa77f2027cdb893fdd701c126b06602bd600a640c7d019fbb271",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "9f0aa544bd1d789e27d67be8388ebe51aa41e17e0fa6fb3a618d8d5fe6e4b229",
+          "newPositionKey": "63c6f7822f9bacfa5ef21daf070bdbe645c21252434b33abb00099be022c9639",
+          "oldFullKey": "7f384b3081510fb9fe4ffcc35eb86672ee254eb2606ac6761e7027fbde7dccd9",
+          "newFullKey": "fb9c7e9713888643c2058cfaf333c53b20653b0cd1c47372857f5ab8b66fa5db",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "e1be58e96cb64997d170181ac62ab6fc0ddbe6be72d8facb35edb59444e50cf7",
+          "newPositionKey": "e1be58e96cb64997d170181ac62ab6fc0ddbe6be72d8facb35edb59444e50cf7",
+          "oldFullKey": "d2444acbc369e7da8ae07feae02f23827c5fbb2c58442a79022a49a393974167",
+          "newFullKey": "d2444acbc369e7da8ae07feae02f23827c5fbb2c58442a79022a49a393974167",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "a19112ebb2376708acfae83361d1e0cbd25d6304e829b8d632f5406b91c1f0ab",
+          "newPositionKey": "f8cb1739b27e05d39b6306ffacf45a53ba0b73c17e894efdf7743230ac246b23",
+          "oldFullKey": "a596e96d8c04170a6404407d8e9e66e58ad185e8fc33f470e29cb058637bb793",
+          "newFullKey": "23c228d786bd908c85135a9b1893ac99570a2473fbe656c0285858668cae568d",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "1e475cab14621a456c2db82f17c0162bf6503f5892cf203a43aa8713a200fcf6",
+          "newPositionKey": "8b55a84a959035c292f393025deb18926dd5123479ab64e0329cad8436c2f5b2",
+          "oldFullKey": "f2401e9868d4483b9ea239cb0cce283d53133fa675d50e875d9cf60f2b30e244",
+          "newFullKey": "f6c531fb69eb110ab4e70bbf1a55e4e3c82906a0aa6b25a217e42966b91d456e",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "dedf0cd3ee91e71f4291c8a58609ba85b7d32e0ec716933f178948f6855b3da1",
+          "newPositionKey": "34c7c984c756956d69b05d6f83eb48d3d881a00c71fea9efbdd8342f60a0a3be",
+          "oldFullKey": "3508253a95b890c74c4232a32c048059042969aa1f50374f6dd8067fab1a72bd",
+          "newFullKey": "90ea0817697d49200e35b2ba3aac79b5a54dcf1fadd75ba5364bf163d4446ae0",
+          "roofTop": false
+        },
+        {
+          "oldPositionKey": "50e51a13dcef4656eaa2740e8df86b619f81fbbef8b880ad8b47cb9ece7ed67e",
+          "newPositionKey": "a09039ce7bbbb904362862df5df67528f959b39d052f4f6b3a3c232bf0a59be4",
+          "oldFullKey": "9b76e7b47ba7e1f289ea59db225b02a141204d3e2f0a5e5067107ad5787abf1c",
+          "newFullKey": "12b2b38a3ed878a7bdcb3d8b2cbc123da74735b964e004f332a10479b13eb435",
+          "roofTop": false
+        }
+      ]
+    }
+  ],
+  "localGuards": [
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -9.450000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -6.23,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -5.530000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -2.31,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -1.6099999999999999,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        1.6100000000000008,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        2.310000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        5.530000000000001,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        6.23,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        9.450000000000001,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -9.450000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -6.23,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -5.530000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -2.31,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -1.6099999999999999,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        1.6100000000000008,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        2.310000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        5.530000000000001,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        6.23,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        9.450000000000001,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open central through aisle",
+      "strictLocalMinXYZ": [
+        -10.1,
+        0.24,
+        -1.45
+      ],
+      "strictLocalMaxXYZ": [
+        10.1,
+        2.9,
+        1.45
+      ]
+    }
+  ]
+}

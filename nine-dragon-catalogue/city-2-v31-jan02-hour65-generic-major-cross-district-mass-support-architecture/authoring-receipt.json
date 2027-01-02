@@ -1,0 +1,174 @@
+[
+  {
+    "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+    "sha256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+    "components": 282,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7896,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -12.85,
+        0.0,
+        -5.9
+      ],
+      [
+        12.85,
+        85.32,
+        5.9
+      ]
+    ],
+    "bytes": 841132,
+    "roles": {
+      "common local heavy bearing foundation plate": 1,
+      "large deeply capped independent stone shaft footing": 2,
+      "heavy step transition mineral shaft bearing neck": 2,
+      "continuous tall solid tapered stepped shaft body": 12,
+      "cantilevered concrete course bearing lower rim": 12,
+      "distinct tall opaque patch-repaired mineral course": 48,
+      "deep contrasting structural vertical joint fin": 24,
+      "large static repair tie plate seated in shaft face": 48,
+      "outer thin vertical concrete edge return": 24,
+      "individual whole upper shaft bearing cap": 2,
+      "upper bearing dark steel mounting pad": 2,
+      "actual deep transverse steel cross-tie main web": 5,
+      "separately modeled broad steel tie structural flange": 10,
+      "integral rust plate vertical web stiffening rib": 70,
+      "huge steel bearing end-gusset rust panel": 20
+    }
+  },
+  {
+    "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+    "sha256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+    "components": 108,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2960,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -9.4,
+        0.0,
+        -7.265000000000001
+      ],
+      [
+        9.4,
+        74.28999999999999,
+        7.265000000000001
+      ]
+    ],
+    "bytes": 435416,
+    "roles": {
+      "massive local foundation mounting plate": 1,
+      "broad flared cast mineral lower splice": 1,
+      "major thin full solid vertical structural blade course": 3,
+      "very broad integral weather-repaired opaque mineral panel": 24,
+      "actual tapered-projecting vertical structural rib": 24,
+      "heavy weathered dark load face construction joint": 12,
+      "broad attached staggered corroded seam repair plate": 18,
+      "solid visible fine side return with cast formwork relief": 6,
+      "whole monumental transverse bearing top slab": 1,
+      "deep actual cast-and-steel angled bearing haunch": 4,
+      "continuous deep reddish steel transverse deck edge girder": 2,
+      "heavy attached external exposed deck face repair panel": 12
+    }
+  },
+  {
+    "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+    "sha256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+    "components": 160,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4376,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -14.5,
+        0.0,
+        -12.0
+      ],
+      [
+        14.5,
+        62.85,
+        12.0
+      ]
+    ],
+    "bytes": 441576,
+    "roles": {
+      "independent whole flared lower foundation footprint": 1,
+      "actual continuous great solid tapered mineral retaining stratum": 6,
+      "actual raised cast horizontal construction band": 36,
+      "deep attached darker mineral lower pressure belt": 36,
+      "structural patch weathered mineral relief face": 60,
+      "heavy exterior retaining load fin": 15,
+      "complete independent solid layered stratum upper cap": 6
+    }
+  },
+  {
+    "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+    "sha256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+    "components": 97,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2988,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -16.31701338855655,
+        0.0,
+        5.665094670311507
+      ],
+      [
+        16.31701338855655,
+        43.78,
+        17.591797681372416
+      ]
+    ],
+    "bytes": 344784,
+    "roles": {
+      "whole local solid arc base bearing footprint": 1,
+      "actual entire continuous thick opaque arc masonry structural course": 5,
+      "actual deep continuous raised mineral upper rim of closed arc": 5,
+      "actual broad opaque weathered convex exterior facet repair panel": 50,
+      "actual tall distinct projecting original-role mineral joint pillar": 30,
+      "actual continuous contrasting inside mineral floor joint belt": 5,
+      "continuous entire independent closed upper arc structural cap": 1
+    }
+  },
+  {
+    "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+    "sha256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+    "components": 2085,
+    "componentClosedPositiveVolume": true,
+    "triangles": 29516,
+    "materialPrimitives": 19,
+    "bounds": [
+      [
+        -20.0,
+        0.0050000000000000044,
+        -8.2
+      ],
+      [
+        20.0,
+        34.474999999999994,
+        11.21014579666765
+      ]
+    ],
+    "bytes": 2685324,
+    "roles": {
+      "entire shared generic foundation supporting two local wing banks": 1,
+      "large independent local deep bearing foot": 2,
+      "true whole deeply projecting cantilevered structural floor bearing slab": 8,
+      "large contrasting full outward cast slab fascia with patinated strip": 8,
+      "actual broad red oxide leading tie lip beneath bearing slab": 8,
+      "actual complete outer occupied masonry wall around physical recesses": 320,
+      "physical separate nonemissive generic recessed aperture closure": 672,
+      "continuous substantial colored storey edge masonry band": 32,
+      "true long variable-deep side elevation with individual window holes": 320,
+      "nonemissive generic side wall recessed window closure": 672,
+      "whole continuous closed occupied intermediate upper cap": 8,
+      "true visible broad angled concrete cantilever bearing strut": 12,
+      "actual attachment rust plate of cast cantilever strut": 12,
+      "entire independent upper roof structural slab": 2,
+      "actual full architectural colored roof weather coping": 4,
+      "actual short roof side coping": 4
+    }
+  }
+]

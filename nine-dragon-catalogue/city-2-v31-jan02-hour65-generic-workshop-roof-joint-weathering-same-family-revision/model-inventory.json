@@ -1,0 +1,23 @@
+[
+  {
+    "file": "02-linked-rooftop-double-workshop-and-high-aisle-H61-roof-joints.glb",
+    "sha256": "db21343261fba215f73f3edaab0450a1de5e1c11f83011bd0e33ab87435776e7",
+    "bytes": 3107060,
+    "triangles": 7728,
+    "closedPositiveComponents": 420,
+    "materialCount": 42,
+    "embeddedPBRMaps": 84,
+    "boundsLocalM": [
+      [
+        -10.199999809265137,
+        0.0,
+        -6.114999771118164
+      ],
+      [
+        10.199999809265137,
+        5.445000171661377,
+        6.114999771118164
+      ]
+    ]
+  }
+]

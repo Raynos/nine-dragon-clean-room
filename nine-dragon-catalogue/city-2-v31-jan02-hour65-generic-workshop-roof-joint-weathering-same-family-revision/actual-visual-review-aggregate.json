@@ -1,0 +1,72 @@
+{
+  "scope": "Five matched actual decoded GLB CPU before/after cases; no source/gameplay. Visual inspection near roof, opposite, side wall preserved, far, open aisle.",
+  "candidateSHA256": "db21343261fba215f73f3edaab0450a1de5e1c11f83011bd0e33ab87435776e7",
+  "viewCount": 5,
+  "visualInspectionCompleted": true,
+  "changedRGB8AcrossIndependentViews": 167547,
+  "significantRGB8AcrossIndependentViews": 89539,
+  "offExactTargetFirstHitRGB8AcrossIndependentViews": 0,
+  "openAisleNonRoofUnchanged": true,
+  "views": [
+    {
+      "view": "near high roof / north",
+      "oldNewActualTargetFirstHitPixels": 57838,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 57791,
+      "significantlyChangedRGB8": 32478,
+      "maxDelta": 66,
+      "meanMaxDelta": 2.2714422084623322,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "near high roof / south",
+      "oldNewActualTargetFirstHitPixels": 59431,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 59381,
+      "significantlyChangedRGB8": 27809,
+      "maxDelta": 70,
+      "meanMaxDelta": 2.0811171310629515,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "roof and visible preserved wall",
+      "oldNewActualTargetFirstHitPixels": 32046,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 32046,
+      "significantlyChangedRGB8": 18994,
+      "maxDelta": 62,
+      "meanMaxDelta": 1.301060371517028,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "far roof silhouette",
+      "oldNewActualTargetFirstHitPixels": 18116,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 18097,
+      "significantlyChangedRGB8": 10110,
+      "maxDelta": 71,
+      "meanMaxDelta": 0.7077863777089783,
+      "width": 760,
+      "height": 510
+    },
+    {
+      "view": "open aisle \u00b7 localized roof top only",
+      "oldNewActualTargetFirstHitPixels": 3433,
+      "offTargetWithinPostAO4PixelBandRGB8": 0,
+      "offConservativeTarget4PixelBandRGB8": 0,
+      "changedRGB8": 232,
+      "significantlyChangedRGB8": 148,
+      "maxDelta": 41,
+      "meanMaxDelta": 0.009540763673890609,
+      "width": 760,
+      "height": 510
+    }
+  ]
+}

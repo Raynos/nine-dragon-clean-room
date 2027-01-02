@@ -1,0 +1,971 @@
+{
+  "scope": "Existing generic local geometry only; 20 roof slab component triangle identities and preserved roof projected perimeter; no game source or placement.",
+  "componentCount": 20,
+  "components": [
+    {
+      "localPart": 40,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -9.859999656677246,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          -5.820000171661377,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "b4a156e764952ee84248b48e2263cf50477feca937f20907c95c900cb410d432",
+        "84f8fbd0599a073d28a7c29378d3ec460b362093b8bf09521012b9094e8c19aa",
+        "5ad36831e1c4c59b13826a95ee509064b4f270cb707c066b6208e964958058b3",
+        "1796b30a53e5cb4d25ee984be12a32f5d78d34db7092aa217e7a29f659d30f2e",
+        "f17ec6272e53e087762b7d8653dcc8723ee5dec8b5179383ec10bf6485d82fa5",
+        "037e29e473d496a2a0ec365b8478b0f3b6bd3b5afd3c9f0c465fab2cb7ac431c",
+        "d0bd3f5b844c69ca94628a63d697577958482c40c5bb02b6d681858f30e8837a",
+        "2cd572f1546d4e050ab1082c493cb30297905f91370273805cbda4a589d6648a",
+        "b9e446fac1128013c93986f1c17546eb439a7f67802caec72586373adf0c9312",
+        "d479b420cdf7f10ddc0715a6a6b6bc90fc05d3f148bb7ce3aa8046312c7979fb",
+        "9686023a162183734fa8e13f89899dc786a07e1ac1f6f88f0b56c15dd216233e",
+        "52f431791c724eb80d7bc55e064f1a515bf2de56e671413d9cba46107edcf225"
+      ],
+      "topTriangles": [
+        "84f8fbd0599a073d28a7c29378d3ec460b362093b8bf09521012b9094e8c19aa",
+        "1796b30a53e5cb4d25ee984be12a32f5d78d34db7092aa217e7a29f659d30f2e"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -9.859999656677246,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "lower--1-1"
+    },
+    {
+      "localPart": 57,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -5.940000057220459,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          -1.899999976158142,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "a84683f4f52523e7aa6de6f390c06a3c1ea51c38a90f0c9c56fd29e7ff7b2707",
+        "dbf5b9206d1aa84ae231427b0a359c463c21af8b49821fd59a4a01596063278d",
+        "b7ceda93dc8cfd4e262bea0de4912682333c9e2d80049693e25d3272523a7941",
+        "6e3d6f9e0214b86d42da2ac69f87e962173183f1dba6a7d0c3b7f4abeb3ffba4",
+        "41a4fca35bf50a695a9b8460801376dedd554c3095db97b9ce39ec8d794d86b8",
+        "bdc2ec2634cd1b9fbe955ffa892884e0724967210cca42c2a8adfd986f74d75d",
+        "a96760c9b36b2a43c505e160e193c2e8a7b78073c6d00955652870c882019546",
+        "2d131c3fde318d5a38445fe7dc0cbc09b7412c5d0f4b860025383a07edb536b5",
+        "c7a11bf3ffd46a5704bec7e8a3be54181c5623e78a723d2ccc97243da6d6e91e",
+        "17ff1031cc84d06f4055dcc67cf9621a2eff59b10e17e17308a99499504b51cd",
+        "2cb3cfd66aee3ffd24f868b8c80a97f7762a083649bfafbe47b6eb38e19db12a",
+        "48c06cb199ff462022e70d548cc86bfe7c8654de78e15270a08272f9209811fb"
+      ],
+      "topTriangles": [
+        "dbf5b9206d1aa84ae231427b0a359c463c21af8b49821fd59a4a01596063278d",
+        "6e3d6f9e0214b86d42da2ac69f87e962173183f1dba6a7d0c3b7f4abeb3ffba4"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "lower--1-2"
+    },
+    {
+      "localPart": 74,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -2.0199999809265137,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          2.0199999809265137,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "8a241a090ca47ff2ac0fc722b2eff80c52cc7b3665b4167263a4058659807c67",
+        "8498ce57662580383c190b4e38767d2a104c80b6908c69db93bb9be15382e8b4",
+        "789619fae0cc6ca573e9d691dd0463f7b1b50d0278e8b85a9a78850781f77db0",
+        "7beecd65c3828960b2d11bad2acc0a656421ea5dcc15f9ce5c7672d9bd6eaa64",
+        "c9e52e4826574ad45158f8ba00066d8d1f319ae25669411b895c9681c7b8db70",
+        "206f63619ad9344e90d09531ec2ef2b661634dfe2f438469e809843d290f4739",
+        "48f810501fbe304fb2646198d46633894e7554ad5ae38b97990cac6d757f4dd0",
+        "9cbe983ed356c4cb42daf6c53a0af5bd277e4a918f469af52a0f188ddce2b0b0",
+        "fd164cdd1ec592ec6fba549a52439be815236eb06d463371b03e80ec8b9ed11a",
+        "c6f0eca5cf534c47beafd7866946639c7d398aa3489d76c01f6af22eb8c15939",
+        "0c95ddf79a967ea36a49aea86a40b5287dd2a1f17d1507af83f541673fc3acb4",
+        "d8cbf2105567a170dd02b16780497a8eac81d963e1a80d64bf661e2abec925e8"
+      ],
+      "topTriangles": [
+        "8498ce57662580383c190b4e38767d2a104c80b6908c69db93bb9be15382e8b4",
+        "7beecd65c3828960b2d11bad2acc0a656421ea5dcc15f9ce5c7672d9bd6eaa64"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "lower--1-3"
+    },
+    {
+      "localPart": 91,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          1.899999976158142,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          5.940000057220459,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "94d853da6d1fbe741debd89520ba8eb83c3056a93b276f15ebb5937724d57007",
+        "0d5eba134ab9ed3eebfd337ff93fa16084d5af758c09e5146580daf79649b4b7",
+        "7459ecceacd86177c05a449a2091e342c3b622c93e4069419778635bba80beee",
+        "50835dbc5792bba83541ddc023f51425073a16d0d6e9eff6c1177439fe67dfcb",
+        "80bb5276b3e117a83bc18bcefaf6a2ed61bf2904c44fe25e617302a4081c2bbb",
+        "cb649e7b77cd41bbca6ad5288cd97f022ded369d7d6b8340f790e5716d765c51",
+        "57ec584551810cda6f2c0bdeebe685e5250d893000023f2337e374fb3be36c0c",
+        "1ffd6b91c34ad15f31534159ef03a21831d6bccddec8325da1d8466fbba11b8f",
+        "e6c0c98dc8ad9f2efc07fb886ae4a8f44df0715872501c3d739d830f8d8f6e21",
+        "3f7afedf3f1dc3b3462154e77d1c78423c563d8f258267af49b5eae003830b52",
+        "ad560834a44a964a2432dc8593cd00c5f5217ad60e25d310a1aa264c50039f6b",
+        "9141b5745a1b7b173631f9f31e75520b4fb490d7a5c82843b9e7d5909673a90b"
+      ],
+      "topTriangles": [
+        "0d5eba134ab9ed3eebfd337ff93fa16084d5af758c09e5146580daf79649b4b7",
+        "50835dbc5792bba83541ddc023f51425073a16d0d6e9eff6c1177439fe67dfcb"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "lower--1-4"
+    },
+    {
+      "localPart": 108,
+      "bank": "lower",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          5.820000171661377,
+          2.8812317848205566,
+          -5.960000038146973
+        ],
+        [
+          9.859999656677246,
+          3.559999942779541,
+          -1.8308157920837402
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "747355d627774017fd21db8d44d171c57683d61a5c17421b9dcfad1f77a85d98",
+        "30de9d20a8e4ec082e9d123a77056b56430d43ea6dfb0d33315ed58c688709ca",
+        "bc0b74e8916baba51f059ac2b29f85335b2e8c7a7cd92d2001851d2f5b361906",
+        "bcbb5488c99788b3057a7fd54137313e2546a94d4eaa3a986ebf8a22b86a7211",
+        "b4467ce7ba640f70c9d906e5ce6c5d8ac3b6be5cbd70873f6da142edda0e15e6",
+        "6622410e6bc0e2bd96246e87f2b6230301ebac82d0eacb276dee523f6535d7b2",
+        "6bef398fd2c724ea976fdd5f5dae4dd6eee678b2a2d20b4ca8506d602a94a7e9",
+        "b1f6324ac57639e7ab13af14925d948583e811184d0ffc374e5d3a5138e2b490",
+        "a1268bd58c021bfde34abc1c426fdf4b95effc7c9c61f14c50119d730aec3fea",
+        "b7a0c7412a52796a933e51d5d905f01f1384faceae384152958c1af37ec445b4",
+        "9c3c5f141216409834c80f8a7616595f50d7a68405e342cf8075fc18466f9856",
+        "35ec2d61662b7ea310bf6d43b6f710fadd49e797eea695f43985443b34c1a746"
+      ],
+      "topTriangles": [
+        "30de9d20a8e4ec082e9d123a77056b56430d43ea6dfb0d33315ed58c688709ca",
+        "bcbb5488c99788b3057a7fd54137313e2546a94d4eaa3a986ebf8a22b86a7211"
+      ],
+      "originalMaterial": "roof-corrugated-oxide",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.859999656677246,
+      "bay": 5,
+      "localPanelName": "lower--1-5"
+    },
+    {
+      "localPart": 166,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -9.859999656677246,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          -5.820000171661377,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "68aed90693debd526e30b52205f3892de3408f8efa5e7e29cf0b38e566ec9c2c",
+        "c7d0bf8b96136158f5937c24e88c6fb2617d18d8b4d7230c02853277776f37dd",
+        "6fae4c44cc03633f3c0b73f3205d23555c46f066f3c23a19087747b87ea05e00",
+        "e05cdfdd9c0bde900b58b5dfa968e65ac31f2672d420458613fac84d27ce9d53",
+        "6c5bc61f44531b8c66f78d21378d84588e4500a316ab16d61a4739b553a1090c",
+        "4b52e8cf5fe19b3523a436e451b47524daadbe1553942b10c8632ed93334d98b",
+        "2d654e58fb3231a3f6c3a06a114904b48513338d1dd6fe6a946e99d37b820faa",
+        "6d378a5a43af9d811108eebf1be5b2fe8d27537a20a5e1b261059da841c11e05",
+        "063aa7185c99905ceed808765dc906ceb82d71b2a520e8ca41216077d5076d5b",
+        "a4dd0cb3abfffcc107623ea72857eacd42ff617304b5a8305c9424bb9bd6baec",
+        "45ca00f8bd2d310671f6c7b1fe40f48cc8e480a13612937c0dac4f3b4f2da10f",
+        "fe3cbac2423f2c9efc15829483c9c28b69f9c9616e9e0b1ed83887d315adf7e1"
+      ],
+      "topTriangles": [
+        "c7d0bf8b96136158f5937c24e88c6fb2617d18d8b4d7230c02853277776f37dd",
+        "e05cdfdd9c0bde900b58b5dfa968e65ac31f2672d420458613fac84d27ce9d53"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -9.859999656677246,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "lower-+1-1"
+    },
+    {
+      "localPart": 183,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -5.940000057220459,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          -1.899999976158142,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "3d983d9a5d2da1750cb5587c45e6b897c5c76eb5176a3c80746ca887927f30ce",
+        "b61bd064f9655acaac99741ad255fc9ae2a4c4228f4b0575527c65205ed532a4",
+        "a56dfaa54086ea7c4353376aad786cfee71599b4b7fe4c7973fd9ff36241fe5b",
+        "67eb21b6f7e54c38387b65fc110252a4ad18ea29a50cbc01dc671d4bc3af081e",
+        "1f86960879a3132cb9f6037726334f43e9f77246e7611087ef7fdbbdbdc59418",
+        "a268b37efaba569df170b772e41d48583449b1c3f09271a62cffdcadb251b343",
+        "4cc086970d1ee567dda827145634dcec7efa37a4972b3324b4006b9d4d5b8a43",
+        "eb50a4dd78b09c417795b8d179486484edb8504a1faf594d8dce6548635bc7c9",
+        "6d47186d5f172fcd38946de22264a7a70ae0c99409dd59f856fbe2685a1c295e",
+        "6eaa35357d60977043b73abe4053c4ec3b0c9e28e341cf46c6398ade4035303e",
+        "686548df898ff0fa68cc1cc983cf279e5fd30d15af49f0ccdf7d06f1482c7bb2",
+        "dfe928cd9f7233e2744c5f6b46bb5dd059dab5667b8d42304e4167cf225854e5"
+      ],
+      "topTriangles": [
+        "b61bd064f9655acaac99741ad255fc9ae2a4c4228f4b0575527c65205ed532a4",
+        "67eb21b6f7e54c38387b65fc110252a4ad18ea29a50cbc01dc671d4bc3af081e"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "lower-+1-2"
+    },
+    {
+      "localPart": 200,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -2.0199999809265137,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          2.0199999809265137,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "c7d6418dfae1f432ab5fa570c808ed780358ba6f3d5b4962fff10387d15370c5",
+        "a154c51a8859e6c8f591296bdb3888430aff966a03739935a927a0184b70ce95",
+        "357c04e2743ce9f19dec7f0c71d528406a8916bdaa1cd14f95ed0e729a3360a5",
+        "ed00a33e3634edd137883accd665813dd812ebccf2dc8322b1d242ca0abce714",
+        "1d6752909f058c1359962a24a4e2fc71170a09722d337e30382c27da027032a2",
+        "85255df271e0cd6b3dc324038a0db7aed5130e3e4191996f5d24f9e01ec4ef0e",
+        "00b51d4bbc73344dfcceaf9e9e56e29fb0aef6264a6ca9b5d1a30698dd23fd17",
+        "f4c9059f4168db255c081af9868bcd60721a008b392ddab58231971b11b3885f",
+        "ef69e6ad5fc66148cf73838c6e4a1e740531b193874371fd3af34ae032fbde8a",
+        "9dc9bc9ee55446231f224cd227ecc58bfb8edca02ccd2181139a889dda6c5b7d",
+        "f4292b2df2a0a1c981042e7ea8de13a32ec6d550c0a7421b0cb628feee823cf0",
+        "7d8a75559df3487bf7d49eb079186105494132994055e17fd5b99836b40674c5"
+      ],
+      "topTriangles": [
+        "a154c51a8859e6c8f591296bdb3888430aff966a03739935a927a0184b70ce95",
+        "ed00a33e3634edd137883accd665813dd812ebccf2dc8322b1d242ca0abce714"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "lower-+1-3"
+    },
+    {
+      "localPart": 217,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          1.899999976158142,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          5.940000057220459,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "2b8ac155b8ea8b9ffc069cd8a097e06d72db3608658fb321eb4ded0a0e762525",
+        "72985ae27545d583bf95898bdd68dc789caecae9ee38818d3fa43e9c2432408a",
+        "3bd1e2e311e66fb3cc07876fa26600d0a344f700fd2982f389fe3aa45d6fbb0c",
+        "87751d0062da574f6cae8a9113233ac3a1f6fa33e75c12a56b40f8344a7831ab",
+        "e69ba1e15e3226adadfdfb56f540992a2fc812dc86976fc60ec8dd2cc7882ff2",
+        "078720b762bcd3d562b624ff8bad753faaeef23dc73e968df802a4dfc656611e",
+        "cd6ef748fe8218b3ce4a4c6827af32f8036e3847830084ca086c75d8ae42d20a",
+        "599627640e33937f4a0a2aea5b98995a0aa26955578909447a0a2e2b9df7bc38",
+        "4f5f1d193ff3ddeddab56118495dd34b21f6a7176333f746646220e5af7dab29",
+        "7e77a8d9453f6e4c1f490c81777c162a542336d9dac4a7f0852abdf68c1c7bf9",
+        "64addf452c623bfd66fd01fd9997e97df88b84d30419e77a7e1a0b78747d4569",
+        "6783fc49cca98a161676bc2d2d5ff3747a436a47e87df905a4642587d606229d"
+      ],
+      "topTriangles": [
+        "72985ae27545d583bf95898bdd68dc789caecae9ee38818d3fa43e9c2432408a",
+        "87751d0062da574f6cae8a9113233ac3a1f6fa33e75c12a56b40f8344a7831ab"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "lower-+1-4"
+    },
+    {
+      "localPart": 234,
+      "bank": "lower",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          5.820000171661377,
+          2.8812317848205566,
+          1.8308157920837402
+        ],
+        [
+          9.859999656677246,
+          3.559999942779541,
+          5.960000038146973
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "708a273e594770643e46d1f0cd1371e3c63d9f1996faac3a2ed16b08e7bd3f7e",
+        "a3f00c1bdbb82a0112b1e996bd300ab1a81821efa0bf8f23e45519248b1ceb02",
+        "0a819229717842b7caa491518da4f45ab07048c6c295b085eecb7a9a4c20f887",
+        "1716c38b8c03fddf54cce79fa10958749c8e6e0471b9f2c7cf67d2d307659971",
+        "b92049b165b0aa8efd7c59bbc122663c27dd1e16183a72ebb489e949bb83f773",
+        "50dc2473ddfd7a4298cb177a00a625a90e9dc738e9284e6596e34726f34a3c6b",
+        "4b9299513700c3692ae8ff40645dff2549a0b7211ace46dc5072f9c2d30c46a2",
+        "456849107cfb0ba6a93d841309002cb7e2e950e4f64cf823b1ab91bc8f8b5fce",
+        "e568246ee5524d96eff4b783ab827978696e27f7521b002b3a8ccaa4db772b8e",
+        "d145e6d3404baccd307ddc3f28a075e02f9bbf53626e47464fc835ab767b5241",
+        "393aed45acb5c5624776d3459b11df84509c6732ef69fdfd145139cbfede0172",
+        "4ddd55e3e265d4897fa1b4b83831e760ef9fac63f7c9921c2ad165cf82a844c6"
+      ],
+      "topTriangles": [
+        "a3f00c1bdbb82a0112b1e996bd300ab1a81821efa0bf8f23e45519248b1ceb02",
+        "1716c38b8c03fddf54cce79fa10958749c8e6e0471b9f2c7cf67d2d307659971"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.859999656677246,
+      "bay": 5,
+      "localPanelName": "lower-+1-5"
+    },
+    {
+      "localPart": 277,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -9.84000015258789,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          -5.840000152587891,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "4695ab24992158608babab4826379d0a3b4eb8f5cc5088a139873c72457b1986",
+        "61e57c385dcd90c96a6710eb1ae105aef84e535aa2e09b8e0b0cbdd1ab6ea272",
+        "0e484ce0c015e94e51eaea140ceeec8d43c5f7f3e20f0efeef16ef4d73c17db0",
+        "95805494048a1e0244df1b6e501273ba51cf0af62fdb5fa98d670c326d005b7d",
+        "4fef4d7dcfce3223b0bb3c756efefa4611724ebf2298256ccb2526d542001151",
+        "df0d73dd3f239b989ce715e42c6b6cc70e5880a168f8977b02e1121f075a43c5",
+        "4475695e904f336978e1d5ab01a8de64d84145c27fa47214db38c84bbfb54a23",
+        "3700fdb58cede2250aa06cce97373abc2a8e0dde3f3f43264501246f34889930",
+        "78cc46d249112074fc756fff4cad6f5e96814c960939e2884f819cebfba9d3ef",
+        "08f97e6d7d68174ce103f763845670d7e96cecb883c771ab266efab041847910",
+        "f12fc40bce6d31870563239609bb372d4c1ff01734e22ea9ef960a483bb32a9c",
+        "21d356c367022a40ca3b2a8fca0eac57cd056cdb834effff3ad15b6a6b1532b6"
+      ],
+      "topTriangles": [
+        "61e57c385dcd90c96a6710eb1ae105aef84e535aa2e09b8e0b0cbdd1ab6ea272",
+        "95805494048a1e0244df1b6e501273ba51cf0af62fdb5fa98d670c326d005b7d"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -9.84000015258789,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "upper--1-1"
+    },
+    {
+      "localPart": 291,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -9.84000015258789,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          -5.840000152587891,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": -7.840000152587891,
+      "triangles": [
+        "7834b9352730aa704df96bdb6d3734aba5502bba1fbbc241ba95a3a50270c630",
+        "87e18dce600d2c7d12384d8908365aa280a22e4420d983c81cbc3e62d3147add",
+        "22be2bdafafd1703daced53f48088d8f0bbbea955c3a4af190b2eada8d71cab0",
+        "2eae70347e83f2d06dc4a94416faa175084e62e86b0c8b77f770f50660ed5d25",
+        "b504e23147161775a04c9980a46761fd87ff2521800adc0ac544696daea34d83",
+        "499be617576aaf5125e03290b37cf94257647c2dad5ee3ea7f8c0cf549b0f588",
+        "ab5a0c58f2061e1a97eca4a80e0f017a55b019024aa909f20c5c6c5aa82778b5",
+        "6585c6f5543b69ff11f0e6bf8b798a29fc20e0239d7f448399390ed26deab9cb",
+        "d8a2e95cf17be3a9ac8b425314f426360a37fcdaf5837d3927a4a6f54f1f3bff",
+        "f50cc142a00308533fa52a49d97e935002567dfa59b20126acfa234d3ab0b0f6",
+        "dbac3e8b8f334065f98f1c37674b9b3646e13b50aea27f3fdd74fbd26b3c54de",
+        "3952643ee0d54e1ece188cdacdad6578a6d604ae28ae8c0a295e74c176295b0c"
+      ],
+      "topTriangles": [
+        "87e18dce600d2c7d12384d8908365aa280a22e4420d983c81cbc3e62d3147add",
+        "2eae70347e83f2d06dc4a94416faa175084e62e86b0c8b77f770f50660ed5d25"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -9.84000015258789,
+      "repairedXMax": -5.880000114440918,
+      "bay": 1,
+      "localPanelName": "upper-+1-1"
+    },
+    {
+      "localPart": 305,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -5.920000076293945,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          -1.9199999570846558,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "94fd0fd78689a3391b6b51f1cd23cf68f2f31d949fce91dce2499964caedf9fb",
+        "940ffc59e7e4c5ba2b4350ba8d39d28a4a3dbc76ea2783a73ea7e44f0f8073d6",
+        "ffd87abf9fad2c26791cc597a52107257b52abd42b899b4c790039e9bd83c808",
+        "d938651780fd922f247060020e58cec110f3001cf2cd0c4f0191cb41895b623e",
+        "1eb07f0ca486eac2f4585f8d89a909e08a3477a6f1edf6ef117367f9cf5c50a1",
+        "b3de23921ca77e8ba81e79adaa426b66e93ae8f66e6ac45c973a1131a694e1c7",
+        "c788eb1011729f8ba5753144b9e88ae3e8f5ff6b61110381dc2ad1db53abc480",
+        "14d8e5599beca5affc30e1a350b93ae866d72a087c69d21834865cf18636ff88",
+        "9e08bece6f8b03497846d120da3315d63e035c5e03bbaf21e4a5c3d751ac2401",
+        "edfb3ed23657f4b6b85e5d2875e1e3579ae42ca59431779c42ab5dab6d165aaa",
+        "84335d59af3928fefb54a6eb9d1488225fcd3c99da416da2d3b8505543a4cacc",
+        "0e7552fa1807f24960b42f0ba8e43b743adb56a09275b53e6947c7a107955a15"
+      ],
+      "topTriangles": [
+        "940ffc59e7e4c5ba2b4350ba8d39d28a4a3dbc76ea2783a73ea7e44f0f8073d6",
+        "d938651780fd922f247060020e58cec110f3001cf2cd0c4f0191cb41895b623e"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "upper--1-2"
+    },
+    {
+      "localPart": 319,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -5.920000076293945,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          -1.9199999570846558,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": -3.9200000762939453,
+      "triangles": [
+        "09f46136b4979413cfd20b449e97d27312ddd4a2c4b1be824cf8055bf706c1ef",
+        "73a28fe53310c0db2482efefb4afb60cf81eb6213e28c475142f27fd00af794b",
+        "62f94421608a925bac446e2a4e5a1d5b4bca0f30e8824c196ff5263d5d2d398b",
+        "e6647d2400d960cea1e1eb0abcb57cd7420b9be891b19d105991fbbc70fff350",
+        "9fddb094d4fe27d1aa096e092837bd822407c97536a4e5d7add543e6316e1282",
+        "26dde252b81047fefe033c83381cfa92917fbde08e3f720b80e6b6d52fd323d9",
+        "c81f1be45b70c4e621164e8a0acc7873a76ca85e301b2c0a554067a19273f141",
+        "8bc2a97f876bb95eab910df52990fd82268e4d2d7de6e0084687be12341efea3",
+        "850cfab163107accea7273a0a17cf1593756cd64c1d4eae3a2aefb7be87a57f4",
+        "435ba12873fc551432d60834090ef746a6bbe3b0bf421c0f90c42f4b7d81b89b",
+        "42856bfea4d21b9faf542c358093a0f109b868f9538294de27ca31a10cd532c7",
+        "983925caa3c65180e054d5517aa7ffc8763dddc08be67518e90e932efeee3250"
+      ],
+      "topTriangles": [
+        "73a28fe53310c0db2482efefb4afb60cf81eb6213e28c475142f27fd00af794b",
+        "e6647d2400d960cea1e1eb0abcb57cd7420b9be891b19d105991fbbc70fff350"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -5.880000114440918,
+      "repairedXMax": -1.9600000381469727,
+      "bay": 2,
+      "localPanelName": "upper-+1-2"
+    },
+    {
+      "localPart": 333,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          -2.0,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          2.0,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "e9b5ce7625f8f0fb5889463f802b0b775e82c9bc7300cd461ee29da833318a40",
+        "c07d6eb30ec423d0a3a1a95d3fb10f7a3b50abd7e0723d98b6365b3b308660e7",
+        "02e1f57ddee47a26147f94d6420b4fa97196879e886b46602ae2ad2ba3eb8370",
+        "9173e42edc0ba42208fe2666f7e0fc368d7ef18f6a0a15325f6af983b499142a",
+        "92fed347d5a56e7617c4672eb1eff6dc499901bd92cc4f201320f49685e023fe",
+        "b3b4929088fda775c7dcb4c8bad8858ee6c42f3b986d11d3beb3a8dee4bca90b",
+        "93bb89dd19d20358281782354b11dde1ee0a685bb4e2a4e8f527929968e1acf2",
+        "a7462ea74835e7f58f48806ab7f2921df1c586bb688f134e457460508130f24a",
+        "2ffd5094e0fe54c086d11922bcacc8528a390d46ffb72dd1daeedebc56230c1f",
+        "59a6eeea0c64b5ead22ba2f9ee3f3eb8174484014527e33c775f7a868d82bc00",
+        "b5cd56c74fab2b90a8d5d5706c30cea68ef78460b61152b60460513166bcd5f8",
+        "191f383e0d363c21e80a1750f631fbb765a7aa8eed9acf470f8858eec84912fc"
+      ],
+      "topTriangles": [
+        "c07d6eb30ec423d0a3a1a95d3fb10f7a3b50abd7e0723d98b6365b3b308660e7",
+        "9173e42edc0ba42208fe2666f7e0fc368d7ef18f6a0a15325f6af983b499142a"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "upper--1-3"
+    },
+    {
+      "localPart": 347,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          -2.0,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          2.0,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 0.0,
+      "triangles": [
+        "75291079cc38a124dcf533c0d5f5692fccad820673e47e536d7a1addc196c831",
+        "48bdb214023fe825390dbf30ae9568936e1792da456acf7e7891aa9df6e07cad",
+        "9614a58981236ebcf97c1fd94a2cc4790ef73c3e679e82669fe7302cce7cf916",
+        "ba25b9b7912cb3205aa3d0a24de45cf98209a65e45dbae3bb36f79a50a4df861",
+        "547aabad7396f23666d646629a96a7cf075bd76aeb5d891957aad4ffa563af4f",
+        "b78653c7ed408144e5694650cadcf8faa3f88268209cdd1e7f3ee2a91ceaefe4",
+        "362cb8e9266fb30133925373275584f4049e11cd2ac8dbc7c2569a75ca45b118",
+        "66e7d464370866d315baff964ff67fd11e2a0a5c5f668dadc87f80b3f18b346c",
+        "0ec0ef713a1bbe5f5b9ba52394bb0d6cf5c38d90a3f11f6e542b1db65e861116",
+        "e6691604c3e1f07d4ae8d217b1f420493162184b20426452032a31b9e396ee4e",
+        "471f70ab2be940f4c7bb1da1c0458cde8c987200ae7f65a8cdd376c474a61774",
+        "f0e130ef24cb1b5c051e459c066bff940b6de728e0e31ee77068199829101b87"
+      ],
+      "topTriangles": [
+        "48bdb214023fe825390dbf30ae9568936e1792da456acf7e7891aa9df6e07cad",
+        "ba25b9b7912cb3205aa3d0a24de45cf98209a65e45dbae3bb36f79a50a4df861"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": -1.9600000381469727,
+      "repairedXMax": 1.9600000381469727,
+      "bay": 3,
+      "localPanelName": "upper-+1-3"
+    },
+    {
+      "localPart": 361,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          1.9199999570846558,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          5.920000076293945,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "8f8baa542423407339f106a3e03efe5b4421b98dfba683d3b7822c4ab7dd5c0e",
+        "62045a1a38b1bf978275fe193939bfb4d20af82bd56ba394d8cb3c86ca4e7d64",
+        "235fa9c41eaa2edeb4440dbad8f0edf6a9e72daf749b840c2e1d536c4053b528",
+        "89e29b7727489e5f41582b28c7efee9bbb6ca2579956a9843d385787cfa2e97d",
+        "e283e1cbf7947de220faab1c0cfacc28ac67d8e046582f5b088726a75134953d",
+        "b95e14fff7ad695795f82d7eed29dcb802a24ca2453367f0bc6c3e339c6ae789",
+        "f09e58632f19dfb5fe623154661e4ddc01f24a14bfe0dad2e5debd1966e0665a",
+        "2ad5b989778049a3a173c40bccededcc8cf8e9df7b9aba60ef10579c0734f8d5",
+        "f639286e92dbba8973a8c357c86a54d2d86b047431d06569033a71ce5636ff41",
+        "c9440ed6c9ed940dba81dff9e5d753022821d4bcbcf7655684fbfad88907934d",
+        "bc32a724312a2e3fa7cc1b8c994ef2cfebe81de14fad0e62ef142fb2b57a4328",
+        "8e193560d2b406a2951fbf3ca31340fda80ee8a6b56a3519471f15b3bdbd7bf2"
+      ],
+      "topTriangles": [
+        "62045a1a38b1bf978275fe193939bfb4d20af82bd56ba394d8cb3c86ca4e7d64",
+        "89e29b7727489e5f41582b28c7efee9bbb6ca2579956a9843d385787cfa2e97d"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "upper--1-4"
+    },
+    {
+      "localPart": 375,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          1.9199999570846558,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          5.920000076293945,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 3.9200000762939453,
+      "triangles": [
+        "df186123e9c24acd6cefc5946126028b63e93eb71721c14d278e9294a16d97ce",
+        "9de951a62adf403d58353c0c68bb73de10023be49638f7c170d40ff6537f3150",
+        "2b31f6c8379cc0340dc8f1e2e7ca6d74b310e2f6176e8cbbab1e60ae15ac6779",
+        "7cbeaa0b0c62aa4f8f6a5d28d78870f0dc1f3e3cc67f65e4318d8951030a90de",
+        "56bd4bc4b3e3baeb67be9585560511f57ece502cc5ff2944fc8c1e1c010d4d38",
+        "3f19e7c2d8e5f7e5789658c6bf524ba889dbb1cd7588361883cdef9828c97126",
+        "f85e9581149f7d891910ed178c647cf65d2cddb76aa5ff7ad0155a72efbef9a3",
+        "f354fbfd680147b9c418fa834226b082fff7b748c7e14045e182e809b71ce10d",
+        "477353c6026519626d8f38bd714a2ba057e3deb1b6d5665c19e9869d9768082d",
+        "5528e774752395d3c39394f8888a365c0e2786dc1e20e2e4a3f891400fbffc49",
+        "6b140573433e6eccff3dcaaa99c12fc73fb1e43bfcad7902ee05ddada3e30562",
+        "1ed50dbb86360137b111fd9cbcf8c3513f7e5098e03ed6fbd050ab758b5a73d0"
+      ],
+      "topTriangles": [
+        "9de951a62adf403d58353c0c68bb73de10023be49638f7c170d40ff6537f3150",
+        "7cbeaa0b0c62aa4f8f6a5d28d78870f0dc1f3e3cc67f65e4318d8951030a90de"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": 1.9600000381469727,
+      "repairedXMax": 5.880000114440918,
+      "bay": 4,
+      "localPanelName": "upper-+1-4"
+    },
+    {
+      "localPart": 389,
+      "bank": "upper",
+      "sign": -1,
+      "originalBoundsLocalM": [
+        [
+          5.840000152587891,
+          4.485473155975342,
+          -2.359999895095825
+        ],
+        [
+          9.84000015258789,
+          5.300000190734863,
+          0.038762010633945465
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "fc496f1e372a3bfc9e94ef45add714b13740779bbaf5596f1387a9c71bdeb87d",
+        "231041fdcfd722a5d5bac70b4c9377dbfdce4092f4b4e1a1ca19b4f4923641ce",
+        "7b9501041c57f39222f193f29d9e82eaf97525f401464cc57fcee6aa0e7fd37f",
+        "fb3b63b12af123b5945c9e7454fb88dfc15b001b9c48a0274e363d1a10b356db",
+        "d974a662a0e19c8baf12b2f84e482999c0edf7393cefeef533aca9ccd1326215",
+        "509aab18c1d56fdeb0e7795bb4ad4770701ed38cbd507eedda7d22b49c82f159",
+        "de586f8e37e995b46e7365c63e3729787986ad36d6f6cfa8b5f2ed28d3db6de7",
+        "d594caa7d10e8e02da28211ad418038c3f476731931ddd4c71f495c7b898b1a3",
+        "13fcdfc3bab3da2203ccf3cffeeb1cb24310e6d3ee74c0f1488ce750045efcb6",
+        "fbcd0f2807ad38874010fed9e1555c20f03265a37fc416a4b3689f347fec2875",
+        "d97445f6f6df1b9e47bfb9b88710bf4a84b78a9b90a30cc75c2d30013c3eb284",
+        "bc019a689cdce3f0f51a156f9c1267cf192908963d88eb9ffb0a7fe11532af44"
+      ],
+      "topTriangles": [
+        "231041fdcfd722a5d5bac70b4c9377dbfdce4092f4b4e1a1ca19b4f4923641ce",
+        "fb3b63b12af123b5945c9e7454fb88dfc15b001b9c48a0274e363d1a10b356db"
+      ],
+      "originalMaterial": "roof-zinc-teal",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.84000015258789,
+      "bay": 5,
+      "localPanelName": "upper--1-5"
+    },
+    {
+      "localPart": 403,
+      "bank": "upper",
+      "sign": 1,
+      "originalBoundsLocalM": [
+        [
+          5.840000152587891,
+          4.485473155975342,
+          -0.038762010633945465
+        ],
+        [
+          9.84000015258789,
+          5.300000190734863,
+          2.359999895095825
+        ]
+      ],
+      "xMid": 7.840000152587891,
+      "triangles": [
+        "41fdf982573f93509776f96b6434aec290e6c24f5a625f2c642ca0f3d4273498",
+        "c82b89a344d8c81980acdd152dda321dda2b2d3340251a9a1dd183e9c7ebb8ee",
+        "08c20bd030be22aeb9d562e346164180f2ae6dcf260af4ca9d8de7ee4b86cc49",
+        "bd4deeef4ef7d1f25ad38c58c99b750107d2980faf4213db37266c5a6c3b3909",
+        "fa283355c5c107616c888945d6f9d2015cef765f313db5b222465ba5efc6b8e3",
+        "31806bdbbf611e2975db81ca476ba35a690ab7b35968819b8099b6e033e357e3",
+        "9f0aa544bd1d789e27d67be8388ebe51aa41e17e0fa6fb3a618d8d5fe6e4b229",
+        "e1be58e96cb64997d170181ac62ab6fc0ddbe6be72d8facb35edb59444e50cf7",
+        "a19112ebb2376708acfae83361d1e0cbd25d6304e829b8d632f5406b91c1f0ab",
+        "1e475cab14621a456c2db82f17c0162bf6503f5892cf203a43aa8713a200fcf6",
+        "dedf0cd3ee91e71f4291c8a58609ba85b7d32e0ec716933f178948f6855b3da1",
+        "50e51a13dcef4656eaa2740e8df86b619f81fbbef8b880ad8b47cb9ece7ed67e"
+      ],
+      "topTriangles": [
+        "c82b89a344d8c81980acdd152dda321dda2b2d3340251a9a1dd183e9c7ebb8ee",
+        "bd4deeef4ef7d1f25ad38c58c99b750107d2980faf4213db37266c5a6c3b3909"
+      ],
+      "originalMaterial": "roof-weathered-zinc",
+      "repairedXMin": 5.880000114440918,
+      "repairedXMax": 9.84000015258789,
+      "bay": 5,
+      "localPanelName": "upper-+1-5"
+    }
+  ],
+  "localGuards": [
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -9.450000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -6.23,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -5.530000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -2.31,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -1.6099999999999999,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        1.6100000000000008,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        2.310000000000001,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        5.530000000000001,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        6.23,
+        0.25,
+        -2.2800000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        9.450000000000001,
+        2.72,
+        -1.9200000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -9.450000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -6.23,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -5.530000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        -2.31,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        -1.6099999999999999,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        1.6100000000000008,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        2.310000000000001,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        5.530000000000001,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open workshop mouth",
+      "strictLocalMinXYZ": [
+        6.23,
+        0.25,
+        1.9200000000000002
+      ],
+      "strictLocalMaxXYZ": [
+        9.450000000000001,
+        2.72,
+        2.2800000000000002
+      ]
+    },
+    {
+      "name": "open central through aisle",
+      "strictLocalMinXYZ": [
+        -10.1,
+        0.24,
+        -1.45
+      ],
+      "strictLocalMaxXYZ": [
+        10.1,
+        2.9,
+        1.45
+      ]
+    }
+  ]
+}

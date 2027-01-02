@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "previousH60SHA256": "3de7caa119814347236a6a10152d73ae2f069ec81e4da74963619e4c89731b57",
+  "candidateSHA256": "db21343261fba215f73f3edaab0450a1de5e1c11f83011bd0e33ab87435776e7",
+  "independentFreshReplaySHA256": "db21343261fba215f73f3edaab0450a1de5e1c11f83011bd0e33ab87435776e7",
+  "candidateAndReceiptByteExact": true
+}

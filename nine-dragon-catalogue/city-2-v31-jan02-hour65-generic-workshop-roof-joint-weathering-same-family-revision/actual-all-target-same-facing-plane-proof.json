@@ -1,0 +1,1713 @@
+{
+  "old": {
+    "candidatePlanePairs": 416,
+    "positiveOverlapPairs": 212,
+    "positiveAreaM2": 11.623908169661503,
+    "targetToRetainedPositivePairs": 0,
+    "overlaps": [
+      {
+        "a": "82811c0ac8f2ae388aeedb722e04bb92305737c7c85f2b871162cfae4c3628b4",
+        "b": "d9c8e04363963b9a9423602eae44222cb031e3b723b712229eeef84554a29cae",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385389297411421
+      },
+      {
+        "a": "82811c0ac8f2ae388aeedb722e04bb92305737c7c85f2b871162cfae4c3628b4",
+        "b": "6b80f067e6f463a5f5afcd67d92910385726b1b17b314e2fd2ffe2ad8cbde964",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.4825125838989344
+      },
+      {
+        "a": "c9cdb18768be986fcbd0be60aae08cc65598d80f027244cc0944618089a78ae6",
+        "b": "ae63c10fb529fe505a6676628a95a354fd85d4ddfc62919715af8a8f3a8abff0",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385389086703848
+      },
+      {
+        "a": "c9cdb18768be986fcbd0be60aae08cc65598d80f027244cc0944618089a78ae6",
+        "b": "95339b660ae1e64bfae5c5addff21b2aa214b8ea25efeca9be2d7b8c21751330",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.48251257013272203
+      },
+      {
+        "a": "cce8dd2c136be1b5aa632950013f91c84ba95c9e4d6df7ecf7cf016d5149826c",
+        "b": "6b80f067e6f463a5f5afcd67d92910385726b1b17b314e2fd2ffe2ad8cbde964",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385390387023149
+      },
+      {
+        "a": "081be2b7cfc01fa87d43a9d7753e18ef4e609f48b939dc6671a37bd90514c39f",
+        "b": "95339b660ae1e64bfae5c5addff21b2aa214b8ea25efeca9be2d7b8c21751330",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385390176319158
+      },
+      {
+        "a": "d523d3ee17fac433f6925593b547ca2eb97fc59f0f6c87b3e7e37d8a193c9c18",
+        "b": "7b010be128aadde29ef87a9012f06bfeea2869add8922e6707107b8f96efc7d5",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732626544410004
+      },
+      {
+        "a": "d523d3ee17fac433f6925593b547ca2eb97fc59f0f6c87b3e7e37d8a193c9c18",
+        "b": "7ad861cfa6b5e9410b67ee3049dd0b0738d84c7e18c43274291059bb3e2ca48d",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.017465333496826316
+      },
+      {
+        "a": "e4ffbfa5547322a4aebb4460ba9e699d78e0bdf9c7b5c4a668f61cab3c0345ca",
+        "b": "7ad861cfa6b5e9410b67ee3049dd0b0738d84c7e18c43274291059bb3e2ca48d",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732630488515447
+      },
+      {
+        "a": "796824e8f803c5e300faef79cb529a5bf703533f38557067bf20a4e16bb31c7f",
+        "b": "3d450e3f5a4ccb6570ddcfd57ac7a34bcd6698463ec8966b756187d3eda4019c",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673262777137426
+      },
+      {
+        "a": "ca46e3ffd9b2fae39e43699e3603191c5545dccffc8250e78294933b1c9dd107",
+        "b": "3d450e3f5a4ccb6570ddcfd57ac7a34bcd6698463ec8966b756187d3eda4019c",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.01746533172162589
+      },
+      {
+        "a": "ca46e3ffd9b2fae39e43699e3603191c5545dccffc8250e78294933b1c9dd107",
+        "b": "c0cb751df575a231aa6ebd06fa60a723ad3adaf2f118cd963eb6a028bb107d00",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673262382726921
+      },
+      {
+        "a": "d9c8e04363963b9a9423602eae44222cb031e3b723b712229eeef84554a29cae",
+        "b": "33f592c501ab73b3b11e0587f101d2149bfd62e23b219e2da730c7ec7726ee0d",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385404188805962
+      },
+      {
+        "a": "d9c8e04363963b9a9423602eae44222cb031e3b723b712229eeef84554a29cae",
+        "b": "d79f8c56ada794e615afe8d6bdc522ca37e06e32d7005660173da537adb35d72",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.48251304943078804
+      },
+      {
+        "a": "ae63c10fb529fe505a6676628a95a354fd85d4ddfc62919715af8a8f3a8abff0",
+        "b": "8ebc1bc16ded801c9c6d88214b06f867ef5a1b825d1bc4dccef425c1402d55a5",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00738540397809862
+      },
+      {
+        "a": "ae63c10fb529fe505a6676628a95a354fd85d4ddfc62919715af8a8f3a8abff0",
+        "b": "acbdcc8c4e98749814627d784d979c32e6922e8ff0b8216713d97de18906536c",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.48251303566456655
+      },
+      {
+        "a": "6b80f067e6f463a5f5afcd67d92910385726b1b17b314e2fd2ffe2ad8cbde964",
+        "b": "d79f8c56ada794e615afe8d6bdc522ca37e06e32d7005660173da537adb35d72",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385403970883214
+      },
+      {
+        "a": "95339b660ae1e64bfae5c5addff21b2aa214b8ea25efeca9be2d7b8c21751330",
+        "b": "acbdcc8c4e98749814627d784d979c32e6922e8ff0b8216713d97de18906536c",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385403760175648
+      },
+      {
+        "a": "7b010be128aadde29ef87a9012f06bfeea2869add8922e6707107b8f96efc7d5",
+        "b": "a977b5ccb539972d12580f37ec22c75935a46d3923953df7fc31ef64d5732901",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732680446214265
+      },
+      {
+        "a": "7b010be128aadde29ef87a9012f06bfeea2869add8922e6707107b8f96efc7d5",
+        "b": "0fd65ab1b1bedcd026153d1361ec1c0fbf5c4be303e2e64df9277f8209f17085",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.01746535034751623
+      },
+      {
+        "a": "7ad861cfa6b5e9410b67ee3049dd0b0738d84c7e18c43274291059bb3e2ca48d",
+        "b": "0fd65ab1b1bedcd026153d1361ec1c0fbf5c4be303e2e64df9277f8209f17085",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732679657384223
+      },
+      {
+        "a": "3d450e3f5a4ccb6570ddcfd57ac7a34bcd6698463ec8966b756187d3eda4019c",
+        "b": "587ab8202c01dd2e50942447b67dc7ff7ecd619193517962e3271c87caaec6b8",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673267694023803
+      },
+      {
+        "a": "c0cb751df575a231aa6ebd06fa60a723ad3adaf2f118cd963eb6a028bb107d00",
+        "b": "587ab8202c01dd2e50942447b67dc7ff7ecd619193517962e3271c87caaec6b8",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.017465348572314538
+      },
+      {
+        "a": "c0cb751df575a231aa6ebd06fa60a723ad3adaf2f118cd963eb6a028bb107d00",
+        "b": "8235b25f326f3b25fa7382f25267d37c22e19c52214c5140db31011fca74749a",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673267772902322
+      },
+      {
+        "a": "33f592c501ab73b3b11e0587f101d2149bfd62e23b219e2da730c7ec7726ee0d",
+        "b": "c871bf6036b464679f1af36168393d44e6eba33790e4e068383baf3be6d774ce",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385403970883214
+      },
+      {
+        "a": "33f592c501ab73b3b11e0587f101d2149bfd62e23b219e2da730c7ec7726ee0d",
+        "b": "c498f6711b5d9e10d62a34989c088379c4f46bfdd4bcb0273e7f204b4a268f04",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.4825130494307899
+      },
+      {
+        "a": "8ebc1bc16ded801c9c6d88214b06f867ef5a1b825d1bc4dccef425c1402d55a5",
+        "b": "fb46c5ca1a3febefa9ac53fd09b02f3d0f9d7ce0afe4f41f03cd9e41f270bb92",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385403760175648
+      },
+      {
+        "a": "8ebc1bc16ded801c9c6d88214b06f867ef5a1b825d1bc4dccef425c1402d55a5",
+        "b": "7e2bd8ad441c2d510ed599c5a3d11cc2aeb665ca0fb2f062eb01ab5ae042e131",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.48251303566456566
+      },
+      {
+        "a": "d79f8c56ada794e615afe8d6bdc522ca37e06e32d7005660173da537adb35d72",
+        "b": "c498f6711b5d9e10d62a34989c088379c4f46bfdd4bcb0273e7f204b4a268f04",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385404188805738
+      },
+      {
+        "a": "acbdcc8c4e98749814627d784d979c32e6922e8ff0b8216713d97de18906536c",
+        "b": "7e2bd8ad441c2d510ed599c5a3d11cc2aeb665ca0fb2f062eb01ab5ae042e131",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0073854039780990675
+      },
+      {
+        "a": "a977b5ccb539972d12580f37ec22c75935a46d3923953df7fc31ef64d5732901",
+        "b": "0f3ce086d280a34b19ff8920d4e37f0b76e4ceacca48dbadafc27a72d7b88771",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732679657384223
+      },
+      {
+        "a": "a977b5ccb539972d12580f37ec22c75935a46d3923953df7fc31ef64d5732901",
+        "b": "3c23b2fcab63d5085caf62bcff6a12b44994cb72505dddf26e4c8ec272c449b2",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.01746535034751668
+      },
+      {
+        "a": "0fd65ab1b1bedcd026153d1361ec1c0fbf5c4be303e2e64df9277f8209f17085",
+        "b": "3c23b2fcab63d5085caf62bcff6a12b44994cb72505dddf26e4c8ec272c449b2",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673268044621427
+      },
+      {
+        "a": "587ab8202c01dd2e50942447b67dc7ff7ecd619193517962e3271c87caaec6b8",
+        "b": "f838aaf8889f52951b2926ff173b707cede6387201efe19018a8a3a542e78fa0",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732677729068
+      },
+      {
+        "a": "8235b25f326f3b25fa7382f25267d37c22e19c52214c5140db31011fca74749a",
+        "b": "f838aaf8889f52951b2926ff173b707cede6387201efe19018a8a3a542e78fa0",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.01746534857231409
+      },
+      {
+        "a": "8235b25f326f3b25fa7382f25267d37c22e19c52214c5140db31011fca74749a",
+        "b": "d5d38e235864ab6f390d7b6fbabd6db4e40f81a177a58c99e0007de426b611a8",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673267694028281
+      },
+      {
+        "a": "c871bf6036b464679f1af36168393d44e6eba33790e4e068383baf3be6d774ce",
+        "b": "141047c3983ac2aa90c68767e1b650e78c3e8e112aa4aeee91d73f0e2a97d0f2",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385390387024941
+      },
+      {
+        "a": "c871bf6036b464679f1af36168393d44e6eba33790e4e068383baf3be6d774ce",
+        "b": "f57ab195588d6f61d8eaadf92f161c7e25b7fda8f05ffc7538dabbfc6fda16e1",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.48251258389893087
+      },
+      {
+        "a": "fb46c5ca1a3febefa9ac53fd09b02f3d0f9d7ce0afe4f41f03cd9e41f270bb92",
+        "b": "66182aeae8d24efa33d993c3cb95aeb57fcb7a8477ea8e3c61eb0f10921d0490",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385390176317368
+      },
+      {
+        "a": "fb46c5ca1a3febefa9ac53fd09b02f3d0f9d7ce0afe4f41f03cd9e41f270bb92",
+        "b": "b57a011ed4e0d1079803c45d79e249b30bc2c9a8a5b3617810ec714be22ae75d",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.4825125701327203
+      },
+      {
+        "a": "c498f6711b5d9e10d62a34989c088379c4f46bfdd4bcb0273e7f204b4a268f04",
+        "b": "f57ab195588d6f61d8eaadf92f161c7e25b7fda8f05ffc7538dabbfc6fda16e1",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385389297414108
+      },
+      {
+        "a": "7e2bd8ad441c2d510ed599c5a3d11cc2aeb665ca0fb2f062eb01ab5ae042e131",
+        "b": "b57a011ed4e0d1079803c45d79e249b30bc2c9a8a5b3617810ec714be22ae75d",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.007385389086706535
+      },
+      {
+        "a": "0f3ce086d280a34b19ff8920d4e37f0b76e4ceacca48dbadafc27a72d7b88771",
+        "b": "112588f69c66e28a471cb1559967b392a9a19b8feaa91e9a476755adaa88c587",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732630488515447
+      },
+      {
+        "a": "0f3ce086d280a34b19ff8920d4e37f0b76e4ceacca48dbadafc27a72d7b88771",
+        "b": "ef1f77802ffa490ff8444eefad9b6d577165e4a2bf1da085512921f03f178d08",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.017465333496826316
+      },
+      {
+        "a": "3c23b2fcab63d5085caf62bcff6a12b44994cb72505dddf26e4c8ec272c449b2",
+        "b": "ef1f77802ffa490ff8444eefad9b6d577165e4a2bf1da085512921f03f178d08",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673262654441
+      },
+      {
+        "a": "f838aaf8889f52951b2926ff173b707cede6387201efe19018a8a3a542e78fa0",
+        "b": "65783446a580b78cc462cdbd4dc11dc50bba21693a0d07e03f56346b3ec292e6",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.0002673262382726921
+      },
+      {
+        "a": "d5d38e235864ab6f390d7b6fbabd6db4e40f81a177a58c99e0007de426b611a8",
+        "b": "65783446a580b78cc462cdbd4dc11dc50bba21693a0d07e03f56346b3ec292e6",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.017465331721625888
+      },
+      {
+        "a": "d5d38e235864ab6f390d7b6fbabd6db4e40f81a177a58c99e0007de426b611a8",
+        "b": "44850f3cb3503a41cadc7b3b50611a58cc068d936d75195b79c057cb91c2e42e",
+        "targetB": true,
+        "materialA": "roof-corrugated-oxide",
+        "materialB": "roof-corrugated-oxide",
+        "areaM2": 0.00026732627771374254
+      },
+      {
+        "a": "cf106e00ec7c2037ef60ad73368890e1c61d34ffdbf16acaeaf64ef2eba5a838",
+        "b": "a7cd91cebd6009d97b08995b25c9c6f271c370b1a69de29161f3a76de88b4ac9",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648066189038287
+      },
+      {
+        "a": "cf106e00ec7c2037ef60ad73368890e1c61d34ffdbf16acaeaf64ef2eba5a838",
+        "b": "a7bafd2d6e18909cc331648a9d840daff82e410ec65711f318231eeab1d570bb",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.1925512418283701
+      },
+      {
+        "a": "63a7b915722148a7f40a3a93966e9c4dff3b357b1c07434fc1c3569b5cfa810a",
+        "b": "a5d3297807f9de8306967000f5ea7e44882d217938382ba8dfab29cbcaa3438e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964806604245791
+      },
+      {
+        "a": "63a7b915722148a7f40a3a93966e9c4dff3b357b1c07434fc1c3569b5cfa810a",
+        "b": "cf40e99109fa10b5f4afbd3c837e09ee56ed11e16385bfeecc2f30f527db612f",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.19255124039185031
+      },
+      {
+        "a": "1545242019c87a1fb02291b7afacd8cfad5898d7695de876b8a2eed42242d2e6",
+        "b": "a7bafd2d6e18909cc331648a9d840daff82e410ec65711f318231eeab1d570bb",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648066774598694
+      },
+      {
+        "a": "dcef7692bdf391d61f5ee2ca76c399ec9516d03f1c3c416a448ff81f05fbed08",
+        "b": "cf40e99109fa10b5f4afbd3c837e09ee56ed11e16385bfeecc2f30f527db612f",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964806662801517
+      },
+      {
+        "a": "2dcb3cd04f262807ce90ada167925dfe070cb2db37453bcdc1338238943169ed",
+        "b": "a7cdfe9639838a69d4d9cb0f96012084e47305d71d1a9914b35c93e9a3bf2e8d",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199956107111262
+      },
+      {
+        "a": "2dcb3cd04f262807ce90ada167925dfe070cb2db37453bcdc1338238943169ed",
+        "b": "abe5ce96e9590d23c51b6dc414b6a98b73c10cfc76320c043631df8ef2b994dd",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010975967996602849
+      },
+      {
+        "a": "62f40ec92877f3167f90d5404f6f9c205cb26dae321ac77c781d9edfe648f149",
+        "b": "abe5ce96e9590d23c51b6dc414b6a98b73c10cfc76320c043631df8ef2b994dd",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199956440972924
+      },
+      {
+        "a": "91ed6c6bf25480bbb01b1e730619840421b243f79219d63d91b9eeb1b8abf6c0",
+        "b": "fb5698460c6b84290453afe32f8e77dea41f84ddf23b162c8d9338001d89aef5",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874479764e-05
+      },
+      {
+        "a": "91ed6c6bf25480bbb01b1e730619840421b243f79219d63d91b9eeb1b8abf6c0",
+        "b": "7e698dbd02460a75ad874f64ab40c7acb0543e413deecb786914d8feb0bfd52c",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "05a4cee33dc5d31492096576747fc95421bf0c950510a2af1d60c6e827b20f61",
+        "b": "f7cebb0b424b179761dd5224924f0c9bf6c776aadba63c733f45d8e027404571",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199996562188934
+      },
+      {
+        "a": "92c019d41845efdae9694517f0f9b2db731c43b7ef03fb92b5f5d8f0849e0865",
+        "b": "f7cebb0b424b179761dd5224924f0c9bf6c776aadba63c733f45d8e027404571",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010976007315422672
+      },
+      {
+        "a": "92c019d41845efdae9694517f0f9b2db731c43b7ef03fb92b5f5d8f0849e0865",
+        "b": "e34412d8c07c841a561c0321c3694a7c1073ecd9ff4584343c53fb1bf37805e4",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199996228512124
+      },
+      {
+        "a": "9c3ca6dfb8c1c3e0c2d2ac6e7279e19cf61bbc92d3eea23306bc02e14d51eca8",
+        "b": "592a1c5c0dcd7f57ad2c7b856424a8bdce533fc2dee20ec7d900a578d55f611c",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874465886e-05
+      },
+      {
+        "a": "e90b81c20f498bffd5e3b8eadc2e96d0ed2e914ca405971eaa162204504623bd",
+        "b": "592a1c5c0dcd7f57ad2c7b856424a8bdce533fc2dee20ec7d900a578d55f611c",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "a7cd91cebd6009d97b08995b25c9c6f271c370b1a69de29161f3a76de88b4ac9",
+        "b": "817186d70f6fff3a96c9d5905985030678969287b8c9c5a0989520f040b6599d",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648125330500336
+      },
+      {
+        "a": "a7cd91cebd6009d97b08995b25c9c6f271c370b1a69de29161f3a76de88b4ac9",
+        "b": "a9bf0394a1faefa4a353c0be09eac78e3146e1d56ac9b631dd0ca880869fc33e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.1925515228967581
+      },
+      {
+        "a": "a5d3297807f9de8306967000f5ea7e44882d217938382ba8dfab29cbcaa3438e",
+        "b": "c27d20ec70631afb98d04c573e01a31e9ee7ffe06adfe3de058f14453e070c3c",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648125183914194
+      },
+      {
+        "a": "a5d3297807f9de8306967000f5ea7e44882d217938382ba8dfab29cbcaa3438e",
+        "b": "7bcda9aac7064de780be211daa75134e0587dbb38a72ba66e6491cd45dee3dd5",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.19255152146023588
+      },
+      {
+        "a": "a7bafd2d6e18909cc331648a9d840daff82e410ec65711f318231eeab1d570bb",
+        "b": "a9bf0394a1faefa4a353c0be09eac78e3146e1d56ac9b631dd0ca880869fc33e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964812474494051
+      },
+      {
+        "a": "cf40e99109fa10b5f4afbd3c837e09ee56ed11e16385bfeecc2f30f527db612f",
+        "b": "7bcda9aac7064de780be211daa75134e0587dbb38a72ba66e6491cd45dee3dd5",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964812459835664
+      },
+      {
+        "a": "a7cdfe9639838a69d4d9cb0f96012084e47305d71d1a9914b35c93e9a3bf2e8d",
+        "b": "2ae03d9523bdeaecf16d62cffd751b0cf7a14ce40add8049ab7516807932471f",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199989819467175
+      },
+      {
+        "a": "a7cdfe9639838a69d4d9cb0f96012084e47305d71d1a9914b35c93e9a3bf2e8d",
+        "b": "f121d00de455835304d30b4e2771f1f3c8ec4b9174f8198f3bf7bc6aca83fc64",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010975984018299498
+      },
+      {
+        "a": "abe5ce96e9590d23c51b6dc414b6a98b73c10cfc76320c043631df8ef2b994dd",
+        "b": "f121d00de455835304d30b4e2771f1f3c8ec4b9174f8198f3bf7bc6aca83fc64",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199989485697946
+      },
+      {
+        "a": "89aa496f84c75438c5f9ea2bb8b0fca2e9f88bfc926b43b459c89a263489de9c",
+        "b": "714ae7ab4e1b651c8a1fb289a252ac761248a09f7ce28eda4b002e297cb09009",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874479764e-05
+      },
+      {
+        "a": "89aa496f84c75438c5f9ea2bb8b0fca2e9f88bfc926b43b459c89a263489de9c",
+        "b": "227cc4377441a3914bbb2478e77492181f6911969ed8dbf5af5e6ee0821b44a6",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "f7cebb0b424b179761dd5224924f0c9bf6c776aadba63c733f45d8e027404571",
+        "b": "e00a8959108aaff47ed35c487224ebfa067b053c851910c918dc5acde94b3728",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011200029607007636
+      },
+      {
+        "a": "e34412d8c07c841a561c0321c3694a7c1073ecd9ff4584343c53fb1bf37805e4",
+        "b": "e00a8959108aaff47ed35c487224ebfa067b053c851910c918dc5acde94b3728",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010976023337179083
+      },
+      {
+        "a": "e34412d8c07c841a561c0321c3694a7c1073ecd9ff4584343c53fb1bf37805e4",
+        "b": "c82e675a629b68c6ee26bfd3fdde801d180c1458b164586b4bd3b27e7fc52860",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011200029940776877
+      },
+      {
+        "a": "717ee7d13561952b3735318d3e624a00975ded457733cd252511b416ae1cfe9a",
+        "b": "9506852896a8ce8892c3c926593d0124c4f66ee027d6f724e0e8ec886d77f01e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874465886e-05
+      },
+      {
+        "a": "d5b1b6947759615a6cf35f574ddd2e915bc7a03c46769d473316882bd5273f84",
+        "b": "9506852896a8ce8892c3c926593d0124c4f66ee027d6f724e0e8ec886d77f01e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "817186d70f6fff3a96c9d5905985030678969287b8c9c5a0989520f040b6599d",
+        "b": "971004f80eb440e146b5888dcded674508fac0953a4dbca411af7eac461d60ab",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648124744939066
+      },
+      {
+        "a": "817186d70f6fff3a96c9d5905985030678969287b8c9c5a0989520f040b6599d",
+        "b": "2b91da05b63739d51fc8ab355f9bc20478bf33a890cee69893f585098d4b4a11",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.1925515228967581
+      },
+      {
+        "a": "c27d20ec70631afb98d04c573e01a31e9ee7ffe06adfe3de058f14453e070c3c",
+        "b": "ac1683368745ab6f901f6b088edfb9bd6878b61c1f1081e22992fa9eb16d998e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964812459835751
+      },
+      {
+        "a": "c27d20ec70631afb98d04c573e01a31e9ee7ffe06adfe3de058f14453e070c3c",
+        "b": "3ffd3078724314474eb73066bf0900284518d90d3a2d3bc9cb4b7cefb53206af",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.19255152146023635
+      },
+      {
+        "a": "a9bf0394a1faefa4a353c0be09eac78e3146e1d56ac9b631dd0ca880869fc33e",
+        "b": "2b91da05b63739d51fc8ab355f9bc20478bf33a890cee69893f585098d4b4a11",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648125330500267
+      },
+      {
+        "a": "7bcda9aac7064de780be211daa75134e0587dbb38a72ba66e6491cd45dee3dd5",
+        "b": "3ffd3078724314474eb73066bf0900284518d90d3a2d3bc9cb4b7cefb53206af",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648125183916363
+      },
+      {
+        "a": "2ae03d9523bdeaecf16d62cffd751b0cf7a14ce40add8049ab7516807932471f",
+        "b": "c85401e643b1d22785608634931813858c4b31cc0c0beb09fe67472e0f001b89",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199989485697947
+      },
+      {
+        "a": "2ae03d9523bdeaecf16d62cffd751b0cf7a14ce40add8049ab7516807932471f",
+        "b": "03481bcdd594e1778447ccf9ddbbc42e03ff4113dae61f3b90efc39d6df0b293",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0109759840182995
+      },
+      {
+        "a": "f121d00de455835304d30b4e2771f1f3c8ec4b9174f8198f3bf7bc6aca83fc64",
+        "b": "03481bcdd594e1778447ccf9ddbbc42e03ff4113dae61f3b90efc39d6df0b293",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199989819467177
+      },
+      {
+        "a": "77c0a6e76b3764c3af79d6f0465a71e476d4f9672477cad12f45eeb5500af39e",
+        "b": "b149cb32e7adeb18d274125114a6daac9267327e70dfc52996fd4ae48d2449ce",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874479764e-05
+      },
+      {
+        "a": "77c0a6e76b3764c3af79d6f0465a71e476d4f9672477cad12f45eeb5500af39e",
+        "b": "c93baf9e4793225cd00252ab3d336f93e7530ac72e5f51117fa8be576ab1cf1a",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "e00a8959108aaff47ed35c487224ebfa067b053c851910c918dc5acde94b3728",
+        "b": "74a70eeee26e4db4a2e462e0ccbe89b0f9f68ef9f9c0c550155a775872d3bdc9",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011200029940776877
+      },
+      {
+        "a": "c82e675a629b68c6ee26bfd3fdde801d180c1458b164586b4bd3b27e7fc52860",
+        "b": "74a70eeee26e4db4a2e462e0ccbe89b0f9f68ef9f9c0c550155a775872d3bdc9",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010976023337179083
+      },
+      {
+        "a": "c82e675a629b68c6ee26bfd3fdde801d180c1458b164586b4bd3b27e7fc52860",
+        "b": "12868a84c306404d629dfcd6856971d6f2bcead75b0da9abd76ec29fa1731ee9",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011200029607007636
+      },
+      {
+        "a": "bfe76207755565da721b5624995da214ef56eb06c83960362d607350832a3392",
+        "b": "56deef573b51d8943b100e1996fc897b9f0688e21c719977861dfa7a8ac32847",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874465886e-05
+      },
+      {
+        "a": "df819ea526b057e00fe27b54250d17ffce65f3138dda9f3371dbb6df21000615",
+        "b": "56deef573b51d8943b100e1996fc897b9f0688e21c719977861dfa7a8ac32847",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "971004f80eb440e146b5888dcded674508fac0953a4dbca411af7eac461d60ab",
+        "b": "4e7335a08bf90ae798558816e597e116ea0075fdcff8d525e2a42f783da63a40",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964806677459956
+      },
+      {
+        "a": "971004f80eb440e146b5888dcded674508fac0953a4dbca411af7eac461d60ab",
+        "b": "a93949fe90d24c4968f659882b2c98b372a3f3c53a2ee23073f538f86cd54975",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.1925512418283701
+      },
+      {
+        "a": "ac1683368745ab6f901f6b088edfb9bd6878b61c1f1081e22992fa9eb16d998e",
+        "b": "93bdd6112ac48b48ab38d06437af260e4aa20d4f86d93608f1d4f9ae8f4d02f8",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964806662800997
+      },
+      {
+        "a": "ac1683368745ab6f901f6b088edfb9bd6878b61c1f1081e22992fa9eb16d998e",
+        "b": "c6c5a33f0924446bb8363c9c9f61e4cf0ac559744cd66038ed096b42b56618d2",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.19255124039185031
+      },
+      {
+        "a": "2b91da05b63739d51fc8ab355f9bc20478bf33a890cee69893f585098d4b4a11",
+        "b": "a93949fe90d24c4968f659882b2c98b372a3f3c53a2ee23073f538f86cd54975",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.001964806618904089
+      },
+      {
+        "a": "3ffd3078724314474eb73066bf0900284518d90d3a2d3bc9cb4b7cefb53206af",
+        "b": "c6c5a33f0924446bb8363c9c9f61e4cf0ac559744cd66038ed096b42b56618d2",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.0019648066042457332
+      },
+      {
+        "a": "c85401e643b1d22785608634931813858c4b31cc0c0beb09fe67472e0f001b89",
+        "b": "8a50151674ce57c5973da8bb2280dac27a4f9dee357760f9f7b869cfb6b1d0ef",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199956440972922
+      },
+      {
+        "a": "c85401e643b1d22785608634931813858c4b31cc0c0beb09fe67472e0f001b89",
+        "b": "42dff6c8510e86253ed844e8281cb01f58b01085069cb2ebd130018038282177",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010975967996602847
+      },
+      {
+        "a": "03481bcdd594e1778447ccf9ddbbc42e03ff4113dae61f3b90efc39d6df0b293",
+        "b": "42dff6c8510e86253ed844e8281cb01f58b01085069cb2ebd130018038282177",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199956107111261
+      },
+      {
+        "a": "93437baf9d021a563d1cd0d0fec993a6950db13d440ae94ddea95c41d08c4b2e",
+        "b": "6229d33c7fb38eaa594932022dcdcd9cc0e17c09c06e571406086e4f1e60edf8",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874479764e-05
+      },
+      {
+        "a": "93437baf9d021a563d1cd0d0fec993a6950db13d440ae94ddea95c41d08c4b2e",
+        "b": "c0dbbb53cb70c07bec1ba6693876a146653b842d86bc325b276778507dcdb7a7",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "74a70eeee26e4db4a2e462e0ccbe89b0f9f68ef9f9c0c550155a775872d3bdc9",
+        "b": "a596e96d8c04170a6404407d8e9e66e58ad185e8fc33f470e29cb058637bb793",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199996228512124
+      },
+      {
+        "a": "12868a84c306404d629dfcd6856971d6f2bcead75b0da9abd76ec29fa1731ee9",
+        "b": "a596e96d8c04170a6404407d8e9e66e58ad185e8fc33f470e29cb058637bb793",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.010976007315422672
+      },
+      {
+        "a": "12868a84c306404d629dfcd6856971d6f2bcead75b0da9abd76ec29fa1731ee9",
+        "b": "f2401e9868d4483b9ea239cb0cce283d53133fa675d50e875d9cf60f2b30e244",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-weathered-zinc",
+        "areaM2": 0.00011199996562188934
+      },
+      {
+        "a": "aa2f1bc9a23348418287e795f3e4f93894193541d48ec6431fe6b89223bbae79",
+        "b": "20dfe08c1eb088a6a93117c53106acf4eaf769b00a5d1c8110e52ac309464648",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874465886e-05
+      },
+      {
+        "a": "170108bbe91e0257ea01cda99980b19db25b19c3f87059212bb9afc809dcadd7",
+        "b": "20dfe08c1eb088a6a93117c53106acf4eaf769b00a5d1c8110e52ac309464648",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "7f384b3081510fb9fe4ffcc35eb86672ee254eb2606ac6761e7027fbde7dccd9",
+        "b": "64c3e18c01f03ed43c20e6fea275640fee91a038d7b8f25027e6f6feb120cabf",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874479764e-05
+      },
+      {
+        "a": "7f384b3081510fb9fe4ffcc35eb86672ee254eb2606ac6761e7027fbde7dccd9",
+        "b": "9157b3d69c7c3c32141be03182f071045dc6283cee62625377bb459cb98cf13e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "3508253a95b890c74c4232a32c048059042969aa1f50374f6dd8067fab1a72bd",
+        "b": "ce23cd6c49fdd2efbf98036a1a31eecf9959794976f5292c5b2ea317a41fdf3e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 5.1004836874465886e-05
+      },
+      {
+        "a": "9b76e7b47ba7e1f289ea59db225b02a141204d3e2f0a5e5067107ad5787abf1c",
+        "b": "ce23cd6c49fdd2efbf98036a1a31eecf9959794976f5292c5b2ea317a41fdf3e",
+        "targetB": true,
+        "materialA": "roof-weathered-zinc",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.005596461897044436
+      },
+      {
+        "a": "0593c149bc3c3cefd61d20eaae1c7d865b85bbccb31635390bfaebfbbe9271f8",
+        "b": "8fe7dd8d8df5923d01de7f97fc51a1a05f3722338cba7ed8d57169c5b0e2f1ed",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385389297414107
+      },
+      {
+        "a": "0593c149bc3c3cefd61d20eaae1c7d865b85bbccb31635390bfaebfbbe9271f8",
+        "b": "509ddb9ad5e29eb1d8aa6900c8a48b5de0b6940285b3bfcf39a7a891b47a9ca9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.4825125838989308
+      },
+      {
+        "a": "d29dd88c103c6671149e0cbc1fdc55f38609ae9f4f3b30ae7c408cf55fe5c7f1",
+        "b": "98fdec681df18ebf3a41dfd8de1e7610fe8b2a4e99881d1beba093d0cf970047",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385389086706534
+      },
+      {
+        "a": "d29dd88c103c6671149e0cbc1fdc55f38609ae9f4f3b30ae7c408cf55fe5c7f1",
+        "b": "686a5ba5ee4af61b4cde91a99f40297aca2403c13fc0cdf1736cdfe9afa9f639",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.48251257013272025
+      },
+      {
+        "a": "3178c60d5ac2f5f12d7af9901dbf3f8c597cc576613d8742d1e08ab188d21379",
+        "b": "509ddb9ad5e29eb1d8aa6900c8a48b5de0b6940285b3bfcf39a7a891b47a9ca9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385390387024044
+      },
+      {
+        "a": "223179d2c2ff3ac871d553d9923fee77002684ef805bd48f1f815ffbb6a28a1b",
+        "b": "686a5ba5ee4af61b4cde91a99f40297aca2403c13fc0cdf1736cdfe9afa9f639",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385390176317367
+      },
+      {
+        "a": "3c17f49e81747d88c4f40fa765e73114cad9566cecb95053b70913baf47d7fb0",
+        "b": "9b184431cf6d0bbc9839434e4d5e91d4ff2756d30dd38be0f36fb479ad4fd7a9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673262382726921
+      },
+      {
+        "a": "3c17f49e81747d88c4f40fa765e73114cad9566cecb95053b70913baf47d7fb0",
+        "b": "3c8802cd7c12a08e06c1352e3af7df503e059ffecba8a018829c8ca68362a7e6",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.01746533172162589
+      },
+      {
+        "a": "d7a6643b3f943e2c40669dedb8fc433a6872d278ed345dee13d24fd1d107a8b8",
+        "b": "3c8802cd7c12a08e06c1352e3af7df503e059ffecba8a018829c8ca68362a7e6",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673262777137426
+      },
+      {
+        "a": "8928cda657ba61eecd6fa2ff565646ed14712ee229c0e0f9b033a71dad6d9a11",
+        "b": "76b90f99b5dc7c0aa4315e3d0d1e395840b01c0332e740068f177afb1c889edc",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732630488515447
+      },
+      {
+        "a": "805971f44430873acbfa2d1ea1df0da3ec2d16481c52b2e36ac0ea64c75b5d34",
+        "b": "76b90f99b5dc7c0aa4315e3d0d1e395840b01c0332e740068f177afb1c889edc",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.017465333496826316
+      },
+      {
+        "a": "805971f44430873acbfa2d1ea1df0da3ec2d16481c52b2e36ac0ea64c75b5d34",
+        "b": "d458ee395ee2dd44ef61cc9bc52549fa9537ea92579bec25307c7fd3699829fa",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732626544410004
+      },
+      {
+        "a": "8fe7dd8d8df5923d01de7f97fc51a1a05f3722338cba7ed8d57169c5b0e2f1ed",
+        "b": "218d4a51059391dbc3bea327b55525102a7bc51099cb5d2418c47aa79d208f0e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385404188805738
+      },
+      {
+        "a": "8fe7dd8d8df5923d01de7f97fc51a1a05f3722338cba7ed8d57169c5b0e2f1ed",
+        "b": "3aff335bcf1880724175b501c03901be125bb3686d5242906ab95a8ed18ad6d0",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.48251304943078854
+      },
+      {
+        "a": "98fdec681df18ebf3a41dfd8de1e7610fe8b2a4e99881d1beba093d0cf970047",
+        "b": "c89b9ff92eebf939708e00aafc5a1d958e827d871e3718752145c329f8a1e786",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0073854039780990675
+      },
+      {
+        "a": "98fdec681df18ebf3a41dfd8de1e7610fe8b2a4e99881d1beba093d0cf970047",
+        "b": "3085979b5d6d1aab8866a0f77e3f23fe1b187b0c0ffb5c2062348fb9199f8627",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.4825130356645652
+      },
+      {
+        "a": "509ddb9ad5e29eb1d8aa6900c8a48b5de0b6940285b3bfcf39a7a891b47a9ca9",
+        "b": "3aff335bcf1880724175b501c03901be125bb3686d5242906ab95a8ed18ad6d0",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385403970883214
+      },
+      {
+        "a": "686a5ba5ee4af61b4cde91a99f40297aca2403c13fc0cdf1736cdfe9afa9f639",
+        "b": "3085979b5d6d1aab8866a0f77e3f23fe1b187b0c0ffb5c2062348fb9199f8627",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385403760175648
+      },
+      {
+        "a": "9b184431cf6d0bbc9839434e4d5e91d4ff2756d30dd38be0f36fb479ad4fd7a9",
+        "b": "73bb8649dfcb5ce47ba7a5515f923cb2efa98f1f44f4bd9bea0b91e56720e80d",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673267772902322
+      },
+      {
+        "a": "9b184431cf6d0bbc9839434e4d5e91d4ff2756d30dd38be0f36fb479ad4fd7a9",
+        "b": "12f88a9e97c9608f377a064ff77696f313c3ebf03eca5937bfaee848b1005daf",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.017465348572314986
+      },
+      {
+        "a": "3c8802cd7c12a08e06c1352e3af7df503e059ffecba8a018829c8ca68362a7e6",
+        "b": "12f88a9e97c9608f377a064ff77696f313c3ebf03eca5937bfaee848b1005daf",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673267694023803
+      },
+      {
+        "a": "76b90f99b5dc7c0aa4315e3d0d1e395840b01c0332e740068f177afb1c889edc",
+        "b": "bc956a1c9b14fa56073d92eef9e4528b06fe979a389ba811a27ca333d8b160ea",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732679657384223
+      },
+      {
+        "a": "d458ee395ee2dd44ef61cc9bc52549fa9537ea92579bec25307c7fd3699829fa",
+        "b": "bc956a1c9b14fa56073d92eef9e4528b06fe979a389ba811a27ca333d8b160ea",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.01746535034751623
+      },
+      {
+        "a": "d458ee395ee2dd44ef61cc9bc52549fa9537ea92579bec25307c7fd3699829fa",
+        "b": "5dbe3411a3fcc33c75e766c0560ff7074555c118f805cdae5460d6495512cd8a",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732680446214265
+      },
+      {
+        "a": "218d4a51059391dbc3bea327b55525102a7bc51099cb5d2418c47aa79d208f0e",
+        "b": "108e4dbbbd6830d37ed1a1c6b6081b210e6e3f42f10d88b6f706339bd3cebc24",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385403970883214
+      },
+      {
+        "a": "218d4a51059391dbc3bea327b55525102a7bc51099cb5d2418c47aa79d208f0e",
+        "b": "0521065c44901d32bd39f298516ca4f195339172f32e8dfc6c3d2929f21b4f2e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.48251304943078943
+      },
+      {
+        "a": "c89b9ff92eebf939708e00aafc5a1d958e827d871e3718752145c329f8a1e786",
+        "b": "ff29a58fddda5b3c9d734b2ba913e6cbe55c6c1f26addc1766879384d754431b",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385403760175648
+      },
+      {
+        "a": "c89b9ff92eebf939708e00aafc5a1d958e827d871e3718752145c329f8a1e786",
+        "b": "668347bc56c6e694c7043e8fca9000740ad30f52555e84be51ecb9ed385c6a1b",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.4825130356645661
+      },
+      {
+        "a": "3aff335bcf1880724175b501c03901be125bb3686d5242906ab95a8ed18ad6d0",
+        "b": "0521065c44901d32bd39f298516ca4f195339172f32e8dfc6c3d2929f21b4f2e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385404188806186
+      },
+      {
+        "a": "3085979b5d6d1aab8866a0f77e3f23fe1b187b0c0ffb5c2062348fb9199f8627",
+        "b": "668347bc56c6e694c7043e8fca9000740ad30f52555e84be51ecb9ed385c6a1b",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00738540397809862
+      },
+      {
+        "a": "73bb8649dfcb5ce47ba7a5515f923cb2efa98f1f44f4bd9bea0b91e56720e80d",
+        "b": "1f426e5621f8aa88ecadcea93acb11a40fb90059c86eff2736842fc4904a1e00",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673267694028281
+      },
+      {
+        "a": "73bb8649dfcb5ce47ba7a5515f923cb2efa98f1f44f4bd9bea0b91e56720e80d",
+        "b": "1cc234d79fce42d08cbca5caa1717c97ef020ba2d1c6c1da922ead503a7fb1e8",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.017465348572313643
+      },
+      {
+        "a": "12f88a9e97c9608f377a064ff77696f313c3ebf03eca5937bfaee848b1005daf",
+        "b": "1cc234d79fce42d08cbca5caa1717c97ef020ba2d1c6c1da922ead503a7fb1e8",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732677729068
+      },
+      {
+        "a": "bc956a1c9b14fa56073d92eef9e4528b06fe979a389ba811a27ca333d8b160ea",
+        "b": "30e742106085674fa161748cb2bfaf1b4a577d8e7782acf074c6fa319a607920",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673268044621427
+      },
+      {
+        "a": "5dbe3411a3fcc33c75e766c0560ff7074555c118f805cdae5460d6495512cd8a",
+        "b": "30e742106085674fa161748cb2bfaf1b4a577d8e7782acf074c6fa319a607920",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.01746535034751668
+      },
+      {
+        "a": "5dbe3411a3fcc33c75e766c0560ff7074555c118f805cdae5460d6495512cd8a",
+        "b": "1a670d012931317db2029ea514505801ffe0a8a23ceea3788478f8483e0e2c45",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732679657384223
+      },
+      {
+        "a": "108e4dbbbd6830d37ed1a1c6b6081b210e6e3f42f10d88b6f706339bd3cebc24",
+        "b": "73201f0d3851c18041ccde00b3644015562f90afe2448f90cca164fb028096a2",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00738539038702315
+      },
+      {
+        "a": "108e4dbbbd6830d37ed1a1c6b6081b210e6e3f42f10d88b6f706339bd3cebc24",
+        "b": "618badd7ca29637fe3a4c79a7db7814154ef665bcdbb231c3e5172cc79c14c73",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.4825125838989345
+      },
+      {
+        "a": "ff29a58fddda5b3c9d734b2ba913e6cbe55c6c1f26addc1766879384d754431b",
+        "b": "e9fcb12db0fa9cccc0a1d6066674ed1cd94e0d94914c8aacc096ac88a2ad3db4",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385390176319159
+      },
+      {
+        "a": "ff29a58fddda5b3c9d734b2ba913e6cbe55c6c1f26addc1766879384d754431b",
+        "b": "cbd49d8931caf5c1df632c991688f617d1ff943db1840c5e6e7b2c50f8bec6a5",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.4825125701327221
+      },
+      {
+        "a": "0521065c44901d32bd39f298516ca4f195339172f32e8dfc6c3d2929f21b4f2e",
+        "b": "618badd7ca29637fe3a4c79a7db7814154ef665bcdbb231c3e5172cc79c14c73",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385389297411422
+      },
+      {
+        "a": "668347bc56c6e694c7043e8fca9000740ad30f52555e84be51ecb9ed385c6a1b",
+        "b": "cbd49d8931caf5c1df632c991688f617d1ff943db1840c5e6e7b2c50f8bec6a5",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.007385389086704744
+      },
+      {
+        "a": "1f426e5621f8aa88ecadcea93acb11a40fb90059c86eff2736842fc4904a1e00",
+        "b": "279297f8f149472762e423ec96f5f0ae502ff7cb05c149dfeca9097d0d3cf336",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732627771374254
+      },
+      {
+        "a": "1f426e5621f8aa88ecadcea93acb11a40fb90059c86eff2736842fc4904a1e00",
+        "b": "f46a514b7519e8ec03674af02a92b2f2f381b091d03cebc654b1ff68b5afd91e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.017465331721625888
+      },
+      {
+        "a": "1cc234d79fce42d08cbca5caa1717c97ef020ba2d1c6c1da922ead503a7fb1e8",
+        "b": "f46a514b7519e8ec03674af02a92b2f2f381b091d03cebc654b1ff68b5afd91e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673262382726921
+      },
+      {
+        "a": "30e742106085674fa161748cb2bfaf1b4a577d8e7782acf074c6fa319a607920",
+        "b": "df5dee6f1433f6c050d385135bfa6ed54c278d0ab29f46f06609d184d915b88e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0002673262654441
+      },
+      {
+        "a": "1a670d012931317db2029ea514505801ffe0a8a23ceea3788478f8483e0e2c45",
+        "b": "df5dee6f1433f6c050d385135bfa6ed54c278d0ab29f46f06609d184d915b88e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.017465333496826316
+      },
+      {
+        "a": "1a670d012931317db2029ea514505801ffe0a8a23ceea3788478f8483e0e2c45",
+        "b": "4b9c814a3c926f2447d6d60300e4a9450d2a09a06e215719d99b19026c42f62c",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00026732630488515447
+      },
+      {
+        "a": "5363d4fecf76845580d73cc54eadba23475a44403d1966a66a0d57837ed7d669",
+        "b": "ac8ae3376d29c2bcebf24ea90ebe08a73e1597a7de01d6c8ab3ae2769b64c79e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964806618904089
+      },
+      {
+        "a": "5363d4fecf76845580d73cc54eadba23475a44403d1966a66a0d57837ed7d669",
+        "b": "cde4a797ea31306b36f75199f352ca4079cebdbf99a35d3777ad5d498b63a638",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.1925512418283701
+      },
+      {
+        "a": "ebb66fc55cd2a3f5ab23eded7cd6136008d79837cd392c15edd18fa83612bd63",
+        "b": "c72cf34f2f8e6a65950a509b91adf43ccf9546c8cf4684b0c7a0569f41c2c9e8",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648066042457332
+      },
+      {
+        "a": "ebb66fc55cd2a3f5ab23eded7cd6136008d79837cd392c15edd18fa83612bd63",
+        "b": "6017baf191c089769dea789f8979058af6be20977d1139d694f9e15328959875",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.19255124039185031
+      },
+      {
+        "a": "c190a26861863049c2b64e39c83075244716e8e21925698d90486076ba58e43e",
+        "b": "cde4a797ea31306b36f75199f352ca4079cebdbf99a35d3777ad5d498b63a638",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964806677459956
+      },
+      {
+        "a": "4ecbf1b97a29d856bc2bace44cfbd24873bd247d9b4d914d4988ba7f631f56b8",
+        "b": "6017baf191c089769dea789f8979058af6be20977d1139d694f9e15328959875",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964806662800997
+      },
+      {
+        "a": "066e8d0f393263d94129835d4978a8cc283ebab6ee3fb328d229ada27c60238d",
+        "b": "3b89707eab4755cd52ff681ba1f7acf311abb28aef3f3669e431065c88aac9c5",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199996228512124
+      },
+      {
+        "a": "066e8d0f393263d94129835d4978a8cc283ebab6ee3fb328d229ada27c60238d",
+        "b": "1b6846eaa8b3dbd84da7fcb2a7185e36025033a08d67cfe07542db44de2810e5",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010976007315422672
+      },
+      {
+        "a": "bac8c7d6da716866e14bcbfd68bbf4c04abd462068e2f486ccd79b9b4d62b058",
+        "b": "1b6846eaa8b3dbd84da7fcb2a7185e36025033a08d67cfe07542db44de2810e5",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199996562188934
+      },
+      {
+        "a": "364369ea90fcfa1868d936a94fbc61b09acca9a75d5a1b68b70a05e5bbc4c800",
+        "b": "e77373f2a01fa957b24a62c73884a2500dc39a3e87765ff60acbc5c32f0bf407",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199956440972924
+      },
+      {
+        "a": "e3415ea2f87ced99b27e715f5ae62d965081b6dc90461203b208ea2d694a2f70",
+        "b": "e77373f2a01fa957b24a62c73884a2500dc39a3e87765ff60acbc5c32f0bf407",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010975967996602849
+      },
+      {
+        "a": "e3415ea2f87ced99b27e715f5ae62d965081b6dc90461203b208ea2d694a2f70",
+        "b": "24d805d95b7d7d0b6b29efd69a14f1f14588cf5b2ccbc20f91e56d146b0c8002",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199956107111262
+      },
+      {
+        "a": "ac8ae3376d29c2bcebf24ea90ebe08a73e1597a7de01d6c8ab3ae2769b64c79e",
+        "b": "8d45f900b977a538d4cb20e21f65f90bd29f97c169b78efb1dfad13e296ad671",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648125330500267
+      },
+      {
+        "a": "ac8ae3376d29c2bcebf24ea90ebe08a73e1597a7de01d6c8ab3ae2769b64c79e",
+        "b": "7b4d818d1ba3d9d51c9c89f9afcb79d462a042378a887224db99ab1e9c2939f9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.1925515228967581
+      },
+      {
+        "a": "c72cf34f2f8e6a65950a509b91adf43ccf9546c8cf4684b0c7a0569f41c2c9e8",
+        "b": "27aea6ef8be377728899059184d98b55c36645f891b255082a8ebf3db9582092",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648125183916363
+      },
+      {
+        "a": "c72cf34f2f8e6a65950a509b91adf43ccf9546c8cf4684b0c7a0569f41c2c9e8",
+        "b": "63e19375491acf4b1bd4356706299e6214539c173d4e72527362019c188508b4",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.19255152146023588
+      },
+      {
+        "a": "cde4a797ea31306b36f75199f352ca4079cebdbf99a35d3777ad5d498b63a638",
+        "b": "7b4d818d1ba3d9d51c9c89f9afcb79d462a042378a887224db99ab1e9c2939f9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648124744939066
+      },
+      {
+        "a": "6017baf191c089769dea789f8979058af6be20977d1139d694f9e15328959875",
+        "b": "63e19375491acf4b1bd4356706299e6214539c173d4e72527362019c188508b4",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964812459835751
+      },
+      {
+        "a": "3b89707eab4755cd52ff681ba1f7acf311abb28aef3f3669e431065c88aac9c5",
+        "b": "16915862db848dc93eb33bbdb026301fe1df77623638f06bcc17bf12e5e0e42f",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011200029940776877
+      },
+      {
+        "a": "3b89707eab4755cd52ff681ba1f7acf311abb28aef3f3669e431065c88aac9c5",
+        "b": "90f5b9975f3919b63f0782c43e6dc9d371337d6fa7a6dc4d805d4f7c38a89f3b",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010976023337179083
+      },
+      {
+        "a": "1b6846eaa8b3dbd84da7fcb2a7185e36025033a08d67cfe07542db44de2810e5",
+        "b": "90f5b9975f3919b63f0782c43e6dc9d371337d6fa7a6dc4d805d4f7c38a89f3b",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011200029607007636
+      },
+      {
+        "a": "e77373f2a01fa957b24a62c73884a2500dc39a3e87765ff60acbc5c32f0bf407",
+        "b": "ff98753c687a398d6a4bd2ed5025a15a2fa81894f5096be822d9eee60611a24f",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199989485697946
+      },
+      {
+        "a": "24d805d95b7d7d0b6b29efd69a14f1f14588cf5b2ccbc20f91e56d146b0c8002",
+        "b": "ff98753c687a398d6a4bd2ed5025a15a2fa81894f5096be822d9eee60611a24f",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010975984018299498
+      },
+      {
+        "a": "24d805d95b7d7d0b6b29efd69a14f1f14588cf5b2ccbc20f91e56d146b0c8002",
+        "b": "676fb0dc00525ecd599e4dc4c118d13e16603162ba61d64b8c0c32277f155495",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199989819467175
+      },
+      {
+        "a": "8d45f900b977a538d4cb20e21f65f90bd29f97c169b78efb1dfad13e296ad671",
+        "b": "c75201fc9760da109b333aac85e92c0a28c1b284071ab4f1927006c5c8d41af9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964812474494051
+      },
+      {
+        "a": "8d45f900b977a538d4cb20e21f65f90bd29f97c169b78efb1dfad13e296ad671",
+        "b": "1e295638794e952f83cf59b4de15cf398dabddf6991b076e7cf1ebf70a076c3e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.1925515228967581
+      },
+      {
+        "a": "27aea6ef8be377728899059184d98b55c36645f891b255082a8ebf3db9582092",
+        "b": "85c5d356c0c94cccbba04102448db788c76e4c232ce46c9e6bd462911adfb6b3",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964812459835664
+      },
+      {
+        "a": "27aea6ef8be377728899059184d98b55c36645f891b255082a8ebf3db9582092",
+        "b": "6dde1660cda25ebf8ce3329f8459ddb3b9ccc01c0a1c03e33ecb01c5f55d8ca2",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.19255152146023635
+      },
+      {
+        "a": "7b4d818d1ba3d9d51c9c89f9afcb79d462a042378a887224db99ab1e9c2939f9",
+        "b": "1e295638794e952f83cf59b4de15cf398dabddf6991b076e7cf1ebf70a076c3e",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648125330500336
+      },
+      {
+        "a": "63e19375491acf4b1bd4356706299e6214539c173d4e72527362019c188508b4",
+        "b": "6dde1660cda25ebf8ce3329f8459ddb3b9ccc01c0a1c03e33ecb01c5f55d8ca2",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648125183914194
+      },
+      {
+        "a": "16915862db848dc93eb33bbdb026301fe1df77623638f06bcc17bf12e5e0e42f",
+        "b": "e42491ac0d905183aa4526564cd8739f4ae542fe54444297f484106e8299da8c",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011200029607007636
+      },
+      {
+        "a": "16915862db848dc93eb33bbdb026301fe1df77623638f06bcc17bf12e5e0e42f",
+        "b": "1ba04a5478e4dd758cd4d8540c1aece342f09d20bd3d3898a99a01a3db1ce11f",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010976023337179083
+      },
+      {
+        "a": "90f5b9975f3919b63f0782c43e6dc9d371337d6fa7a6dc4d805d4f7c38a89f3b",
+        "b": "1ba04a5478e4dd758cd4d8540c1aece342f09d20bd3d3898a99a01a3db1ce11f",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011200029940776877
+      },
+      {
+        "a": "ff98753c687a398d6a4bd2ed5025a15a2fa81894f5096be822d9eee60611a24f",
+        "b": "c4e29f963f27a235f86021d876d6507cd3094ecae2a579b0c33c594f80c856e9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199989819467177
+      },
+      {
+        "a": "676fb0dc00525ecd599e4dc4c118d13e16603162ba61d64b8c0c32277f155495",
+        "b": "c4e29f963f27a235f86021d876d6507cd3094ecae2a579b0c33c594f80c856e9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0109759840182995
+      },
+      {
+        "a": "676fb0dc00525ecd599e4dc4c118d13e16603162ba61d64b8c0c32277f155495",
+        "b": "602f8c55698c476fbcce8b923685e126008f0c7c95335ed8fe8b1016679f5610",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199989485697947
+      },
+      {
+        "a": "c75201fc9760da109b333aac85e92c0a28c1b284071ab4f1927006c5c8d41af9",
+        "b": "cdb81affb3714f888fbbb76874fb5583139c61083a1a1f21f2e0464733a53196",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648066774598694
+      },
+      {
+        "a": "c75201fc9760da109b333aac85e92c0a28c1b284071ab4f1927006c5c8d41af9",
+        "b": "4cf08912df572fe6140e16dde0c26859fec79448e9f4f290378c2a159b42342a",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.1925512418283701
+      },
+      {
+        "a": "85c5d356c0c94cccbba04102448db788c76e4c232ce46c9e6bd462911adfb6b3",
+        "b": "585b336143686a449aeb6db8e0e8890ff17912a3e5d9d625d4ffc58061ce01c6",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964806662801517
+      },
+      {
+        "a": "85c5d356c0c94cccbba04102448db788c76e4c232ce46c9e6bd462911adfb6b3",
+        "b": "f8994c9dc712c64115f00959df1154b755bc601fc616fd221d50bdde05a750a9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.19255124039185031
+      },
+      {
+        "a": "1e295638794e952f83cf59b4de15cf398dabddf6991b076e7cf1ebf70a076c3e",
+        "b": "4cf08912df572fe6140e16dde0c26859fec79448e9f4f290378c2a159b42342a",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.0019648066189038287
+      },
+      {
+        "a": "6dde1660cda25ebf8ce3329f8459ddb3b9ccc01c0a1c03e33ecb01c5f55d8ca2",
+        "b": "f8994c9dc712c64115f00959df1154b755bc601fc616fd221d50bdde05a750a9",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.001964806604245791
+      },
+      {
+        "a": "e42491ac0d905183aa4526564cd8739f4ae542fe54444297f484106e8299da8c",
+        "b": "65ec3a3ebd6ec3f3e42a870a84bc13e7c44ddec4fae56c1fa97756b0848ff91d",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199996562188934
+      },
+      {
+        "a": "e42491ac0d905183aa4526564cd8739f4ae542fe54444297f484106e8299da8c",
+        "b": "8357f1e094055f26c46975b34e1a5c2b558a34626e8afb2c86bcff854b4be889",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010976007315422672
+      },
+      {
+        "a": "1ba04a5478e4dd758cd4d8540c1aece342f09d20bd3d3898a99a01a3db1ce11f",
+        "b": "8357f1e094055f26c46975b34e1a5c2b558a34626e8afb2c86bcff854b4be889",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199996228512124
+      },
+      {
+        "a": "c4e29f963f27a235f86021d876d6507cd3094ecae2a579b0c33c594f80c856e9",
+        "b": "fe6ac4cab8c47638853731c632af45d47adaf90df9687398368379d9695b5d7d",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199956107111261
+      },
+      {
+        "a": "602f8c55698c476fbcce8b923685e126008f0c7c95335ed8fe8b1016679f5610",
+        "b": "fe6ac4cab8c47638853731c632af45d47adaf90df9687398368379d9695b5d7d",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.010975967996602847
+      },
+      {
+        "a": "602f8c55698c476fbcce8b923685e126008f0c7c95335ed8fe8b1016679f5610",
+        "b": "5f16322a845be17daee973a453a142b5be4742d9807d80d77da2facda967fd88",
+        "targetB": true,
+        "materialA": "roof-zinc-teal",
+        "materialB": "roof-zinc-teal",
+        "areaM2": 0.00011199956440972922
+      }
+    ]
+  },
+  "new": {
+    "candidatePlanePairs": 416,
+    "positiveOverlapPairs": 0,
+    "positiveAreaM2": 0,
+    "targetToRetainedPositivePairs": 0,
+    "overlaps": []
+  }
+}

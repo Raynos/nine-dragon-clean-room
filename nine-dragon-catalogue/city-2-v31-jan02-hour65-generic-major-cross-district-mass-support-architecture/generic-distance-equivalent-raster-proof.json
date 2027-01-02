@@ -1,0 +1,141 @@
+{
+  "scope": "Actual same GLB CPU raster at isolated orthographic screen-size equivalent of 100m and 300m, using 52\u00b0 600px reference full viewport scale and internal 2x rasterization. First-hit samples and actual visible materials, not a native game lens, occlusion, LOD replacement or performance claim. Background and ground shadow excluded from geometry counts.",
+  "actualAllModelsBothDistancesPass": true,
+  "models": [
+    {
+      "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+      "actualSHA256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 195960,
+          "pixelBoundsAtEquivalentViewportScale": [
+            172.0,
+            536.5
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 21650,
+          "pixelBoundsAtEquivalentViewportScale": [
+            57.0,
+            178.5
+          ],
+          "distinctVisibleActualMaterials": 10,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+      "actualSHA256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 178364,
+          "pixelBoundsAtEquivalentViewportScale": [
+            132.0,
+            471.0
+          ],
+          "distinctVisibleActualMaterials": 12,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19827,
+          "pixelBoundsAtEquivalentViewportScale": [
+            44.0,
+            157.0
+          ],
+          "distinctVisibleActualMaterials": 12,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+      "actualSHA256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 183394,
+          "pixelBoundsAtEquivalentViewportScale": [
+            186.5,
+            408.5
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 20343,
+          "pixelBoundsAtEquivalentViewportScale": [
+            62.0,
+            136.0
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+      "actualSHA256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 178943,
+          "pixelBoundsAtEquivalentViewportScale": [
+            170.5,
+            292.5
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 19870,
+          "pixelBoundsAtEquivalentViewportScale": [
+            56.5,
+            97.5
+          ],
+          "distinctVisibleActualMaterials": 8,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    },
+    {
+      "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+      "actualSHA256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+      "distances": [
+        {
+          "distanceEquivalentMetres": 100,
+          "actualFirstHitInternal2xRasterSamples": 168769,
+          "pixelBoundsAtEquivalentViewportScale": [
+            261.5,
+            254.0
+          ],
+          "distinctVisibleActualMaterials": 19,
+          "allWithinFrame": true
+        },
+        {
+          "distanceEquivalentMetres": 300,
+          "actualFirstHitInternal2xRasterSamples": 18744,
+          "pixelBoundsAtEquivalentViewportScale": [
+            87.0,
+            85.0
+          ],
+          "distinctVisibleActualMaterials": 19,
+          "allWithinFrame": true
+        }
+      ],
+      "allDistanceEquivalentsPass": true
+    }
+  ]
+}

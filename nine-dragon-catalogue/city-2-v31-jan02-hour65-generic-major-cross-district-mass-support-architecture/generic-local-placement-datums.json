@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -12.85,
+          0.0,
+          -5.9
+        ],
+        [
+          12.85,
+          85.32,
+          5.9
+        ]
+      ]
+    },
+    {
+      "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -9.4,
+          0.0,
+          -7.265000000000001
+        ],
+        [
+          9.4,
+          74.28999999999999,
+          7.265000000000001
+        ]
+      ]
+    },
+    {
+      "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -14.5,
+          0.0,
+          -12.0
+        ],
+        [
+          14.5,
+          62.85,
+          12.0
+        ]
+      ]
+    },
+    {
+      "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -16.31701338855655,
+          0.0,
+          5.665094670311507
+        ],
+        [
+          16.31701338855655,
+          43.78,
+          17.591797681372416
+        ]
+      ]
+    },
+    {
+      "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -20.0,
+          0.0050000000000000044,
+          -8.2
+        ],
+        [
+          20.0,
+          34.474999999999994,
+          11.21014579666765
+        ]
+      ]
+    }
+  ]
+}

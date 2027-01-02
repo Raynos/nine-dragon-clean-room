@@ -1,0 +1,122 @@
+[
+  {
+    "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+    "sha256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+    "triangles": 7896,
+    "bytes": 841132,
+    "materialPrimitives": 11,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.850000381469727,
+        0.0,
+        -5.900000095367432
+      ],
+      [
+        12.850000381469727,
+        85.31999969482422,
+        5.900000095367432
+      ]
+    ]
+  },
+  {
+    "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+    "sha256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+    "triangles": 2960,
+    "bytes": 435416,
+    "materialPrimitives": 12,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.399999618530273,
+        0.0,
+        -7.264999866485596
+      ],
+      [
+        9.399999618530273,
+        74.29000091552734,
+        7.264999866485596
+      ]
+    ]
+  },
+  {
+    "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+    "sha256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+    "triangles": 4376,
+    "bytes": 441576,
+    "materialPrimitives": 8,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.5,
+        0.0,
+        -12.0
+      ],
+      [
+        14.5,
+        62.849998474121094,
+        12.0
+      ]
+    ]
+  },
+  {
+    "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+    "sha256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+    "triangles": 2988,
+    "bytes": 344784,
+    "materialPrimitives": 8,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -16.317012786865234,
+        0.0,
+        5.66509485244751
+      ],
+      [
+        16.317012786865234,
+        43.779998779296875,
+        17.591796875
+      ]
+    ]
+  },
+  {
+    "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+    "sha256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+    "triangles": 29516,
+    "bytes": 2685324,
+    "materialPrimitives": 19,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.0,
+        0.004999999888241291,
+        -8.199999809265137
+      ],
+      [
+        20.0,
+        34.474998474121094,
+        11.210145950317383
+      ]
+    ]
+  }
+]

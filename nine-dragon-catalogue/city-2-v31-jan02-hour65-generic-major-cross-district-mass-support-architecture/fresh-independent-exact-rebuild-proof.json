@@ -1,0 +1,42 @@
+{
+  "scope": "Fresh independent source-neutral V3 generator full-file reproduction.",
+  "allFiveExact": true,
+  "totalGLBBytes": 4748232,
+  "models": [
+    {
+      "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+      "canonicalSHA256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+      "independentFreshSHA256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+      "bytes": 841132,
+      "bitwiseExact": true
+    },
+    {
+      "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+      "canonicalSHA256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+      "independentFreshSHA256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+      "bytes": 435416,
+      "bitwiseExact": true
+    },
+    {
+      "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+      "canonicalSHA256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+      "independentFreshSHA256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+      "bytes": 441576,
+      "bitwiseExact": true
+    },
+    {
+      "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+      "canonicalSHA256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+      "independentFreshSHA256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+      "bytes": 344784,
+      "bitwiseExact": true
+    },
+    {
+      "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+      "canonicalSHA256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+      "independentFreshSHA256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+      "bytes": 2685324,
+      "bitwiseExact": true
+    }
+  ]
+}

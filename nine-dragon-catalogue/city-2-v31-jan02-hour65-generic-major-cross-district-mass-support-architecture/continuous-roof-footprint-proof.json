@@ -1,0 +1,1207 @@
+{
+  "scope": "Exact actual exported GLB projected upward polygon union over declared full inset rectangular and convex local roof bearing footprints, and solid curved arc sector interiors. All actual top caps, structural deck closure and stacked tier caps assessed, intentional central space separate. Finite tolerance 1e-5 m\u00b2 or 1e-7 relative, no source or engineering proof.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "colossal-twin-progressively-tapered-mineral-shafts-with-deep-rusted-transverse-steel-ties.glb",
+      "actualSHA256": "0e6ad60ec7ccfb87b1a3be6887cc97eacd7081cf07ccd4a94d99ec5028099bab",
+      "roofFootprintTests": [
+        {
+          "label": "actual full shaft top bearing cap",
+          "localCenter": [
+            -8.4,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.65,
+            4.52
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 84.9,
+          "mode": "flat",
+          "expectedAreaM2": 21.018,
+          "actualUnionCoverageM2": 21.017999999999994,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual fixed steel top mounting pad",
+          "localCenter": [
+            -8.4,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.13,
+            4.04
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 85.32,
+          "mode": "flat",
+          "expectedAreaM2": 16.6852,
+          "actualUnionCoverageM2": 16.685199999999988,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full shaft top bearing cap",
+          "localCenter": [
+            8.4,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.65,
+            4.52
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 84.9,
+          "mode": "flat",
+          "expectedAreaM2": 21.018,
+          "actualUnionCoverageM2": 21.017999999999997,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual fixed steel top mounting pad",
+          "localCenter": [
+            8.4,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.13,
+            4.04
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 85.32,
+          "mode": "flat",
+          "expectedAreaM2": 16.6852,
+          "actualUnionCoverageM2": 16.685199999999984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full horizontal cross tie upper flange",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.72,
+            2.85
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.576999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 53.352,
+          "actualUnionCoverageM2": 53.35199999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full horizontal cross tie upper flange",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.72,
+            2.85
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 35.077,
+          "mode": "flat",
+          "expectedAreaM2": 53.352,
+          "actualUnionCoverageM2": 53.35199999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full horizontal cross tie upper flange",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.72,
+            2.85
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 52.539,
+          "mode": "flat",
+          "expectedAreaM2": 53.352,
+          "actualUnionCoverageM2": 53.35199999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full horizontal cross tie upper flange",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.72,
+            2.85
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 71.43900000000001,
+          "mode": "flat",
+          "expectedAreaM2": 53.352,
+          "actualUnionCoverageM2": 53.35199999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full horizontal cross tie upper flange",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            18.72,
+            2.85
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 83.739,
+          "mode": "flat",
+          "expectedAreaM2": 53.352,
+          "actualUnionCoverageM2": 53.35199999999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "very-high-thin-concrete-bearing-blade-with-three-deep-construction-bands-and-transverse-deck.glb",
+      "actualSHA256": "e31353f1660c5df1199d6d0ebbea586dfd33d67239afeeb7a0ad5bb71a982fdb",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous transverse top deck slab",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            16.32,
+            13.55
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 74.29,
+          "mode": "flat",
+          "expectedAreaM2": 221.13600000000002,
+          "actualUnionCoverageM2": 221.1359999999999,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "six-stage-angled-tapering-monumental-mineral-buttress-wing-with-colored-structural-courses.glb",
+      "actualSHA256": "dd892281d842029796151e22207e7c73367981b0b5c2bccbbe181201eb9e0a30",
+      "roofFootprintTests": [
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -12.272208,
+              -10.119805333333332
+            ],
+            [
+              3.922608,
+              -10.119805333333332
+            ],
+            [
+              12.265391999999999,
+              -4.655869333333333
+            ],
+            [
+              12.265391999999999,
+              10.116994666666665
+            ],
+            [
+              -4.420176,
+              10.116994666666665
+            ],
+            [
+              -12.272208,
+              4.450690666666667
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 10.950000000000001,
+          "mode": "flat-convex",
+          "expectedAreaM2": 451.5242845962239,
+          "actualUnionCoverageM2": 451.52428459622377,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -11.153994666666666,
+              -8.871631999999998
+            ],
+            [
+              4.027061333333332,
+              -8.871631999999998
+            ],
+            [
+              11.84760533333333,
+              -4.081615999999999
+            ],
+            [
+              11.84760533333333,
+              8.869167999999998
+            ],
+            [
+              -3.793482666666665,
+              8.869167999999998
+            ],
+            [
+              -11.153994666666666,
+              3.901743999999999
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 21.049999999999997,
+          "mode": "flat-convex",
+          "expectedAreaM2": 371.0551278551038,
+          "actualUnionCoverageM2": 371.0551278551037,
+          "uncoveredAreaM2": 1.1368683772161603e-13,
+          "passed": true
+        },
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -9.025514666666666,
+              -7.575451999999999
+            ],
+            [
+              3.8745813333333334,
+              -7.575451999999999
+            ],
+            [
+              10.520085333333332,
+              -3.485276
+            ],
+            [
+              10.520085333333332,
+              7.573347999999999
+            ],
+            [
+              -2.770922666666666,
+              7.573347999999999
+            ],
+            [
+              -9.025514666666666,
+              3.331684
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 31.75,
+          "mode": "flat-convex",
+          "expectedAreaM2": 269.2368059351039,
+          "actualUnionCoverageM2": 269.23680593510386,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -6.124848,
+              -5.943225333333333
+            ],
+            [
+              3.6072480000000002,
+              -5.943225333333333
+            ],
+            [
+              8.620752,
+              -2.7343293333333336
+            ],
+            [
+              8.620752,
+              5.941574666666667
+            ],
+            [
+              -1.4062559999999997,
+              5.941574666666667
+            ],
+            [
+              -6.124848,
+              2.613830666666667
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 42.75,
+          "mode": "flat-convex",
+          "expectedAreaM2": 159.353467305984,
+          "actualUnionCoverageM2": 159.3534673059839,
+          "uncoveredAreaM2": 8.526512829121202e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -3.852328,
+              -4.407012
+            ],
+            [
+              3.408728,
+              -4.407012
+            ],
+            [
+              7.149272000000001,
+              -2.027556
+            ],
+            [
+              7.149272000000001,
+              4.405787999999999
+            ],
+            [
+              -0.3318159999999999,
+              4.405787999999999
+            ],
+            [
+              -3.852328,
+              1.938204
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 53.15,
+          "mode": "flat-convex",
+          "expectedAreaM2": 88.16109100646399,
+          "actualUnionCoverageM2": 88.16109100646395,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full independently closed inset convex upper cap of each retaining stage",
+          "actualInsetPolygonFootprint": [
+            [
+              -2.0579546666666664,
+              -2.9188053333333333
+            ],
+            [
+              3.429021333333333,
+              -2.9188053333333333
+            ],
+            [
+              6.255645333333333,
+              -1.3428693333333335
+            ],
+            [
+              6.255645333333333,
+              2.9179946666666665
+            ],
+            [
+              0.6023973333333335,
+              2.9179946666666665
+            ],
+            [
+              -2.0579546666666664,
+              1.2836906666666668
+            ]
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 62.85,
+          "mode": "flat-convex",
+          "expectedAreaM2": 44.123619262464,
+          "actualUnionCoverageM2": 44.123619262464,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "very-high-opaque-curved-structural-outer-wall-sector-with-raked-mineral-joints-and-solid-caps.glb",
+      "actualSHA256": "4310abf5baa780d077684805c6411003f52d6bd3e065c62ab7ed17ae08594c72",
+      "roofFootprintTests": [
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -11.901144502101648,
+            9.568765850219801
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.3880589165992476,
+            5.258143423101388
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 9.626000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.81489970939635,
+          "actualUnionCoverageM2": 17.814899709396332,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -6.598311855939599,
+            13.771739215073886
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.3880589165992476,
+            5.258143423101389
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.626000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.81489970939635,
+          "actualUnionCoverageM2": 17.814899709396347,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            8.4770184696354e-16,
+            15.27083888842512
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.3880589165992476,
+            5.258143423101389
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.626000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.81489970939635,
+          "actualUnionCoverageM2": 17.814899709396347,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            6.5983118559396,
+            13.771739215073886
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.3880589165992476,
+            5.258143423101388
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.626000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.81489970939635,
+          "actualUnionCoverageM2": 17.81489970939634,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            11.901144502101648,
+            9.568765850219801
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.3880589165992476,
+            5.258143423101388
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.626000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.81489970939635,
+          "actualUnionCoverageM2": 17.81489970939634,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -11.857446174587546,
+            9.533631492851498
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.3419343521405955,
+            5.246578591525652
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 18.042,
+          "mode": "flat",
+          "expectedAreaM2": 17.533721226224998,
+          "actualUnionCoverageM2": 17.533721226224984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -6.574084337950038,
+            13.721172484239483
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.3419343521405955,
+            5.246578591525653
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.042,
+          "mode": "flat",
+          "expectedAreaM2": 17.533721226225,
+          "actualUnionCoverageM2": 17.533721226225,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            8.445892763249447e-16,
+            15.21476780055255
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.3419343521405955,
+            5.246578591525653
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.042,
+          "mode": "flat",
+          "expectedAreaM2": 17.533721226225,
+          "actualUnionCoverageM2": 17.533721226224998,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            6.574084337950039,
+            13.721172484239483
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.3419343521405955,
+            5.246578591525652
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.042,
+          "mode": "flat",
+          "expectedAreaM2": 17.533721226224998,
+          "actualUnionCoverageM2": 17.533721226224998,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            11.857446174587546,
+            9.533631492851498
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.3419343521405955,
+            5.246578591525652
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.042,
+          "mode": "flat",
+          "expectedAreaM2": 17.533721226224998,
+          "actualUnionCoverageM2": 17.533721226224987,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -11.813747847073442,
+            9.498497135483195
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.295809787681942,
+            5.235013759949916
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 26.458000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 17.253609588692576,
+          "actualUnionCoverageM2": 17.253609588692555,
+          "uncoveredAreaM2": 2.1316282072803006e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -6.5498568199604765,
+            13.670605753405079
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.295809787681942,
+            5.235013759949917
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 26.458000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 17.25360958869258,
+          "actualUnionCoverageM2": 17.25360958869258,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            8.414767056863492e-16,
+            15.15869671267998
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.295809787681942,
+            5.235013759949917
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 26.458000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 17.25360958869258,
+          "actualUnionCoverageM2": 17.253609588692576,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            6.549856819960477,
+            13.670605753405079
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.295809787681942,
+            5.235013759949916
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 26.458000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 17.253609588692576,
+          "actualUnionCoverageM2": 17.25360958869257,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            11.813747847073442,
+            9.498497135483195
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.295809787681942,
+            5.235013759949916
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 26.458000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 17.253609588692576,
+          "actualUnionCoverageM2": 17.25360958869257,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -11.77004951955934,
+            9.46336277811489
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.2496852232232896,
+            5.22344892837418
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 34.874,
+          "mode": "flat",
+          "expectedAreaM2": 16.974564796799097,
+          "actualUnionCoverageM2": 16.974564796799083,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -6.525629301970915,
+            13.620039022570676
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.2496852232232896,
+            5.2234489283741805
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.874,
+          "mode": "flat",
+          "expectedAreaM2": 16.9745647967991,
+          "actualUnionCoverageM2": 16.974564796799097,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            8.383641350477538e-16,
+            15.102625624807409
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.2496852232232896,
+            5.2234489283741805
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.874,
+          "mode": "flat",
+          "expectedAreaM2": 16.9745647967991,
+          "actualUnionCoverageM2": 16.974564796799093,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            6.525629301970916,
+            13.620039022570676
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.2496852232232896,
+            5.22344892837418
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.874,
+          "mode": "flat",
+          "expectedAreaM2": 16.974564796799097,
+          "actualUnionCoverageM2": 16.974564796799093,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            11.77004951955934,
+            9.46336277811489
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.2496852232232896,
+            5.22344892837418
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.874,
+          "mode": "flat",
+          "expectedAreaM2": 16.974564796799097,
+          "actualUnionCoverageM2": 16.97456479679909,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -11.726351192045238,
+            9.428228420746587
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.2035606587646375,
+            5.2118840967984434
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 43.290000000000006,
+          "mode": "flat",
+          "expectedAreaM2": 16.69658685054456,
+          "actualUnionCoverageM2": 16.696586850544545,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            -6.501401783981355,
+            13.569472291736275
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.2035606587646375,
+            5.211884096798444
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.290000000000006,
+          "mode": "flat",
+          "expectedAreaM2": 16.696586850544563,
+          "actualUnionCoverageM2": 16.69658685054456,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            8.352515644091586e-16,
+            15.046554536934842
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.2035606587646375,
+            5.211884096798444
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.290000000000006,
+          "mode": "flat",
+          "expectedAreaM2": 16.696586850544563,
+          "actualUnionCoverageM2": 16.696586850544556,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            6.501401783981356,
+            13.569472291736275
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.2035606587646375,
+            5.2118840967984434
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.290000000000006,
+          "mode": "flat",
+          "expectedAreaM2": 16.69658685054456,
+          "actualUnionCoverageM2": 16.696586850544556,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual solid horizontal upper arc course cap interior sector",
+          "localCenter": [
+            11.726351192045238,
+            9.428228420746587
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.2035606587646375,
+            5.2118840967984434
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.290000000000006,
+          "mode": "flat",
+          "expectedAreaM2": 16.69658685054456,
+          "actualUnionCoverageM2": 16.69658685054455,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual complete separate upper structural arc sector cap",
+          "localCenter": [
+            -11.756750028576786,
+            9.452669712828884
+          ],
+          "localAngleRad": 2.464404903815993,
+          "closedInteriorFootprint": [
+            3.3377412099170796,
+            5.196464321364129
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 5,
+          "planeHeightOrSlopeMinimum": 43.78,
+          "mode": "flat",
+          "expectedAreaM2": 17.344453111280842,
+          "actualUnionCoverageM2": 17.344453111280828,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual complete separate upper structural arc sector cap",
+          "localCenter": [
+            -6.51825570953931,
+            13.604649147968901
+          ],
+          "localAngleRad": 2.017600615305445,
+          "closedInteriorFootprint": [
+            3.3377412099170796,
+            5.196464321364129
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.78,
+          "mode": "flat",
+          "expectedAreaM2": 17.344453111280842,
+          "actualUnionCoverageM2": 17.344453111280842,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete separate upper structural arc sector cap",
+          "localCenter": [
+            8.374168309403552e-16,
+            15.085560511107062
+          ],
+          "localAngleRad": 1.5707963267948966,
+          "closedInteriorFootprint": [
+            3.3377412099170796,
+            5.196464321364129
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.78,
+          "mode": "flat",
+          "expectedAreaM2": 17.344453111280842,
+          "actualUnionCoverageM2": 17.34445311128084,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete separate upper structural arc sector cap",
+          "localCenter": [
+            6.518255709539311,
+            13.604649147968901
+          ],
+          "localAngleRad": 1.123992038284348,
+          "closedInteriorFootprint": [
+            3.3377412099170796,
+            5.196464321364129
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.78,
+          "mode": "flat",
+          "expectedAreaM2": 17.344453111280842,
+          "actualUnionCoverageM2": 17.34445311128084,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual complete separate upper structural arc sector cap",
+          "localCenter": [
+            11.756750028576786,
+            9.452669712828884
+          ],
+          "localAngleRad": 0.6771877497737998,
+          "closedInteriorFootprint": [
+            3.3377412099170796,
+            5.196464321364129
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 43.78,
+          "mode": "flat",
+          "expectedAreaM2": 17.344453111280842,
+          "actualUnionCoverageM2": 17.34445311128083,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "paired-angled-progressively-deep-occupied-slab-edge-cantilever-banks-with-exposed-structural-bearing-ribs.glb",
+      "actualSHA256": "c577e3255189bb4349ab677251b6df31627924c2df94b6630c571ad271166ceb",
+      "roofFootprintTests": [
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            -8.59323270603732,
+            -0.26057660932361754
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            10.379,
+            9.4284
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.975,
+          "mode": "flat",
+          "expectedAreaM2": 97.8573636,
+          "actualUnionCoverageM2": 97.85736359999993,
+          "uncoveredAreaM2": 7.105427357601002e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            -8.473113238199753,
+            0.4391885751821705
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            10.379,
+            10.8058
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.775,
+          "mode": "flat",
+          "expectedAreaM2": 112.1533982,
+          "actualUnionCoverageM2": 112.15339819999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            -8.349610123380845,
+            1.15866545502615
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            10.379,
+            12.222000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 25.675,
+          "mode": "flat",
+          "expectedAreaM2": 126.85213800000001,
+          "actualUnionCoverageM2": 126.85213799999995,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            -8.214264244127248,
+            1.9471332685537985
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            10.379,
+            13.774000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 33.875,
+          "mode": "flat",
+          "expectedAreaM2": 142.96034600000002,
+          "actualUnionCoverageM2": 142.96034599999987,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        },
+        {
+          "label": "actual complete whole final occupied roof slab",
+          "localCenter": [
+            -8.214264244127248,
+            1.9471332685537985
+          ],
+          "localAngleRad": -0.17,
+          "closedInteriorFootprint": [
+            10.379,
+            13.774000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.16,
+          "mode": "flat",
+          "expectedAreaM2": 142.96034600000002,
+          "actualUnionCoverageM2": 142.960346,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            8.692445644200939,
+            0.5392801694046908
+          ],
+          "localAngleRad": 0.19,
+          "closedInteriorFootprint": [
+            10.863999999999999,
+            9.4284
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 9.975,
+          "mode": "flat",
+          "expectedAreaM2": 102.4301376,
+          "actualUnionCoverageM2": 102.43013759999994,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            8.558355828767624,
+            1.2365031763379526
+          ],
+          "localAngleRad": 0.19,
+          "closedInteriorFootprint": [
+            10.863999999999999,
+            10.8058
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.775,
+          "mode": "flat",
+          "expectedAreaM2": 117.39421119999999,
+          "actualUnionCoverageM2": 117.39421119999994,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            8.420488835434778,
+            1.95336626797356
+          ],
+          "localAngleRad": 0.19,
+          "closedInteriorFootprint": [
+            10.863999999999999,
+            12.222000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 25.675,
+          "mode": "flat",
+          "expectedAreaM2": 132.779808,
+          "actualUnionCoverageM2": 132.779808,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual full continuous projecting occupied tier upper cap",
+          "localCenter": [
+            8.269401719453578,
+            2.7389696560673764
+          ],
+          "localAngleRad": 0.19,
+          "closedInteriorFootprint": [
+            10.863999999999999,
+            13.774000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 33.875,
+          "mode": "flat",
+          "expectedAreaM2": 149.640736,
+          "actualUnionCoverageM2": 149.640736,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual complete whole final occupied roof slab",
+          "localCenter": [
+            8.269401719453578,
+            2.7389696560673764
+          ],
+          "localAngleRad": 0.19,
+          "closedInteriorFootprint": [
+            10.863999999999999,
+            13.774000000000001
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 34.16,
+          "mode": "flat",
+          "expectedAreaM2": 149.640736,
+          "actualUnionCoverageM2": 149.64073599999986,
+          "uncoveredAreaM2": 1.4210854715202004e-13,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
