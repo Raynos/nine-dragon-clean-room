@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1149,
+  "canonicalDesignFamilies": 1151,
   "optionalSameFamilyVariants": 163,
-  "standardGLBFilesInThisDeliveryIndex": 1312,
+  "standardGLBFilesInThisDeliveryIndex": 1314,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2084598428,
-  "totalCanonicalSceneInstanceTriangles": 19859226,
+  "totalCanonicalBytes": 2086032008,
+  "totalCanonicalSceneInstanceTriangles": 19866126,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -62,6 +62,20 @@
       "firstPublishedCommit": "74e9f0358f34ab758cbd7740bb69b2c06a4d3588",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour78-generic-aged-ceramic-service-stall/README.md"
+    },
+    {
+      "name": "aged-enamel-commercial-range-carcass",
+      "category": "aged-enamel-range-carcass",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour95-generic-aged-enamel-range-carcass/models/aged-enamel-commercial-range-carcass.glb",
+      "gitBlobSHA": "333fdc9d504f15d2c00cf45ccef091b4281f8f7e",
+      "bytes": 630392,
+      "indexedMeshTriangles": 708,
+      "sceneInstanceTriangles": 708,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "ea7c15e2470dad8930c3ff6c79dc11ce9cee2d9e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour95-generic-aged-enamel-range-carcass/README.md"
     },
     {
       "name": "continuous-aged-metal-extraction-canopy-and-riser",
@@ -548,6 +562,20 @@
       "firstPublishedCommit": "cb9f80ff1b79ea315132088c660a33266ef4c903",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour82-generic-bird-market-bridge-and-rail-architecture/README.md"
+    },
+    {
+      "name": "long-board-formed-mineral-and-petrol-oilpaint-wall-cladding",
+      "category": "board-formed-mineral-petrol-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour95-generic-board-formed-mineral-petrol-wall/long-board-formed-mineral-and-petrol-oilpaint-wall-cladding.glb",
+      "gitBlobSHA": "e6c63058f5bd99be0a4e5c1d514125d5f89644dd",
+      "bytes": 803188,
+      "indexedMeshTriangles": 6192,
+      "sceneInstanceTriangles": 6192,
+      "embeddedImageCount": 8,
+      "firstPublishedCommit": "ea7c15e2470dad8930c3ff6c79dc11ce9cee2d9e",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour95-generic-board-formed-mineral-petrol-wall/README.md"
     },
     {
       "name": "narrow-five-storey-projecting-habitation-with-deep-mineral-plinth-and-recessed-glazed-bays",
