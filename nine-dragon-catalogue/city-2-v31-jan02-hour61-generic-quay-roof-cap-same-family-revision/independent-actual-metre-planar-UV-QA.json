@@ -1,0 +1,20 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 1,
+  "models": [
+    {
+      "model": "ten-west-quay-pier-inset-shop-fronts-and-bearing-deck-roof-cap-correction.glb",
+      "SHA256": "2ab13541f0fed9fabd92cb41db760a0c93f24335db72eb31a34e164ce3dee03b",
+      "actualTriangles": 54828,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 947,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336681491804307,
+        0.5792295209316023,
+        1.1319455981956137
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

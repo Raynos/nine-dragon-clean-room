@@ -1,0 +1,32 @@
+[
+  {
+    "model": "four-tier-copper-workshop-court-and-recessed-gallery-envelope.glb",
+    "deliveredSHA256": "25df57c6ad51cc9ef106344d51f650e644782a8e82d8f70b05fb29192951396b",
+    "freshIndependentSHA256": "25df57c6ad51cc9ef106344d51f650e644782a8e82d8f70b05fb29192951396b",
+    "exact": true
+  },
+  {
+    "model": "stacked-radio-dwellings-and-service-front-return-bank.glb",
+    "deliveredSHA256": "49094f2d2c8dc044d9a6283b35b8edff3862f6658c50ef60362ca90575d1c397",
+    "freshIndependentSHA256": "49094f2d2c8dc044d9a6283b35b8edff3862f6658c50ef60362ca90575d1c397",
+    "exact": true
+  },
+  {
+    "model": "staggered-railside-bakery-and-upper-home-frontage.glb",
+    "deliveredSHA256": "44f49bf6dd83f1dcf921e363491ddaab4d6b10e15fd6aa1d16f558e6c8c9fdee",
+    "freshIndependentSHA256": "44f49bf6dd83f1dcf921e363491ddaab4d6b10e15fd6aa1d16f558e6c8c9fdee",
+    "exact": true
+  },
+  {
+    "model": "stepped-gorge-side-dwellings-with-rooftop-walks.glb",
+    "deliveredSHA256": "06f6cad75bcbe22bd2985b2c36520b399dec6f8c31f9f9e5feef124d679c2379",
+    "freshIndependentSHA256": "06f6cad75bcbe22bd2985b2c36520b399dec6f8c31f9f9e5feef124d679c2379",
+    "exact": true
+  },
+  {
+    "model": "two-tier-hanging-craft-facade-gallery-and-return-wings.glb",
+    "deliveredSHA256": "b3c919db0c5f18b94866d9442851c06308e6641e64bac85aeebea7a13620a19c",
+    "freshIndependentSHA256": "b3c919db0c5f18b94866d9442851c06308e6641e64bac85aeebea7a13620a19c",
+    "exact": true
+  }
+]

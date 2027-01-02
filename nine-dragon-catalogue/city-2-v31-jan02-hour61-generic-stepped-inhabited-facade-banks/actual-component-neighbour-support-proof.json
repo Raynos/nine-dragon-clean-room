@@ -1,0 +1,37 @@
+[
+  {
+    "file": "stepped-gorge-side-dwellings-with-rooftop-walks.glb",
+    "components": 1415,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "stacked-radio-dwellings-and-service-front-return-bank.glb",
+    "components": 1405,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "four-tier-copper-workshop-court-and-recessed-gallery-envelope.glb",
+    "components": 1123,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "staggered-railside-bakery-and-upper-home-frontage.glb",
+    "components": 1035,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  },
+  {
+    "file": "two-tier-hanging-craft-facade-gallery-and-return-wings.glb",
+    "components": 985,
+    "conservativeNearestAABBGapsOver8mm": 0,
+    "maximumConservativeGap": 0.0,
+    "candidates": []
+  }
+]

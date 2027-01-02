@@ -1,0 +1,17 @@
+{
+  "scope": "Actual independent generic original same-family correction. Exact 96-sample matched original GLB studio before/after, no gameplay.",
+  "beforeImageSHA256": "06eb80d3a1f7a8f1d9d3c20f718954eb87361a34105eeedcf1d9d20f21ad01a5",
+  "afterImageSHA256": "14ae07b166a2e6f87aefa9885cd7b15c133b003c2a8dff37b516ed0bf267cd73",
+  "boardSHA256": "46ae0bea5b2267df367fafc3003402f5e407608a161ca6b70afb6e962db0938c",
+  "actualResolution": [
+    1280,
+    960
+  ],
+  "cpuCyclesSamples": 96,
+  "originalRoofCoplanarPairs": 40,
+  "finalRoofCoplanarPairs": 0,
+  "originalOverlapSquareMetres": 48.22646505268087,
+  "unchangedComponents": 907,
+  "localGuardTests": 1859,
+  "visualGate": "PASS: all repeated black roof strip artifacts absent; same original camera and studio, not new design."
+}

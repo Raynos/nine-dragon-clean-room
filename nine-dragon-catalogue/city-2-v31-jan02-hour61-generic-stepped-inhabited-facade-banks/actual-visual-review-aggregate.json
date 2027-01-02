@@ -1,0 +1,13 @@
+{
+  "scope": "Canonical independently authored source-neutral geometry and local QA only; no original source files, hashes, coordinates, model fit or gameplay photographs. Static geometry not installed.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 71492,
+  "canonicalGLBByteTotal": 5901308,
+  "verifiedPositiveClosedComponents": 5963,
+  "actualRecessedApertureRayTests": 375,
+  "broadSameFacingCoplanarOverlaps": 0,
+  "conservativeNearestAABBGapOver8mmCount": 0,
+  "freshIndependentGLBRebuilds": 5,
+  "independentBlenderExactImports": 5,
+  "actualCPUVisualViewsReviewed": 15
+}

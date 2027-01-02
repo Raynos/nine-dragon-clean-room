@@ -1,0 +1,531 @@
+{
+  "scope": "Exact generic standalone local same-family correction. Original geometry/placement not claimed.",
+  "canonicalSHA256": "1848998850adff668c5c44ea445fbf4b3f66274e48408d3bf6542b209ef23ba4",
+  "revisionSHA256": "2ab13541f0fed9fabd92cb41db760a0c93f24335db72eb31a34e164ce3dee03b",
+  "actualNodes": 947,
+  "unchangedNodes": 907,
+  "changedNodes": [
+    308,
+    312,
+    321,
+    322,
+    364,
+    368,
+    377,
+    378,
+    420,
+    424,
+    433,
+    434,
+    476,
+    480,
+    489,
+    490,
+    532,
+    536,
+    545,
+    546,
+    588,
+    592,
+    601,
+    602,
+    644,
+    648,
+    657,
+    658,
+    700,
+    704,
+    713,
+    714,
+    756,
+    760,
+    769,
+    770,
+    812,
+    816,
+    825,
+    826
+  ],
+  "allLocalPositionNormalIndexTemplatesExact": true,
+  "allUnchangedNodeTransformsAndUVExact": true,
+  "allEmbeddedImagesAndMaterialRecordsExact": true,
+  "globalBoundsExact": true,
+  "beforeCoplanarNodePairs": 40,
+  "beforeCoplanarArea": 48.22646505268087,
+  "afterCoplanarNodePairs": 0,
+  "afterCoplanarArea": 0,
+  "beforeRoofs": [
+    {
+      "roofNode": 356,
+      "y": 10.67,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 308,
+          "name": "assembly-308-q-wall",
+          "area": 3.3480000257492066
+        },
+        {
+          "nodeIndex": 312,
+          "name": "assembly-312-q-stone",
+          "area": 1.3338000798225451
+        },
+        {
+          "nodeIndex": 321,
+          "name": "assembly-321-q-stone",
+          "area": 0.0704231998481708
+        },
+        {
+          "nodeIndex": 322,
+          "name": "assembly-322-q-stone",
+          "area": 0.07042319984816858
+        }
+      ],
+      "overlapArea": 4.822646505268091,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 412,
+      "y": 10.12,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 364,
+          "name": "assembly-364-q-peach",
+          "area": 3.3480000257492053
+        },
+        {
+          "nodeIndex": 368,
+          "name": "assembly-368-q-peach",
+          "area": 1.3338000798225522
+        },
+        {
+          "nodeIndex": 377,
+          "name": "assembly-377-q-stone",
+          "area": 0.07042319984816636
+        },
+        {
+          "nodeIndex": 378,
+          "name": "assembly-378-q-stone",
+          "area": 0.07042319984816858
+        }
+      ],
+      "overlapArea": 4.822646505268093,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 468,
+      "y": 11.42,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 420,
+          "name": "assembly-420-q-wall",
+          "area": 3.3480000257492075
+        },
+        {
+          "nodeIndex": 424,
+          "name": "assembly-424-q-wall",
+          "area": 1.3338000798225451
+        },
+        {
+          "nodeIndex": 433,
+          "name": "assembly-433-q-stone",
+          "area": 0.07042319984816725
+        },
+        {
+          "nodeIndex": 434,
+          "name": "assembly-434-q-stone",
+          "area": 0.0704231998481677
+        }
+      ],
+      "overlapArea": 4.822646505268088,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 524,
+      "y": 10.57,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 476,
+          "name": "assembly-476-q-celadon",
+          "area": 3.348000025749207
+        },
+        {
+          "nodeIndex": 480,
+          "name": "assembly-480-q-celadon",
+          "area": 1.3338000798225433
+        },
+        {
+          "nodeIndex": 489,
+          "name": "assembly-489-q-stone",
+          "area": 0.07042319984816814
+        },
+        {
+          "nodeIndex": 490,
+          "name": "assembly-490-q-stone",
+          "area": 0.07042319984816847
+        }
+      ],
+      "overlapArea": 4.822646505268087,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 580,
+      "y": 11.12,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 532,
+          "name": "assembly-532-q-ochre",
+          "area": 3.348000025749208
+        },
+        {
+          "nodeIndex": 536,
+          "name": "assembly-536-q-ochre",
+          "area": 1.3338000798225393
+        },
+        {
+          "nodeIndex": 545,
+          "name": "assembly-545-q-stone",
+          "area": 0.07042319984816792
+        },
+        {
+          "nodeIndex": 546,
+          "name": "assembly-546-q-stone",
+          "area": 0.0704231998481681
+        }
+      ],
+      "overlapArea": 4.822646505268084,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 636,
+      "y": 10.29,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 588,
+          "name": "assembly-588-q-wall",
+          "area": 3.348000025749207
+        },
+        {
+          "nodeIndex": 592,
+          "name": "assembly-592-q-stone",
+          "area": 1.333800079822539
+        },
+        {
+          "nodeIndex": 601,
+          "name": "assembly-601-q-stone",
+          "area": 0.07042319984816839
+        },
+        {
+          "nodeIndex": 602,
+          "name": "assembly-602-q-stone",
+          "area": 0.0704231998481677
+        }
+      ],
+      "overlapArea": 4.822646505268082,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 692,
+      "y": 11.5,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 644,
+          "name": "assembly-644-q-peach",
+          "area": 3.3480000257492075
+        },
+        {
+          "nodeIndex": 648,
+          "name": "assembly-648-q-peach",
+          "area": 1.3338000798225416
+        },
+        {
+          "nodeIndex": 657,
+          "name": "assembly-657-q-stone",
+          "area": 0.07042319984816836
+        },
+        {
+          "nodeIndex": 658,
+          "name": "assembly-658-q-stone",
+          "area": 0.07042319984816836
+        }
+      ],
+      "overlapArea": 4.822646505268086,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 748,
+      "y": 10.28,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 700,
+          "name": "assembly-700-q-celadon",
+          "area": 3.348000025749207
+        },
+        {
+          "nodeIndex": 704,
+          "name": "assembly-704-q-celadon",
+          "area": 1.333800079822538
+        },
+        {
+          "nodeIndex": 713,
+          "name": "assembly-713-q-stone",
+          "area": 0.07042319984816858
+        },
+        {
+          "nodeIndex": 714,
+          "name": "assembly-714-q-stone",
+          "area": 0.0704231998481668
+        }
+      ],
+      "overlapArea": 4.8226465052680805,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 804,
+      "y": 11.04,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 756,
+          "name": "assembly-756-q-wall",
+          "area": 3.3480000257492084
+        },
+        {
+          "nodeIndex": 760,
+          "name": "assembly-760-q-wall",
+          "area": 1.3338000798225522
+        },
+        {
+          "nodeIndex": 769,
+          "name": "assembly-769-q-stone",
+          "area": 0.07042319984816947
+        },
+        {
+          "nodeIndex": 770,
+          "name": "assembly-770-q-stone",
+          "area": 0.07042319984817169
+        }
+      ],
+      "overlapArea": 4.822646505268102,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    },
+    {
+      "roofNode": 860,
+      "y": 10.41,
+      "coplanarOverlaps": [
+        {
+          "nodeIndex": 812,
+          "name": "assembly-812-q-ochre",
+          "area": 3.3480000257492093
+        },
+        {
+          "nodeIndex": 816,
+          "name": "assembly-816-q-ochre",
+          "area": 1.333800079822538
+        },
+        {
+          "nodeIndex": 825,
+          "name": "assembly-825-q-stone",
+          "area": 0.07042319984816814
+        },
+        {
+          "nodeIndex": 826,
+          "name": "assembly-826-q-stone",
+          "area": 0.0704231998481677
+        }
+      ],
+      "overlapArea": 4.822646505268084,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915,
+        0.28999999999999915
+      ]
+    }
+  ],
+  "afterRoofs": [
+    {
+      "roofNode": 356,
+      "y": 10.67,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865
+      ]
+    },
+    {
+      "roofNode": 412,
+      "y": 10.12,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043
+      ]
+    },
+    {
+      "roofNode": 468,
+      "y": 11.42,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865
+      ]
+    },
+    {
+      "roofNode": 524,
+      "y": 10.57,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865
+      ]
+    },
+    {
+      "roofNode": 580,
+      "y": 11.12,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043
+      ]
+    },
+    {
+      "roofNode": 636,
+      "y": 10.29,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043
+      ]
+    },
+    {
+      "roofNode": 692,
+      "y": 11.5,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.22999999999999865,
+        0.22999999999999865
+      ]
+    },
+    {
+      "roofNode": 748,
+      "y": 10.28,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043
+      ]
+    },
+    {
+      "roofNode": 804,
+      "y": 11.04,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043,
+        0.23000000000000043
+      ]
+    },
+    {
+      "roofNode": 860,
+      "y": 10.41,
+      "coplanarOverlaps": [],
+      "overlapArea": 0,
+      "topRaysPassed": 169,
+      "verticalInterlockMetres": [
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865,
+        0.22999999999999865
+      ]
+    }
+  ]
+}
