@@ -1,0 +1,458 @@
+{
+  "scope": "Actual binary local closed-wall shell, ceiling/floor and genuine passable portal/clear central access. No original source fit or gameplay collision claim.",
+  "models": [
+    {
+      "file": "complete-traditional-pressed-cake-mould-workroom.glb",
+      "actualPositiveSupportContacts": 36,
+      "contactTests": [
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -1.75,
+            1.19,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -0.6,
+            1.19,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            0.62,
+            1.19,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            1.42,
+            1.19,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -1.75,
+            1.83,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -0.6,
+            1.83,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            0.62,
+            1.83,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            1.42,
+            1.83,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -1.75,
+            2.32,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -0.6,
+            2.32,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            0.62,
+            2.32,
+            -2.17
+          ]
+        },
+        {
+          "label": "rear mould rack physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            1.42,
+            2.32,
+            -2.17
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "dado_jade"
+          ],
+          "witness": [
+            -2.465,
+            0.47000000000000003,
+            -1.35
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "dado_jade"
+          ],
+          "witness": [
+            -2.465,
+            0.47000000000000003,
+            0.45
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.465,
+            1.1099999999999999,
+            -1.35
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.465,
+            1.1099999999999999,
+            0.45
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.465,
+            1.77,
+            -1.35
+          ]
+        },
+        {
+          "label": "left shelving bracket physically fixed to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            -2.465,
+            1.77,
+            0.45
+          ]
+        },
+        {
+          "label": "right drying rack bracket anchored to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.47,
+            1.31,
+            -0.32
+          ]
+        },
+        {
+          "label": "right drying rack bracket anchored to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.47,
+            1.31,
+            0.95
+          ]
+        },
+        {
+          "label": "right drying rack bracket anchored to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.47,
+            1.9999999999999998,
+            -0.32
+          ]
+        },
+        {
+          "label": "right drying rack bracket anchored to wall",
+          "materials": [
+            "dark_wood",
+            "ivory_limewash"
+          ],
+          "witness": [
+            2.47,
+            1.9999999999999998,
+            0.95
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_walnut"
+          ],
+          "witness": [
+            -1.75,
+            1.67,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pearwood"
+          ],
+          "witness": [
+            -1.2200000000000002,
+            1.65,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pale"
+          ],
+          "witness": [
+            -0.6900000000000002,
+            1.67,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_walnut"
+          ],
+          "witness": [
+            -0.16000000000000014,
+            1.69,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pearwood"
+          ],
+          "witness": [
+            0.36999999999999966,
+            1.66,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pale"
+          ],
+          "witness": [
+            0.8999999999999995,
+            1.64,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_walnut"
+          ],
+          "witness": [
+            1.43,
+            1.675,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pale"
+          ],
+          "witness": [
+            -1.75,
+            2.2199999999999998,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_walnut"
+          ],
+          "witness": [
+            -1.2200000000000002,
+            2.2399999999999998,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pearwood"
+          ],
+          "witness": [
+            -0.6900000000000002,
+            2.21,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pale"
+          ],
+          "witness": [
+            -0.16000000000000014,
+            2.19,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_walnut"
+          ],
+          "witness": [
+            0.36999999999999966,
+            2.2249999999999996,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pearwood"
+          ],
+          "witness": [
+            0.8999999999999995,
+            2.2199999999999998,
+            -2.059
+          ]
+        },
+        {
+          "label": "each original independent mould handle attached to permanent metal hook",
+          "materials": [
+            "bronze_worn",
+            "carved_pale"
+          ],
+          "witness": [
+            1.43,
+            2.1999999999999997,
+            -2.059
+          ]
+        }
+      ],
+      "checks": 374,
+      "allPassed": true,
+      "portalWalkableWidthTestedMetres": 0.78,
+      "sourceFitOrCollisionClaim": false,
+      "checksByType": {
+        "ceiling-continuity": 56,
+        "clear-front-access-and-central-walkway": 63,
+        "closed-front-exterior": 35,
+        "closed-left-exterior": 35,
+        "closed-rear-exterior": 45,
+        "closed-right-exterior": 35,
+        "closed-roof": 49,
+        "floor-continuity": 56
+      },
+      "sampleChecksSHA256": "940647544767862616ff6e86c967c319be789a85371812ec9cabac638f197c4d"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "Actual complete local room GLB and three independent CPU ray-shadow interior views, not source fit/native/gameplay.",
+  "models": [
+    {
+      "file": "complete-traditional-pressed-cake-mould-workroom.glb",
+      "sha256": "98363bccabd0bc5a48a56bfe649c918c9e19f6a5a35f922bb0c8b76dc332ef49",
+      "views": [
+        {
+          "view": "Entry / complete workshop",
+          "visiblePixels": 367500,
+          "eye": [
+            0.52,
+            1.69,
+            1.94
+          ],
+          "aim": [
+            -0.13,
+            1.35,
+            -1.27
+          ],
+          "fov": 76,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Clay hearth and steaming counter",
+          "visiblePixels": 367500,
+          "eye": [
+            -0.03,
+            1.63,
+            1.12
+          ],
+          "aim": [
+            1.27,
+            1.19,
+            -1.46
+          ],
+          "fov": 77,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        },
+        {
+          "view": "Real carved mould cavities and craft bench",
+          "visiblePixels": 367500,
+          "eye": [
+            -0.72,
+            1.82,
+            -0.28
+          ],
+          "aim": [
+            -0.15,
+            1.7,
+            -2.08
+          ],
+          "fov": 69,
+          "actualLocalLightingDiagnostic": true,
+          "threeSampleRayShadowsPerPointLight": true
+        }
+      ]
+    }
+  ]
+}

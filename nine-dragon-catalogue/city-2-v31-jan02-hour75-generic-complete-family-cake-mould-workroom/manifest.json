@@ -1,0 +1,27 @@
+{
+  "scope": "Independent complete room architecture and fixed craft furnishings in generic local metres. No original scene geometry or fit.",
+  "distinctDesignFamilies": 1,
+  "triangles": 26848,
+  "bytes": 3783712,
+  "models": [
+    {
+      "file": "complete-traditional-pressed-cake-mould-workroom.glb",
+      "sha256": "98363bccabd0bc5a48a56bfe649c918c9e19f6a5a35f922bb0c8b76dc332ef49",
+      "triangles": 26848,
+      "bytes": 3783712,
+      "localBounds": [
+        [
+          -2.559999942779541,
+          -0.11999999731779099,
+          -2.259999990463257
+        ],
+        [
+          2.559999942779541,
+          3.0899999141693115,
+          2.305000066757202
+        ]
+      ],
+      "materials": 26
+    }
+  ]
+}

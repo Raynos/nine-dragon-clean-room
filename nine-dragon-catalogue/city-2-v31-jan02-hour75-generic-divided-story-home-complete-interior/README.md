@@ -1,0 +1,7 @@
+# Painted-division aged timber home interior
+
+A complete local metre-scale static fitted one-room interior with authentic aged celadon limewash, staggered wooden floorboards, real open north door and partly curtained central window, closed ceiling and party wall, individually layered timber and cane furnishings, separate made and tied upright beds, kitchen board, chairs, wardrobe, lamps, visible floor division and supported woven runner. Exactly one standalone canonical model. The fitted room extends from its party wall through the usable interior, not an exterior building shell or upper storey. No characters, simulation, dynamic light sources, collision, animation, placement or game runtime code included. Decorative emissive geometry is static.
+
+Build independently in an empty directory using Python 3, NumPy and Pillow: `python generate.py`. Verify with `python verify_glbs.py`, `python verify_embedded_pbr.py`, `python verify_all_orientation_coplanar.py`, `python verify-closed-orientation.py`, and `python verify-local-room.py`. These write local authoring/proof JSONs (not supplied here). The actual binary ray-guard validation inspects open aperture, closed wall negative controls and topmost visible runner samples, not runtime navigation.
+
+Binary glTF 2.0, embedded generated procedural PBR map sets, indexed finite triangles and Y-up local metres. All model geometry and textures are generated locally by the code; no external assets or textures required.
