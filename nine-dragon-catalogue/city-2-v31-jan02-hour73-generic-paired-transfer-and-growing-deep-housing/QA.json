@@ -1,0 +1,172 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 2,
+  "newMaterialDesigns": 0,
+  "models": [
+    {
+      "model": {
+        "file": "01-paired-offset-occupied-transfer-terraces-and-narrow-service-wing-banks.glb",
+        "sha256": "17a3e70c0ac8c8cfce095e8f0ea8f6dd344729049405af90c9465171aa6be9a3",
+        "bytes": 2765372,
+        "actualTriangleCount": 18984,
+        "geometryNormalizedByTranslationSHA256": "7813bf541c052010625d696ca288457a687958e81975666b2efd91aeb3b41787",
+        "actualClosedPositiveVolumeComponents": 1582,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 3.5498977091208417e-09,
+        "localApertureGuards": 96,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -8.925000190734863,
+            -6.590000152587891,
+            0.0
+          ],
+          [
+            8.925000190734863,
+            8.15999984741211,
+            31.90999984741211
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "occupiedMainFloors": 16,
+        "occupiedServiceFloors": 8,
+        "crossNeighborTies": 8,
+        "roofPostDeckContacts": 8,
+        "roofPostCapContacts": 8,
+        "roofCapSupportingPosts": 2
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 42,
+        "upwardFaceCount": 42,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "01-paired-offset-occupied-transfer-terraces-and-narrow-service-wing-banks.glb",
+        "exactGLBSHA256": "17a3e70c0ac8c8cfce095e8f0ea8f6dd344729049405af90c9465171aa6be9a3",
+        "genericRole": "Independent paired generic structural mounting feet",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual independent full depth transfer podium foundation 0",
+            "minimumLocalXYZM": [
+              -8.764999999999999,
+              -6.430000000000001,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -0.5749999999999993,
+              6.430000000000001,
+              0.48
+            ]
+          },
+          {
+            "label": "actual independent full depth transfer podium foundation 1",
+            "minimumLocalXYZM": [
+              0.5749999999999993,
+              -6.430000000000001,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              8.764999999999999,
+              6.430000000000001,
+              0.48
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -8.925000190734863,
+            -6.590000152587891,
+            0.0
+          ],
+          [
+            8.925000190734863,
+            8.15999984741211,
+            31.90999984741211
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "02-vertically-growing-deep-occupied-envelope-and-staggered-dual-height-service-recesses.glb",
+        "sha256": "6ef9ec7b995a50a14a8ccbcae986c6436011c2f5a79ca3941fbe9b746628b148",
+        "bytes": 4099404,
+        "actualTriangleCount": 32880,
+        "geometryNormalizedByTranslationSHA256": "9eca61db8c6bc26293cb0bf304358065397b7bd4cd382438500fbeebccdd4fd5",
+        "actualClosedPositiveVolumeComponents": 2740,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 1.8346220542753144e-08,
+        "localApertureGuards": 176,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -3.4649999141693115,
+            -6.539999961853027,
+            0.0
+          ],
+          [
+            3.4649999141693115,
+            10.600000381469727,
+            83.30000305175781
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "occupiedMainFloors": 24,
+        "occupiedReturnFloors": 8,
+        "bearingTransitionDiagonals": 6,
+        "roofPostDeckContacts": 6,
+        "roofPostCapContacts": 6,
+        "roofCapSupportingPosts": 1
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 33,
+        "upwardFaceCount": 33,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "02-vertically-growing-deep-occupied-envelope-and-staggered-dual-height-service-recesses.glb",
+        "exactGLBSHA256": "6ef9ec7b995a50a14a8ccbcae986c6436011c2f5a79ca3941fbe9b746628b148",
+        "genericRole": "Single generic stable lower bearing foundation",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual large growth stack full bearing foundation",
+            "minimumLocalXYZM": [
+              -3.235,
+              -6.289999999999999,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              3.235,
+              6.32,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -3.4649999141693115,
+            -6.539999961853027,
+            0.0
+          ],
+          [
+            3.4649999141693115,
+            10.600000381469727,
+            83.30000305175781
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    }
+  ]
+}

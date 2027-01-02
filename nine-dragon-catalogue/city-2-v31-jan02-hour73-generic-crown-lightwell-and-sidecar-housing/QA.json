@@ -1,0 +1,285 @@
+{
+  "scope": "Original independent source-neutral structural design candidates, actual decoded local binary. No source geometry or addresses, collision, placement, source fit, or structural engineering certification.",
+  "canonicalStructuralModelDesigns": 3,
+  "newMaterialDesigns": 0,
+  "models": [
+    {
+      "model": {
+        "file": "01-roof-mounted-setback-occupied-crown-and-louvered-terrace-on-bearing-foot.glb",
+        "sha256": "f9f412347bb79ed5b533662ef26b7060296e31c17992aabcb59f5a40f0c19861",
+        "bytes": 1651568,
+        "actualTriangleCount": 7420,
+        "geometryNormalizedByTranslationSHA256": "8dc0af17aa00d552baf32bc9e3cc866a73ffa277de4c8f44c9510d65e389bd49",
+        "actualClosedPositiveVolumeComponents": 619,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.736978887973862e-08,
+        "localApertureGuards": 38,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -4.690000057220459,
+            -6.420000076293945,
+            -0.029999999329447746
+          ],
+          [
+            4.690000057220459,
+            6.199999809265137,
+            17.8700008392334
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualCrownOccupiedDecks": 5,
+        "actualTwoPostTerraceCanopyBeamContacts": 2,
+        "actualRoofLouvreContacts": 26,
+        "actualHipPanelSupportContactRadiiM": 4
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 39,
+        "upwardFaceCount": 39,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "01-roof-mounted-setback-occupied-crown-and-louvered-terrace-on-bearing-foot.glb",
+        "exactGLBSHA256": "f9f412347bb79ed5b533662ef26b7060296e31c17992aabcb59f5a40f0c19861",
+        "genericRole": "Rooftop-mounted generic cartridge; foundation base is intended local mounting plane, not a free-standing tower.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual rooftop cartridge bearing mount foot",
+            "minimumLocalXYZM": [
+              -4.15,
+              -5.88,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              4.15,
+              5.88,
+              0.34
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -4.690000057220459,
+            -6.420000076293945,
+            -0.029999999329447746
+          ],
+          [
+            4.690000057220459,
+            6.199999809265137,
+            17.8700008392334
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "02-two-tier-radial-shallow-service-terminal-and-deep-flank-stair-lightwell-bank.glb",
+        "sha256": "9fbae1ee92b34d902430c86641d122c9a297e7ea7038d188df416353f02d91e8",
+        "bytes": 2722084,
+        "actualTriangleCount": 18600,
+        "geometryNormalizedByTranslationSHA256": "a20c3e06a6f2c08559c37de4e2152d1d5bd8d59fb9e0d0b99bca309751f81645",
+        "actualClosedPositiveVolumeComponents": 1550,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.033341361951102e-08,
+        "localApertureGuards": 79,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -13.286900520324707,
+            -1.9199999570846558,
+            -0.02500000037252903
+          ],
+          [
+            13.286900520324707,
+            20.139999389648438,
+            23.219999313354492
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualSixLevelDeepAndShallowDeckSectors": 36,
+        "actualStairTreadTwoStringerContacts": 100,
+        "actualEntryLandings": 6,
+        "actualMiddleLandingsTwoBearingBeamContacts": 5,
+        "actualMiddleLandingBeamTwoSideWalls": 10,
+        "actualSwitchbackFlightEndpointDeckContactRadiusM": 20,
+        "allActualWingWeatherRoofTwelvePostPositiveCapContacts": 12,
+        "allActualWingWeatherRoofTwelvePostPositiveDeckContacts": 12,
+        "eachActualWingRoofCapSixPositivePostContacts": 2
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 42,
+        "upwardFaceCount": 42,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "02-two-tier-radial-shallow-service-terminal-and-deep-flank-stair-lightwell-bank.glb",
+        "exactGLBSHA256": "9fbae1ee92b34d902430c86641d122c9a297e7ea7038d188df416353f02d91e8",
+        "genericRole": "Central terminal and two independently authored deep angled wing bearing bases; no source route or original stair placement implied.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual deep angled wing bearing foundation 0",
+            "minimumLocalXYZM": [
+              -13.076523126252303,
+              -0.77,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              -4.17,
+              19.77,
+              0.4
+            ]
+          },
+          {
+            "label": "actual deep angled wing bearing foundation 1",
+            "minimumLocalXYZM": [
+              4.17,
+              -0.77,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              13.076523126252303,
+              19.77,
+              0.4
+            ]
+          },
+          {
+            "label": "actual central terminal full bearing foundation",
+            "minimumLocalXYZM": [
+              -4.18,
+              -1.620000000000001,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              4.18,
+              19.64,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -13.286900520324707,
+            -1.9199999570846558,
+            -0.02500000037252903
+          ],
+          [
+            13.286900520324707,
+            20.139999389648438,
+            23.219999313354492
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    },
+    {
+      "model": {
+        "file": "03-narrow-occupied-core-direct-sidecar-and-independent-stepped-pod-support-bank.glb",
+        "sha256": "7dcc2828fe3396556f5bba6058d1079cb47e5133162e3c69422a5bebc0c02778",
+        "bytes": 2042260,
+        "actualTriangleCount": 12640,
+        "geometryNormalizedByTranslationSHA256": "3c976b9e841f07f2905bec3a22f807857387995a98f5e1507a1dc529554b0546",
+        "actualClosedPositiveVolumeComponents": 1054,
+        "nonmanifoldComponentEdges": 0,
+        "invalidNormals": 0,
+        "maxUnitNormalError": 2.0196672556593853e-08,
+        "localApertureGuards": 66,
+        "guardViolations": [],
+        "localBoundsXYZ": [
+          [
+            -2.690000057220459,
+            -4.769999980926514,
+            0.0
+          ],
+          [
+            12.529999732971191,
+            6.199999809265137,
+            20.219999313354492
+          ]
+        ],
+        "status": "PASS"
+      },
+      "actualLocalBearingCountsOrMaxima": {
+        "actualNarrowCoreDeckContacts": 6,
+        "actualAttachedPodDeckTwoGirders": 2,
+        "actualSidecarDiagonalCoreContact": 2,
+        "actualSidecarDiagonalOuterPostContact": 2,
+        "actualIndependentRackPodDeckTwoGirderContacts": 9,
+        "actualEachPodCrossGirderTwoLongitudinalBearingContacts": 18,
+        "actualRackDiagonalTwoBracePostContacts": 6,
+        "actualExternalBracePostTieContacts": 24,
+        "actualExternalBraceMainPostTieContacts": 24,
+        "actualDirectSidecarWeatherCapTwoWedgePositiveSupport": 1,
+        "actualDirectSidecarWedgesActualDeckBaseContact": 2,
+        "everyExposedRackWeatherCapTwoActualWedgeContacts": 4,
+        "everyRackCapWedgeActualRoofDeckBaseContact": 8,
+        "actualAllRackRoofBearingDecksShellContacts": 9,
+        "actualDirectPodRoofBearingDeckShellContacts": 1,
+        "bothActualMainCoreSlopedRoofHighRidgeContacts": 2
+      },
+      "majorUpwardDeckRoofCoplanarProof": {
+        "selectedMajorSurfaces": 58,
+        "upwardFaceCount": 58,
+        "exactSamePlaneOverlapCandidates": 0,
+        "positiveCoplanarOverlapViolations": []
+      },
+      "genericLocalMountingDatum": {
+        "file": "03-narrow-occupied-core-direct-sidecar-and-independent-stepped-pod-support-bank.glb",
+        "exactGLBSHA256": "7dcc2828fe3396556f5bba6058d1079cb47e5133162e3c69422a5bebc0c02778",
+        "genericRole": "Narrow core and independent adjacent pod-rack foundations. Direct sidecar has separately proved local support at core rear; no model-to-model source attachment claimed.",
+        "localAuthoringAxes": "X width, Y depth, Z up; glTF actual imported coordinates conversion X,Z,-Y",
+        "actualLocalBearingDatums": [
+          {
+            "label": "actual entire narrow core bearing foundation",
+            "minimumLocalXYZM": [
+              -2.48,
+              -4.04,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              2.48,
+              4.04,
+              0.36
+            ]
+          },
+          {
+            "label": "actual independent sidecar rack bearing foundation",
+            "minimumLocalXYZM": [
+              7.67,
+              -4.7700000000000005,
+              0.0
+            ],
+            "maximumLocalXYZM": [
+              12.53,
+              4.97,
+              0.4
+            ]
+          }
+        ],
+        "actualFullLocalBoundsXYZM": [
+          [
+            -2.690000057220459,
+            -4.769999980926514,
+            0.0
+          ],
+          [
+            12.529999732971191,
+            6.199999809265137,
+            20.219999313354492
+          ]
+        ],
+        "noSourceFitOrPlacement": true
+      }
+    }
+  ]
+}
