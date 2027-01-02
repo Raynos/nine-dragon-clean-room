@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1158,
+  "canonicalDesignFamilies": 1161,
   "optionalSameFamilyVariants": 164,
-  "standardGLBFilesInThisDeliveryIndex": 1322,
+  "standardGLBFilesInThisDeliveryIndex": 1325,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2091170596,
-  "totalCanonicalSceneInstanceTriangles": 19896400,
+  "totalCanonicalBytes": 2091954164,
+  "totalCanonicalSceneInstanceTriangles": 19899892,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -10569,6 +10569,34 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour74-generic-monumental-curved-gilded-fish-sign/README.md"
     },
     {
+      "name": "monumental-mineral-open-gateway-wall-assembly",
+      "category": "monumental-mineral-open-gateway",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-monumental-mineral-open-gateway/monumental-mineral-open-gateway-wall-assembly.glb",
+      "gitBlobSHA": "f13f5b9ee66a7720e9ae9a7a6f39cb1cf00b9335",
+      "bytes": 254644,
+      "indexedMeshTriangles": 1740,
+      "sceneInstanceTriangles": 1740,
+      "embeddedImageCount": 1,
+      "firstPublishedCommit": "93859545d98eb960a15ef750b95636f9751a3845",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-monumental-mineral-open-gateway/README.md"
+    },
+    {
+      "name": "monumental-weathered-mineral-retaining-rear-wall-facing",
+      "category": "monumental-retaining-rear-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-monumental-retaining-rear-wall/monumental-weathered-mineral-retaining-rear-wall-facing.glb",
+      "gitBlobSHA": "7e996add9bb16a9a61a266a871048248320b3192",
+      "bytes": 226496,
+      "indexedMeshTriangles": 504,
+      "sceneInstanceTriangles": 504,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "93859545d98eb960a15ef750b95636f9751a3845",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-monumental-retaining-rear-wall/README.md"
+    },
+    {
       "name": "monumental-industrial-roof-soffit-and-cross-beams",
       "category": "monumental-wheel-nave-roof-and-sidewalls",
       "assetKind": "structural",
@@ -14976,6 +15004,20 @@
       "firstPublishedCommit": "a19f96e7b858896a3739d5ff91b098a79ef410ed",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour99-generic-tall-aged-redbrick-mineral-blind-wall/README.md"
+    },
+    {
+      "name": "twin-tall-weathered-mineral-passage-sidewall-facings",
+      "category": "tall-mineral-passage-sidewalls",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-tall-mineral-passage-sidewalls/twin-tall-weathered-mineral-passage-sidewall-facings.glb",
+      "gitBlobSHA": "8aa88afb6adb1dc17b6bf4cd520bee6dbccdb9bc",
+      "bytes": 302428,
+      "indexedMeshTriangles": 1248,
+      "sceneInstanceTriangles": 1248,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "93859545d98eb960a15ef750b95636f9751a3845",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour101-generic-tall-mineral-passage-sidewalls/README.md"
     },
     {
       "name": "four-storey-deep-weathered-timber-structural-mass-with-two-open-lower-bays-and-closed-roof",
