@@ -1,0 +1,84 @@
+{
+  "scope": "Four new room-role architectural and fixed-furniture models, source-neutral local metres. Prior assembly components are not included or counted as new GLBs; retain stock interaction and furnishings where indicated.",
+  "distinctDesignFamilies": 4,
+  "triangles": 43704,
+  "bytes": 5874696,
+  "models": [
+    {
+      "file": "industrial-rope-winding-hall-and-divided-stock-room.glb",
+      "sha256": "2b9354dfb7edc877a1cb8463d0d20957a753579a9337882a6412b4472b2c46d3",
+      "triangles": 7520,
+      "bytes": 1025332,
+      "localBounds": [
+        [
+          -6.320000171661377,
+          -0.30000001192092896,
+          -6.429999828338623
+        ],
+        [
+          6.320000171661377,
+          4.369999885559082,
+          6.429999828338623
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "period-contract-hall-and-iron-strong-room.glb",
+      "sha256": "99d6fd6de883821e8e90dc864f7a860092ce57a64ce7ad26fc7bb49765dd84bd",
+      "triangles": 9652,
+      "bytes": 1271028,
+      "localBounds": [
+        [
+          -5.920000076293945,
+          -0.30000001192092896,
+          -6.380000114440918
+        ],
+        [
+          5.920000076293945,
+          4.369999885559082,
+          6.380000114440918
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "large-sailmaking-loft-and-six-suspended-canvas-sails.glb",
+      "sha256": "c21b4f8779e0206b029ef369b27ad0f9556efb512e6298688751d3f1bc6f0237",
+      "triangles": 22680,
+      "bytes": 2710564,
+      "localBounds": [
+        [
+          -5.25,
+          -0.3499999940395355,
+          -6.0
+        ],
+        [
+          5.25,
+          4.400000095367432,
+          6.0
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "weathered-jade-roof-home-and-three-way-entry.glb",
+      "sha256": "5703f67372293775a89772c8c1e8facaacc62321f5b0fa96dd190c76db68e3b4",
+      "triangles": 3852,
+      "bytes": 867772,
+      "localBounds": [
+        [
+          -3.9200000762939453,
+          -0.029999999329447746,
+          -2.869999885559082
+        ],
+        [
+          3.9200000762939453,
+          3.200000047683716,
+          2.869999885559082
+        ]
+      ],
+      "materials": 14
+    }
+  ]
+}

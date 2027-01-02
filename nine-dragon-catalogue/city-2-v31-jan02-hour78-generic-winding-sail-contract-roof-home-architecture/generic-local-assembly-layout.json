@@ -1,0 +1,843 @@
+{
+  "scope": "Standard room-local metre model layouts; existing independent asset references by exact Git object, not copied. No global coordinates, original game files or private media. Affine matrix rows multiply the local homogeneous position column [x,y,z,1].",
+  "newDistinctModels": 4,
+  "existingComponentPlacementCount": 11,
+  "rooms": [
+    {
+      "newModel": "industrial-rope-winding-hall-and-divided-stock-room.glb",
+      "nominalLocalRoomDimensionsMetres": [
+        12.159999999999997,
+        12.38000000000001,
+        4.3700000000000045
+      ],
+      "wallOpeningClearances": [
+        {
+          "axis": "x",
+          "face": 6.319999999999993,
+          "inward": -1,
+          "span": [
+            -4.790000000000004,
+            -2.3900000000000032
+          ],
+          "vertical": [
+            0.0,
+            3.0
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": 6.319999999999993,
+          "inward": -1,
+          "span": [
+            -1.190000000000009,
+            1.2099999999999909
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": 6.319999999999993,
+          "inward": -1,
+          "span": [
+            2.609999999999985,
+            4.609999999999985
+          ],
+          "vertical": [
+            0.0,
+            2.8
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "z",
+          "face": -6.430000000000007,
+          "inward": 1,
+          "span": [
+            -1.230000000000024,
+            0.4699999999999761
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": -6.430000000000007,
+          "inward": 1,
+          "span": [
+            2.1699999999999817,
+            3.869999999999982
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": -6.320000000000022,
+          "inward": 1,
+          "span": [
+            -3.1900000000000093,
+            -0.7900000000000091
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": 6.429999999999993,
+          "inward": -1,
+          "span": [
+            1.3199999999999874,
+            3.5199999999999876
+          ],
+          "vertical": [
+            0.0,
+            2.8
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": -2.380000000000024,
+          "inward": -1,
+          "span": [
+            2.609999999999985,
+            4.409999999999997
+          ],
+          "vertical": [
+            0.0,
+            2.5
+          ],
+          "kind": "door"
+        }
+      ],
+      "slabOpeningClearances": [],
+      "existingAssetLocalPlacements": [
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/wound-hemp-industrial-rope-reel.glb",
+          "existingGitBlobSHA1": "92e5f13984b2f91d09594ba90894540c8b6c1c82",
+          "existingAssetSHA256": "c420d4fbb6a84d01e10f4e4fd71bdf725940f9702e6319a27fb03087c57e5536",
+          "localAffineMatrixRows": [
+            [
+              1.0267716207746118,
+              0.0,
+              0.0,
+              3.4199999999999875
+            ],
+            [
+              0.0,
+              1.0907041810576221,
+              0.0,
+              -0.021814083133569695
+            ],
+            [
+              0.0,
+              0.0,
+              0.9642253812535663,
+              -5.190000000000012
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            2.6199999999999877,
+            0.0,
+            -5.890000000000012,
+            4.219999999999987,
+            1.6,
+            -4.490000000000012
+          ],
+          "priorTriangles": 36930
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/wound-hemp-industrial-rope-reel.glb",
+          "existingGitBlobSHA1": "92e5f13984b2f91d09594ba90894540c8b6c1c82",
+          "existingAssetSHA256": "c420d4fbb6a84d01e10f4e4fd71bdf725940f9702e6319a27fb03087c57e5536",
+          "localAffineMatrixRows": [
+            [
+              1.0267716207746118,
+              0.0,
+              0.0,
+              1.0199999999999818
+            ],
+            [
+              0.0,
+              1.0907041810576221,
+              0.0,
+              -0.021814083133569695
+            ],
+            [
+              0.0,
+              0.0,
+              0.9642253812535663,
+              -5.190000000000012
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            0.21999999999998177,
+            0.0,
+            -5.890000000000012,
+            1.8199999999999819,
+            1.6,
+            -4.490000000000012
+          ],
+          "priorTriangles": 36930
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/wound-hemp-industrial-rope-reel.glb",
+          "existingGitBlobSHA1": "92e5f13984b2f91d09594ba90894540c8b6c1c82",
+          "existingAssetSHA256": "c420d4fbb6a84d01e10f4e4fd71bdf725940f9702e6319a27fb03087c57e5536",
+          "localAffineMatrixRows": [
+            [
+              1.0267716207746118,
+              0.0,
+              0.0,
+              -1.2800000000000296
+            ],
+            [
+              0.0,
+              1.0907041810576221,
+              0.0,
+              -0.021814083133569695
+            ],
+            [
+              0.0,
+              0.0,
+              0.9642253812535663,
+              -5.190000000000012
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -2.0800000000000294,
+            0.0,
+            -5.890000000000012,
+            -0.4800000000000295,
+            1.6,
+            -4.490000000000012
+          ],
+          "priorTriangles": 36930
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/recessed-roller-winding-workbench.glb",
+          "existingGitBlobSHA1": "df8c269741cc1634da72086b02c8da03bb128f50",
+          "existingAssetSHA256": "c35cf3f9d110c0ab86e9554dd692aff872e853ee868d2d48c21c38c664d9d764",
+          "localAffineMatrixRows": [
+            [
+              1.0294737264882483,
+              0.0,
+              0.0,
+              1.4199999999999875
+            ],
+            [
+              0.0,
+              0.967999972848332,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0404255345537954,
+              -0.19000000000001194
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -0.7800000000000127,
+            0.0,
+            -0.6900000000000119,
+            3.6199999999999877,
+            0.85,
+            0.30999999999998806
+          ],
+          "priorTriangles": 7744
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/steel-winding-stock-rack.glb",
+          "existingGitBlobSHA1": "1c8302736d97cb04e6a6af4a8ebb690480aad8f5",
+          "existingAssetSHA256": "e985b6e56d032134814b3a94f8dd6dfed764256d5eda9029c0d94b64f3e64aba",
+          "localAffineMatrixRows": [
+            [
+              6.474079018621082e-17,
+              0.0,
+              1.0572973404460109,
+              -5.776299459686587
+            ],
+            [
+              0.0,
+              0.9761344068446565,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0294736612448516,
+              0.0,
+              6.30370812025007e-17,
+              -3.5900000000000034
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -6.080000000000029,
+            0.0,
+            -5.390000000000003,
+            -5.48000000000003,
+            2.4,
+            -1.7900000000000034
+          ],
+          "priorTriangles": 71864
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/steel-winding-stock-rack.glb",
+          "existingGitBlobSHA1": "1c8302736d97cb04e6a6af4a8ebb690480aad8f5",
+          "existingAssetSHA256": "e985b6e56d032134814b3a94f8dd6dfed764256d5eda9029c0d94b64f3e64aba",
+          "localAffineMatrixRows": [
+            [
+              6.474079018621082e-17,
+              0.0,
+              1.0572973404460109,
+              -5.776299459686587
+            ],
+            [
+              0.0,
+              0.9761344068446565,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0294736612448516,
+              0.0,
+              6.30370812025007e-17,
+              1.4099999999999966
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -6.080000000000029,
+            0.0,
+            -0.39000000000000346,
+            -5.48000000000003,
+            2.4,
+            3.2099999999999964
+          ],
+          "priorTriangles": 71864
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/wound-hemp-industrial-rope-reel.glb",
+          "existingGitBlobSHA1": "92e5f13984b2f91d09594ba90894540c8b6c1c82",
+          "existingAssetSHA256": "c420d4fbb6a84d01e10f4e4fd71bdf725940f9702e6319a27fb03087c57e5536",
+          "localAffineMatrixRows": [
+            [
+              1.0267716207746118,
+              0.0,
+              0.0,
+              -3.7800000000000296
+            ],
+            [
+              0.0,
+              1.0907041810576221,
+              0.0,
+              -0.021814083133569695
+            ],
+            [
+              0.0,
+              0.0,
+              0.9642253812535663,
+              -5.190000000000012
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -4.580000000000029,
+            0.0,
+            -5.890000000000012,
+            -2.9800000000000297,
+            1.6,
+            -4.490000000000012
+          ],
+          "priorTriangles": 36930
+        }
+      ],
+      "separateOriginalDynamicContentRequired": true
+    },
+    {
+      "newModel": "period-contract-hall-and-iron-strong-room.glb",
+      "nominalLocalRoomDimensionsMetres": [
+        11.359999999999985,
+        12.280000000000001,
+        4.3700000000000045
+      ],
+      "wallOpeningClearances": [
+        {
+          "axis": "x",
+          "face": 5.920000000000016,
+          "inward": -1,
+          "span": [
+            -4.810000000000008,
+            -3.110000000000008
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": 5.920000000000016,
+          "inward": -1,
+          "span": [
+            -1.4599999999999966,
+            1.1400000000000035
+          ],
+          "vertical": [
+            0.0,
+            3.0
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": 5.920000000000016,
+          "inward": -1,
+          "span": [
+            2.7900000000000005,
+            4.49
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": -5.9199999999999875,
+          "inward": 1,
+          "span": [
+            -4.410000000000002,
+            -2.710000000000002
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": -5.9199999999999875,
+          "inward": 1,
+          "span": [
+            0.8399999999999921,
+            3.239999999999992
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": -6.140000000000001,
+          "inward": -1,
+          "span": [
+            1.7200000000000215,
+            3.9200000000000217
+          ],
+          "vertical": [
+            0.0,
+            2.8
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": -1.579999999999984,
+          "inward": -1,
+          "span": [
+            -3.1599999999999895,
+            -1.3599999999999923
+          ],
+          "vertical": [
+            0.0,
+            2.5
+          ],
+          "kind": "door"
+        }
+      ],
+      "slabOpeningClearances": [],
+      "existingAssetLocalPlacements": [
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/cast-iron-count-house-strongbox.glb",
+          "existingGitBlobSHA1": "fd5406a5e064cfbb556b24aac580ae376b2e0d4e",
+          "existingAssetSHA256": "aadcdc822ffedefdd396f2e89110826904647778bef40bbfe5ddadefed9d36ac",
+          "localAffineMatrixRows": [
+            [
+              6.903196111829763e-17,
+              0.0,
+              1.1273774800433949,
+              -5.053843231796919
+            ],
+            [
+              0.0,
+              1.0013792774141483,
+              0.0,
+              0.0
+            ],
+            [
+              -0.8654867293158959,
+              0.0,
+              5.299577763806118e-17,
+              4.439999999999998
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -5.579999999999989,
+            0.0,
+            3.9399999999999977,
+            -4.37999999999999,
+            1.5,
+            4.939999999999998
+          ],
+          "priorTriangles": 3984
+        }
+      ],
+      "separateOriginalDynamicContentRequired": true
+    },
+    {
+      "newModel": "large-sailmaking-loft-and-six-suspended-canvas-sails.glb",
+      "nominalLocalRoomDimensionsMetres": [
+        10.5,
+        12,
+        4.099999999999966
+      ],
+      "wallOpeningClearances": [
+        {
+          "axis": "x",
+          "face": 5.25,
+          "inward": -1,
+          "span": [
+            -4.85,
+            -3.15
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": 5.25,
+          "inward": -1,
+          "span": [
+            -2.400000000000003,
+            -2.886579864025407e-15
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": 5.25,
+          "inward": -1,
+          "span": [
+            0.8,
+            3.2
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": 5.25,
+          "inward": -1,
+          "span": [
+            3.899999999999994,
+            5.2999999999999945
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": -5.25,
+          "inward": 1,
+          "span": [
+            -4.099999999999997,
+            -2.4999999999999973
+          ],
+          "vertical": [
+            0.0,
+            2.6
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": -5.25,
+          "inward": 1,
+          "span": [
+            0.15000000000000002,
+            1.85
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "x",
+          "face": -5.25,
+          "inward": 1,
+          "span": [
+            3.15,
+            4.85
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": -6.0,
+          "inward": 1,
+          "span": [
+            -3.1999999999999944,
+            -1.4999999999999942
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": -6.0,
+          "inward": 1,
+          "span": [
+            0.45000000000000573,
+            2.850000000000006
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        },
+        {
+          "axis": "z",
+          "face": 6.0,
+          "inward": -1,
+          "span": [
+            -0.1999999999999943,
+            1.5000000000000058
+          ],
+          "vertical": [
+            1.1,
+            2.7
+          ],
+          "kind": "window"
+        }
+      ],
+      "slabOpeningClearances": [
+        [
+          0.0,
+          [
+            -4.989999999999981,
+            -3.5,
+            -1.9500000000000028,
+            3.0999999999999943
+          ]
+        ],
+        [
+          4.399999999999977,
+          [
+            -3.0999999999999943,
+            -1.5999999999999943,
+            -1.0999999999999943,
+            3.9000000000000057
+          ]
+        ]
+      ],
+      "existingAssetLocalPlacements": [
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/long-sail-pattern-cutting-table.glb",
+          "existingGitBlobSHA1": "56f22b37393c748227e0a10a0b501becda670eaa",
+          "existingAssetSHA256": "1aebe09b1e4ef600ac84c8c8cd4d1ee86151d123b733b37b724be75b91dc8a18",
+          "localAffineMatrixRows": [
+            [
+              1.0717807939142516,
+              0.0,
+              0.0,
+              1.8499999999999943
+            ],
+            [
+              0.0,
+              0.8890930048303031,
+              0.0,
+              -5.551115123125783e-17
+            ],
+            [
+              0.0,
+              0.0,
+              1.0432,
+              0.09999999999999432
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            1.0499999999999943,
+            0.0,
+            -3.100000000000006,
+            2.649999999999994,
+            0.8,
+            3.2999999999999945
+          ],
+          "priorTriangles": 8692
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/short-sail-pattern-cutting-table.glb",
+          "existingGitBlobSHA1": "a95a1e2842142f441775b69ba287f2e3cf4f0915",
+          "existingAssetSHA256": "3088ffdf8079c6d12273a4b4304f6c45736c55704d387d2a062c4c9f0bf55aee",
+          "localAffineMatrixRows": [
+            [
+              0.8038355954356886,
+              0.0,
+              0.0,
+              -0.549999999999983
+            ],
+            [
+              0.0,
+              0.8890930048303031,
+              0.0,
+              -5.551115123125783e-17
+            ],
+            [
+              0.0,
+              0.0,
+              1.0333584533778333,
+              3.5999999999999943
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            -1.149999999999983,
+            0.0,
+            2.1999999999999944,
+            0.05000000000001703,
+            0.8,
+            4.999999999999995
+          ],
+          "priorTriangles": 6136
+        },
+        {
+          "existingAssetPath": "nine-dragon-catalogue/city-2-v31-jan01-hour7-industrial-engine-row-models/timber-sail-pattern-stock-rack.glb",
+          "existingGitBlobSHA1": "9c0dbd9d8c43032cddd93ad8f1d9ceef62be942b",
+          "existingAssetSHA256": "d1f6442d921d21b7b5966c4f0f484f1e8867667febb40b0672527b2c06acef2b",
+          "localAffineMatrixRows": [
+            [
+              6.909834308640315e-17,
+              0.0,
+              1.1284615798532622,
+              4.650000000000006
+            ],
+            [
+              0.0,
+              1.0189473812071572,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0663551077140383,
+              0.0,
+              6.52954184708214e-17,
+              5.0
+            ]
+          ],
+          "localFitEnvelopeMetres": [
+            4.350000000000006,
+            0.0,
+            4.3,
+            4.9500000000000055,
+            2.0,
+            5.7
+          ],
+          "priorTriangles": 7048
+        }
+      ],
+      "separateOriginalDynamicContentRequired": true
+    },
+    {
+      "newModel": "weathered-jade-roof-home-and-three-way-entry.glb",
+      "nominalLocalRoomDimensionsMetres": [
+        7.4,
+        5.3,
+        3
+      ],
+      "wallOpeningClearances": [
+        {
+          "axis": "z",
+          "face": -2.65,
+          "inward": 1,
+          "span": [
+            -2.8,
+            -1.6
+          ],
+          "vertical": [
+            0,
+            2.25
+          ],
+          "kind": "door"
+        },
+        {
+          "axis": "x",
+          "face": -3.7,
+          "inward": 1,
+          "span": [
+            -0.65,
+            1.25
+          ],
+          "vertical": [
+            0.5,
+            2.5
+          ],
+          "kind": "traversable-window"
+        }
+      ],
+      "slabOpeningClearances": [
+        [
+          3.14,
+          [
+            -0.25,
+            1.45,
+            -0.8,
+            1.2
+          ]
+        ]
+      ],
+      "existingAssetLocalPlacements": [],
+      "separateOriginalDynamicContentRequired": true
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "file": "working-forge-staggered-firebrick-hearth.glb",
+      "sha256": "657a2d3278c8daacf69b2f06266e22f40bd6202f0818078cab196341ea5b739d",
+      "triangles": 7232,
+      "materials": 6,
+      "localBounds": [
+        [
+          -0.49900001287460327,
+          0.0020000000949949026,
+          -0.49900001287460327
+        ],
+        [
+          0.49900001287460327,
+          0.8180000185966492,
+          0.49900001287460327
+        ]
+      ],
+      "bytes": 848388,
+      "role": "brick-hearth"
+    },
+    {
+      "file": "smith-rivet-counter-strapped-hardwood.glb",
+      "sha256": "41dfb67676d457a6722af7d9e89cd34f301018159a0092660970b245e5c365b7",
+      "triangles": 2320,
+      "materials": 4,
+      "localBounds": [
+        [
+          -0.9440000057220459,
+          0.007000000216066837,
+          -0.23899999260902405
+        ],
+        [
+          0.9440000057220459,
+          0.8939999938011169,
+          0.23899999260902405
+        ]
+      ],
+      "bytes": 292316,
+      "role": "rivet-counter"
+    },
+    {
+      "file": "open-backed-smoke-hood-and-tall-flue.glb",
+      "sha256": "f34956e239c9c255c26296fff3b4302e9ca9ba8a1deb3c0a0152c7c2275b9d04",
+      "triangles": 1020,
+      "materials": 5,
+      "localBounds": [
+        [
+          -0.5469584465026855,
+          0.01394705194979906,
+          -0.07000000029802322
+        ],
+        [
+          0.5469584465026855,
+          5.324999809265137,
+          1.0272523164749146
+        ]
+      ],
+      "bytes": 338072,
+      "role": "hood"
+    }
+  ],
+  "note": "Independent historic forge architectural forms. Original local dimensions and embedded PBR. No game addresses, source IDs, lighting or animation claims."
+}

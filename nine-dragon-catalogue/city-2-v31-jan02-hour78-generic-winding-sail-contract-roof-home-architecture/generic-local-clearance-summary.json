@@ -1,0 +1,9 @@
+{
+  "scope": "Final model physical local opening and floor support checks, not runtime collision/interaction or installed game proof. Original styling elements, lamps, openings and dynamic features remain separately retained by integrator.",
+  "openingTriangleRayChecks": 3630,
+  "newOpeningBlockages": 0,
+  "floorSupportChecks": 1420,
+  "missingFloorSupport": 0,
+  "reusedExistingComponentFits": 11,
+  "sourceFreeGLBCount": 4
+}

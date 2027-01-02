@@ -1,0 +1,26 @@
+[
+  {
+    "file": "working-forge-staggered-firebrick-hearth.glb",
+    "sha256": "657a2d3278c8daacf69b2f06266e22f40bd6202f0818078cab196341ea5b739d",
+    "exactConnectedWeldedClosedComponents": 113,
+    "minimumPositiveVolumeM3": 0.0003976393136294048,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "smith-rivet-counter-strapped-hardwood.glb",
+    "sha256": "41dfb67676d457a6722af7d9e89cd34f301018159a0092660970b245e5c365b7",
+    "exactConnectedWeldedClosedComponents": 43,
+    "minimumPositiveVolumeM3": 4.966711287683425e-07,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  },
+  {
+    "file": "open-backed-smoke-hood-and-tall-flue.glb",
+    "sha256": "f34956e239c9c255c26296fff3b4302e9ca9ba8a1deb3c0a0152c7c2275b9d04",
+    "exactConnectedWeldedClosedComponents": 25,
+    "minimumPositiveVolumeM3": 2.97020869879779e-05,
+    "maximumWeldedEdgesIncidence": 2,
+    "evenBoundaryEdges": true
+  }
+]
