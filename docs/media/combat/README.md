@@ -34,11 +34,14 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Hook Reversal](#hook-reversal)
 - [Lantern Sweep](#lantern-sweep)
 - [Nine Dragons](#nine-dragons)
+- [The Arc crossbow](#the-arc-crossbow)
+- [From foe to foe](#from-foe-to-foe)
 - [Zhen](#zhen)
 - [The Rail King](#the-rail-king)
 - [Kang](#kang)
 - [Madam Rain](#madam-rain)
 - [Foreman Wu](#foreman-wu)
+- [The watcher drone](#the-watcher-drone)
 - [The winchman on the roof](#the-winchman-on-the-roof)
 - [Brother Shek](#brother-shek)
 - [Lady Sung](#lady-sung)
@@ -87,7 +90,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A bare-chested docker winds up to heave, a slinger waiting behind him.
+- **What:** A heavy docker bends to heave, a second one at his back and a slinger to the side; the sign says Parry.
 - **Where:** The Foundry.
 - **Why:** Slow and heavy, with twice the health of a cleaver man.
 
@@ -107,7 +110,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A slinger lifts his weapon to let three bolts go, a lamp breaker beside him.
+- **What:** A slinger draws back to let his bolts go, and the blue sign over him says Parry; a lamp breaker stands beside him.
 - **Where:** The swallow walk between Sparrow Town and Red Door.
 - **Why:** He keeps away and has to be fetched, or shot.
 
@@ -127,7 +130,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A lamp breaker lifts his long pole over his shoulder, beside the pool table that serves as a kitchen.
+- **What:** A lamp breaker swings his long pole round from the shoulder, beside the pool table that serves as a kitchen; the sign says Parry.
 - **Where:** Black Streets, under the river street.
 - **Why:** Where they have been it is dark, and they like it that way.
 
@@ -137,7 +140,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The flame of a cutter's torch reaches him over the wet street and costs him 34 health.
+- **What:** The flame of a cutter's torch reaches him over the wet street and costs him 34 health, with two hook men close by.
 - **Where:** The Foundry's street.
 - **Why:** The flame reaches four metres. The blue sign over the man says that it can be parried in time.
 
@@ -147,7 +150,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A winchman's cable runs low over the street to him; the green sign says Cut it.
+- **What:** A thin red line shows where a winchman's cable will run, low over the street and past his knees; the green sign says Cut it.
 - **Where:** The Foundry's street, levels 10 to 12.
 - **Why:** He has a winch on each arm and hauls whoever he catches: a cut through the cable ends it.
 
@@ -157,7 +160,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A hook man's cable is stretched to him across the quay; the green sign says Cut it.
+- **What:** A hook man swings his hook round, and a thin red line over the quay shows where it will fly; two dockers stand by, and the green sign says Cut it.
 - **Where:** The quay of Riverside.
 - **Why:** He has a hook as the hero has one, and pulls one off one's feet with it.
 
@@ -197,7 +200,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** He stands in the red ring that marks where a grenade will burst, between a shield and the man who threw it; the sign says Get clear.
+- **What:** He stands in the red ring that marks where the grenade at his feet will burst, a shield before him and the man who threw it behind; the sign says Get clear.
 - **Where:** The bridge of the White Wards.
 - **Why:** The ring on the floor says how far one has to run.
 
@@ -207,7 +210,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The thin red line of a marksman rests on him from far down the street, a baton guard in between.
+- **What:** The thin red line of a marksman rests on him from down the street, where the man kneels; a baton guard stands in between, and the sign says Dodge.
 - **Where:** Goodnight Bridge, 88 m over the start square.
 - **Why:** One sees the shot coming for two seconds: enough to leave the line, or to go round a pillar.
 
@@ -217,7 +220,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Two men who go on all fours; the first one gathers himself to leap.
+- **What:** Three against one in the scrap yard: the first of the two who are called hounds is down on his knees, hands out to leap, and the sign says Parry; a docker stands behind them.
 - **Where:** The scrap yard inside the Foundry's round tower.
 - **Why:** They are called hounds and fight like them, low and in pairs. They are nobody's pets, as the contract on the board says.
 
@@ -341,14 +344,34 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** Cloud Gardens, on the students' lawn.
 - **Why:** At level 5. Every different thing he does fills it a little more.
 
+## The Arc crossbow
+
+<a href="bow-aimed-p.jpg"><img src="bow-aimed-p.jpg" height="180" alt="The Arc crossbow, portrait 402x874"></a> <a href="bow-aimed-l.jpg"><img src="bow-aimed-l.jpg" height="180" alt="The Arc crossbow, landscape 874x402"></a> <a href="bow-aimed-d.jpg"><img src="bow-aimed-d.jpg" height="180" alt="The Arc crossbow, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Down the sights of the Arc crossbow at a collector on the quay, the string drawn full, two of his friends coming behind him.
+- **Where:** Riverside, on the quay.
+- **Why:** He earns this bow: a smith in Red Door builds it, and it is drawn and aimed by hand.
+
+## From foe to foe
+
+<a href="bow-shot-p.jpg"><img src="bow-shot-p.jpg" height="180" alt="From foe to foe, portrait 402x874"></a> <a href="bow-shot-l.jpg"><img src="bow-shot-l.jpg" height="180" alt="From foe to foe, landscape 874x402"></a> <a href="bow-shot-d.jpg"><img src="bow-shot-d.jpg" height="180" alt="From foe to foe, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** One bolt has hit and its charge leaps on to the next man, with a number over each.
+- **Where:** Riverside, on the quay.
+- **Why:** A full charge jumps between people who stand close, so it pays to wait until they do.
+
 ## Zhen
 
 <a href="zhen-p.jpg"><img src="zhen-p.jpg" height="180" alt="Zhen, portrait 402x874"></a> <a href="zhen-l.jpg"><img src="zhen-l.jpg" height="180" alt="Zhen, landscape 874x402"></a> <a href="zhen-d.jpg"><img src="zhen-d.jpg" height="180" alt="Zhen, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Zhen in plum red, her left arm bound behind her, begins a cut across; the sign says Parry.
-- **Where:** The first mission, on the wooden roof over the start square.
+- **What:** Zhen in plum red, one arm behind her back, holds her blade out for a cut across, on a wet roof with red rails that moves between the towers; the sign says Parry. Weak in landscape: the sign hides his sword arm.
+- **Where:** The first mission, on the roof of the moving cable car.
 - **Why:** She beats him, and he falls through the whole city: that is how the game begins. She has no health bar here, for no blow of his ends this fight.
 
 ## The Rail King
@@ -357,7 +380,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A bald giant swings a length of rail level across the roof of the train, with the city going by.
+- **What:** A bald giant winds up with a length of rail in his right hand, on the roof of the train, with the whole city going by; the orange sign says Dodge.
 - **Where:** Mission 2, on the ring line.
 - **Why:** Whoever learns to go under the rail has learned to slide.
 
@@ -377,7 +400,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Above the water there is nothing of her: only her reflection shows in the black floor, and he turns his sword to where she must stand.
+- **What:** Above the water there is nothing of her: only her reflection in the black floor shows, head down under her hat, and he turns his sword to where she must stand.
 - **Where:** Mission 4, in the Drowned Market.
 - **Why:** One reads her from below: rings at her feet, and a figure upside down.
 
@@ -387,9 +410,19 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Between the live rows he stands on a rubber mat, and Foreman Wu pushes at him with a long pole; the sign says Parry.
+- **What:** Between the live rows he stands on a rubber mat, and Foreman Wu pushes at him with a long pole; the sign says Parry. Weak in landscape: the signs lie over Wu.
 - **Where:** Mission 5, on Hum Street.
 - **Why:** The floor belongs to him: whoever steps between the yellow lines is burnt.
+
+## The watcher drone
+
+<a href="watcher-p.jpg"><img src="watcher-p.jpg" height="180" alt="The watcher drone, portrait 402x874"></a> <a href="watcher-l.jpg"><img src="watcher-l.jpg" height="180" alt="The watcher drone, landscape 874x402"></a> <a href="watcher-d.jpg"><img src="watcher-d.jpg" height="180" alt="The watcher drone, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A round drone hangs over the roof of a lift in the evening sky, its cone of light on him; two foes are left.
+- **Where:** Mission 7, on the roof of the company's lift.
+- **Why:** It has no weapon but a lamp: whoever it holds in its light for a second is marked, and the next line he throws is cut.
 
 ## The winchman on the roof
 
@@ -407,7 +440,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Brother Shek stands four metres off in his temple yard and comes for the blade; the sign says Parry.
+- **What:** Brother Shek lifts his short blades four metres off, in a temple yard under burning coils of incense, and comes for the blade; the sign says Parry.
 - **Where:** Mission 8, in Temple Street.
 - **Why:** He teaches the wrap: a parry, and then the heavy blow.
 
@@ -417,7 +450,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Lady Sung in white turns on a red floor with her sleeve flying, while people watch from the billiard tables.
+- **What:** Lady Sung in a pale jacket leans in on one leg, her blade at arm's length, over a red floor with a yellow line; people watch from the long tables in the smoke.
 - **Where:** Mission 9, in the billiard hall of Riverside.
 - **Why:** Half of what she begins is a lie, and she teaches it.
 
@@ -427,7 +460,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Master Lo swings an iron that is still hot, and the open furnace glows across the whole wall behind him.
+- **What:** Master Lo comes at him with an iron that is still hot, bare feet in straw shoes, and the coals of the long furnace glow along the wall beside them; the screen says Fold it.
 - **Where:** Mission 10, in the Foundry.
 - **Why:** He takes a light blow and goes on with his own.
 
@@ -437,7 +470,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Captain Yip comes along a grated walk with her pike level, under a string of bulbs in a flooded vault; the sign says Parry.
+- **What:** Captain Yip comes across a grated walk with her pike level, under strings of bulbs between the great piers of a flooded vault; the sign says Parry. Weak on phones: the sign lies over the pike.
 - **Where:** Mission 12, by First Station.
 - **Why:** She teaches the turn: past the blow and to its side.
 
@@ -447,7 +480,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Doctor Lin in green, with one short blade, attacks between his operating table and the tiled wall while somebody lies on it.
+- **What:** Doctor Lin in green, gloved, with one short blade, attacks beside the operating table in a tiled hall, a glass bellows over it; the sign says Parry.
 - **Where:** Mission 14, in the White Wards.
 - **Why:** He never does the same twice.
 
@@ -457,7 +490,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** On a plank walk along the cliff the old man sweeps a lead on its line over the boards, and the green sign says Jump. Weak: he stands small in it.
+- **What:** On a plank walk along the cliff the old man swings a lead on its line: high, and the sign says Parry; low over the boards, and it says Jump. Weak: he stands small in it.
 - **Where:** Mission 15, in the Hanging Village.
 - **Why:** He is slow until somebody comes near him.
 
@@ -467,7 +500,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Siu hangs from a scaffold in the air above him and is about to let go; the orange sign says Dodge.
+- **What:** Siu hangs by both hands from a scaffold in the air before him, a whole wall of windows behind, and is about to let go; the orange sign says Dodge.
 - **Where:** Mission 16, on the Kite Roofs.
 - **Why:** She fights from the walls and from the air.
 
@@ -477,7 +510,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The general stands on a pool with a hand on his sword, rings run out from his feet, and the sign over his cut says Parry.
+- **What:** The general stands on a still pool, one hand on the sword at his shoulder, rings run out from his feet over the evening sky in the water, and the sign says Parry.
 - **Where:** Mission 17, in the Cloud Gardens over the bay.
 - **Why:** One cut, charged to the end: he waits for it longer than anybody.
 
@@ -487,7 +520,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Tsang in his corner of the ring, gloves up, about to send a straight left.
+- **What:** Tsang in red shorts at the corner of his ring, gloves up, about to send a straight left; the sign says Dodge.
 - **Where:** The boxing hall on Station Road, level 3.
 - **Why:** The first head most people meet. He teaches a finisher after a dodge.
 
@@ -497,7 +530,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Luk swings the pole on his shoulders with a full can on either end, between stacks of rice sacks.
+- **What:** Luk swings the pole on his shoulders with a full can on either end, between stacks of rice sacks and the whole lit market; the sign says Parry.
 - **Where:** West Market, level 4.
 - **Why:** Whoever carries rice here pays him.
 
@@ -507,7 +540,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Pui swings a wrecking bar from behind a bald man with an axe, one of the fire watch, and the whole Night Market goes on behind them. Weak: the bald man half hides Pui.
+- **What:** Pui swings a wrecking bar at him over the wet floor of the Night Market, a bald man of the fire watch beside him, and the whole market goes on behind them; the sign says Parry.
 - **Where:** The Night Market, level 5.
 - **Why:** The fire watch fights as one line of four people. They are there once the second mission is done.
 
@@ -517,7 +550,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Mrs Yiu steps in with a landing hook on her deck over the shaft, and the sign says Parry.
+- **What:** Mrs Yiu steps in with a landing hook on her wooden deck over the shaft, the lit houses of The Well all round; the sign says Parry.
 - **Where:** The Well, level 7.
 - **Why:** The boats and ropes of The Well are hers.
 
@@ -527,7 +560,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** In a passage two metres wide Chow strikes from the left with an iron, and the sign says Parry.
+- **What:** In a passage between wooden bunks, two metres wide, Chow strikes from the left with an iron, and the sign says Parry.
 - **Where:** Coffin Row, level 10.
 - **Why:** He fights from touching distance, and teaches it.
 
@@ -547,7 +580,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Fok, in a watchman's cap, swings his stave on a narrow wet walk; he has a lamp to put down, and the sign says Parry.
+- **What:** Fok, in a watchman's cap, comes in low at him with his stave on a narrow wet walk by a chained door; he has a lamp to put down, and the sign says Parry. Weak: the stave itself is behind Ren Tao.
 - **Where:** Black Streets, level 14.
 - **Why:** He prefers not to be seen, and teaches that too.
 
@@ -557,7 +590,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Szeto throws a glowing rivet along a rusty gangway, and the sign says Dodge.
+- **What:** Szeto has his tongs up on a rusty gangway: one glowing rivet flies past Ren Tao, another is on its way, and the sign says Dodge.
 - **Where:** Sparrow Town, level 16.
 - **Why:** What he throws can be parried and sent on.
 
@@ -567,7 +600,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Kwok chops at him in shirt and tie before a gilded door, a guest crouching by the lit counter; the sign says Parry.
+- **What:** Kwok chops at him in shirt and tie before a gilded door, a guest crouching by the lit counter; the sign says Parry. Weak on phones: the sign lies over Ren Tao.
 - **Where:** The Golden Carp, level 17.
 - **Why:** He waits for the heavy blow that misses.
 
@@ -577,7 +610,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Yeung cuts with a long blade and holds a cup of tea in the other hand; two bowls count what each of them has spilt.
+- **What:** Yeung lifts a long blade and holds a cup of tea level in the other hand; two bowls count what each of them has spilt, and the sign says Parry.
 - **Where:** The Four Towers, level 18, in his hall over the bay.
 - **Why:** He teaches the half step: a dodge as the blow comes.
 
@@ -587,7 +620,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Tsui comes at him with a staff across the practice mats, and three cards say to which of his moves she has an answer.
+- **What:** Tsui comes at him with a practice blade across her marks on the floor, and three cards say to which of his moves she has an answer; the sign says Parry.
 - **Where:** Goodnight Bridge, level 20, in the practice room.
 - **Why:** Every fight of the show is planned here, and she plans hers as she goes.
 

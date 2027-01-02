@@ -115,7 +115,7 @@ const MS = {
   },
   /**
    * A lens that goes with a duel: beside him and a little behind, so that both are in it wherever they go. foe: a function that gives whoever he fights, or a foe.
-   * o: back, side, up (m from him), look (0 his feet's place .. 1 the other's), high (m, the height it looks at), fov; p: the same for the upright one; flip: from his left
+   * o: back, side, up (m from him), look (0 his feet's place .. 1 the other's), high (m, the height it looks at), fov; p, l: the same for the phones; flip: from his left
    */
   watch(M, A, foe, o = {}) {
     const F = A.g.fight, get = typeof foe === 'function' ? foe : () => foe; let dir = A.g.hero.facing, side = o.flip ? 1 : -1, seen = null, frame = -1, spot = null;
@@ -131,7 +131,7 @@ const MS = {
     };
     const K = { back: 1.9, side: 2.9, up: 1.5, look: 0.5, high: 1.05, ...o }, P = { ...K, back: 2.6, side: 3, up: 1.9, look: 0.42, ...(o.p || {}) }, now = {};
     const hold = (k, n) => { const get2 = (f) => { if (!now[n] || now[n].f !== f) now[n] = { f, ...lens(k) }; return now[n]; }; return { pos: (f) => get2(f).pos, at: (f) => get2(f).at, fov: k.fov ?? (n === 'p' ? 62 : 52) }; };
-    M.cam({ ...hold(K, 'd'), p: hold(P, 'p') });
+    M.cam({ ...hold(K, 'd'), p: hold(P, 'p'), ...(o.l ? { l: hold({ ...K, ...o.l }, 'l') } : {}) });
   },
   /** whoever is the head or the boss of the fight, once he has seen him */
   chief: (A, name) => A.g.fight.foes.find((f) => f.alive && !f.gone && (name ? f.name.includes(name) : f.boss || f.warden)),
