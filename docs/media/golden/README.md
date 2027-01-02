@@ -35,6 +35,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - [The street over the water](#the-street-over-the-water)
 - [Where he begins](#where-he-begins)
 - [The lane at night](#the-lane-at-night)
+- [Rain on the glass](#rain-on-the-glass)
 
 ## The whole cube
 
@@ -325,3 +326,13 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **What:** A full lane under strings of bulbs: fish and fruit on both sides, a porter with his cart, and green, pink and amber from the signs in the wet paving.
 - **Where:** The Night Market, 226 m up.
 - **Why:** It is the busiest lane of the city, and he has to thread through it.
+
+## Rain on the glass
+
+<a href="wet-pane-p.jpg"><img src="wet-pane-p.jpg" height="180" alt="Rain on the glass, portrait 402x874"></a> <a href="wet-pane-l.jpg"><img src="wet-pane-l.jpg" height="180" alt="Rain on the glass, landscape 874x402"></a> <a href="wet-pane-d.jpg"><img src="wet-pane-d.jpg" height="180" alt="Rain on the glass, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain stands in drops on the windows of the cable car, and behind them its passengers ride under two long lamps, with the lit towers in the far panes.
+- **Where:** The first mission, beside the cable car to Dragon Gate.
+- **Why:** The duel goes on over their heads: down here people are on their way home.
