@@ -1,0 +1,30 @@
+{
+  "scope": "Exact independent generic exported GLB firsthit route/floor and clear overhead probes, not source fit, collision, engineering or installation.",
+  "allPass": true,
+  "models": [
+    {
+      "model": "long-bent-broken-flagstone-river-verge-and-weathered-battered-edge.glb",
+      "sha256": "adc50bfe7615c19346625dda9a8588f35266717bcdad75f71b2323e4ec43e2e9",
+      "floorProbes": 501,
+      "clearUpperRouteProbes": 475,
+      "clearFaceLandingProbe": 0,
+      "floorHeightRange": [
+        0.059999998658894604,
+        0.2599999904632577
+      ],
+      "failures": []
+    },
+    {
+      "model": "massive-dam-face-lateral-mineral-descent-and-open-water-landing.glb",
+      "sha256": "4cd5d19f46bf3038eb0dfc1f64b016959765463dee7f751d2f5a92f0f88d9d78",
+      "floorProbes": 158,
+      "clearUpperRouteProbes": 158,
+      "clearFaceLandingProbe": 0,
+      "floorHeightRange": [
+        0.550000011920929,
+        4.900000095367432
+      ],
+      "failures": []
+    }
+  ]
+}

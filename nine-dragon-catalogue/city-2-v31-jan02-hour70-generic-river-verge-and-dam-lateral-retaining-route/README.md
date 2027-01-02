@@ -1,0 +1,10 @@
+# Two independent exterior civic retaining routes
+
+Two complete independently authored static local environment models in ordinary metres (+Y up). Embedded repeat-safe PBR color, normal, and ORM maps; major stone maps use 256px, secondary surfaces use 128px.
+
+* **Long bent broken-flagstone river verge and battered edge:** 31.6m long curved local three-band treadway, independently closed hand-cut stone slabs with deliberate missing stones and solid compacted earth below, separate raised stone coping, attached and recessed-coincident retaining core versus thick weathered mineral face, physically battered buttress sections, detachable-like local repair fence panels, narrow iron verge rail and static lamp bodies.
+* **Massive lateral dam-face descent and open landing:** complete retaining wall and upper deck, true upper access interruption, independently modeled 19 contiguous descending granite treads along the exterior, enclosed bearing mass faced with old weathered masonry courses, lower platform with static mooring ring and lamp, coherent warm mineral faces and lower damp material band. No water or operational equipment.
+
+Both assets are source-neutral independent local architecture designs. No source geometry, source placement, original layout, collision, functional lamps, engineering verification or gameplay activation. Generate through Python3, NumPy and Pillow by running `python create_models.py`; validation `python verify_models.py` and `python verify_routes.py`. Actual binary tests verify embedded textures, valid finite indexed triangles and edge pairing. Further exact local geometric rays: 659 floor, 633 overhead clearances; first model also verifies the uncovered curb centers and intentional substrate-level seams. These are not global nonintersection or collision certification. Eight actual full exported CPU geometry studio views were personally inspected; owner-only photos are excluded. Prior held iterations do not count as families.
+
+Canonical 2 distinct families / 32,736 triangles / 6,786,988 GLB bytes.

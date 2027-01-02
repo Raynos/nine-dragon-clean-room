@@ -1,0 +1,46 @@
+{
+  "scope": "Two independently authored generic static exterior civil route structures in freely chosen local metres. No source geometry, placement, collision, source water, engineering certification or activation.",
+  "distinctDesignFamilies": 2,
+  "triangles": 32736,
+  "bytes": 6786988,
+  "models": [
+    {
+      "file": "long-bent-broken-flagstone-river-verge-and-weathered-battered-edge.glb",
+      "sha256": "adc50bfe7615c19346625dda9a8588f35266717bcdad75f71b2323e4ec43e2e9",
+      "triangles": 17680,
+      "bytes": 3680968,
+      "localBounds": [
+        [
+          -3.1898245811462402,
+          -4.159999847412109,
+          0.0
+        ],
+        [
+          5.95257043838501,
+          3.3786256313323975,
+          31.600000381469727
+        ]
+      ],
+      "materials": 16
+    },
+    {
+      "file": "massive-dam-face-lateral-mineral-descent-and-open-water-landing.glb",
+      "sha256": "4cd5d19f46bf3038eb0dfc1f64b016959765463dee7f751d2f5a92f0f88d9d78",
+      "triangles": 15056,
+      "bytes": 3106020,
+      "localBounds": [
+        [
+          -9.039999961853027,
+          -1.0700000524520874,
+          -3.619999885559082
+        ],
+        [
+          9.039999961853027,
+          6.099999904632568,
+          2.799999952316284
+        ]
+      ],
+      "materials": 15
+    }
+  ]
+}

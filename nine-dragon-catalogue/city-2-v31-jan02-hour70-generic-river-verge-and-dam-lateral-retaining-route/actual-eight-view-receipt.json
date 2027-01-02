@@ -1,0 +1,97 @@
+{
+  "scope": "Eight actual full exported GLB independent CPU studio views, embedded PBR map approximations and directional mesh shadow. No source placement or gameplay.",
+  "models": [
+    {
+      "file": "long-bent-broken-flagstone-river-verge-and-weathered-battered-edge.glb",
+      "sha256": "adc50bfe7615c19346625dda9a8588f35266717bcdad75f71b2323e4ec43e2e9",
+      "views": [
+        {
+          "view": "WATER-SIDE BROAD STRUCTURE",
+          "visiblePixels": 125695,
+          "cameraLook": [
+            -0.85,
+            0.33,
+            0.66
+          ],
+          "fit": 0.88
+        },
+        {
+          "view": "SAME REAL MODEL / FAR READ",
+          "visiblePixels": 28610,
+          "cameraLook": [
+            -0.85,
+            0.33,
+            0.66
+          ],
+          "fit": 0.42
+        },
+        {
+          "view": "UPPER BROKEN FLAGSTONE ROUTE",
+          "visiblePixels": 47813,
+          "cameraLook": [
+            0.18,
+            1,
+            0.46
+          ],
+          "fit": 0.88
+        },
+        {
+          "view": "OPPOSITE LONG APPROACH",
+          "visiblePixels": 140140,
+          "cameraLook": [
+            0.46,
+            0.32,
+            -1
+          ],
+          "fit": 0.88
+        }
+      ]
+    },
+    {
+      "file": "massive-dam-face-lateral-mineral-descent-and-open-water-landing.glb",
+      "sha256": "4cd5d19f46bf3038eb0dfc1f64b016959765463dee7f751d2f5a92f0f88d9d78",
+      "views": [
+        {
+          "view": "DAM FACE / ACTUAL LATERAL STAIR",
+          "visiblePixels": 227452,
+          "cameraLook": [
+            0.32,
+            0.4,
+            1
+          ],
+          "fit": 0.89
+        },
+        {
+          "view": "SAME REAL MODEL / FAR READ",
+          "visiblePixels": 50654,
+          "cameraLook": [
+            0.32,
+            0.4,
+            1
+          ],
+          "fit": 0.42
+        },
+        {
+          "view": "OVERHEAD DECK AND OPEN LANDING",
+          "visiblePixels": 130815,
+          "cameraLook": [
+            0.4,
+            1,
+            0.42
+          ],
+          "fit": 0.89
+        },
+        {
+          "view": "LOWER WATER-SIDE REARWARD",
+          "visiblePixels": 235276,
+          "cameraLook": [
+            0.66,
+            -0.2,
+            1
+          ],
+          "fit": 0.9
+        }
+      ]
+    }
+  ]
+}
