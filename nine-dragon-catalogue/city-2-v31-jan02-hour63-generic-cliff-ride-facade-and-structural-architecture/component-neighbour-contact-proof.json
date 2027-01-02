@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate. Actual conservative test threshold .0005m; report legacy field name is retained for continuity.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+      "actualSHA256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+      "positionWeldedActualMeshComponentCount": 855,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+      "actualSHA256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+      "positionWeldedActualMeshComponentCount": 927,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+      "actualSHA256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+      "positionWeldedActualMeshComponentCount": 384,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+      "actualSHA256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+      "positionWeldedActualMeshComponentCount": 52,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+      "actualSHA256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+      "positionWeldedActualMeshComponentCount": 466,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

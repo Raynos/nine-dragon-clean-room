@@ -1,0 +1,744 @@
+{
+  "scope": "Exact exported GLB roof triangle projected polygon union over predeclared local interior rectangular footprints (96% width/depth primary slab, 94% slopes, independent raised caps). Full upward cap planes, pitched weather sheets, curved vault crown and separately capped projecting modules. Numerical tolerance 1e-5 m\u00b2 or 1e-7 relative; no source geometry or game claim. Does not assert external eave coverage beyond measured scope.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+      "actualSHA256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -12.1,
+            -0.7
+          ],
+          "localAngleRad": -0.105,
+          "closedInteriorFootprint": [
+            10.271999999999998,
+            9.984
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 17.900000000000002,
+          "mode": "flat",
+          "expectedAreaM2": 102.55564799999999,
+          "actualUnionCoverageM2": 102.55564799999995,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            -12.1,
+            -0.7
+          ],
+          "localAngleRad": -0.105,
+          "closedInteriorFootprint": [
+            10.057999999999998,
+            9.776
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 4,
+          "planeHeightOrSlopeMinimum": 17.895,
+          "mode": "slope",
+          "expectedAreaM2": 98.32700799999998,
+          "actualUnionCoverageM2": 98.32700799999996,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -1.2,
+            -0.65
+          ],
+          "localAngleRad": -0.01,
+          "closedInteriorFootprint": [
+            9.264,
+            9.408
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 19.450000000000003,
+          "mode": "flat",
+          "expectedAreaM2": 87.155712,
+          "actualUnionCoverageM2": 87.15571199999995,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        },
+        {
+          "label": "actual full pitched weather-sheet coverage separate from roof slab",
+          "localCenter": [
+            -1.2,
+            -0.65
+          ],
+          "localAngleRad": -0.01,
+          "closedInteriorFootprint": [
+            9.071,
+            9.212
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 2,
+          "planeHeightOrSlopeMinimum": 19.445,
+          "mode": "slope",
+          "expectedAreaM2": 83.562052,
+          "actualUnionCoverageM2": 83.56205199999998,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            14.0,
+            1.6
+          ],
+          "localAngleRad": 0.36,
+          "closedInteriorFootprint": [
+            9.072,
+            9.6
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.55,
+          "mode": "flat",
+          "expectedAreaM2": 87.09119999999999,
+          "actualUnionCoverageM2": 87.09119999999996,
+          "uncoveredAreaM2": 2.842170943040401e-14,
+          "passed": true
+        },
+        {
+          "label": "actual whole raised corner workshop roof cap",
+          "localCenter": [
+            14.369887944938844,
+            0.6173083351381685
+          ],
+          "localAngleRad": 0.36,
+          "closedInteriorFootprint": [
+            4.3469999999999995,
+            3.8
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 18.08,
+          "mode": "flat",
+          "expectedAreaM2": 16.518599999999996,
+          "actualUnionCoverageM2": 16.51859999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+      "actualSHA256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            -5.45,
+            -0.8
+          ],
+          "localAngleRad": 0.0,
+          "closedInteriorFootprint": [
+            12.863999999999999,
+            4.608
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 45.75,
+          "mode": "flat",
+          "expectedAreaM2": 59.27731199999999,
+          "actualUnionCoverageM2": 59.27731199999995,
+          "uncoveredAreaM2": 3.552713678800501e-14,
+          "passed": true
+        },
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            7.6,
+            0.63
+          ],
+          "localAngleRad": 0.47,
+          "closedInteriorFootprint": [
+            9.696,
+            4.992
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 45.75,
+          "mode": "flat",
+          "expectedAreaM2": 48.402432,
+          "actualUnionCoverageM2": 48.40243199999995,
+          "uncoveredAreaM2": 4.973799150320701e-14,
+          "passed": true
+        },
+        {
+          "label": "actual independent closed vertical junction weather cap",
+          "localCenter": [
+            1.55,
+            0.55
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            0.9,
+            0.87
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 45.42,
+          "mode": "flat",
+          "expectedAreaM2": 0.783,
+          "actualUnionCoverageM2": 0.7829999999999999,
+          "uncoveredAreaM2": 1.1102230246251565e-16,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+      "actualSHA256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous whole horizontal structural roof-cap top plane",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            28.223999999999997,
+            4.4159999999999995
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 32.800000000000004,
+          "mode": "flat",
+          "expectedAreaM2": 124.63718399999998,
+          "actualUnionCoverageM2": 124.63718399999992,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+      "actualSHA256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+      "roofFootprintTests": [
+        {
+          "label": "actual continuous curved outer brick vault projected crown over full interior rail passage",
+          "localCenter": [
+            0,
+            0
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            8.2,
+            38.8
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 196,
+          "planeHeightOrSlopeMinimum": 6.2,
+          "mode": "curve",
+          "expectedAreaM2": 318.15999999999997,
+          "actualUnionCoverageM2": 318.1599999999999,
+          "uncoveredAreaM2": 5.684341886080802e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+      "actualSHA256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+      "roofFootprintTests": [
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -10.8,
+            1.6749999999999998
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.51
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.38,
+          "mode": "flat",
+          "expectedAreaM2": 19.4832,
+          "actualUnionCoverageM2": 19.483199999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -5.4,
+            1.4849999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.13
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.395,
+          "mode": "flat",
+          "expectedAreaM2": 17.8416,
+          "actualUnionCoverageM2": 17.841599999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            0,
+            2.0050000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.38,
+          "mode": "flat",
+          "expectedAreaM2": 22.334400000000002,
+          "actualUnionCoverageM2": 22.33439999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            5.4,
+            2.215
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.589999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.38,
+          "mode": "flat",
+          "expectedAreaM2": 24.148799999999998,
+          "actualUnionCoverageM2": 24.148799999999984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            10.8,
+            1.8000000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 4.395,
+          "mode": "flat",
+          "expectedAreaM2": 20.563200000000002,
+          "actualUnionCoverageM2": 20.5632,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -10.8,
+            2.215
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.589999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.38,
+          "mode": "flat",
+          "expectedAreaM2": 24.148799999999998,
+          "actualUnionCoverageM2": 24.148799999999994,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -5.4,
+            1.8000000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.395000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 20.563200000000002,
+          "actualUnionCoverageM2": 20.563199999999995,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            0,
+            1.6749999999999998
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.51
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.38,
+          "mode": "flat",
+          "expectedAreaM2": 19.4832,
+          "actualUnionCoverageM2": 19.48319999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            5.4,
+            1.4849999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.13
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.395000000000001,
+          "mode": "flat",
+          "expectedAreaM2": 17.8416,
+          "actualUnionCoverageM2": 17.841599999999996,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            10.8,
+            2.0050000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 8.38,
+          "mode": "flat",
+          "expectedAreaM2": 22.334400000000002,
+          "actualUnionCoverageM2": 22.334399999999984,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -10.8,
+            1.4849999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.13
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.395,
+          "mode": "flat",
+          "expectedAreaM2": 17.8416,
+          "actualUnionCoverageM2": 17.8416,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -5.4,
+            2.0050000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.379999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 22.334400000000002,
+          "actualUnionCoverageM2": 22.3344,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            0,
+            2.215
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.589999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.379999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 24.148799999999998,
+          "actualUnionCoverageM2": 24.148799999999984,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            5.4,
+            1.8000000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.395,
+          "mode": "flat",
+          "expectedAreaM2": 20.563200000000002,
+          "actualUnionCoverageM2": 20.563200000000002,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            10.8,
+            1.6749999999999998
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.51
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 12.379999999999999,
+          "mode": "flat",
+          "expectedAreaM2": 19.4832,
+          "actualUnionCoverageM2": 19.4832,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -10.8,
+            1.8000000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.395,
+          "mode": "flat",
+          "expectedAreaM2": 20.563200000000002,
+          "actualUnionCoverageM2": 20.563199999999988,
+          "uncoveredAreaM2": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -5.4,
+            1.6749999999999998
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.51
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.38,
+          "mode": "flat",
+          "expectedAreaM2": 19.4832,
+          "actualUnionCoverageM2": 19.483199999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            0,
+            1.4849999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.13
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.395,
+          "mode": "flat",
+          "expectedAreaM2": 17.8416,
+          "actualUnionCoverageM2": 17.841599999999996,
+          "uncoveredAreaM2": 3.552713678800501e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            5.4,
+            2.0050000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.38,
+          "mode": "flat",
+          "expectedAreaM2": 22.334400000000002,
+          "actualUnionCoverageM2": 22.33439999999999,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            10.8,
+            2.215
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.589999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 16.38,
+          "mode": "flat",
+          "expectedAreaM2": 24.148799999999998,
+          "actualUnionCoverageM2": 24.14879999999999,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -10.8,
+            2.0050000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.17
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.38,
+          "mode": "flat",
+          "expectedAreaM2": 22.334400000000002,
+          "actualUnionCoverageM2": 22.334399999999995,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            -5.4,
+            2.215
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            5.589999999999999
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.38,
+          "mode": "flat",
+          "expectedAreaM2": 24.148799999999998,
+          "actualUnionCoverageM2": 24.148799999999987,
+          "uncoveredAreaM2": 1.0658141036401503e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            0,
+            1.8000000000000003
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.76
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.395,
+          "mode": "flat",
+          "expectedAreaM2": 20.563200000000002,
+          "actualUnionCoverageM2": 20.563199999999984,
+          "uncoveredAreaM2": 1.7763568394002505e-14,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            5.4,
+            1.6749999999999998
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.51
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.38,
+          "mode": "flat",
+          "expectedAreaM2": 19.4832,
+          "actualUnionCoverageM2": 19.483199999999993,
+          "uncoveredAreaM2": 7.105427357601002e-15,
+          "passed": true
+        },
+        {
+          "label": "actual separately closed projected occupied room or cage roof cap",
+          "localCenter": [
+            10.8,
+            1.4849999999999999
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            4.32,
+            4.13
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.395,
+          "mode": "flat",
+          "expectedAreaM2": 17.8416,
+          "actualUnionCoverageM2": 17.8416,
+          "uncoveredAreaM2": 0.0,
+          "passed": true
+        },
+        {
+          "label": "actual continuous upper attachment spine cap",
+          "localCenter": [
+            0,
+            0.2
+          ],
+          "localAngleRad": 0,
+          "closedInteriorFootprint": [
+            26.58,
+            2.5
+          ],
+          "actualProjectedUpwardTrianglePolygonCount": 3,
+          "planeHeightOrSlopeMinimum": 20.974999999999998,
+          "mode": "flat",
+          "expectedAreaM2": 66.44999999999999,
+          "actualUnionCoverageM2": 66.44999999999995,
+          "uncoveredAreaM2": 4.263256414560601e-14,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

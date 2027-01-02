@@ -1,0 +1,46 @@
+{
+  "scope": "Actual indexed triangles, all orientations, same-direction normals and shared planes within 4e-5m, positive polygon intersection. Broad group reports overlap pairs >.005m\u00b2 with total >.035m\u00b2; stricter upward facing roof/cap reports pairs >.002m\u00b2 and group >.005m\u00b2. Adjacent contact edges with zero area do not count. Conservative finite tolerances and no game/engineering claims.",
+  "allModelsPassed": true,
+  "models": [
+    {
+      "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+      "actualSHA256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+      "exactCandidatePairChecks": 3396,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+      "actualSHA256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+      "exactCandidatePairChecks": 4118,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+      "actualSHA256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+      "exactCandidatePairChecks": 1880,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+      "actualSHA256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+      "exactCandidatePairChecks": 7763,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    },
+    {
+      "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+      "actualSHA256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+      "exactCandidatePairChecks": 8104,
+      "sameDirectionAllOrientationBroadCoplanarRows": [],
+      "upwardFacingRoofOrCapCoplanarRows": [],
+      "noReportedBroadOrRoofCoplanarOverlap": true
+    }
+  ]
+}

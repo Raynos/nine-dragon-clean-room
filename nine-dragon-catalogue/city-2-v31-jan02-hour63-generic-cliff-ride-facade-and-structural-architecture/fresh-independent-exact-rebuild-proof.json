@@ -1,0 +1,42 @@
+{
+  "scope": "Independent deterministic fresh source-neutral actual GLB reproduction, all entire file bytes exact. No source or runtime placement.",
+  "allFiveExact": true,
+  "totalGLBBytes": 6059232,
+  "models": [
+    {
+      "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+      "canonicalSHA256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+      "independentFreshSHA256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+      "bytes": 936828,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+      "canonicalSHA256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+      "independentFreshSHA256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+      "bytes": 1098356,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+      "canonicalSHA256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+      "independentFreshSHA256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+      "bytes": 429340,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+      "canonicalSHA256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+      "independentFreshSHA256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+      "bytes": 1872864,
+      "bitwiseExact": true
+    },
+    {
+      "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+      "canonicalSHA256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+      "independentFreshSHA256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+      "bytes": 1721844,
+      "bitwiseExact": true
+    }
+  ]
+}

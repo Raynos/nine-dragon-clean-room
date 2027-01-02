@@ -1,0 +1,87 @@
+{
+  "scope": "Generic model-local mounting baseline only, not source/world collision or integration.",
+  "unit": "m",
+  "up": "Y",
+  "models": [
+    {
+      "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -19.0,
+          0.0,
+          -8.0
+        ],
+        [
+          21.4,
+          20.345,
+          9.1
+        ]
+      ]
+    },
+    {
+      "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -13.1,
+          0.0,
+          -5.25
+        ],
+        [
+          15.8,
+          46.089999999999996,
+          7.2
+        ]
+      ]
+    },
+    {
+      "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -15.049999999999999,
+          0.0,
+          -2.7649999999999997
+        ],
+        [
+          15.049999999999999,
+          33.2,
+          2.6599999999999997
+        ]
+      ]
+    },
+    {
+      "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -5.715000000000001,
+          0.0,
+          -19.775
+        ],
+        [
+          5.715000000000001,
+          8.9,
+          19.775
+        ]
+      ]
+    },
+    {
+      "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+      "originDatum": "local substrate baseline, horizontal local axes",
+      "localAABB": [
+        [
+          -13.575,
+          0.0,
+          -2.3049999999999997
+        ],
+        [
+          13.575,
+          21.19,
+          5.145
+        ]
+      ]
+    }
+  ]
+}

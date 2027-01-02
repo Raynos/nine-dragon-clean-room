@@ -1,0 +1,122 @@
+[
+  {
+    "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+    "sha256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+    "triangles": 16648,
+    "bytes": 1721844,
+    "materialPrimitives": 17,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -19.0,
+        0.0,
+        -8.0
+      ],
+      [
+        21.399999618530273,
+        20.344999313354492,
+        9.100000381469727
+      ]
+    ]
+  },
+  {
+    "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+    "sha256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+    "triangles": 18064,
+    "bytes": 1872864,
+    "materialPrimitives": 16,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.100000381469727,
+        0.0,
+        -5.25
+      ],
+      [
+        15.800000190734863,
+        46.09000015258789,
+        7.199999809265137
+      ]
+    ]
+  },
+  {
+    "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+    "sha256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+    "triangles": 7740,
+    "bytes": 936828,
+    "materialPrimitives": 14,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.050000190734863,
+        0.0,
+        -2.765000104904175
+      ],
+      [
+        15.050000190734863,
+        33.20000076293945,
+        2.6600000858306885
+      ]
+    ]
+  },
+  {
+    "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+    "sha256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+    "triangles": 2632,
+    "bytes": 429340,
+    "materialPrimitives": 4,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.715000152587891,
+        0.0,
+        -19.774999618530273
+      ],
+      [
+        5.715000152587891,
+        8.899999618530273,
+        19.774999618530273
+      ]
+    ]
+  },
+  {
+    "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+    "sha256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+    "triangles": 10088,
+    "bytes": 1098356,
+    "materialPrimitives": 16,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.574999809265137,
+        0.0,
+        -2.305000066757202
+      ],
+      [
+        13.574999809265137,
+        21.190000534057617,
+        5.144999980926514
+      ]
+    ]
+  }
+]

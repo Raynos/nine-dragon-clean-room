@@ -1,0 +1,229 @@
+[
+  {
+    "file": "two-joined-occupied-lip-houses-and-separate-three-face-corner-workshop-at-terrace-end.glb",
+    "sha256": "d5060b1ffcb71faed4c7fece4c2bb1b0475e2bb3fdfa8d15fae83342345fb3a8",
+    "components": 1138,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16648,
+    "materialPrimitives": 17,
+    "bounds": [
+      [
+        -19.0,
+        0.0,
+        -8.0
+      ],
+      [
+        21.4,
+        20.345,
+        9.1
+      ]
+    ],
+    "bytes": 1721844,
+    "roles": {
+      "actual common angled cliff terrace bearing plate": 1,
+      "building bearing plinth": 3,
+      "lower true cut wall": 21,
+      "closed ground trade closure": 24,
+      "painted street head and canopy tie": 3,
+      "projecting weather canopy": 3,
+      "canopy colored lip": 3,
+      "rear occupied lower wall": 21,
+      "recessed rear service opening": 24,
+      "upper wall with physical isolated window holes": 220,
+      "inset house glazing and independent wooden sash": 462,
+      "continuous storey separation mineral band": 22,
+      "actual balcony slab": 2,
+      "angled balcony support": 4,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 19,
+      "balcony newel": 4,
+      "side wall physical aperture structure": 53,
+      "real separately framed side elevation glazing": 196,
+      "solid side wall": 2,
+      "whole roof bearing slab": 3,
+      "full closed pitched roof sheet": 2,
+      "pitched gable end infill": 2,
+      "roof ridge colored flashing": 1,
+      "static weathered drain riser": 3,
+      "static upper pipe return": 3,
+      "closed attached riser bracket": 17,
+      "whole raised single-pitch weather roof": 1,
+      "closed sloping roof cheek": 2,
+      "long colored high roof edge": 1,
+      "actual separate corner trade shutter": 4,
+      "actual corner side weather hood": 1,
+      "actual corner side colored hood lip": 1,
+      "solid roof colored coping": 2,
+      "short side parapet": 2,
+      "actual low rooftop occupied corner service shell": 1,
+      "actual whole weathered rooftop corner service cap": 1
+    }
+  },
+  {
+    "file": "monumental-angled-high-occupied-shop-side-facade-with-mineral-foot-and-stepped-entry.glb",
+    "sha256": "fb80b3c932d37ce9ad027f0aa1dbb3e5eee2fb219776c2f24c39c3a8b1ac7da0",
+    "components": 1160,
+    "componentClosedPositiveVolume": true,
+    "triangles": 18064,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -13.1,
+        0.0,
+        -5.25
+      ],
+      [
+        15.8,
+        46.089999999999996,
+        7.2
+      ]
+    ],
+    "bytes": 1872864,
+    "roles": {
+      "actual continuous angular local occupied fa\u00e7ade footing": 1,
+      "building bearing plinth": 2,
+      "lower true cut wall": 14,
+      "closed ground trade closure": 16,
+      "painted street head and canopy tie": 2,
+      "projecting weather canopy": 2,
+      "canopy colored lip": 2,
+      "rear occupied lower wall": 2,
+      "upper wall with physical isolated window holes": 209,
+      "inset house glazing and independent wooden sash": 385,
+      "continuous storey separation mineral band": 44,
+      "actual balcony slab": 1,
+      "angled balcony support": 2,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 13,
+      "balcony newel": 2,
+      "side wall physical aperture structure": 54,
+      "real separately framed side elevation glazing": 308,
+      "solid side wall": 2,
+      "whole roof bearing slab": 2,
+      "solid roof colored coping": 4,
+      "short side parapet": 4,
+      "static weathered drain riser": 4,
+      "static upper pipe return": 4,
+      "closed attached riser bracket": 64,
+      "actual uninterrupted deep mineral rear contact belt": 2,
+      "actual tall rear load-bearing pilaster to closed roof": 4,
+      "actual pale exposed vertical frontal pier stripe": 4,
+      "actual load-bearing solid angled junction between separately capped occupied facade wings": 1,
+      "actual independent lower seam junction cap": 1,
+      "actual fixed independent local stone entry tread and solid riser": 3
+    }
+  },
+  {
+    "file": "continuous-deep-seven-storey-occupied-stack-facade-skin-with-recessed-vertical-masonry-bays.glb",
+    "sha256": "b4bf96f1ee3becb6f269c59f0f7babb0d34d32f963e5448bf552e1e142667037",
+    "components": 549,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7740,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -15.049999999999999,
+        0.0,
+        -2.7649999999999997
+      ],
+      [
+        15.049999999999999,
+        33.2,
+        2.6599999999999997
+      ]
+    ],
+    "bytes": 936828,
+    "roles": {
+      "actual dense whole base structural face mounting plinth": 1,
+      "actual continuous closed structural backing surface": 1,
+      "actual fully closed structural side return": 2,
+      "actual lower solid coarse mineral frontage around independent recessed service bands": 13,
+      "actual separate lower opaque deep recessed service closure": 16,
+      "actual broad painted base wall lintel and shadow relief transition": 1,
+      "actual structural broad floor-level wall independently partitioned around glazing": 154,
+      "actual physically inset opaque window and deep supporting sashes": 343,
+      "actual continuous independent mineral deep storey spandrel belt": 7,
+      "actual coherent thick vertical pilaster spanning whole facade stack": 4,
+      "actual fixed rear structural contact rib": 4,
+      "actual complete weatherproof continuous upper facade cap": 1,
+      "actual upper coherent colored roof fascia edge": 2
+    }
+  },
+  {
+    "file": "long-continuous-brick-arched-rail-passage-lining-with-six-independent-granite-bearing-ribs.glb",
+    "sha256": "76d52d2ad4a89c3cf9c463daab01d7997988efc8b154685cfb9be42355b06cdc",
+    "components": 52,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2632,
+    "materialPrimitives": 4,
+    "bounds": [
+      [
+        -5.715000000000001,
+        0.0,
+        -19.775
+      ],
+      [
+        5.715000000000001,
+        8.9,
+        19.775
+      ]
+    ],
+    "bytes": 429340,
+    "roles": {
+      "actual closed mineral tunnel foundation and passage substrate": 1,
+      "actual closed massive brick side lining below arch spring": 2,
+      "actual attached side water-dark stone dado below lower arch lining": 2,
+      "actual continuous finite-thickness primary curved brick vault": 1,
+      "individual fixed inner bearing granite arch rib": 6,
+      "actual lower granite arch pier fixed into brick wall": 12,
+      "actual actual heavy stone pier foot": 12,
+      "continuous closed lateral tunnel service strip": 2,
+      "actual static service strip bracket contacting stone": 14
+    }
+  },
+  {
+    "file": "five-tier-mixed-depth-occupied-room-and-open-cage-facade-bank-with-deep-supports.glb",
+    "sha256": "be22b90a7a59202190941631de7147093e5015c8212ddfdb0911b23e931d9b59",
+    "components": 526,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10088,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -13.575,
+        0.0,
+        -2.3049999999999997
+      ],
+      [
+        13.575,
+        21.19,
+        5.145
+      ]
+    ],
+    "bytes": 1098356,
+    "roles": {
+      "actual whole continuous source-neutral wall contact mounting base": 1,
+      "actual full opaque thick attachment backing surface": 1,
+      "actual continuous deep backing structural edge pillar": 2,
+      "actual thick continuous whole attachment floor tie plate": 5,
+      "actual continuous coherent load-spandrel edge band along facade stack": 5,
+      "actual complete front projection opaque wall around true recessed room window": 75,
+      "actual opaque physically separate occupied projected room glazing": 140,
+      "actual completely closed deep projected occupied room side": 30,
+      "actual closed occupied projected room rear contact partition": 15,
+      "actual closed lower projected room floor cap": 15,
+      "actual fully closed separate projected room roof cap": 15,
+      "actual attached diagonal structural underbrace of projection bay": 50,
+      "actual full fixed open cage balcony bearing floor": 10,
+      "actual static open cage corner vertical frame": 40,
+      "actual open cage side horizontal mid-frame": 20,
+      "actual open cage vertical bars along front plane": 70,
+      "actual separate fixed cage front/back transverse header": 20,
+      "actual whole separate closed protective fixed cage top cap": 10,
+      "actual full independent closed upper anchor roof cap": 1,
+      "actual deep colored continuous upper mounting fascia": 1
+    }
+  }
+]
