@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 625,
-  "optionalSameFamilyVariants": 148,
-  "standardGLBFilesInThisDeliveryIndex": 773,
-  "additionalGenericMaterialAndMethodReferences": 18,
-  "totalCanonicalBytes": 1387286052,
-  "totalCanonicalSceneInstanceTriangles": 14923014,
+  "canonicalDesignFamilies": 650,
+  "optionalSameFamilyVariants": 153,
+  "standardGLBFilesInThisDeliveryIndex": 803,
+  "additionalGenericMaterialAndMethodReferences": 20,
+  "totalCanonicalBytes": 1418280640,
+  "totalCanonicalSceneInstanceTriangles": 15209878,
   "models": [
     {
       "name": "annular-closed-steel-gate-and-heavy-mineral-wall-sector",
@@ -513,6 +513,87 @@
       "firstPublishedCommit": "5aa3b194de56bbaba35586f6d2d48315fca24274",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour46-generic-city-bridge-lookout-underdeck-architecture/README.md"
+    },
+    {
+      "name": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank",
+      "category": "city-edge-and-static-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/models/four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "gitBlobSHA": "7b27511ceb427ba4a590857490eb3458d4413bed",
+      "bytes": 2253020,
+      "indexedMeshTriangles": 20448,
+      "sceneInstanceTriangles": 20448,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "a09712176176b268b4c884a8eda0fc26d4ae8cd8",
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-architecture-same-family-revision/models/four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+          "gitBlobSHA": "6f3527bb830d33925d3127a6afae9ba3b1ac123b",
+          "bytes": 3430452,
+          "firstPublishedCommit": "4c5b6b3c83d035c6dbd4e096123e6c352355d5d4"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/README.md"
+    },
+    {
+      "name": "long-cliff-catch-lattice-and-upper-wrapped-support",
+      "category": "city-edge-and-static-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/models/long-cliff-catch-lattice-and-upper-wrapped-support.glb",
+      "gitBlobSHA": "0696c3e1bb096d210787c5495e6521e78e9127fa",
+      "bytes": 656040,
+      "indexedMeshTriangles": 4304,
+      "sceneInstanceTriangles": 4304,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "a09712176176b268b4c884a8eda0fc26d4ae8cd8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/README.md"
+    },
+    {
+      "name": "long-supported-cliffside-plank-public-street",
+      "category": "city-edge-and-static-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/models/long-supported-cliffside-plank-public-street.glb",
+      "gitBlobSHA": "b84a40d4e3bf84c618de518d78dea29c5f8f081e",
+      "bytes": 644296,
+      "indexedMeshTriangles": 3692,
+      "sceneInstanceTriangles": 3692,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "a09712176176b268b4c884a8eda0fc26d4ae8cd8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/README.md"
+    },
+    {
+      "name": "monumental-open-mineral-arch-bearing-and-approach",
+      "category": "city-edge-and-static-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/models/monumental-open-mineral-arch-bearing-and-approach.glb",
+      "gitBlobSHA": "82777ab17ac8a9e238f2d9299a9136e7b35e22fa",
+      "bytes": 586492,
+      "indexedMeshTriangles": 4480,
+      "sceneInstanceTriangles": 4480,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "a09712176176b268b4c884a8eda0fc26d4ae8cd8",
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-architecture-same-family-revision/models/monumental-open-mineral-arch-bearing-and-approach.glb",
+          "gitBlobSHA": "465c5c497c3f899ff0ec67ce0e1ebcd42ee40068",
+          "bytes": 736532,
+          "firstPublishedCommit": "4c5b6b3c83d035c6dbd4e096123e6c352355d5d4"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/README.md"
+    },
+    {
+      "name": "static-radial-wind-landmark-and-lattice-foundations",
+      "category": "city-edge-and-static-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/models/static-radial-wind-landmark-and-lattice-foundations.glb",
+      "gitBlobSHA": "e524619c7449aa7ae8eb1cfb964cbf72cf1da1b5",
+      "bytes": 461092,
+      "indexedMeshTriangles": 3108,
+      "sceneInstanceTriangles": 3108,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "a09712176176b268b4c884a8eda0fc26d4ae8cd8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-city-edge-and-static-landmark-architecture/README.md"
     },
     {
       "name": "split-athletic-courts-and-old-pipe-grandstand",
@@ -2326,6 +2407,71 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour45-generic-gorge-house-market-station-architecture/README.md"
     },
     {
+      "name": "asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages",
+      "category": "gorge-rear-and-textile-quay-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/models/asymmetric-occupied-waterline-transfer-quay-and-separated-masonry-niche-frontages.glb",
+      "gitBlobSHA": "e989554a348df2ce44da8084ac449038b77b20bc",
+      "bytes": 1233808,
+      "indexedMeshTriangles": 10204,
+      "sceneInstanceTriangles": 10204,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "05892da195b92dcd01ac971d612abbcac2cc01f0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/README.md"
+    },
+    {
+      "name": "monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery",
+      "category": "gorge-rear-and-textile-quay-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/models/monumental-two-rank-gorge-edge-colored-textile-envelope-and-open-drying-gallery.glb",
+      "gitBlobSHA": "fbac6ec7f72ff67e5db5df44eca8299b56f50624",
+      "bytes": 750268,
+      "indexedMeshTriangles": 4536,
+      "sceneInstanceTriangles": 4536,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "05892da195b92dcd01ac971d612abbcac2cc01f0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/README.md"
+    },
+    {
+      "name": "tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces",
+      "category": "gorge-rear-and-textile-quay-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/models/tall-cranked-rear-kitchen-lane-envelope-with-deep-opaque-wall-and-two-colored-roof-terraces.glb",
+      "gitBlobSHA": "f8c7e993968268b0b1da52a9d21978a3743510ea",
+      "bytes": 1923192,
+      "indexedMeshTriangles": 18648,
+      "sceneInstanceTriangles": 18648,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "05892da195b92dcd01ac971d612abbcac2cc01f0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/README.md"
+    },
+    {
+      "name": "tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands",
+      "category": "gorge-rear-and-textile-quay-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/models/tall-two-face-inhabited-corner-envelope-with-aged-drainage-and-recessed-ventilation-bands.glb",
+      "gitBlobSHA": "b9aa87a64656b2d06b6e82d024eef27e19f08673",
+      "bytes": 1436304,
+      "indexedMeshTriangles": 13188,
+      "sceneInstanceTriangles": 13188,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "05892da195b92dcd01ac971d612abbcac2cc01f0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/README.md"
+    },
+    {
+      "name": "three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank",
+      "category": "gorge-rear-and-textile-quay-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/models/three-articulated-water-stained-rear-house-masses-with-angled-mineral-bearing-bank.glb",
+      "gitBlobSHA": "3ca77c34d80f6052ec11582af0f039a63255447b",
+      "bytes": 2160268,
+      "indexedMeshTriangles": 22580,
+      "sceneInstanceTriangles": 22580,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "05892da195b92dcd01ac971d612abbcac2cc01f0",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-gorge-rear-and-textile-quay-architecture/README.md"
+    },
+    {
       "name": "01-lasher-post-hanging-timber-dwelling-row",
       "category": "hanging-houses-radial-infill-drying-decks",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour54-generic-hanging-houses-radial-infill-drying-decks/01-lasher-post-hanging-timber-dwelling-row.glb",
@@ -2361,7 +2507,15 @@
       "sceneInstanceTriangles": 23232,
       "embeddedImageCount": 38,
       "firstPublishedCommit": "c3b8f27d33da8f72e58c26bcebd4f4f9e9e960b9",
-      "variants": [],
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-workshop-row-roof-cap-same-family-revision/03-stepped-flat-roof-occupied-workshop-house-row.glb",
+          "gitBlobSHA": "f12791e5a58997af805aea1933f2d888362aa155",
+          "bytes": 2169676,
+          "firstPublishedCommit": "874d198e03740f1283568cf12b7c5810387d2f94"
+        }
+      ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour54-generic-hanging-houses-radial-infill-drying-decks/README.md"
     },
     {
@@ -2452,7 +2606,15 @@
       "sceneInstanceTriangles": 58388,
       "embeddedImageCount": 46,
       "firstPublishedCommit": "bcbc3e8a6dd4d56e87ae709d19d791cde5c10e15",
-      "variants": [],
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-six-house-roof-cap-same-family-revision/05-six-stepped-occupied-house-backs-and-roofline.glb",
+          "gitBlobSHA": "485b25f0b20f5a878de39f2c44c75790ca6118d0",
+          "bytes": 4672392,
+          "firstPublishedCommit": "9c4154548c192ef53510941ce987c6bc5a94058d"
+        }
+      ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour58-generic-high-workshops-old-tram-roofline-architecture/README.md"
     },
     {
@@ -7458,7 +7620,15 @@
       "sceneInstanceTriangles": 54828,
       "embeddedImageCount": 54,
       "firstPublishedCommit": "8b6d5a9e7090f4f27fb1e82297aae8c946e6b855",
-      "variants": [],
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-quay-roof-cap-same-family-revision/models/ten-west-quay-pier-inset-shop-fronts-and-bearing-deck-roof-cap-correction.glb",
+          "gitBlobSHA": "282954c8dfde0765fc1eecc80e7d100488e3ac09",
+          "bytes": 3049024,
+          "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986"
+        }
+      ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour60-generic-quay-gate-civic-envelope-architecture/README.md"
     },
     {
@@ -7917,6 +8087,71 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour52-generic-ring-cliff-trade-landing-architecture/README.md"
     },
     {
+      "name": "eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage",
+      "category": "ring-yard-bridge-gateway-occupied-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/models/eight-shallow-inhabited-cliff-crafts-fronts-with-stepped-tin-roofs-and-separated-passage.glb",
+      "gitBlobSHA": "34770dc2a21624bc70c8dab502e50eed46f12b31",
+      "bytes": 998872,
+      "indexedMeshTriangles": 7260,
+      "sceneInstanceTriangles": 7260,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "3dc0af8d04fb901a709247b89f4f41522c93b9d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/README.md"
+    },
+    {
+      "name": "monumental-occupied-gateway-house-over-open-trade-lined-street-passage",
+      "category": "ring-yard-bridge-gateway-occupied-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/models/monumental-occupied-gateway-house-over-open-trade-lined-street-passage.glb",
+      "gitBlobSHA": "684bce40c409e62e730463c10d3cdccd6aba8433",
+      "bytes": 1266848,
+      "indexedMeshTriangles": 10656,
+      "sceneInstanceTriangles": 10656,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "3dc0af8d04fb901a709247b89f4f41522c93b9d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/README.md"
+    },
+    {
+      "name": "paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade",
+      "category": "ring-yard-bridge-gateway-occupied-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/models/paired-opposing-inhabited-bridge-street-facade-rows-with-clear-central-promenade.glb",
+      "gitBlobSHA": "afeff4f4a59b0493748ca9feee50072317eff593",
+      "bytes": 1972476,
+      "indexedMeshTriangles": 20160,
+      "sceneInstanceTriangles": 20160,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "3dc0af8d04fb901a709247b89f4f41522c93b9d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/README.md"
+    },
+    {
+      "name": "six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank",
+      "category": "ring-yard-bridge-gateway-occupied-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/models/six-sector-occupied-annular-trade-frontage-with-stepped-colored-roof-bank.glb",
+      "gitBlobSHA": "1dea7efc54ecdab62cf4ae4bf191ddafadcb8d3f",
+      "bytes": 1673816,
+      "indexedMeshTriangles": 16144,
+      "sceneInstanceTriangles": 16144,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "3dc0af8d04fb901a709247b89f4f41522c93b9d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/README.md"
+    },
+    {
+      "name": "six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations",
+      "category": "ring-yard-bridge-gateway-occupied-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/models/six-stepped-back-yard-corner-houses-with-two-exposed-trade-and-rear-elevations.glb",
+      "gitBlobSHA": "5833757224ea67a34fec9ab455207413222a99de",
+      "bytes": 1579572,
+      "indexedMeshTriangles": 14724,
+      "sceneInstanceTriangles": 14724,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "3dc0af8d04fb901a709247b89f4f41522c93b9d9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-ring-yard-bridge-gateway-occupied-architecture/README.md"
+    },
+    {
       "name": "giant-underbridge-screen-frame-and-maintenance-catwalk",
       "category": "river-market-bridge-and-lantern-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour44-generic-river-market-bridge-and-lantern-architecture/models/giant-underbridge-screen-frame-and-maintenance-catwalk.glb",
@@ -8195,6 +8430,71 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
     },
     {
+      "name": "01-tiered-irrigated-roof-crop-terraces-and-water-service-tower",
+      "category": "service-garden-and-ritual-rooftop-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/01-tiered-irrigated-roof-crop-terraces-and-water-service-tower.glb",
+      "gitBlobSHA": "4527332f5ac54feb4686671e8fed7a4495abd7db",
+      "bytes": 1080772,
+      "indexedMeshTriangles": 8000,
+      "sceneInstanceTriangles": 8000,
+      "embeddedImageCount": 32,
+      "firstPublishedCommit": "c79a71f7a77a4f8f42f96432c1de8b1ffd4c1eef",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/README.md"
+    },
+    {
+      "name": "02-planted-roof-pergola-promenade-and-arbour-court",
+      "category": "service-garden-and-ritual-rooftop-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/02-planted-roof-pergola-promenade-and-arbour-court.glb",
+      "gitBlobSHA": "ebfcf4e4f5a4e72908232d860859df18b8e70554",
+      "bytes": 1603604,
+      "indexedMeshTriangles": 16480,
+      "sceneInstanceTriangles": 16480,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "c79a71f7a77a4f8f42f96432c1de8b1ffd4c1eef",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/README.md"
+    },
+    {
+      "name": "03-industrial-twin-rooflight-monitors-and-productive-roof-garden",
+      "category": "service-garden-and-ritual-rooftop-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/03-industrial-twin-rooflight-monitors-and-productive-roof-garden.glb",
+      "gitBlobSHA": "34f1f5c8f0ae4db5fe4ea0fb6a8ff97d641c79f2",
+      "bytes": 1211392,
+      "indexedMeshTriangles": 10216,
+      "sceneInstanceTriangles": 10216,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "c79a71f7a77a4f8f42f96432c1de8b1ffd4c1eef",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/README.md"
+    },
+    {
+      "name": "04-enclosed-roof-stair-emergence-and-high-cistern-service-landing",
+      "category": "service-garden-and-ritual-rooftop-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/04-enclosed-roof-stair-emergence-and-high-cistern-service-landing.glb",
+      "gitBlobSHA": "1f0d0a2b88920ea50f528a732943aeb0b6a8e318",
+      "bytes": 683376,
+      "indexedMeshTriangles": 3060,
+      "sceneInstanceTriangles": 3060,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "c79a71f7a77a4f8f42f96432c1de8b1ffd4c1eef",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/README.md"
+    },
+    {
+      "name": "05-occupied-caretaker-roof-house-and-ritual-pavilion-court",
+      "category": "service-garden-and-ritual-rooftop-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/05-occupied-caretaker-roof-house-and-ritual-pavilion-court.glb",
+      "gitBlobSHA": "94330a10af72dfe87834105230683425e795d572",
+      "bytes": 917772,
+      "indexedMeshTriangles": 3484,
+      "sceneInstanceTriangles": 3484,
+      "embeddedImageCount": 44,
+      "firstPublishedCommit": "c79a71f7a77a4f8f42f96432c1de8b1ffd4c1eef",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-service-garden-and-ritual-rooftop-architecture/README.md"
+    },
+    {
       "name": "weathered-ornamental-covered-passenger-cabin",
       "category": "sky-passenger-cabin-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour54-generic-sky-passenger-cabin-architecture/models/weathered-ornamental-covered-passenger-cabin.glb",
@@ -8271,6 +8571,71 @@
       "firstPublishedCommit": "2244c279324efbf131fbf0c727ba77a0bd6053da",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour45-generic-stair-foundry-gateway-architecture/README.md"
+    },
+    {
+      "name": "four-tier-copper-workshop-court-and-recessed-gallery-envelope",
+      "category": "stepped-inhabited-facade-banks",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/models/four-tier-copper-workshop-court-and-recessed-gallery-envelope.glb",
+      "gitBlobSHA": "34d64dce3621bd903f85b72838770380569db2d3",
+      "bytes": 1113900,
+      "indexedMeshTriangles": 13464,
+      "sceneInstanceTriangles": 13464,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
+    },
+    {
+      "name": "stacked-radio-dwellings-and-service-front-return-bank",
+      "category": "stepped-inhabited-facade-banks",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/models/stacked-radio-dwellings-and-service-front-return-bank.glb",
+      "gitBlobSHA": "e30b82dd242ef6ade7393bea3763a263c9b4e3dd",
+      "bytes": 1376576,
+      "indexedMeshTriangles": 16844,
+      "sceneInstanceTriangles": 16844,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
+    },
+    {
+      "name": "staggered-railside-bakery-and-upper-home-frontage",
+      "category": "stepped-inhabited-facade-banks",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/models/staggered-railside-bakery-and-upper-home-frontage.glb",
+      "gitBlobSHA": "6c2c0a1928dbca61714e19e12f4d83895c44c8d2",
+      "bytes": 1037896,
+      "indexedMeshTriangles": 12404,
+      "sceneInstanceTriangles": 12404,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
+    },
+    {
+      "name": "stepped-gorge-side-dwellings-with-rooftop-walks",
+      "category": "stepped-inhabited-facade-banks",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/models/stepped-gorge-side-dwellings-with-rooftop-walks.glb",
+      "gitBlobSHA": "f537deec8d6022ad923b00dd8be6fd2a94861a1f",
+      "bytes": 1380480,
+      "indexedMeshTriangles": 16972,
+      "sceneInstanceTriangles": 16972,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
+    },
+    {
+      "name": "two-tier-hanging-craft-facade-gallery-and-return-wings",
+      "category": "stepped-inhabited-facade-banks",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/models/two-tier-hanging-craft-facade-gallery-and-return-wings.glb",
+      "gitBlobSHA": "bd96a1971f4c5292ac75538ead2527c9284e23d1",
+      "bytes": 992456,
+      "indexedMeshTriangles": 11808,
+      "sceneInstanceTriangles": 11808,
+      "embeddedImageCount": 9,
+      "firstPublishedCommit": "68b66a42dfe6041fc3cafcd73bd052d4410bd986",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
     },
     {
       "name": "large-woven-shade-court-and-timber-home-bank",
@@ -9404,6 +9769,18 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour57-generic-budget-neutral-far-assembly-selection-qa/README.md",
       "gitTreeSHA": "39519c9146a922527739d7b28d03865c4f3648fd",
       "firstPublishedCommit": "a5985896b2d372421641a7b26d22661c6d637483"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-multinode-explicit-roof-cap-qa",
+      "README": "nine-dragon-catalogue/city-2-v31-jan02-hour62-generic-multinode-explicit-roof-cap-qa/README.md",
+      "gitTreeSHA": "e308aa0cc2b929c528595591e5e0e69b30d95f6c",
+      "firstPublishedCommit": "28dfc1dbcef128e58ac84134ae414e024d798e25"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-exposed-roof-plane-overlap-qa",
+      "README": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-exposed-roof-plane-overlap-qa/README.md",
+      "gitTreeSHA": "1b40e5cdc54184f15cb829f2f492a6d3062a4f2a",
+      "firstPublishedCommit": "874d198e03740f1283568cf12b7c5810387d2f94"
     }
   ]
 }
