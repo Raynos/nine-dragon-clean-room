@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1157,
+  "canonicalDesignFamilies": 1158,
   "optionalSameFamilyVariants": 164,
-  "standardGLBFilesInThisDeliveryIndex": 1321,
+  "standardGLBFilesInThisDeliveryIndex": 1322,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2090925152,
-  "totalCanonicalSceneInstanceTriangles": 19895980,
+  "totalCanonicalBytes": 2091170596,
+  "totalCanonicalSceneInstanceTriangles": 19896400,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -11658,6 +11658,20 @@
       "firstPublishedCommit": "bc61134f2df123883e56f68d0bd4d1177f516977",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour77-generic-open-workshop-envelope-and-transfer-stair/README.md"
+    },
+    {
+      "name": "three-painted-masonry-kite-workcourt-backing-wall-modules",
+      "category": "painted-masonry-workcourt-backing-walls",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour100-generic-painted-masonry-workcourt-backing-walls/three-painted-masonry-kite-workcourt-backing-wall-modules.glb",
+      "gitBlobSHA": "0ca235ec07b053aca90e64c6efdb16c701f00fa0",
+      "bytes": 245444,
+      "indexedMeshTriangles": 420,
+      "sceneInstanceTriangles": 420,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "b5dafe78d8dd3052438fac754252b7b24379c4fd",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour100-generic-painted-masonry-workcourt-backing-walls/README.md"
     },
     {
       "name": "01-paired-offset-occupied-transfer-terraces-and-narrow-service-wing-banks",
