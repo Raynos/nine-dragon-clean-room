@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1151,
+  "canonicalDesignFamilies": 1154,
   "optionalSameFamilyVariants": 163,
-  "standardGLBFilesInThisDeliveryIndex": 1314,
+  "standardGLBFilesInThisDeliveryIndex": 1317,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2086032008,
-  "totalCanonicalSceneInstanceTriangles": 19866126,
+  "totalCanonicalBytes": 2087805732,
+  "totalCanonicalSceneInstanceTriangles": 19874062,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -841,6 +841,20 @@
       "firstPublishedCommit": "2433c1fa98583dc42ad50a4041dcb03e59097798",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour49-generic-canyon-circulation-architecture/README.md"
+    },
+    {
+      "name": "paired-courtyard-ashlar-and-carved-mineral-gate-wall-skins",
+      "category": "carved-stone-jade-public-gate-wall",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-carved-stone-jade-public-gate-wall/paired-courtyard-ashlar-and-carved-mineral-gate-wall-skins.glb",
+      "gitBlobSHA": "5b60a6fff68c0cef3809a5e326cafed98c90828f",
+      "bytes": 574900,
+      "indexedMeshTriangles": 3172,
+      "sceneInstanceTriangles": 3172,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "3ab9c9836c83b9204bcc86c1aa148923424129ab",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-carved-stone-jade-public-gate-wall/README.md"
     },
     {
       "name": "asymmetric-two-grade-open-arch-bearing-and-independent-service-canopy",
@@ -14341,6 +14355,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour61-generic-stepped-inhabited-facade-banks/README.md"
     },
     {
+      "name": "stepped-weathered-mineral-and-jade-structural-facing",
+      "category": "stepped-mineral-jade-structural-facing",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-stepped-mineral-jade-structural-facing/stepped-weathered-mineral-and-jade-structural-facing.glb",
+      "gitBlobSHA": "07d5ef693e13cb1c23e53bfd733e4fcfddf27245",
+      "bytes": 228976,
+      "indexedMeshTriangles": 816,
+      "sceneInstanceTriangles": 816,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "3ab9c9836c83b9204bcc86c1aa148923424129ab",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-stepped-mineral-jade-structural-facing/README.md"
+    },
+    {
       "name": "long-multi-lane-hung-textile-drying-frame-and-three-stepped-scaffold-decks-with-upper-catwalk",
       "category": "stepped-tower-curved-crown-and-drying-gallery",
       "assetKind": "structural",
@@ -15648,6 +15676,20 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-urban-architecture-assemblies/README.md"
+    },
+    {
+      "name": "four-pillared-vermilion-public-hall-structural-base",
+      "category": "vermilion-public-hall-structural-base",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-vermilion-public-hall-structural-base/models/four-pillared-vermilion-public-hall-structural-base.glb",
+      "gitBlobSHA": "6fda47f568b1dc7abac858e7fd0674a4b83f2424",
+      "bytes": 969848,
+      "indexedMeshTriangles": 3948,
+      "sceneInstanceTriangles": 3948,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "3ab9c9836c83b9204bcc86c1aa148923424129ab",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour96-generic-vermilion-public-hall-structural-base/README.md"
     },
     {
       "name": "high-cantilevered-timber-lookout-hall-and-open-stair-bay",
